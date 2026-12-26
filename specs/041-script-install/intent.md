@@ -23,8 +23,8 @@ users. `script deploy` is also the wrong name: it installs, and its counterpart 
 
 - The release itself: which files it holds and where the user gets them ([036](../036-release-versions/requirements.md)).
 - New commands for the MPC, and what a restart after installing does not notice (a follow-up of its own).
-- The lost error text of the checks before a write: a different thing, stays a
-  [follow-up](../../FOLLOW-UPS.md#script-checks-before-a-write-lose-the-reason-of-the-mpc) (user, 2026-12-26).
+- The lost error text of the checks before a write: a different thing, now in
+  [043](../043-safer-writing/requirements.md) (user, 2026-12-26).
 
 ## Challenge
 

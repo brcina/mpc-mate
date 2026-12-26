@@ -15,7 +15,13 @@ Done. Open points: [Follow-ups](#follow-ups).
 
 ## Next (v1.1: gaps found in daily use)
 
-Nothing planned: the rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
+First the tool is used in daily work for a while, new findings may change the order (2026-12-26).
+
+- [ ] [042 Assistant output](specs/042-assistant-output/) · Idea (2026-12-26), draft of the intent, not yet challenged
+- [ ] [043 Safer writing](specs/043-safer-writing/) · Idea (2026-12-26), draft of the intent, not yet challenged
+- [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea (2026-12-26), draft of the intent, not yet challenged
+
+The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).
 
 ## Then (v2: Lua script on the MPC)
@@ -65,7 +71,6 @@ Gaps found in daily use:
 - [ ] [Script installed but not loaded costs every read 10 s](FOLLOW-UPS.md#script-installed-but-not-loaded-costs-every-read-10-s)
 - [ ] [Two processes writing the same copy](FOLLOW-UPS.md#two-processes-writing-the-same-copy)
 - [ ] [Lock wait for a copy has no limit](FOLLOW-UPS.md#lock-wait-for-a-copy-has-no-limit)
-- [ ] [Pad tune with Warp on is not shown](FOLLOW-UPS.md#pad-tune-with-warp-on-is-not-shown)
 - [ ] [Selected clip and track in the overview](FOLLOW-UPS.md#selected-clip-and-track-in-the-overview)
 - [ ] [State id in the source line](FOLLOW-UPS.md#state-id-in-the-source-line)
 - [ ] [Preset categories](FOLLOW-UPS.md#preset-categories)
@@ -86,9 +91,6 @@ Texts and repeats done in [024](specs/024-assistant-interface/). The format chan
 answer in the conversation tests of 024.
 
 - [ ] [Show all scene and clip names in the overview](FOLLOW-UPS.md#show-all-scene-and-clip-names-in-the-overview)
-- [ ] [Chord name looks like a note](FOLLOW-UPS.md#chord-name-looks-like-a-note)
-- [ ] [Transpose split in the track header](FOLLOW-UPS.md#transpose-split-in-the-track-header)
-- [ ] [DrumSynth marked as drum machine](FOLLOW-UPS.md#drumsynth-marked-as-drum-machine)
 
 ### C · Device questions (research first, then one device session)
 
@@ -102,13 +104,9 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 
 ### Unsorted
 
-- [ ] [The current state names only started clips, not all tracks](FOLLOW-UPS.md#the-current-state-names-only-started-clips-not-all-tracks)
-- [ ] [`ping` says why the MPC does not answer](FOLLOW-UPS.md#ping-says-why-the-mpc-does-not-answer)
 - [ ] [Overview of the open project with less SSH, or none](FOLLOW-UPS.md#overview-of-the-open-project-with-less-ssh-or-none)
-- [ ] [Script: checks before a write lose the reason of the MPC](FOLLOW-UPS.md#script-checks-before-a-write-lose-the-reason-of-the-mpc)
 - [ ] [Smaller reviews: split a spec into parts that are reviewed one by one](FOLLOW-UPS.md#smaller-reviews-split-a-spec-into-parts-that-are-reviewed-one-by-one)
 - [ ] [Save a copy only when something changed](FOLLOW-UPS.md#save-a-copy-only-when-something-changed)
-- [ ] [Clips longer than 64 beats](FOLLOW-UPS.md#clips-longer-than-64-beats)
 - [ ] [Is project.BPM the tempo of the selected sequence](FOLLOW-UPS.md#is-projectbpm-the-tempo-of-the-selected-sequence)
 - [ ] [Current state lost when a save takes longer than 60 s](FOLLOW-UPS.md#current-state-lost-when-a-save-takes-longer-than-60-s)
 - [ ] [Overview and current state wait for each other](FOLLOW-UPS.md#overview-and-current-state-wait-for-each-other)

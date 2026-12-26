@@ -59,23 +59,6 @@ Two processes writing the same local copy at once can leave the `.xpj` of one be
 Waiting for the lock of a copy has no limit: after the Wi-Fi drops while a large copy is being sent, the next read
 can hang until the old connection times out (007 review)
 
-### Pad tune with Warp on is not shown
-
-"Pad sound" names the tune of a pad only when it changes the length, so with Warp off (021/D2). With Warp on a tune
-changes the pitch all the same, but the output says nothing, and the assistant had to read the `.xpj` itself to know in
-which key three synth pads sound (daily use, 2026-12-21). Wanted: the sounding key, like the MPC shows it next to
-Semi ("the analyzed Key of the sample … will adjust based on this value", User Guide 3.10.1, layer parameters): the
-stored sample key (`metadata.key`, already shown as `sample key`) moved by the tune, with Warp on and off. With tune 0
-it is the stored key. To check:
-
-- Does the MPC's display count the pad's and the program's tune too, or only the layer's Semi?
-- `metadata.tune` (probably Tune in Sample Edit) is not read today; it is 0 in all 13 projects looked at (2026-12-25), so it
-  can wait.
-- `C Major` is hidden as the default, but may be a real result; in the same kit a sample named "Cm" has it.
-
-The Lua API cannot replace the file here: there is no function for the tune of a pad or layer (`currentInstrument` has
-only index, pan and volume). Whether it gives the key of a sample is Q1 of [040](specs/040-lua-api-probe/requirements.md). The copy the script saves has both, unsaved changes included.
-
 ### Selected clip and track in the overview
 
 The overview names the selected clip and track, and they can be asked for directly (daily use, 2026-12-12: "what
@@ -115,26 +98,6 @@ The note that names may be defaults or copy leftovers goes into the `get_overvie
 sent, unlike the server `instructions`); wording still open, it must be general, not drawn from one project.
 Changes the names decision in 012; touches 004. (Device test of #2, 2026-11-29)
 
-### Chord name looks like a note
-
-The chord name after a chord looks like a note: `[C#2 G#2] C#5` means a power chord on C#, but C#5 is also a
-note name, so an assistant can read it as a third note. Mark it, e.g. `[C#2 G#2] (chord C#5)`. Changes the note
-format of 012. (Device test of #3, 2026-11-30)
-
-### DrumSynth marked as drum machine
-
-The overview adds `· drum machine` to a track with the plugin `DrumSynth`. The user does not see it as a drum machine, it
-is a plugin; but the assistant should treat it differently from other synths (user, 2026-12-20, during 035). Rename the
-mark to `drum synth` and say in the tool description what it means for the assistant: drum sounds, not a part for a
-melody or bassline. Look up in the user guide (DrumSynth, p. 441) whether a note picks a sound (`Multi`) or the pitch of
-one (`Kick`, `Snare`, …), and word it after that. Keep that its notes are not shifted (015/D6).
-
-### Transpose split in the track header
-
-Transpose split: the track header shows only the sum (`transpose +24`); with a sequence transpose the assistant
-took it for a change on every track. Show `transpose +24 (track +12, sequence +12)`? (Manual test 015,
-2026-12-11)
-
 ## C · Device questions: still open
 
 ### 16 Levels
@@ -155,24 +118,6 @@ looks like a limit of the MPC, not a random fault. Not said for the project's Pa
 
 ## Unsorted
 
-### The current state names only started clips, not all tracks
-
-Found in the manual test of 035 (2026-12-20): `mpc-mate state` and the "in front of you" line name the selected track and
-the clips that are started, so a track without a started clip (here `Lead`) does not appear, and the assistant cannot
-tell from it which tracks exist. The track names came only from a refused `write` ("Tracks: …"). To talk over with the
-user: should `state` also list the tracks (name and type, from `normalTracks`; the script knows both), and how long may
-the line get with 8 to 64 tracks. Touches 009/D4 and the state line of 035.
-
-### `ping` says why the MPC does not answer
-
-Found while setting up the manual test of 035 (user, 2026-12-25): `mpc-mate ping` only said "Offline: … not reachable",
-although the cable was plugged in and only the network was wrong. Finding the cause took several commands by hand. Wanted:
-`ping` checks step by step and names the first thing that is missing with what to do: USB device, MIDI ports, network,
-SSH, script and its version. With a new address of the MPC it looks for the known host key in the network of the
-configured address and in the networks of the laptop, and names the address found; it does not change the config. A
-local shell script outside the repo does this today and is the template; it goes away once `ping` can do it. After 035,
-because `ping` goes over the cable there and SSH becomes a check of its own.
-
 ### Overview of the open project with less SSH, or none
 
 Asked in the review of 035 (user, 2026-12-25): could `get_overview` run over USB MIDI alone? Not as far as known: the
@@ -187,21 +132,6 @@ script reads neither the name or path of the open project (`mpc.project` has non
   `CurrentProject` is nearly enough for the open one. Needed besides: the time of that file, the start of the app, whether
   the script is installed, and the name of the drive. Makes the code simpler; little time to win, as an overview on a young
   copy takes about 0.4 s over the kept connection.
-
-### Script: checks before a write lose the reason of the MPC
-
-Found in the review of 035 (user, 2026-12-25): the helper `read` in `src/mpc/mpcmate.lua` catches an error of the MPC and
-returns `nil`, so the text of the error is lost. In the checks of `write_clip`, `track_named` and `take_back` an error then
-looks like a missing value, e.g. "track unknown" for a track that exists. Nothing wrong is written, only the message
-misleads. Wanted:
-
-- The checks before the first change call the MPC directly, inside one shared `pcall`; an error becomes "failed, nothing
-  changed" with the reason (`why`), as `make_clip` does it already.
-- `read` stays where a missing value is an answer: in `state` (the other values still arrive), in `busy` (in doubt nothing
-  is done) and while rolling back (a second error must not stop the cleaning up).
-
-Open: does one track whose name cannot be read stop every write, or only a write whose track was not found (proposal)? A
-change of its own, not part of 041 (user, 2026-12-26). Afterwards repeat on the device: writing, refusals, take back.
 
 ### Smaller reviews: split a spec into parts that are reviewed one by one
 
@@ -241,14 +171,6 @@ recording, names)? Where it does not, the old copy would be given as current, wh
 Q4 of [040](specs/040-lua-api-probe/requirements.md). Known already: an undo followed by one new change gives the same number
 as before ([033](specs/033-copy-without-samples/requirements.md)), so the number at the last copy is not enough; the script
 would have to notice the undo in between.
-
-### Clips longer than 64 beats
-
-Found in the review of 035 (user, 2026-12-25): `write` takes 1 to 64 beats; more is refused with a message, nothing is cut.
-No technical reason is known, the limit comes from the old rule of at most 16 bars (008/D11). Proposal: drop it in the
-tool (`MAX_BEATS`) and in the script (`well_formed`, 61440 pulses), the limit of 256 notes stays. Then try a clip of 128
-beats on the MPC. The length of the sequence as a fixed length was talked about and is not proposed: a clip of 2 bars
-shall loop in a sequence of 32; the assistant sees the lengths in the overview and can suggest one.
 
 ### Is project.BPM the tempo of the selected sequence
 
