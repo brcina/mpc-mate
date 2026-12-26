@@ -144,17 +144,18 @@ flowchart TB
   difit -- "comments" --> fix2["Work in the comments"]
   fix2 --> difit
   difit -- "all fine" --> log["Entry in the process log:<br/>what did each step bring?"]
-  log --> push["Push"]
+  log --> tidy["Rebase and squash<br/>to a few commits"]
+  tidy --> push["Push"]
   push --> pr["Open the pull request,<br/>after asking: summary<br/>from the template"]
   pr --> ci["Gate: check test on GitHub<br/>(the review is already done)"]
-  ci --> merge["Merge"]
+  ci --> merge["Rebase and merge"]
   merge --> done(["Done, on main"])
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   class go,hand,difit,push,merge user
-  class check,code,air,fix,fix2,log,pr,ci,back ai
+  class check,code,air,fix,fix2,log,tidy,pr,ci,back ai
   class done result
 ```
 

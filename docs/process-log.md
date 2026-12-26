@@ -8,16 +8,16 @@ reading it are in [CONTRIBUTING.md](../CONTRIBUTING.md#process-log).
 
 ## Changes to the workflow so far
 
-| Date       | Change                                                                    | Reason                                                          |
-| ---------- | ------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| 2026-11-29 | Spec check and AI review, first as a trial over three pull requests, kept | found real bugs that the tests had missed                       |
-| 2026-12-05 | Requirements review after the grill phase                                 | 17 real findings in a spec that had just been grilled (015)     |
-| 2026-12-11 | Requirements review with Sonnet instead of Opus                           | thorough enough, fewer tokens                                   |
-| 2026-12-11 | No second full AI review after the review fixes                           | fixes that only tidy up need none                               |
-| 2026-12-12 | Specs on `main`, a pull request only for the build                        | two rounds per spec were too much for one person                |
-| 2026-12-20 | A fix is reviewed again only where a mistake is costly                    | for the rest the tests are enough                               |
-| 2026-12-20 | Ideas are challenged first, Definition of Ready                           | settle whether something is worth it before it is specified     |
-| 2026-12-26 | Process log; rules for the repo stand in the repo; squash and merge       | decide with facts; many small commits made history hard to read |
+| Date       | Change                                                                                           | Reason                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| 2026-11-29 | Spec check and AI review, first as a trial over three pull requests, kept                        | found real bugs that the tests had missed                       |
+| 2026-12-05 | Requirements review after the grill phase                                                        | 17 real findings in a spec that had just been grilled (015)     |
+| 2026-12-11 | Requirements review with Sonnet instead of Opus                                                  | thorough enough, fewer tokens                                   |
+| 2026-12-11 | No second full AI review after the review fixes                                                  | fixes that only tidy up need none                               |
+| 2026-12-12 | Specs on `main`, a pull request only for the build                                               | two rounds per spec were too much for one person                |
+| 2026-12-20 | A fix is reviewed again only where a mistake is costly                                           | for the rest the tests are enough                               |
+| 2026-12-20 | Ideas are challenged first, Definition of Ready                                                  | settle whether something is worth it before it is specified     |
+| 2026-12-26 | Process log; rules for the repo stand in the repo; branches are squashed before the pull request | decide with facts; many small commits made history hard to read |
 
 The first look at the log is due after three specs, counted from 041.
 

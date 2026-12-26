@@ -232,16 +232,22 @@ artificially small).
    What was settled about a comment is not shown to the user again: the assistant makes the change, runs the checks and
    goes on. Only a really large change, or one the user asks to see, gets another round in difit.
 
-6. Pull request, after asking the user. Only when every step of `manual-test.md` has passed and every acceptance
+6. Before the first push the assistant tidies up the branch: rebased onto `main` and squashed to a few commits, as a rule one
+   per spec, or one per part if it was built in parts. Review fixes go into the commit they belong to. The check is the same
+   as for `main` ("Conventions"): the content is the same before and after. What the reviews found is in the
+   [process log](#process-log) by then.
+
+   Pull request, after asking the user. Only when every step of `manual-test.md` has passed and every acceptance
    criterion is ticked; what does not apply is named with the reason. The same commit round fills in "Outcome", the
    phase in `ROADMAP.md` and the entry in the [process log](#process-log).
    Description: what it delivers in one sentence and the link to the spec; no checklist, no review findings. The
    template `.github/pull_request_template.md` gives the sections (what changes, side effects, tested, left out).
    The review has already happened; the pull request is the gate (`test`) and the summary with a number to point to.
+
 7. `test` runs on the pull request. If it fails, the fix goes onto the branch and the user looks at that difference
    in difit.
-8. The user merges, with **Squash and merge**: one build is one commit on `main`, titled `NNN What it delivers (#PR)`. The single
-   steps stay readable in the pull request. An AI assistant never merges.
+8. The user merges, with **Rebase and merge**: the commits of the pull request land on `main` as they are. An AI assistant
+   never merges.
 
 Work without a spec (docs, tooling) takes the same steps; the manual test is left out where nothing can be tried.
 
@@ -353,7 +359,8 @@ requirement. How it is built (modules, algorithms, commands on the device, cache
 - **Commits are squashed before the push.** Unpushed commits on `main` (spec and docs work) are squashed by topic when
   there are more than a few: one commit per topic, in the original order, the message names the topic. No backup branch:
   note the old `HEAD` hash first and check that `git diff <old hash> HEAD` is empty (the reflog keeps the old commits).
-  Commits on a build branch stay separate (build, review fixes) until the merge squashes them, see [Review](#review).
+  Commits on a build branch stay separate (build, review fixes) until the review is over, then they are squashed before the
+  pull request, see [Review](#review).
 - **TypeScript** with erasable syntax only (`erasableSyntaxOnly`, [ADR 0002](docs/adr/0002-typescript-node-no-build.md)):
   no `enum`, no parameter properties, imports with a `.ts` extension.
 - **Dependencies** (ADR 0002), each with its purpose:

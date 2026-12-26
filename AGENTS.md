@@ -39,7 +39,8 @@ What to do depends on the phase:
   `manual-test.md` over to the user. After the manual test (gone through together): write the result into "Outcome", tick the acceptance
   criteria, start difit for the user's review. Only then ask before opening the pull request.
   Comments from the reviews never go onto GitHub; the process log holds neutral summaries only. Never merge.
-- **Before the pull request:** write the entry in [docs/process-log.md](docs/process-log.md) ("Process log" in `CONTRIBUTING.md`).
+- **Before the pull request:** write the entry in [docs/process-log.md](docs/process-log.md) ("Process log" in `CONTRIBUTING.md`),
+  then rebase the branch and squash it to a few commits, before the first push (step 6 there).
 - The spec changes during the build: commit it on `main`, apart from the code (`CONTRIBUTING.md` says when the user
   approves first).
 
