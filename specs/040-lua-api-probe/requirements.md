@@ -37,6 +37,8 @@ separate yes of the user:
 
 - **Q7 Name of a scene.** Does `CopyRow` take the name of the row along, and which name does a row get by `InsertRows` and
   `InsertRowAndCapture`? Is there a way to a new name (e.g. from the name of a clip)?
+- **Q7b Writing the name directly** (idea of the user, 2026-12-29). `sceneProperties[row].Name.value = "…"`: the SDK says that setting a
+  const property is an error. Is it so on the device, and does the entry have a `SetName`, unlike the documentation?
 - **Q8 Undo.** How many undo steps are `SetClipName` and `DeleteRow`, and does undo bring back everything, the name of the
   scene included?
 
