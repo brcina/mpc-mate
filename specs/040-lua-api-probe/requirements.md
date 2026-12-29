@@ -72,7 +72,7 @@ Answered without the device (2026-12-25):
 
 ## Trial
 
-- A script of its own, not part of `mpcmate.lua`, on the branch `research/040-lua-api-probe`; the probe of
+- A script of its own, not part of `mpcmate.lua`, under the local tag `archive/040-lua-api-probe`; the probe of
   [006](../006-probe-exporter-save/tools/README.md) is the template. Removed after the session.
 - It logs each question before the call, so that a crash names its cause (`pcall` does not catch one).
 - The output is saved off the device right away.
