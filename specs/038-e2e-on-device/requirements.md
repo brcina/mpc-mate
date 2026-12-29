@@ -20,6 +20,16 @@ can run the tests yourself, with a real machine or with the desktop software".
 - Look it up first (SDK FAQ "standalone versus desktop", manuals) before any device test.
 - What stays a manual test anyway (display, sound)?
 
+## Found before the grill phase (2026-12-29)
+
+- The MPC's **Remote Screen** (Preferences → Enhancements, beta, from 3.10.1) has a documented network protocol (TCP
+  7447) with an MIT-licensed Python example: `features/protocols/screen-sharing/` in the MPC SDK. No viewer needed.
+- Tried on the user's MPC Live III: a screenshot works, and one touch sent over the protocol closed the menu.
+- The first frame after login is black; the content follows in later updates. A client has to wait until the picture is
+  still (the SDK example stops after the first one).
+- The protocol has touch, mouse and some keys. It has no events for pads, buttons or Q-Links. One client at a time.
+- The password lies in `.env` (ignored by git), at present as the bare value without a name.
+
 ## Requirements
 
 _Idea only; the grill phase has not started. Not planned for 2026-12-20; the user said "not today"._
