@@ -70,7 +70,7 @@ Update 2026-12-20 (SDK): `.mpcpattern` is documented (JSON, notes with probabili
 
 SDK: the Lua `project.Load` takes a file path; whether it takes a `.mpcpattern`, `.mid` or `.xtk` like the file
 browser does is not documented (see "Write a part as a file"). Device check: Q6 of
-[040](../040-lua-api-probe/requirements.md), parked.
+[040](../040-lua-api-probe/requirements.md), open.
 
 ### Asking before a change, and switching it off
 

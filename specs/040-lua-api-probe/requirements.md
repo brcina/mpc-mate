@@ -27,7 +27,9 @@ Reading only, in the next device session (not done with the test of 041, 2026-12
   are known ([008](../008-write-notes/requirements.md), [033](../033-copy-without-samples/requirements.md)).
   ([Save a copy only when something changed](../047-reading-undisturbed/requirements.md#save-a-copy-only-when-something-changed))
 
-Parked, changes the project, needs a separate yes of the user:
+Changes the project, only in a throwaway project and with a separate yes of the user, **asked last in the session** (a
+file of another type might replace the open project or crash the MPC, not checked). Parked from 2026-12-25 to 2026-12-29:
+then nothing waited for it, now [049](../049-change-notes-in-clips/intent.md) does.
 
 - **Q6** Does `project.Load` take a `.mpcpattern` or a `.mid`? The SDK describes loading them by the file browser only.
   ([Follow-up](../049-change-notes-in-clips/requirements.md#sdk-does-projectload-take-mpcpattern-or-mid))
@@ -83,6 +85,8 @@ _After the session: answers with date and firmware. They also go into `docs/lua-
 
 **Q7, Q7b, Q8, Q9 on 2026-12-29**, MPC Live III, firmware 3.11.0.12, a new, unsaved project, a script of its own next to
 `mpcmate.lua`, removed afterwards. Q1, Q2 and Q4 are still open.
+
+**Next session** (user, 2026-12-29): Q1, Q2, Q4, Q10, Q11, Q12 and last Q6, in a new, unsaved throwaway project.
 
 - **Q7:** yes, `CopyRow` takes the name along, unchanged (`Test` twice). `InsertRows` gives a row without a name, shown as its
   number. `InsertRowAndCapture` not tried. No way to a new name was found.
