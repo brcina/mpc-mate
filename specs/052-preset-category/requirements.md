@@ -53,3 +53,29 @@ there. The SDK (`refs/mpc-sdk`, `features/code/plugins/docs/host-behaviour.md`) 
 folders under `/usr/share/Akai/Content/Synths/<Maker - MPC - Plugin>/Presets/`, Homage and Feel It (Native
 Instruments) have none: category unknown there.
 Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, so exactly where no category is known.
+
+### Findings of the grill phase (2026-12-29, firmware not involved: read from SDK, books, sample projects and the output of 040)
+
+- **AIR plugins:** group and folder are in the file name of the preset (SDK, `host-behaviour.md`). The number in the file name is the
+  `programNumber` of the project (Hype, 89).
+- **Native Instruments** (Homage, Feel It, Nacht, Utopia): 7 of the 28 instrument presets in the sample projects. Their identifier starts with
+  `Qubiq:` instead of `MPC:`, so their presets probably lie elsewhere (not checked). The user guide and the MPC Bible do not mention them.
+- **Project file:** the plugin state of all 28 presets was decoded; it has the name of the preset and the values, no field for a category.
+- **API** (Q12 of [040](../040-lua-api-probe/requirements.md), only DrumSynth): `GetPluginPresetNamePreview(i)` gives names without a category. Its index is
+  the `programNumber` of the project (2 "Lost in Trap", 5 "High Pitcher").
+- So the files on the MPC are the only source left, otherwise the screen or the entry of the user.
+
+### Still open
+
+- Does the MPC show categories for Homage at all, and which one for "Dim Dog"? (user, on the screen)
+- Where are the presets of the Native Instruments plugins, Jura, DrumSynth, Bassline and some of OPx-4? (read-only over SSH)
+- Should 052 wait for 055? Only the entry of the user needs it: where entries are kept, how a preset is recognised, how the user tells it.
+  Proposal: if Homage has a category on the MPC, 052 goes first and that fallback moves to 055 (changes the intent); if not, 055 goes first.
+
+### Planned device test: same name, different category (idea of the user)
+
+In the project `mpc-mate-test`, when the MPC is free:
+
+1. Look for two factory presets of one plugin with the same name and different categories. Load each, save, compare `programNumber`.
+2. The user saves a preset of their own under the name of a factory preset. Which category does the MPC show, which number is in the project, do
+   the numbers of the factory presets shift? By the MPC Bible 3 (rev. 7, p. 345) presets of the user are in the category "User".
