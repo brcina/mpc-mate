@@ -13,3 +13,24 @@
 - **Conflicts with something we decided?** Replacing the original changes
   [ADR 0004](../../docs/adr/0004-write-only-to-new-clips.md) (existing clips are never modified) and needs a new ADR: only after a yes of the
   user, with a safety copy as in 045.
+
+## Grill phase (user, 2026-12-29)
+
+- **D1 Replacing the original stays in this spec**, not in one of its own. — _because_ the user wants to be able to change the clip itself.
+  Consequence: the build waits for [062](../062-permissions/requirements.md), and a new ADR changes ADR 0004.
+- **D2 The changed clip is loaded as a `.mpcpattern`, not written note by note.** The tool reads the clip from a fresh copy, changes the notes
+  and loads all events at once. — _because_ it is one undo step, and velocity, length and timing are all in the file.
+- **D3 The file goes to the MPC over SSH, the command to load it over SysEx**, as today. — _because_ a script cannot write files, and reading
+  the clip needs SSH anyway.
+- **D4 The original is kept as a file on the laptop before it is replaced**, so that it can come back when Undo no longer helps. Instead of: a
+  clip in a free scene, which clutters the song. So the safety copy of 045 is not needed here. **Only if** automation in the file arrives (device
+  test); otherwise the original is kept with `CopyClip` in a free scene.
+
+**Device test, to do** (in `mpc-mate-test`, only when the MPC is free):
+
+- Does automation in a `.mpcpattern` arrive in the clip (track, program and pad automation), and do ratchets, modifiers and probability? The
+  file loaded in 040 held four notes only. Load a clip again from its own events and compare the saved projects.
+- What sets the length of the clip: the length in the file (as 040 says) or the end of the last note, rounded up to a bar (SDK)? The file of 040 fits
+  both. Use one with an empty last bar, and set clip and loop end again afterwards.
+
+**For the design:** the tool must notice when the clip has changed between reading and loading, and then not load.
