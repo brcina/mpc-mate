@@ -7,6 +7,18 @@
 The assistant renames clips and deletes scenes in the open project after the user has said yes, and it can be undone. From daily
 use (2026-12-29).
 
+## Expectations
+
+The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no.
+
+- **E1** I say "tidy up", get a list of what is to be renamed, copied, moved and deleted, and one yes is enough.
+- **E2** Afterwards the clips have the names from the list, which say what a clip is and where it belongs, e.g. `Drums Chorus`.
+- **E3** I name a scene once, and the assistant makes a copy of it with the same name when I ask.
+- **E4** Clips I want in another scene lie there, sound the same and are gone from the old place.
+- **E5** Scenes I agreed to delete are gone, everything else is untouched.
+- **E6** Before it starts there is a safety copy that I can open on the MPC, with everything as it was before.
+- **E7** At the end I am told what was done and what was not.
+
 ## Facts
 
 From the SDK (MPC 3.11) and the program of 3.10.1.12, read 2026-12-29:
