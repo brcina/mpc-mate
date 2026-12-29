@@ -14,9 +14,11 @@ the manual test refer to the numbers.
 - **E1** I ask what a sound in my song is, and the assistant names the category the MPC shows ("Dim Dog" of Homage: Bass).
 - **E2** For a sound without a category on the MPC ("Epic Upright" of Homage) the assistant says that it is unknown and does not guess one.
 
+- **E3** For a preset I saved myself the assistant says "User", as the MPC does, and which category the name suggests, marked as a guess.
+
 ## Open questions
 
-- What is shown for a preset the user has saved? The MPC lists it under "User"; its file has no category. See "Still open".
+None.
 
 ## Requirements
 
@@ -28,11 +30,13 @@ Decisions, with reasons: [decisions.md](decisions.md).
 - It is written as in the file name, also in capitals (`BASS`), in two parts (`Icicle-Lead`, 100 presets of OPx-4) or when it says nothing
   about the sound (`Preview`, for example in Hype and Fabric) (D3).
 - If there is none, or number and name of the preset do not lead to the same file, `category unknown` is shown (D2).
+- A preset saved by the user is shown with `category User`. The assistant adds which category the name suggests and says that this is a
+  guess; if the name suggests none, it says only "User" (D7).
 - A preset changed in the song keeps the category of the preset.
 - If the MPC could not be asked, the song is still shown, without categories, and one line says why. So "the MPC has none" and "not looked up"
   stay apart (D4).
 - A local `.xpj` is never looked up, also when the MPC is on; the line says so (D4).
-- The instructions for the assistant say that the category counts, and that for `category unknown` it says so and does not guess from the name.
+- The instructions for the assistant say that the category counts, and that for `category unknown` it says so and does not guess from the name; only for `category User` it may (D7).
   Today they call the name of a preset a hint at the role of the track (D5).
 - Nothing is written to the MPC, nothing is kept on the laptop.
 
@@ -50,6 +54,7 @@ plugin track without the name of a preset gets no hint.
 ```text
 Track list:    Bass · Plugin Homage · preset "Dim Dog" · category Bass
                Keys · Plugin Homage · preset "Epic Upright" · category unknown
+               Lead · Plugin Jura · preset "My Warm Bass" · category User
 Short form:    Bass (Homage, preset "Dim Dog", category Bass)
 Not looked up: Preset categories not read: the MPC does not answer.
                Preset categories not read: local file.
@@ -64,8 +69,10 @@ Not looked up: Preset categories not read: the MPC does not answer.
 - [ ] (E1) A preset changed in the song (`presetEdited`) is shown with the category of the preset.
 - [ ] (E2) "Epic Upright" of Homage is shown with `category unknown`.
 - [ ] (E2) If number and name do not fit together, `category unknown` is shown.
-- [ ] (E2) A preset of the user with the name of a factory preset ("Spit Bass" of Jura, 631) does not get the category of the factory preset.
-- [ ] (E2) The instructions for the assistant forbid guessing a category from the name.
+- [ ] (E3) A preset of the user with the name of a factory preset ("Spit Bass" of Jura, 631) is shown with `category User`, not with the
+      category of the factory preset.
+- [ ] (E2) The instructions for the assistant forbid guessing a category from the name for `category unknown`.
+- [ ] (E3) The instructions tell it to add a guess from the name for `category User`, marked as such: "My Warm Bass" is "User, probably a bass".
 - [ ] (E1) If the preset folders cannot be read, the song is shown with the reason and without `category unknown`.
 - [ ] (E1) A local `.xpj` is shown with the line for a local file, without contacting the MPC.
 - [ ] Effects and the live state are shown as before.
@@ -139,11 +146,11 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 
 ### Still open
 
-The device checks are done, their results are worked into the requirements. One decision of the user is left: what is shown for a preset the
-user has saved. Its number lies behind the factory and expansion presets, so without a rule of its own it is `category unknown`.
+Nothing. The device checks are done and worked into the requirements; presets saved by the user are decided (D7).
 
 Not checked, accepted (a wrong guess costs little):
 
+- presets of the user saved on a drive: their folder is not known, so they are `category unknown`;
 - what the screen shows for a category in two parts (`Icicle-Lead`): a look in the manual test;
 - the order with several expansions of one plugin, and whether the MPC corrects the number in an old song after an update or a new
   expansion: if the position is wrong, the name nearly always differs and the category is unknown.

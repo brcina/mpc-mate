@@ -2,7 +2,7 @@
 
 **Kind:** improvement
 
-- [x] Approved by the user (2026-12-29)
+- [ ] Approved by the user
 
 ## Motivation
 
@@ -13,6 +13,9 @@ MPC I see the category next to it, the assistant does not and has to ask me.
 
 The assistant sees the category of each sound in my song, the same one the MPC shows. Some sounds have no category on
 the MPC. For those the assistant says "category unknown" and does not guess one from the name.
+
+My own presets are listed under "User" on the MPC, which does not tell the sound. For those the assistant says "User" and adds which category
+the name suggests, marked as a guess ("User, by its name probably a bass").
 
 ## Not included
 

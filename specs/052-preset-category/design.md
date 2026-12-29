@@ -49,14 +49,16 @@ flowchart TB
   name -- yes --> cat{"Category in<br/>the file name?"}
   cat -- yes --> show["Show it: Bass"]
   folder -- no --> unknown["category unknown"]
-  name -- no --> unknown
+  name -- no --> own{"Number behind all of them<br/>and in the user's folder?"}
+  own -- yes --> user["category User"]
+  own -- no --> unknown
   cat -- no --> unknown
 
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   classDef side fill:#9ca3af,stroke:#374151,color:#000
-  class start,folder,pos,name,cat ai
-  class show result
+  class start,folder,pos,name,cat,own ai
+  class show,user result
   class unknown side
 ```
 

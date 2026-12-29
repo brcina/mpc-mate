@@ -30,7 +30,7 @@
 - **Instruments only, effects later** (user, 2026-12-29): most effects have no category, and those that have one say what the preset is meant for
   ("Drums"), not what the sound is. The way is the same, so effects can be added without rebuilding.
 
-The entries D1 to D6 sum up the rules for the build. D1 is the decision of the user above; D2 to D6 come from the device test and the
+The entries D1 to D7 sum up the rules for the build. D1 and D7 are decisions of the user; D2 to D6 come from the device test and the
 requirements review (2026-12-29) and are proposals of the assistant.
 
 ## D1 Looked up on the MPC each time
@@ -70,3 +70,13 @@ requirements review (2026-12-29) and are proposals of the assistant.
 - **Decided:** "In front of you" and the live state stay as they are.
 - **Instead of:** having the script send the number too (`PluginPresetIndex` exists in the API).
 - **Because:** the track list of the song has the category; the script need not change for it.
+
+## D7 Presets of the user: "User" and a guess from the name
+
+- **Decided** (user, 2026-12-29): `category User`, as on the MPC, plus a quick match of the name to the category it could belong to.
+- **How** (proposal of the assistant): mpc-mate shows only `category User`; the assistant makes the guess and says that it is one. A preset
+  is one of the user if its number lies behind the factory and expansion presets and its file is in the folder of the user's presets.
+- **Instead of:** `category unknown (own preset)` (recommended by the assistant), or matching the words in mpc-mate: that needs a word list,
+  and the assistant understands names such as "Sub Thing" better.
+- **Because:** "User" alone does not tell the sound, and the user chose the name, so it says more than that of a factory preset.
+- **Consequence:** the intent changed and is approved again. An entry of the user in [055](../055-plugin-database/intent.md) will replace the guess.
