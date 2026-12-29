@@ -55,6 +55,9 @@ Collected on 2026-12-29, nothing decided.
 - Which number is which knob, and is the order the same in every preset and after a firmware update?
 - What does `presetEdited` mean? Or is a changed preset found by comparing the values with those of the preset?
 - Is a part of the database shipped with the tool? (It lies on the laptop, see [decisions.md](decisions.md).)
+- Where on the laptop does the file lie? Not in `~/.cache/mpc-mate`: that may be deleted, what the user told cannot be made again.
+- By what is a preset recognised for good? The number can move with a new expansion, the name alone is not unique. Proposal: plugin, name and
+  category.
 - What the user tells about a preset that was changed in the song (it keeps name and number): does it count for the preset in every song or
   only for this sound? Proposal: for the preset, and the assistant says that it is changed here.
 
