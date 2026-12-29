@@ -173,6 +173,12 @@ Still open:
 - Should about every fifth review that is left out be done anyway, to see whether something is missed? The process log says read or left out, and
   whether an error came up later.
 
+### A card taken again without a note can be released by the hook
+
+From the AI review of 063 (2026-12-29). The hook that gives a card back compares only the name on it. If a card is released and taken again
+under the same name by somebody who leaves no line in `holds.jsonl` (a person at the terminal, a worktree older than 063), the end of the
+first conversation releases it. Then the new holder takes it again.
+
 ### Smaller reviews: split a spec into parts that are reviewed one by one
 
 Wanted (user, 2026-12-25, in the review of 035): no more reviews of this size, they are hard to follow. 035 came as one

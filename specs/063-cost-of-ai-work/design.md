@@ -59,11 +59,14 @@ The hook works for conversations started in the folder above, which so far are a
 
 - `event` is `take` or `give`. The conversation comes from `CLAUDE_CODE_SESSION_ID`. The variable is set in version 2.1.358 but not described in the
   documentation of hooks; without it no line is written, so a person at the terminal leaves none.
-- A take is a `task edit <card>` with `-a` or `--assignee` that ended with exit code 0; giving back is one after which the card has no name.
+- A take is a `task edit <card>` with `-a` or `--assignee` that ended with exit code 0; giving back is one after which the card has no name, and
+  also `task archive` or `task complete`. Every card of the command counts; the value of an option is never read as a card.
 
 **`give-back.ts`** reads `session_id` from the input of the hook. A card is given back only if its last line in `holds.jsonl` is a take by this
 conversation and the card still carries that name. It asks Backlog.md for the code and repeats the command with it. The column is not touched. It does
 nothing if the input has an `agent_id`.
+
+**`usage/read.jsonl`** says when the log of each conversation was last read.
 
 **`usage/calls.jsonl`**, one line per call, sorted by time:
 
@@ -104,12 +107,13 @@ A conversation that starts agents for two cards takes the first card, starts its
 | `log 063`                   | for the process log            | the table with one row per column, "Who" and "Result" empty, answers below it |
 | `period 2026-12-30 [until]` | after three specs, or any time | average context per call without agents, share of "no spec", total, parts     |
 
-**Alert.** `step` checks the current column and every earlier one that has not been checked since the card last came to it. A check is saved in
+**Alert.** `step` checks the current column and every earlier one that has not been checked since the card last came to it, or has grown since and raised no
+alert. A check is saved in
 `usage/checks.jsonl` (`spec`, `step`, `stay`, `usd`, `usual`, `alert`, `answer`), so the same stay is never reported twice. The average is taken
 from the last ten other specs whose card is not in that column now. The script prints the first two sentences of the alert and, for the likely reason,
 the facts: runs with their names and cost, number of calls, longest context. The assistant words the reason and asks.
 
-**Not measured.** A stretch of `holds.jsonl` without any saved call, whose log is gone, makes the step `not measured`. A step that began before
+**Not measured.** A stretch of `holds.jsonl` without any saved call, whose log is gone and was not read after the stretch had ended, makes the step `not measured`. A step that began before
 the first line of `holds.jsonl` is marked `incomplete`. Neither goes into an average.
 
 ## Errors
