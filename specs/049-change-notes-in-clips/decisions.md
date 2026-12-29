@@ -34,6 +34,10 @@
 - **D8 The assistant decides musically, the tool calculates.** The assistant names which notes (sound, place, every second one, …) and what
   happens to them, also with chance within a limit; the tool applies it and reports what it changed. Single notes can be changed as
   well. Instead of: new values for every note from the assistant (slow, sounds even), or fixed styles in the tool (always the same).
+- **D9 Everything about the notes of a clip can be changed:** leave out, velocity, length, timing, add notes, pitch or pad, ratchet, probability,
+  the modifiers per note, and the length and loop of the clip. The assistant had proposed to leave modifiers and clip length for later. — _because_
+  the file holds all of it anyway, the length has to be set after loading in any case, and [056](../056-longer-clips/intent.md) leaves out making
+  existing clips longer. What does not work in the device test stays out, with the reason.
 
 **Device test, to do** (in `mpc-mate-test`, only when the MPC is free):
 
@@ -41,5 +45,7 @@
   file loaded in 040 held four notes only. Load a clip again from its own events and compare the saved projects.
 - What sets the length of the clip: the length in the file (as 040 says) or the end of the last note, rounded up to a bar (SDK)? The file of 040 fits
   both. Use one with an empty last bar, and set clip and loop end again afterwards.
+- Modifiers: does a changed value (cutoff, pan, tuning) arrive, on drum and on plugin tracks, and which value means what on the screen?
+- Clip length and loop: longer and shorter; do notes behind the end stay?
 
 **For the design:** the tool must notice when the clip has changed between reading and loading, and then not load.
