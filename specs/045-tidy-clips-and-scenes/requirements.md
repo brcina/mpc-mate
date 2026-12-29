@@ -22,9 +22,15 @@ From the SDK (MPC 3.11) and the program of 3.10.1.12, read 2026-12-29:
 
 ## Open questions
 
-- **Names of scenes from a stock?** `CopyRow` takes the name of a scene along (040/Q7). A scene could get a name that exists somewhere
-  already: copy an empty scene with that name, move the clips into it, delete the old one. Whether an empty scene can be
-  copied was not tried. Idea of the assistant; today D1 holds.
+- **Copying a scene with its name** (user, 2026-12-29). The user makes a scene once and names it, e.g. `Verse`, empty in the template or
+  with clips; the assistant copies it when another one is needed. `CopyRow` takes clips and name along in one undo step
+  (040/Q7, Q8). To settle:
+  - The copy has the same name, a script cannot make it `Verse 2`. Then a name alone does not say which scene is meant: ask,
+    or name the number as well. The clips can be told apart by their names (`Drums Verse 2`).
+  - The target: only an empty row, or a new one by `InsertRows`; never over clips.
+  - Not tried on the device: an empty scene as the source, clips with notes, loop and automation, drum and plugin tracks together.
+- **Two stages?** Proposal of the assistant: first rename clips, delete duplicate scenes and copy scenes; later move clips from one
+  scene into another (`CopyClip`, compare, then delete), as that is the riskier part.
 - **Undo.** Each rename and each deleted scene is one undo step (040/Q8). Does the tool take them back together, as
   `take_back_clip` does? A deleted scene whose name exists twice comes back as `Name-1`.
 - **Deleting.** May the assistant delete only scenes whose clips all lie in another scene with the same notes, or any scene
