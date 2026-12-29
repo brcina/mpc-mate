@@ -22,8 +22,8 @@ limits. 043, 045, 048, 056 and 058 change the same script on the MPC: they can b
 the device one after the other.
 
 - [ ] ⇉ [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Idea, challenged (2026-12-29, user); requirements exist as a draft; before 042 (user)
-- [ ] ⇉ [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · Idea (2026-12-29), intent waits for the approval of the user
-- [ ] ⇉ [043 True error reasons](specs/043-true-error-reasons/) · Idea (2026-12-29), intent waits for the approval of the user; best before 045, 048 and 049
+- [ ] ⇉ [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · Idea, challenged (2026-12-29, user)
+- [ ] ⇉ [043 True error reasons](specs/043-true-error-reasons/) · Idea, challenged (2026-12-29, user); best before 045, 048 and 049
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] ⇉ [046 Backlog board](specs/046-backlog-board/) · Idea, challenged (2026-12-29, user); first a trial in a throwaway folder
 - [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · Idea (2026-12-29), intent waits for the outcome of 029 (user)
@@ -36,8 +36,8 @@ the device one after the other.
 - [ ] ⇉ [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
 - [ ] [055 Plugin database](specs/055-plugin-database/) · Idea, challenged (2026-12-29, user); before 052 and 053; needs Q12 of 040
 - [ ] ⇉ [056 Longer clips](specs/056-longer-clips/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [057 Misleading output](specs/057-misleading-output/) · Idea (2026-12-29), intent waits for the approval of the user
-- [ ] ⇉ [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · Idea (2026-12-29), intent waits for the approval of the user
+- [ ] ⇉ [057 Misleading output](specs/057-misleading-output/) · Idea, challenged (2026-12-29, user)
+- [ ] ⇉ [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · Idea, challenged (2026-12-29, user)
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).
