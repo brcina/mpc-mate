@@ -78,11 +78,11 @@ anything else parked on the side; several of them may later be collected in one 
 
 Each file goes one level of abstraction down and follows from the one above (user, 2026-12-29):
 
-| File              | Question                                | Written for                       | Example (045)                                                   |
-| ----------------- | --------------------------------------- | --------------------------------- | --------------------------------------------------------------- |
-| `intent.md`       | What do we want, what do we expect?     | The user, without technical terms | "There is a safety copy that I can open on the MPC."            |
-| `requirements.md` | What exactly does it do, in every case? | User and assistant                | "If saving the copy fails, nothing is changed; three are kept." |
-| `design.md`       | How is it built?                        | Who builds it                     | Modules, commands to the script, file names                     |
+| File              | Question                                | Written for                       | Example (045)                                                                             |
+| ----------------- | --------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| `intent.md`       | What do we want, what do we expect?     | The user, without technical terms | "My song is tidy again, and nothing of my music is lost."                                 |
+| `requirements.md` | What exactly does it do, in every case? | User and assistant                | "Before the first change there is a safety copy; if saving it fails, nothing is changed." |
+| `design.md`       | How is it built?                        | Who builds it                     | Modules, commands to the script, file names                                               |
 
 The intent is where user and assistant agree on what is wanted. If a lower level shows that an expectation cannot be met or has to
 change, the intent is changed first and approved again. What the user would notice is asked in plain words, also when it
@@ -92,8 +92,9 @@ comes up in the requirements.
 
 The user reads and approves every `intent.md`, also the short one of a bug, before anything else is written from it: requirements,
 design, manual test and code all follow from this page. The assistant commits the file, opens it for the user and waits.
-The page says two things without technical terms: what we want (motivation) and what we expect (result: E1, E2, …). Every
-expectation can be tried by the user: each has at least one acceptance criterion and a step in `manual-test.md`.
+The page says two things in everyday words: what we want (motivation) and what we expect (result, about two sentences). The
+result is taken apart in `requirements.md`, into numbered expectations (E1, E2, …) that the user can try; each has at least
+one acceptance criterion and a step in `manual-test.md`.
 A yes in the conversation to single points is not the approval; the user has to have seen the finished page. If the intent
 changes later in something the user would notice, they approve it again.
 
@@ -124,7 +125,7 @@ criteria and the non-goals, before the user says "build it":
    non-goal or a follow-up and does not hold the spec back.
 3. The requirements review has run and its findings are sorted (real or noise, real ones settled).
 4. Every acceptance criterion can be tested and traces to a decision.
-5. `design.md` covers every criterion, `manual-test.md` as well, and every expectation of `intent.md` (E1, E2, …) is tried there.
+5. `design.md` covers every criterion, `manual-test.md` as well, and every expectation (E1, E2, …) is tried there.
 6. Questions about the device are checked on the device, or marked `unknown`.
 7. No conflict with other specs.
 

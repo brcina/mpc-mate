@@ -47,7 +47,7 @@ Each file is one level of abstraction below the one before. The user approves th
 flowchart TB
   i["intent.md<br/>What do we want,<br/>what do we expect?<br/>no technical terms"] --> r["requirements.md<br/>What exactly does it do,<br/>in every case?"]
   r --> d["design.md<br/>How is it built?"]
-  i -- "every expectation<br/>is tried" --> m["manual-test.md"]
+  r -- "every expectation<br/>is tried" --> m["manual-test.md"]
   r -. "an expectation<br/>cannot be met" .-> i
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
