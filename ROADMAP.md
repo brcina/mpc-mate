@@ -21,7 +21,7 @@ First the tool is used in daily work for a while, new findings may change the or
 - [ ] [042 Assistant output](specs/042-assistant-output/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [043 Safer writing](specs/043-safer-writing/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea (2026-12-26), draft of the intent, not yet challenged
-- [ ] [046 Backlog board](specs/046-backlog-board/) · Idea (2026-12-29, user), intent waits for the approval of the user
+- [ ] [046 Backlog board](specs/046-backlog-board/) · Idea, challenged (2026-12-29, user); first a trial in a throwaway folder
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).

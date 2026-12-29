@@ -2,7 +2,7 @@
 
 **Kind:** improvement
 
-_Draft of the assistant (2026-12-29), waits for the approval of the user. The user chose Backlog.md as a start after
+_Approved by the user (2026-12-29). The user chose Backlog.md as a start after
 comparing several boards._
 
 ## Motivation
