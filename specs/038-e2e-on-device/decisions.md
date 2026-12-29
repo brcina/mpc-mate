@@ -19,3 +19,15 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
   is not caught by this.
 - **If we do nothing?** The next specs that write into projects (045, 048, 049, 050) are each tried by hand, and older functions are not.
 - **Risk:** opening a project can close the one that is open, and unsaved changes are lost. The test has to notice that before it starts.
+
+## D1 The script opens the test project itself
+
+- **Decided:** `mpc.project.Load`, only after the check that the open song is saved and unchanged (from the device tests of 2026-12-29).
+- **Instead of:** Auto Load, which changes the startup setting of the user, or tapping through Remote Screen.
+- **Because:** it works in 4 seconds without a dialog and without a restart.
+- **Consequence:** the MPC drops unsaved changes without a question, so the check before it must never be skipped.
+
+## D2 The test does not open the earlier song again
+
+- **Decided:** the test project stays open at the end; the user opens the song again (user, 2026-12-29).
+- **Instead of:** opening it again at the end of the test (proposal of the assistant).

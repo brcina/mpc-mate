@@ -71,7 +71,7 @@ From the MPC SDK (3.11) and the Live III/XL user guide (3.10.1). Nothing here wa
 1. Refuse while playing, recording or with a dialog open, as today.
 2. Save a copy of the open project and compare it with its file. Different, or never saved: do not start.
 3. `mpc.project.Load` of the test project; go on only when `CurrentProject` names it.
-4. After the test, open the earlier project again.
+4. After the test the test project stays open; the user opens the earlier song again (D2).
 
 Auto Load is the way out if `Load` does not work: it changes the startup setting of the user. Remote Screen comes last.
 
@@ -105,7 +105,7 @@ _Grill phase started on 2026-12-29._
 
 **Decisions**
 
-- None yet.
+- **D1, D2** in [decisions.md](decisions.md): how the test project is opened, and what is open afterwards.
 
 **Non-goals**
 
