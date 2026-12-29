@@ -122,3 +122,14 @@ decision when to delete and when to refuse. User (2026-12-20), not tried now.
 
 007: no check of free room on `/nvme` before the copy (up to 470 MB there, next to the user's MPC Documents).
 `df` in the shell script, refuse when it is too little; or 033. (AI review of 007, 2026-12-20)
+
+### Asking before a change, and switching it off
+
+User, 2026-12-29. The same for 045, 049 and 061, so it is decided once:
+
+- **The tool asks, not only the program around it.** The permission prompt of Claude Code can be switched off (auto mode), so the question before
+  changing or deleting something of the user must not depend on it.
+- **The user can switch the asking off**, like an auto mode: a yes given in advance. Being asked about everything is annoying at times.
+- To settle: how it is switched on (said in the conversation, or a setting) and for how long (this task, this session, always); whether deleting
+  still asks. Proposal of the assistant: only the user switches it on, the safety copy and the way back stay in every case, and the
+  assistant says afterwards what it has changed.
