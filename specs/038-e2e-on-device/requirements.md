@@ -12,7 +12,6 @@ can run the tests yourself, with a real machine or with the desktop software".
 
 - How is it kept out of `npm test`? Own command (e.g. `npm run e2e:device`), run only on the user's word, because it
   writes to the device.
-- What counts as "clearly worse" for the time of the answers (D4)?
 - Does it stop at the first failure or go on, and what does the user see at the end?
 - How many safety copies are kept (D5)?
 
@@ -129,8 +128,8 @@ _Grill phase started on 2026-12-29._
 
 **Decisions**
 
-- **D1 to D6** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
-  first version tests, the safety copy, when it runs.
+- **D1 to D7** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
+  first version tests, the safety copy, when it runs, the time of the answers.
 
 **Non-goals**
 

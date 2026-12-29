@@ -77,3 +77,11 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
   manual test the MPC is on and free anyway.
 - **Consequence:** it is a step of the workflow, so the build of this spec adds it to `CONTRIBUTING.md`. Whether the user is working on something
   cannot be read from the MPC, so the question stays.
+
+## D7 A warning when the median of the answers is 100 ms or more
+
+- **Decided** (user, 2026-12-29): 20 calls each of `ping` and `state`; a median of 100 ms or more is a warning, not a failure. The time for writing
+  8 and 256 notes is only shown.
+- **Instead of:** comparing with the run before, where it could get a little slower each time without anybody noticing.
+- **Because:** 035 asks for a median under 0.1 s and measured 49 ms. The cause can also be the MPC or the USB connection.
+- **Consequence:** a limit for writing is set when there are values from a few runs.
