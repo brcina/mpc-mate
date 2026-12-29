@@ -1,0 +1,183 @@
+Dec 29 03:59:23 mpc-live-iii az01-launch-MPC[1917]: [probe45] ready
+Dec 29 03:59:25 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 03:59:25 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='-'
+Dec 29 03:59:25 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='2' clip1='-'
+Dec 29 03:59:25 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 03:59:25 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 03:59:25 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 03:59:25 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=1 redo=false rows=9 popup=No Popup
+Dec 29 03:59:25 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 03:59:41 mpc-live-iii az01-launch-MPC[1917]: [probe45] ready
+Dec 29 03:59:43 mpc-live-iii az01-launch-MPC[1917]: [probe45] create-clip after steps=2 redo=false rows=9 popup=No Popup
+Dec 29 03:59:43 mpc-live-iii az01-launch-MPC[1917]: [probe45] step k
+Dec 29 03:59:44 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 03:59:44 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 03:59:44 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='2' clip1='-'
+Dec 29 03:59:44 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 03:59:44 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 03:59:44 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 03:59:44 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=2 redo=false rows=9 popup=No Popup
+Dec 29 03:59:44 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 03:59:46 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-value after steps=2 redo=false rows=9 popup=No Popup
+Dec 29 03:59:46 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-value before steps=2 redo=false rows=9 popup=No Popup
+Dec 29 03:59:46 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-value result ERR /nvme/MPC Documents/Devices/mpc-mate-probe/mpcprobe.lua:52: sol: cannot write to a readonly property
+Dec 29 03:59:46 mpc-live-iii az01-launch-MPC[1917]: [probe45] step v
+Dec 29 03:59:47 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 03:59:47 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 03:59:47 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='2' clip1='-'
+Dec 29 03:59:47 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 03:59:47 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 03:59:47 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 03:59:47 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=2 redo=false rows=9 popup=No Popup
+Dec 29 03:59:47 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 03:59:48 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-setter after steps=2 redo=false rows=9 popup=No Popup
+Dec 29 03:59:48 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-setter before steps=2 redo=false rows=9 popup=No Popup
+Dec 29 03:59:48 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-setter result no SetName
+Dec 29 03:59:48 mpc-live-iii az01-launch-MPC[1917]: [probe45] step s
+Dec 29 03:59:49 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 03:59:49 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 03:59:49 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='2' clip1='-'
+Dec 29 03:59:49 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 03:59:49 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 03:59:49 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 03:59:49 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=2 redo=false rows=9 popup=No Popup
+Dec 29 03:59:49 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 03:59:50 mpc-live-iii az01-launch-MPC[1917]: [probe45] rename-clip after steps=3 redo=false rows=9 popup=No Popup
+Dec 29 03:59:50 mpc-live-iii az01-launch-MPC[1917]: [probe45] rename-clip before steps=2 redo=false rows=9 popup=No Popup
+Dec 29 03:59:50 mpc-live-iii az01-launch-MPC[1917]: [probe45] rename-clip result nil
+Dec 29 03:59:50 mpc-live-iii az01-launch-MPC[1917]: [probe45] step b
+Dec 29 03:59:52 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 03:59:52 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='Drums TEST'
+Dec 29 03:59:52 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='2' clip1='-'
+Dec 29 03:59:52 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 03:59:52 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 03:59:52 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 03:59:52 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=3 redo=false rows=9 popup=No Popup
+Dec 29 03:59:52 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 03:59:53 mpc-live-iii az01-launch-MPC[1917]: [probe45] step u
+Dec 29 03:59:53 mpc-live-iii az01-launch-MPC[1917]: [probe45] undo after steps=3 redo=true rows=9 popup=No Popup
+Dec 29 03:59:53 mpc-live-iii az01-launch-MPC[1917]: [probe45] undo before steps=3 redo=false rows=9 popup=No Popup
+Dec 29 03:59:53 mpc-live-iii az01-launch-MPC[1917]: [probe45] undo result 0
+Dec 29 03:59:54 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 03:59:54 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 03:59:54 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='2' clip1='-'
+Dec 29 03:59:54 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 03:59:54 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 03:59:54 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 03:59:54 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=3 redo=true rows=9 popup=No Popup
+Dec 29 03:59:54 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 03:59:55 mpc-live-iii az01-launch-MPC[1917]: [probe45] insert-row after steps=3 redo=false rows=10 popup=No Popup
+Dec 29 03:59:55 mpc-live-iii az01-launch-MPC[1917]: [probe45] insert-row before steps=3 redo=true rows=9 popup=No Popup
+Dec 29 03:59:55 mpc-live-iii az01-launch-MPC[1917]: [probe45] insert-row result nil
+Dec 29 03:59:55 mpc-live-iii az01-launch-MPC[1917]: [probe45] step c
+Dec 29 03:59:57 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 03:59:57 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 03:59:57 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='2' clip1='-'
+Dec 29 03:59:57 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 03:59:57 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 03:59:57 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 03:59:57 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=3 redo=false rows=10 popup=No Popup
+Dec 29 03:59:57 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 03:59:58 mpc-live-iii az01-launch-MPC[1917]: [probe45] copy-row after steps=4 redo=false rows=10 popup=No Popup
+Dec 29 03:59:58 mpc-live-iii az01-launch-MPC[1917]: [probe45] copy-row before steps=3 redo=false rows=10 popup=No Popup
+Dec 29 03:59:58 mpc-live-iii az01-launch-MPC[1917]: [probe45] copy-row result nil
+Dec 29 03:59:58 mpc-live-iii az01-launch-MPC[1917]: [probe45] step d
+Dec 29 03:59:59 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 03:59:59 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 03:59:59 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 03:59:59 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 03:59:59 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 03:59:59 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 03:59:59 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=4 redo=false rows=10 popup=No Popup
+Dec 29 03:59:59 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 04:00:05 mpc-live-iii az01-launch-MPC[1917]: [probe45] delete-row after steps=5 redo=false rows=9 popup=No Popup
+Dec 29 04:00:05 mpc-live-iii az01-launch-MPC[1917]: [probe45] delete-row before steps=4 redo=false rows=10 popup=No Popup
+Dec 29 04:00:05 mpc-live-iii az01-launch-MPC[1917]: [probe45] delete-row result nil
+Dec 29 04:00:05 mpc-live-iii az01-launch-MPC[1917]: [probe45] step e
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='2' clip1='-'
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=5 redo=false rows=9 popup=No Popup
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] step u
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] undo after steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] undo before steps=5 redo=false rows=9 popup=No Popup
+Dec 29 04:00:06 mpc-live-iii az01-launch-MPC[1917]: [probe45] undo result 0
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] buttons result sol.std::vector<std::__cxx11::basic_string<char> >: 0xffffcb1cae18
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] buttons steps=5 redo=true rows=10 popup=Row Settings
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='Test-1' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] step g
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] step w
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] window after steps=5 redo=true rows=10 popup=Row Settings
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] window before steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:07 mpc-live-iii az01-launch-MPC[1917]: [probe45] window result nil
+Dec 29 04:00:08 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 04:00:08 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:08 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='Test-1' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:08 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 04:00:08 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 04:00:08 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 04:00:08 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=5 redo=true rows=10 popup=Row Settings
+Dec 29 04:00:08 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 04:00:23 mpc-live-iii az01-launch-MPC[1917]: [probe45] close nil
+Dec 29 04:00:23 mpc-live-iii az01-launch-MPC[1917]: [probe45] step x
+Dec 29 04:00:24 mpc-live-iii az01-launch-MPC[1917]: [probe45] ready
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] delete-row-1 after steps=5 redo=false rows=9 popup=No Popup
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] delete-row-1 before steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] delete-row-1 result nil
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test-1' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='2' clip1='-'
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='Test-1' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=5 redo=false rows=9 popup=No Popup
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 04:00:26 mpc-live-iii az01-launch-MPC[1917]: [probe45] step q
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='Test' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='Test-1' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] step u
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] undo after steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] undo before steps=5 redo=false rows=9 popup=No Popup
+Dec 29 04:00:27 mpc-live-iii az01-launch-MPC[1917]: [probe45] undo result 0
+Dec 29 04:00:28 mpc-live-iii az01-launch-MPC[1917]: [probe45] buttons count=0
+Dec 29 04:00:28 mpc-live-iii az01-launch-MPC[1917]: [probe45] buttons steps=5 redo=true rows=10 popup=Row Settings
+Dec 29 04:00:28 mpc-live-iii az01-launch-MPC[1917]: [probe45] step g
+Dec 29 04:00:28 mpc-live-iii az01-launch-MPC[1917]: [probe45] step w
+Dec 29 04:00:28 mpc-live-iii az01-launch-MPC[1917]: [probe45] window after steps=5 redo=true rows=10 popup=Row Settings
+Dec 29 04:00:28 mpc-live-iii az01-launch-MPC[1917]: [probe45] window before steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:28 mpc-live-iii az01-launch-MPC[1917]: [probe45] window result nil
+Dec 29 04:00:37 mpc-live-iii az01-launch-MPC[1917]: [probe45] close nil
+Dec 29 04:00:37 mpc-live-iii az01-launch-MPC[1917]: [probe45] step x
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=0 scene='0' clip1='TrapSoul-Kit-JS Tears 130 C#m'
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=1 scene='nil' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=2 scene='Test-1' clip1='TrapSoul-Kit-JS Tears 130 C#m 1'
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=3 scene='3' clip1='-'
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=4 scene='4' clip1='-'
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] look row=5 scene='5' clip1='-'
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] look steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-plain after steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-plain before steps=5 redo=true rows=10 popup=No Popup
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-plain getter 'Test'
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] name-plain result no error
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] step a
+Dec 29 04:00:38 mpc-live-iii az01-launch-MPC[1917]: [probe45] step n

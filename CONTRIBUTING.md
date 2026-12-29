@@ -240,7 +240,8 @@ An optional side trip from the requirements or the design, for a question that t
    the device last.
 3. **Trial code lives on a branch `research/NNN-short-title`**, not on `main`.
 4. **Raw output is saved off the device right away.** The journal of the MPC does not survive a restart; the API dump of
-   006 was lost that way. What may be public goes onto the research branch, the rest stays in a local, ignored folder.
+   006 was lost that way. What may be public goes into
+   the spec folder on `main`, not only on the branch; the rest stays in a local, ignored folder.
 
 **Research is finished when the question is answered, not when code works.** "It does not work" is an answer too. It ends
 without a pull request, with these steps:

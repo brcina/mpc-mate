@@ -1,0 +1,804 @@
+Dec 29 19:53:18.160909 mpc-live-iii az01-launch-MPC[6879]: [probe40] step c /tmp/mpcprobe/read.txt
+Dec 29 19:53:18.161586 mpc-live-iii az01-launch-MPC[6879]: [probe40] read call /tmp/mpcprobe/read.txt
+Dec 29 19:53:18.161586 mpc-live-iii az01-launch-MPC[6879]: [probe40] read done ok=false type=string clock ERR /nvme/MPC Documents/Devices/mpc-mate-probe/mpcprobe.lua:109: attempt to index a nil value (global 'os') ERR /nvme/MPC Documents/Devices/mpc-mate-probe/mpcprobe.lua:112: attempt to index a nil value (global 'os')
+Dec 29 19:53:18.161586 mpc-live-iii az01-launch-MPC[6879]: [probe40] read ERR /nvme/MPC Documents/Devices/mpc-mate-probe/mpcprobe.lua:111: attempt to call a nil value (field 'Read')
+Dec 29 19:53:42.401505 mpc-live-iii az01-launch-MPC[6879]: [probe40] step z
+Dec 29 19:53:42.401505 mpc-live-iii az01-launch-MPC[6879]: [probe40] filesystem table table: 0xffffce6ff890
+Dec 29 19:53:42.401505 mpc-live-iii az01-launch-MPC[6879]: [probe40] filesystem keys Help:function
+Dec 29 19:53:42.401505 mpc-live-iii az01-launch-MPC[6879]: [probe40] samples table table: 0xffffce861570
+Dec 29 19:53:42.401505 mpc-live-iii az01-launch-MPC[6879]: [probe40] samples keys AddSample:function GetSampleMetadata:function GetSampleNames:function Help:function RemoveAll:function RemoveSample:function
+Dec 29 19:54:02.225884 mpc-live-iii az01-launch-MPC[6879]: [probe40] step z
+Dec 29 19:54:02.225884 mpc-live-iii az01-launch-MPC[6879]: [probe40] filesystem table table: 0xffffce6ff890
+Dec 29 19:54:02.225884 mpc-live-iii az01-launch-MPC[6879]: [probe40] filesystem keys Help:function
+Dec 29 19:54:02.226778 mpc-live-iii az01-launch-MPC[6879]: [probe40] samples table table: 0xffffce861570
+Dec 29 19:54:02.226778 mpc-live-iii az01-launch-MPC[6879]: [probe40] samples keys AddSample:function GetSampleMetadata:function GetSampleNames:function Help:function RemoveAll:function RemoveSample:function
+Dec 29 19:54:02.226778 mpc-live-iii az01-launch-MPC[6879]: [probe40] version 3.11.0.12
+Dec 29 19:54:02.226778 mpc-live-iii az01-launch-MPC[6879]: [probe40] filesystem.Help call
+Dec 29 19:54:02.226778 mpc-live-iii az01-launch-MPC[6879]: [probe40] filesystem.Help ->
+Dec 29 19:54:02.226778 mpc-live-iii az01-launch-MPC[6879]: [probe40] filesystem:Help call
+Dec 29 19:54:02.226778 mpc-live-iii az01-launch-MPC[6879]: [probe40] filesystem:Help ->
+Dec 29 19:56:45.464066 mpc-live-iii az01-launch-MPC[7974]: [probe40] step a
+Dec 29 19:56:45.464066 mpc-live-iii az01-launch-MPC[7974]: [probe40] version 3.11.0.12 steps=3 mode=Track Edit
+Dec 29 19:56:45.464066 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 0 'Probe' Drum
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 1 'DrmSynth' Plugin
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 2 'Bass' Plugin
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 3 'Lead' Plugin
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 4 'Lead 2' Plugin
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 5 'Pad' Plugin
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 6 'Cuts' Drum
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] current track 'Probe' selected clip 0,0 size=0
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,0 'Probe'
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 1,0 'DrmSynth'
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 2,0 'Bass'
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 3,0 'Lead'
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 4,0 'Lead 2'
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 5,0 'Pad'
+Dec 29 19:56:45.464851 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 6,0 'Cuts'
+Dec 29 19:56:48.122157 mpc-live-iii az01-launch-MPC[7974]: [probe40] step b
+Dec 29 19:56:48.122157 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleNames call
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleNames -> userdata sol.std::vector<std::__cxx11::basic_string<char> >: 0xffffd93f29b8
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] samples count=16
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] sample 1 string(27) 'TrapSoul-Bass-JS Tears Bass'
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata call
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata -> table table: 0xffffd9a04540
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta1 table table: 0xffffd9a04540
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta1 keys _bitdepth:number _channels:number _key:string _loadmethod:string _name:string _rootnote:number _samples:number _sourcebitdepth:number _tempo:number _tune:number
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] sample 2 string(31) 'TrapSoul-FX-JS Tears FX Hat Duo'
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata call
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata -> table table: 0xffffd0736c40
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta2 table table: 0xffffd0736c40
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta2 keys _bitdepth:number _channels:number _key:string _loadmethod:string _name:string _rootnote:number _samples:number _sourcebitdepth:number _tempo:number _tune:number
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] sample 3 string(28) 'TrapSoul-FX-JS Tears FX Hats'
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata call
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata -> table table: 0xffffc80c6000
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta3 table table: 0xffffc80c6000
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta3 keys _bitdepth:number _channels:number _key:string _loadmethod:string _name:string _rootnote:number _samples:number _sourcebitdepth:number _tempo:number _tune:number
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] sample 4 string(25) 'TrapSoul-Hat-JS Tears Hat'
+Dec 29 19:56:48.122962 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata call
+Dec 29 19:56:48.124464 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata -> table table: 0xffffd07d7be0
+Dec 29 19:56:48.124464 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta4 table table: 0xffffd07d7be0
+Dec 29 19:56:48.124464 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta4 keys _bitdepth:number _channels:number _key:string _loadmethod:string _name:string _rootnote:number _samples:number _sourcebitdepth:number _tempo:number _tune:number
+Dec 29 19:56:48.124464 mpc-live-iii az01-launch-MPC[7974]: [probe40] sample 5 string(27) 'TrapSoul-Hat-JS Tears Hat 2'
+Dec 29 19:56:48.124464 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata call
+Dec 29 19:56:48.124464 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetSampleMetadata -> table table: 0xffffcb444640
+Dec 29 19:56:48.124464 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta5 table table: 0xffffcb444640
+Dec 29 19:56:48.124464 mpc-live-iii az01-launch-MPC[7974]: [probe40] meta5 keys _bitdepth:number _channels:number _key:string _loadmethod:string _name:string _rootnote:number _samples:number _sourcebitdepth:number _tempo:number _tune:number
+Dec 29 19:57:02.157611 mpc-live-iii az01-launch-MPC[7974]: [probe40] step o
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Bass-JS Tears Bass' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-FX-JS Tears FX Hat Duo' key='C Major' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=22237
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-FX-JS Tears FX Hats' key='C Major' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=11083
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Hat-JS Tears Hat' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=11077
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Hat-JS Tears Hat 2' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=11002
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Hat-JS Tears Hat 3' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=10847
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Kick-JS Tears Kick' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=5651
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Kick-JS Tears Kick 2' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=16459
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Music-JS Tears Pad Lp 130 C#' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Music-JS Tears Synth Lp 130 C#' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 19:57:02.158322 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Perc-JS Tears Perc' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=10139
+Dec 29 19:57:02.159230 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Perc-JS Tears Perc 2' key='C Major' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=22073
+Dec 29 19:57:02.159230 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Snare-JS Tears Snare' key='C Major' rootnote=60 tune=0.0 tempo=166.71000671387 channels=2 samples=69102
+Dec 29 19:57:02.159230 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Snare-JS Tears Snare 2' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=7787
+Dec 29 19:57:02.159230 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Vocal-JS Tears Vc' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 19:57:02.159230 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Vocal-JS Tears Vc2' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 19:57:05.064520 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s q1
+Dec 29 19:57:05.064520 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q1 call
+Dec 29 19:57:05.819125 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q1 -> boolean true
+Dec 29 20:00:09.486942 mpc-live-iii az01-launch-MPC[7974]: [probe40] step o
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Bass-JS Tears Bass' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-FX-JS Tears FX Hat Duo' key='C Major' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=22237
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-FX-JS Tears FX Hats' key='C Major' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=11083
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Hat-JS Tears Hat' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=11077
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Hat-JS Tears Hat 2' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=11002
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Hat-JS Tears Hat 3' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=10847
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Kick-JS Tears Kick' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=5651
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Kick-JS Tears Kick 2' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=16459
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Music-JS Tears Pad Lp 130 C#' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Music-JS Tears Synth Lp 130 C#' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:09.487665 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Perc-JS Tears Perc' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=10139
+Dec 29 20:00:09.488557 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Perc-JS Tears Perc 2' key='C Major' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=22073
+Dec 29 20:00:09.488557 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Snare-JS Tears Snare' key='C Major' rootnote=60 tune=0.0 tempo=166.71000671387 channels=2 samples=69102
+Dec 29 20:00:09.488557 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Snare-JS Tears Snare 2' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=7787
+Dec 29 20:00:09.488557 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Vocal-JS Tears Vc' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:09.488557 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Vocal-JS Tears Vc2' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:12.638701 mpc-live-iii az01-launch-MPC[7974]: [probe40] step a
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] version 3.11.0.12 steps=9 mode=Sample Edit
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 0 'Probe' Drum
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 1 'DrmSynth' Plugin
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 2 'Bass' Plugin
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 3 'Lead' Plugin
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 4 'Lead 2' Plugin
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 5 'Pad' Plugin
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 6 'Cuts' Drum
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] current track 'Probe' selected clip 0,0 size=0
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,0 'Probe'
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 1,0 'DrmSynth'
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 2,0 'Bass'
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 3,0 'Lead'
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 4,0 'Lead 2'
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 5,0 'Pad'
+Dec 29 20:00:12.639430 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 6,0 'Cuts'
+Dec 29 20:00:20.894936 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s q1b
+Dec 29 20:00:20.894936 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q1b call
+Dec 29 20:00:21.604260 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q1b -> boolean true
+Dec 29 20:00:31.163424 mpc-live-iii az01-launch-MPC[7974]: [probe40] step o
+Dec 29 20:00:31.163593 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Bass-JS Tears Bass' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:31.163593 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-FX-JS Tears FX Hat Duo' key='C Major' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=22237
+Dec 29 20:00:31.163776 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-FX-JS Tears FX Hats' key='C Major' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=11083
+Dec 29 20:00:31.163776 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Hat-JS Tears Hat' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=11077
+Dec 29 20:00:31.163776 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Hat-JS Tears Hat 2' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=11002
+Dec 29 20:00:31.164012 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Hat-JS Tears Hat 3' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=10847
+Dec 29 20:00:31.164012 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Kick-JS Tears Kick' key='C Major' rootnote=66 tune=0.0 tempo=20.0 channels=2 samples=5651
+Dec 29 20:00:31.164012 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Kick-JS Tears Kick 2' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=16459
+Dec 29 20:00:31.164012 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Music-JS Tears Pad Lp 130 C#' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:31.164317 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Music-JS Tears Synth Lp 130 C#' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:31.164317 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Perc-JS Tears Perc' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=10139
+Dec 29 20:00:31.164317 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Perc-JS Tears Perc 2' key='C Major' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=22073
+Dec 29 20:00:31.164317 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Snare-JS Tears Snare' key='C Major' rootnote=60 tune=0.0 tempo=166.71000671387 channels=2 samples=69102
+Dec 29 20:00:31.164625 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Snare-JS Tears Snare 2' key='C Major' rootnote=60 tune=0.0 tempo=20.0 channels=2 samples=7787
+Dec 29 20:00:31.164625 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Vocal-JS Tears Vc' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:31.164625 mpc-live-iii az01-launch-MPC[7974]: [probe40] value 'TrapSoul-Vocal-JS Tears Vc2' key='C# Natural Minor' rootnote=60 tune=0.0 tempo=130.0 channels=2 samples=708923
+Dec 29 20:00:34.016075 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s q1c
+Dec 29 20:00:34.016075 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q1c call
+Dec 29 20:00:34.757400 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q1c -> boolean true
+Dec 29 20:01:01.054861 mpc-live-iii az01-launch-MPC[7974]: [probe40] step w on
+Dec 29 20:01:01.056863 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch steps = 10
+Dec 29 20:01:01.056863 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch volume = 0.69999998807907
+Dec 29 20:01:01.056863 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch tempo = 130.0
+Dec 29 20:01:01.056863 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch names = Probe|DrmSynth|Bass|Lead|Lead 2|Pad|Cuts
+Dec 29 20:01:01.056863 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch mode = Sample Edit
+Dec 29 20:01:01.057317 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch knobs = sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd5d978|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd5f9b8|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd615f8|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd632e8|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd65118|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd66e78|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd68c18|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd6ab08|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd6c868|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd6e5c8|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd70328|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd72088|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd74088|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd75be8|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd77948|sol.Scripting::ConstScriptEngineProperty<juce::String>*: 0xffffcfd796a8
+Dec 29 20:01:09.082533 mpc-live-iii az01-launch-MPC[7974]: [probe40] step w on
+Dec 29 20:01:09.086023 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch steps = 10
+Dec 29 20:01:09.086023 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch volume = 0.69999998807907
+Dec 29 20:01:09.086023 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch tempo = 130.0
+Dec 29 20:01:09.086023 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch names = Probe|DrmSynth|Bass|Lead|Lead 2|Pad|Cuts
+Dec 29 20:01:09.086023 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch mode = Sample Edit
+Dec 29 20:01:09.086023 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch knobs = 0|5650|0|0%|0|5650|0|0%|0|5650|0||0|5650|0|ALL
+Dec 29 20:01:11.786312 mpc-live-iii az01-launch-MPC[7974]: [probe40] step j
+Dec 29 20:01:11.786312 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetNumQLinks call
+Dec 29 20:01:11.786312 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetNumQLinks -> number 16
+Dec 29 20:01:11.791043 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 0 target='Start x1' value='0' position=0 raw=0.0
+Dec 29 20:01:11.796029 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 1 target='End x1' value='5650' position=126 raw=5650.0
+Dec 29 20:01:11.802034 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 2 target='Loop x1' value='0' position=0 raw=0.0
+Dec 29 20:01:11.807976 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 3 target='Zoom' value='0%' position=0 raw=0.0
+Dec 29 20:01:11.814032 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 4 target='Start x10' value='0' position=0 raw=0.0
+Dec 29 20:01:11.820029 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 5 target='End x10' value='5650' position=126 raw=5650.0
+Dec 29 20:01:11.825028 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 6 target='Loop x10' value='0' position=0 raw=0.0
+Dec 29 20:01:11.830983 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 7 target='Scroll' value='0%' position=0 raw=0.0
+Dec 29 20:01:11.837016 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 8 target='Start x100' value='0' position=0 raw=0.0
+Dec 29 20:01:11.843123 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 9 target='End x100' value='5650' position=124 raw=5600.0
+Dec 29 20:01:11.849023 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 10 target='Loop x100' value='0' position=0 raw=0.0
+Dec 29 20:01:11.855111 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 11 target='' value='' position=0 raw=0.0
+Dec 29 20:01:11.860132 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 12 target='Start x1000' value='0' position=0 raw=0.0
+Dec 29 20:01:11.866064 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 13 target='End x1000' value='5650' position=105 raw=5000.0
+Dec 29 20:01:11.872098 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 14 target='Loop x1000' value='0' position=0 raw=0.0
+Dec 29 20:01:11.878114 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 15 target='Select Slice' value='ALL' position=0 raw=0.0
+Dec 29 20:02:55.849963 mpc-live-iii az01-launch-MPC[7974]: [probe40] step w off
+Dec 29 20:02:55.849963 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch off
+Dec 29 20:03:06.809199 mpc-live-iii az01-launch-MPC[7974]: [probe40] step l 0 0 300
+Dec 29 20:03:06.809199 mpc-live-iii az01-launch-MPC[7974]: [probe40] limit before steps=15
+Dec 29 20:03:06.928573 mpc-live-iii az01-launch-MPC[7974]: [probe40] limit after 300 steps=315
+Dec 29 20:03:15.489115 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d after300
+Dec 29 20:03:15.489115 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after300 steps=315 canredo=false
+Dec 29 20:03:18.141352 mpc-live-iii az01-launch-MPC[7974]: [probe40] step w on
+Dec 29 20:03:18.142884 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch steps = 315
+Dec 29 20:03:18.142884 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch volume = 0.38359376788139
+Dec 29 20:03:18.142884 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch tempo = 120.0
+Dec 29 20:03:18.142884 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch names = Probe|DrmSynth|Bass|Lead|Lead 2|Pad|Cuts2
+Dec 29 20:03:18.142884 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch mode = Track Edit
+Dec 29 20:03:18.142884 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch knobs = Poly|100|OFF|OFF||0|OFF|OFF|0|9L|OFF|OFF|0|-2.27dB|OFF|OFF
+Dec 29 20:04:15.919873 mpc-live-iii az01-launch-MPC[7974]: [probe40] step w off
+Dec 29 20:04:15.919873 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch off
+Dec 29 20:09:02.799394 mpc-live-iii az01-launch-MPC[7974]: [probe40] step a
+Dec 29 20:09:02.799394 mpc-live-iii az01-launch-MPC[7974]: [probe40] version 3.11.0.12 steps=330 mode=Main Mode
+Dec 29 20:09:02.799394 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 0 'Probe' Drum
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 1 'DrmSynth' Plugin
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 2 'Bass' Plugin
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 3 'Lead' Plugin
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 4 'Lead 2' Plugin
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 5 'Pad' Plugin
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 6 'Cuts2' Drum
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] current track 'DrmSynth' selected clip 1,0 size=14
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,0 'PROBE 300'
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 1,0 'DrmSynth'
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 2,0 'Bass'
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 3,0 'Lead'
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 4,0 'Lead 2'
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 5,0 'Pad'
+Dec 29 20:09:02.799747 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 6,0 'Cuts2'
+Dec 29 20:09:05.501457 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s q10
+Dec 29 20:09:05.501457 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q10 call
+Dec 29 20:09:06.278313 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q10 -> boolean true
+Dec 29 20:09:38.568742 mpc-live-iii az01-launch-MPC[7974]: [probe40] step w on
+Dec 29 20:09:38.569444 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch steps = 330
+Dec 29 20:09:38.569444 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch volume = 0.3203125
+Dec 29 20:09:38.569613 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch tempo = 120.0
+Dec 29 20:09:38.569613 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch names = Probe|DrmSynth|Bass|Lead|Lead 2|Pad|Cuts2
+Dec 29 20:09:38.569613 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch mode = Main Mode
+Dec 29 20:09:38.569613 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch knobs = 0.00dB|2 : 4 : 78|Record|-2.77dB|1/8|50%|ON|100|DrmSynth|ON|100|Off|120.0 bpm|4 BARS|Bar: 1|Bar: 4
+Dec 29 20:12:18.448706 mpc-live-iii az01-launch-MPC[7974]: [probe40] step w off
+Dec 29 20:12:18.448706 mpc-live-iii az01-launch-MPC[7974]: [probe40] watch off
+Dec 29 20:12:21.102648 mpc-live-iii az01-launch-MPC[7974]: [probe40] step j
+Dec 29 20:12:21.102648 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetNumQLinks call
+Dec 29 20:12:21.102648 mpc-live-iii az01-launch-MPC[7974]: [probe40] GetNumQLinks -> number 16
+Dec 29 20:12:21.106402 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 0 target='' value='' position=0 raw=0.0
+Dec 29 20:12:21.111275 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 1 target='' value='' position=0 raw=0.0
+Dec 29 20:12:21.117414 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 2 target='' value='' position=0 raw=0.0
+Dec 29 20:12:21.123404 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 3 target='3 Compressor' value='Off' position=0 raw=0.0
+Dec 29 20:12:21.129418 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 4 target='3 Sustain' value='0 %' position=63 raw=0.5
+Dec 29 20:12:21.135402 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 5 target='3 Threshold' value='-10.0 dB FS' position=63 raw=0.5
+Dec 29 20:12:21.141412 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 6 target='' value='' position=0 raw=0.0
+Dec 29 20:12:21.146310 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 7 target='3 EQ' value='On' position=127 raw=1.0
+Dec 29 20:12:21.152307 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 8 target='3 Attack Shape' value='50 %' position=63 raw=0.5
+Dec 29 20:12:21.158412 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 9 target='3 Drive' value='15 dB' position=63 raw=0.5
+Dec 29 20:12:21.164301 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 10 target='3 Mix' value='0 %' position=0 raw=0.0
+Dec 29 20:12:21.170206 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 11 target='3 Distortion' value='Off' position=0 raw=0.0
+Dec 29 20:12:21.175315 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 12 target='3 Attack' value='+34 %' position=85 raw=0.6700000166893
+Dec 29 20:12:21.181312 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 13 target='3 Pre-Shape' value='0 %' position=63 raw=0.5
+Dec 29 20:12:21.187303 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 14 target='3 High Cut' value='20.0 kHz' position=127 raw=1.0
+Dec 29 20:12:21.193400 mpc-live-iii az01-launch-MPC[7974]: [probe40] qlink 15 target='3 Transient' value='Off' position=0 raw=0.0
+Dec 29 20:12:24.247573 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s q12
+Dec 29 20:12:24.247573 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q12 call
+Dec 29 20:12:25.047344 mpc-live-iii az01-launch-MPC[7974]: [probe40] save q12 -> boolean true
+Dec 29 20:13:06.521523 mpc-live-iii az01-launch-MPC[7974]: [probe40] step f 0 0 1
+Dec 29 20:13:06.557410 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,0 column=0 row=0 hasclip=true size=47
+Dec 29 20:13:06.557410 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy steps=332
+Dec 29 20:13:06.557410 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip call
+Dec 29 20:13:06.567919 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip ->
+Dec 29 20:13:06.567919 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy after steps=333
+Dec 29 20:13:06.567919 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,1 column=0 row=1 hasclip=true size=47
+Dec 29 20:13:09.885288 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s copy
+Dec 29 20:13:09.885288 mpc-live-iii az01-launch-MPC[7974]: [probe40] save copy call
+Dec 29 20:13:10.647310 mpc-live-iii az01-launch-MPC[7974]: [probe40] save copy -> boolean true
+Dec 29 20:13:15.208691 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g x 37 1920 0.5055555701255798 479
+Dec 29 20:13:15.208691 mpc-live-iii az01-launch-MPC[7974]: [probe40] create x size=47 steps=333
+Dec 29 20:13:15.208691 mpc-live-iii az01-launch-MPC[7974]: [probe40] create x call
+Dec 29 20:13:15.213710 mpc-live-iii az01-launch-MPC[7974]: [probe40] create x -> string(2373) '1776.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqkD1xeQKgH7HNnUglzYJHlKdjZbQ4UoB6.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyjuLGws1KoTFxH5h9M.ld3SK4wdq+lmd+lwUESzlV.3CjDQ0xO+0am5.ecG1JTj9TkuLGws1KoTFQjIn.05c7wx.ecG1JTj9T0FdR2baMthCAOEUNVkDU6qkdSnw8S93NXyV+oSn7VGd6leOgxchIORK4wdq+lmd+Nh0N0ajuBiNITBsrVV2LbeK4wdq+lmd+JHZNYeemN9tlnhM21.yC9dhAhpswbBmd0Rdr25u4o2uMbpgidW0OVKHL5kgqfuoqQkSOnrrSW7Q6VppcJh3WyXG5kt7Pw.0kj+35yGGO3cdAVaauAV6vtvRhIUpDftbR49RJoE.GnrPAPmbeBTwuQzqmv.Eama'
+Dec 29 20:13:15.213710 mpc-live-iii az01-launch-MPC[7974]: [probe40] create x after size=46 steps=334
+Dec 29 20:13:17.859896 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s same
+Dec 29 20:13:17.859896 mpc-live-iii az01-launch-MPC[7974]: [probe40] save same call
+Dec 29 20:13:18.624504 mpc-live-iii az01-launch-MPC[7974]: [probe40] save same -> boolean true
+Dec 29 20:13:22.926439 mpc-live-iii az01-launch-MPC[7974]: [probe40] step h x
+Dec 29 20:13:22.926439 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete x size=46 steps=334
+Dec 29 20:13:22.926439 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete x call
+Dec 29 20:13:22.930638 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete x ->
+Dec 29 20:13:22.930638 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete x after size=45 steps=335
+Dec 29 20:13:25.579892 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s del
+Dec 29 20:13:25.579892 mpc-live-iii az01-launch-MPC[7974]: [probe40] save del call
+Dec 29 20:13:26.358262 mpc-live-iii az01-launch-MPC[7974]: [probe40] save del -> boolean true
+Dec 29 20:13:30.765422 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:13:30.765422 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=45 steps=335
+Dec 29 20:13:30.765422 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:13:30.769143 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 0
+Dec 29 20:13:30.769143 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=46 steps=335
+Dec 29 20:13:33.440964 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:13:33.440964 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=46 steps=335
+Dec 29 20:13:33.440964 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:13:33.444682 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 0
+Dec 29 20:13:33.444682 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=45 steps=335
+Dec 29 20:13:36.101017 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s undone
+Dec 29 20:13:36.101017 mpc-live-iii az01-launch-MPC[7974]: [probe40] save undone call
+Dec 29 20:13:36.815364 mpc-live-iii az01-launch-MPC[7974]: [probe40] save undone -> boolean true
+Dec 29 20:14:16.098199 mpc-live-iii az01-launch-MPC[7974]: [probe40] step f 0 0 2
+Dec 29 20:14:16.100654 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,0 column=0 row=0 hasclip=true size=47
+Dec 29 20:14:16.100654 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy steps=335
+Dec 29 20:14:16.100654 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip call
+Dec 29 20:14:16.104225 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip ->
+Dec 29 20:14:16.104225 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy after steps=334
+Dec 29 20:14:16.104356 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,2 column=0 row=2 hasclip=true size=47
+Dec 29 20:14:18.750946 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g a 37 0 1.0 479
+Dec 29 20:14:18.750946 mpc-live-iii az01-launch-MPC[7974]: [probe40] create a size=47 steps=334
+Dec 29 20:14:18.750946 mpc-live-iii az01-launch-MPC[7974]: [probe40] create a call
+Dec 29 20:14:18.755461 mpc-live-iii az01-launch-MPC[7974]: [probe40] create a -> string(2341) '1752.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSK2hqDSdUS0UOdZifUIWryKk9Fbfq5np06pKFaK6L2zUYj3JLXbq.NVf8PzMcFWruHguDw2.6f75AYm+jCwhcplRwdTdsbrv+8RhIUpDftbR0Rgc8baNZfkRwdTdsbrv+8RhIUpDftbRw4Oe1pkoBpgxO1XHMz1kWLUN8fxxNcwGI3UvOyqLuvBc5DdBn87xVYK4wdq+lmd+JwP91e7fHDTqE7GvdJFiBbK4wdq+lmd+J3UvOyqLuvBoWGDJuVu.iTK4wdq+lmd+9bkWerFqIu4ljo.0PfMNuL2hqDSdUS0UujXRkJAnKmTfifvLlao2q2XY1+l1Tkqb0Rdr25u4o2uvkvg10ut+g6g9k0sfYRWG41q8FYgtR4+sjG6s9ad58aQOIf254.ydzeR6xmeiTczsjG6s9ad58aOX8yvvsFR1NbLBiBwrpBSrmIk7SmfX82.ecG1JTj9T4wWXPtaOKEPuEmFpVIDFZIgEZN9DNn3x1p.hMqjBBqTsjG6s9ad586I2ohSaJr'
+Dec 29 20:14:18.755461 mpc-live-iii az01-launch-MPC[7974]: [probe40] create a after size=48 steps=335
+Dec 29 20:14:21.449888 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s A1
+Dec 29 20:14:21.449888 mpc-live-iii az01-launch-MPC[7974]: [probe40] save A1 call
+Dec 29 20:14:22.191218 mpc-live-iii az01-launch-MPC[7974]: [probe40] save A1 -> boolean true
+Dec 29 20:14:26.549421 mpc-live-iii az01-launch-MPC[7974]: [probe40] step h a
+Dec 29 20:14:26.549421 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete a size=48 steps=335
+Dec 29 20:14:26.549421 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete a call
+Dec 29 20:14:26.551365 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete a ->
+Dec 29 20:14:26.551365 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete a after size=47 steps=336
+Dec 29 20:14:29.201217 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s A2
+Dec 29 20:14:29.201217 mpc-live-iii az01-launch-MPC[7974]: [probe40] save A2 call
+Dec 29 20:14:29.926752 mpc-live-iii az01-launch-MPC[7974]: [probe40] save A2 -> boolean true
+Dec 29 20:14:34.334122 mpc-live-iii az01-launch-MPC[7974]: [probe40] step h a
+Dec 29 20:14:34.334259 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete a size=47 steps=336
+Dec 29 20:14:34.334259 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete a call
+Dec 29 20:14:34.335848 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete a ->
+Dec 29 20:14:34.335901 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete a after size=46 steps=337
+Dec 29 20:14:36.987770 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s A3
+Dec 29 20:14:36.987770 mpc-live-iii az01-launch-MPC[7974]: [probe40] save A3 call
+Dec 29 20:14:37.756156 mpc-live-iii az01-launch-MPC[7974]: [probe40] save A3 -> boolean true
+Dec 29 20:14:42.061478 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 0 3
+Dec 29 20:14:42.063914 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:14:42.072543 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:14:42.072703 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,3 column=0 row=3 hasclip=true size=0
+Dec 29 20:14:44.764041 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g y 37 0 1.0 479
+Dec 29 20:14:44.764041 mpc-live-iii az01-launch-MPC[7974]: [probe40] create y size=0 steps=338
+Dec 29 20:14:44.764041 mpc-live-iii az01-launch-MPC[7974]: [probe40] create y call
+Dec 29 20:14:44.769007 mpc-live-iii az01-launch-MPC[7974]: [probe40] create y -> string(2341) '1752.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSK2hqDSdUS0UOdZifUIWryKk9Fbfq5np06pKFaK6L2zUYj3JLXbq.NVf8PzMcFWruHguDw2.6f75AYm+jCwhcplRwdTdsbrv+8RhIUpDftbR0Rgc8baNZfkRwdTdsbrv+8RhIUpDftbRw4Oe1pkoBpgxO1XHMz1kWLUN8fxxNcwGI3UvOyqLuvBc5DdBn87xVYK4wdq+lmd+JwP91e7fHDTqE7GvdJFiBbK4wdq+lmd+J3UvOyqLuvBoWGDJuVu.iTK4wdq+lmd+9bkWerFqIu4ljo.0PfMNuL2hqDSdUS0UujXRkJAnKmTfifvLlao2q2XY1+l1Tkqb0Rdr25u4o2uvkvg10ut+g6g9k0sfYRWG41q8FYgtR4+sjG6s9ad58aQOIf254.ydzeR6xmeiTczsjG6s9ad58aOX8yvvsFR1NbLBiBwrpBSrmIk7SmfX82.ecG1JTj9T4wWXPtaOKEPuEmFpVIDFZIgEZN9DNn3x1p.hMqjBBqTsjG6s9ad586I2ohSaJr'
+Dec 29 20:14:44.769007 mpc-live-iii az01-launch-MPC[7974]: [probe40] create y after size=3 steps=339
+Dec 29 20:14:47.414645 mpc-live-iii az01-launch-MPC[7974]: [probe40] step f 0 0 4
+Dec 29 20:14:47.421733 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,0 column=0 row=0 hasclip=true size=47
+Dec 29 20:14:47.421733 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy steps=339
+Dec 29 20:14:47.421733 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip call
+Dec 29 20:14:47.430812 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip ->
+Dec 29 20:14:47.430812 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy after steps=340
+Dec 29 20:14:47.430812 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,4 column=0 row=4 hasclip=true size=47
+Dec 29 20:14:50.119157 mpc-live-iii az01-launch-MPC[7974]: [probe40] step h y
+Dec 29 20:14:50.119157 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete y size=47 steps=340
+Dec 29 20:14:50.119157 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete y call
+Dec 29 20:14:50.123047 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete y ->
+Dec 29 20:14:50.123047 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete y after size=46 steps=341
+Dec 29 20:14:52.769529 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s B1
+Dec 29 20:14:52.769529 mpc-live-iii az01-launch-MPC[7974]: [probe40] save B1 call
+Dec 29 20:14:53.504126 mpc-live-iii az01-launch-MPC[7974]: [probe40] save B1 -> boolean true
+Dec 29 20:14:58.019197 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 0 5
+Dec 29 20:14:58.021400 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:14:58.030047 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:14:58.030196 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,5 column=0 row=5 hasclip=true size=0
+Dec 29 20:15:00.669311 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g z 37 1920 0.5055555701255798 479
+Dec 29 20:15:00.669311 mpc-live-iii az01-launch-MPC[7974]: [probe40] create z size=0 steps=342
+Dec 29 20:15:00.669311 mpc-live-iii az01-launch-MPC[7974]: [probe40] create z call
+Dec 29 20:15:00.674185 mpc-live-iii az01-launch-MPC[7974]: [probe40] create z -> string(2373) '1776.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqkD1xeQKgH7HNnUglzYJHlKdjZbQ4UoB6.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyjuLGws1KoTFxH5h9M.ld3SK4wdq+lmd+lwUESzlV.3CjDQ0xO+0am5.ecG1JTj9TkuLGws1KoTFQjIn.05c7wx.ecG1JTj9T0FdR2baMthCAOEUNVkDU6qkdSnw8S93NXyV+oSn7VGd6leOgxchIORK4wdq+lmd+Nh0N0ajuBiNITBsrVV2LbeK4wdq+lmd+JHZNYeemN9tlnhM21.yC9dhAhpswbBmd0Rdr25u4o2uMbpgidW0OVKHL5kgqfuoqQkSOnrrSW7Q6VppcJh3WyXG5kt7Pw.0kj+35yGGO3cdAVaauAV6vtvRhIUpDftbR49RJoE.GnrPAPmbeBTwuQzqmv.Eama'
+Dec 29 20:15:00.674185 mpc-live-iii az01-launch-MPC[7974]: [probe40] create z after size=5 steps=343
+Dec 29 20:15:03.373501 mpc-live-iii az01-launch-MPC[7974]: [probe40] step r z 3
+Dec 29 20:15:03.373501 mpc-live-iii az01-launch-MPC[7974]: [probe40] ratchet z size=5 steps=343
+Dec 29 20:15:03.373777 mpc-live-iii az01-launch-MPC[7974]: [probe40] ratchet z call
+Dec 29 20:15:03.379024 mpc-live-iii az01-launch-MPC[7974]: [probe40] ratchet z -> string(2373) '1776.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqkD1xeQKgH7HNnUglzYJHlKdjZbQ4UoB6.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyjuLGws1KoTFxH5h9M.ld3SK4wdq+lmd+lwUESzlV.3CjDQ0xO+0am5.ecG1JTj9TkuLGws1KoTFQjIn.05c7wx.ecG1JTj9T0FdR2baMthCAOEUNVkDU6qkdSnw8S93NXyV+oSn7VGd6leOgxchIORK4wdq+lmd+Nh0N0ajuBiNITBsrVV2LbeK4wdq+lmd+JHZNYeemN9tlnhM21.yC9dhAhpswbBmd0Rdr25u4o2uMbpgidW0OVqcqPlgJ8HzSSkSOnrrSW7Q6VppcJh3WyXG5kt7Pw.0kj+35yGGO3cdAVaauAV6vtvRhIUpDftbR49RJoE.GnrPAPmbeBTwuQzqmv.Eama'
+Dec 29 20:15:03.379024 mpc-live-iii az01-launch-MPC[7974]: [probe40] ratchet z after size=5 steps=344
+Dec 29 20:15:05.981383 mpc-live-iii az01-launch-MPC[7974]: [probe40] step f 0 0 6
+Dec 29 20:15:05.988503 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,0 column=0 row=0 hasclip=true size=47
+Dec 29 20:15:05.988503 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy steps=344
+Dec 29 20:15:05.988503 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip call
+Dec 29 20:15:05.997575 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip ->
+Dec 29 20:15:05.997575 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy after steps=345
+Dec 29 20:15:05.997814 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,6 column=0 row=6 hasclip=true size=47
+Dec 29 20:15:08.634375 mpc-live-iii az01-launch-MPC[7974]: [probe40] step h z
+Dec 29 20:15:08.635135 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete z size=47 steps=345
+Dec 29 20:15:08.635135 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete z call
+Dec 29 20:15:08.638327 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete z ->
+Dec 29 20:15:08.638327 mpc-live-iii az01-launch-MPC[7974]: [probe40] delete z after size=44 steps=346
+Dec 29 20:15:11.336156 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s C1
+Dec 29 20:15:11.336156 mpc-live-iii az01-launch-MPC[7974]: [probe40] save C1 call
+Dec 29 20:15:12.092540 mpc-live-iii az01-launch-MPC[7974]: [probe40] save C1 -> boolean true
+Dec 29 20:15:16.448240 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 0 7
+Dec 29 20:15:16.450336 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:15:16.458642 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:15:16.458819 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,7 column=0 row=7 hasclip=true size=0
+Dec 29 20:15:19.149065 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g w 37 0 1.0 479
+Dec 29 20:15:19.149065 mpc-live-iii az01-launch-MPC[7974]: [probe40] create w size=0 steps=347
+Dec 29 20:15:19.149350 mpc-live-iii az01-launch-MPC[7974]: [probe40] create w call
+Dec 29 20:15:19.153963 mpc-live-iii az01-launch-MPC[7974]: [probe40] create w -> string(2341) '1752.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSK2hqDSdUS0UOdZifUIWryKk9Fbfq5np06pKFaK6L2zUYj3JLXbq.NVf8PzMcFWruHguDw2.6f75AYm+jCwhcplRwdTdsbrv+8RhIUpDftbR0Rgc8baNZfkRwdTdsbrv+8RhIUpDftbRw4Oe1pkoBpgxO1XHMz1kWLUN8fxxNcwGI3UvOyqLuvBc5DdBn87xVYK4wdq+lmd+JwP91e7fHDTqE7GvdJFiBbK4wdq+lmd+J3UvOyqLuvBoWGDJuVu.iTK4wdq+lmd+9bkWerFqIu4ljo.0PfMNuL2hqDSdUS0UujXRkJAnKmTfifvLlao2q2XY1+l1Tkqb0Rdr25u4o2uvkvg10ut+g6g9k0sfYRWG41q8FYgtR4+sjG6s9ad58aQOIf254.ydzeR6xmeiTczsjG6s9ad58aOX8yvvsFR1NbLBiBwrpBSrmIk7SmfX82.ecG1JTj9T4wWXPtaOKEPuEmFpVIDFZIgEZN9DNn3x1p.hMqjBBqTsjG6s9ad586I2ohSaJr'
+Dec 29 20:15:19.153963 mpc-live-iii az01-launch-MPC[7974]: [probe40] create w after size=3 steps=348
+Dec 29 20:15:21.800569 mpc-live-iii az01-launch-MPC[7974]: [probe40] step f 0 0 8
+Dec 29 20:15:21.807971 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,0 column=0 row=0 hasclip=true size=47
+Dec 29 20:15:21.807971 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy steps=348
+Dec 29 20:15:21.807971 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip call
+Dec 29 20:15:21.817043 mpc-live-iii az01-launch-MPC[7974]: [probe40] CopyClip ->
+Dec 29 20:15:21.817043 mpc-live-iii az01-launch-MPC[7974]: [probe40] copy after steps=349
+Dec 29 20:15:21.817342 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,8 column=0 row=8 hasclip=true size=47
+Dec 29 20:15:25.256053 mpc-live-iii az01-launch-MPC[7974]: [probe40] step v w 0.25
+Dec 29 20:15:25.256053 mpc-live-iii az01-launch-MPC[7974]: [probe40] velocity w size=47 steps=349
+Dec 29 20:15:25.256053 mpc-live-iii az01-launch-MPC[7974]: [probe40] velocity w call
+Dec 29 20:15:25.261063 mpc-live-iii az01-launch-MPC[7974]: [probe40] velocity w -> string(2341) '1752.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSK2hqDSdUS0UOdZifUIWryKk9Fbfq5np06pKFaK6L2zUYj3JLXbq.NVf8PzMcFWruHguDw2.6f75AYm+jCwhcplRwdTdsbrv+8RhIUpDftbR0Rgc8baNZfkRwdTdsbrv+8RhIUpDftbRw4Oe1pkoBpgxO1XHMz1kWLUN8fxxNcwGI3UvOyqLuvBc5DdBn87xVYK4wdq+lmd+JwP91e7fHDTqE7GvdJFiBbK4wdq+lmd+J3UvOyqLuvBoWGDJuVu.iTK4wdq+lmd+9bkWerFqIu4acP52yocMFZUwMZRW8QY80Rdr25u4o2uZ2dkrxfSPV4TSw262PP+p0Rdr25u4o2u5P.d1pcKTUGO5wdtz9gFSEbw7EIpBIAysjG6s9ad58qL82xwMYhMJW0ARebffKgxC70cXqPQ5SEqX76KpxdobKqsmSF2WXUOu7gmM2kPvDFUN8fxxNcwGMnFRGwP43hcRFrDZCILqk2HXVDrpoEA8.OTJyQDvESQsjG6s9ad586p9nqXy0z'
+Dec 29 20:15:25.261063 mpc-live-iii az01-launch-MPC[7974]: [probe40] velocity w after size=47 steps=350
+Dec 29 20:15:27.911240 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s D1
+Dec 29 20:15:27.911240 mpc-live-iii az01-launch-MPC[7974]: [probe40] save D1 call
+Dec 29 20:15:28.685870 mpc-live-iii az01-launch-MPC[7974]: [probe40] save D1 -> boolean true
+Dec 29 20:15:47.613292 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 0 9
+Dec 29 20:15:47.613292 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:15:47.617357 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:15:47.624025 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,9 column=0 row=9 hasclip=true size=0
+Dec 29 20:15:50.263608 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 7 Volume 960 0.5
+Dec 29 20:15:50.264372 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=0 steps=351
+Dec 29 20:15:50.264372 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:15:50.268646 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(410) '304.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqIdGxHoNqihC7eaihzwpssNbbpQ1rTYGcK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLs6u8LWtETL7zG8YwdbYqVDamNgm.ZOurU1Rdr25u4o2uqaiOKL00Wf6aYltYOPCgf2Rdr25u4o2u6.AfcdvAoeWwNVnd0Rwv22Rdr25u4o2uY3f6G4Co0KZuRuxUHPy.A1sWY7fZnKuhP6oLBt5R1J6Gf05GqbuwLC'
+Dec 29 20:15:50.268646 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=2 steps=352
+Dec 29 20:15:52.870322 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i i 514 Cutoff 1920 0.3 36
+Dec 29 20:15:52.871101 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation i size=2 steps=352
+Dec 29 20:15:52.871101 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation i call
+Dec 29 20:15:52.875240 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation i -> string(431) '320.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqkD1xeQKgH7HNnUglzYJHl7460tMYd1.6.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyX.XYMnTORB6WbKihK5QyaaiQM5zkKa450Rdr25u4o2u+cLNcU9tA2gar0mG7S9H02Rdr25u4o2u6.AfcdvAoeWz5dCWI1hbJg3r1pGlGzZR4qy6baLP6hUK4wdq+lmd+lgCtejOjVun8J8JWg.MCDnDVj6EkR7zY7pPUsYOA6e7dNsKcwAcUwH'
+Dec 29 20:15:52.875240 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation i after size=4 steps=353
+Dec 29 20:15:55.519811 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i t 132 x 2880 0.8
+Dec 29 20:15:55.523083 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation t size=4 steps=353
+Dec 29 20:15:55.523083 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation t call
+Dec 29 20:15:55.527917 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation t -> string(431) '320.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSK+gPQUcfDzpINnUglzYJHllQsnm1.gGy3.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyX.XYMnTORB6WbKihK5QyaaiQM5zkKa450Rdr25u4o2u+cLNcU9tA2wTb20LiaLcNzRdr25u4o2u7UvcmmljXWirEEL1Ee.TpLpVeEhUfX7LkTRK0YL9DibK4wdq+lmd+1Ao03MFJzZX08kIWW.vrEJua5J4c8DBWs6ItmqAdgerlCKMQW.NbfE'
+Dec 29 20:15:55.527917 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation t after size=6 steps=354
+Dec 29 20:15:59.022640 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 7 Nonsense 960 0.9
+Dec 29 20:15:59.023299 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=6 steps=354
+Dec 29 20:15:59.023299 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:15:59.033620 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(431) '320.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqIdGxHoNqihC7eaihzwpssNbbpQ1rTYGcK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLs6u8LWtETL7zG8YwdbYqVDamNgm.ZOurU1Rdr25u4o2uqaiOKL00Wf6aYltYOPCgf2Rdr25u4o2u6.AfcdvAoemQjHpDgu80lavPJ4xU4uJjxUX2rZAfv7SK4wdq+lmd+1Ao03MFJzZXd5tGlhUHWAw.ecG1JTj9T4xeUgIwDFXHPat.qwWyeDH'
+Dec 29 20:15:59.033620 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=6 steps=355
+Dec 29 20:16:01.674110 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s E1
+Dec 29 20:16:01.674110 mpc-live-iii az01-launch-MPC[7974]: [probe40] save E1 call
+Dec 29 20:16:02.432935 mpc-live-iii az01-launch-MPC[7974]: [probe40] save E1 -> boolean true
+Dec 29 20:16:06.889129 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:16:06.889129 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=6 steps=355
+Dec 29 20:16:06.889129 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:16:06.892862 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 0
+Dec 29 20:16:06.892862 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=4 steps=355
+Dec 29 20:16:10.197898 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s E2
+Dec 29 20:16:10.197898 mpc-live-iii az01-launch-MPC[7974]: [probe40] save E2 call
+Dec 29 20:16:10.922007 mpc-live-iii az01-launch-MPC[7974]: [probe40] save E2 -> boolean true
+Dec 29 20:16:15.536914 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 1 9
+Dec 29 20:16:15.582821 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:16:15.588190 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:16:15.588190 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 1,9 column=1 row=9 hasclip=true size=0
+Dec 29 20:16:18.212906 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 4207 x 960 0.8
+Dec 29 20:16:18.212906 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=0 steps=355
+Dec 29 20:16:18.213195 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:16:18.239847 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(431) '320.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqIdGxHoNqihC7eaihzwpssNbbpQ1rTYGcK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLs6u8LWtETL7zG8YwdbYqVDamNgm.ZOurU1Rdr25u4o2uqaiOKL00Wfa2rwoy0.EDI0Rdr25u4o2u6.AfcdvAoeGPvWzYsrNZri3r1pGlGzZR3qholi2+o5eK4wdq+lmd+JovNkfrvJfpzgOGc59cSs4FKprp4pWAit6ItmqAdgerlCKMQW.NbfE'
+Dec 29 20:16:18.239847 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=2 steps=356
+Dec 29 20:16:21.449564 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s E3
+Dec 29 20:16:21.449564 mpc-live-iii az01-launch-MPC[7974]: [probe40] save E3 call
+Dec 29 20:16:22.246390 mpc-live-iii az01-launch-MPC[7974]: [probe40] save E3 -> boolean true
+Dec 29 20:16:37.786208 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 0 11
+Dec 29 20:16:37.786208 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:16:37.808865 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:16:37.836015 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,11 column=0 row=11 hasclip=true size=0
+Dec 29 20:16:40.439742 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 7 v 960 0.5
+Dec 29 20:16:40.439742 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=0 steps=357
+Dec 29 20:16:40.440526 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:16:40.448129 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(410) '304.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqIdGxHoNqihC7eaihzwpssNbbpQ1rTYGcK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLs6u8LWtETL7zG8YwdbYqVDamNgm.ZOurU1Rdr25u4o2uqaiOKL00Wf6aYltYOPCgf2Rdr25u4o2u6.AfcdvAoeWwNVnd0Rwv22Rdr25u4o2uY3f6G4Co0KZuRuxUHPy.A1sWY7fZnKuhP6oLBt5R1J6Gf05GqbuwLC'
+Dec 29 20:16:40.448129 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=2 steps=358
+Dec 29 20:16:43.945811 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s F1
+Dec 29 20:16:43.945811 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F1 call
+Dec 29 20:16:44.778042 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F1 -> boolean true
+Dec 29 20:16:49.036012 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 7 v 1920 0.6
+Dec 29 20:16:49.036012 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=2 steps=358
+Dec 29 20:16:49.036012 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:16:49.043581 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(431) '320.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqkD1xeQKgH7HNnUglzYJHl7460tMYd1.6.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyX.XYMnTORB6WbKihK5QyaaiQM5zkKa450Rdr25u4o2u+cLNcU9tA2wKrGdN2R6BJzRdr25u4o2u7UvcmmljXWiNnTnpwOcfiN5Tr1Z1AUkDjUVlIu.4IjWK4wdq+lmd+lgCtejOjVun8J8JWg.MCDX2dkwCpgt7JBsmxH3pKYqre.Vqerx8FyL'
+Dec 29 20:16:49.043581 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=3 steps=359
+Dec 29 20:16:51.693034 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s F2
+Dec 29 20:16:51.693034 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F2 call
+Dec 29 20:16:52.531345 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F2 -> boolean true
+Dec 29 20:16:56.842090 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:16:56.842090 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=3 steps=359
+Dec 29 20:16:56.842090 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:16:56.845856 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 0
+Dec 29 20:16:56.845856 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=2 steps=359
+Dec 29 20:16:59.507864 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s F3
+Dec 29 20:16:59.507864 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F3 call
+Dec 29 20:17:00.307144 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F3 -> boolean true
+Dec 29 20:17:04.817902 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 7 v 960 0.9
+Dec 29 20:17:04.818603 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=2 steps=359
+Dec 29 20:17:04.818603 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:17:04.826354 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(431) '320.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqIdGxHoNqihC7eaihzwpssNbbpQ1rTYGcK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLs6u8LWtETL7zG8YwdbYqVDamNgm.ZOurU1Rdr25u4o2uqaiOKL00Wf6aYltYOPCgf2Rdr25u4o2u6.AfcdvAoemQjHpDgu80lavPJ4xU4uJjxUX2rZAfv7SK4wdq+lmd+1Ao03MFJzZXd5tGlhUHWAw.ecG1JTj9T4xeUgIwDFXHPat.qwWyeDH'
+Dec 29 20:17:04.826354 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=2 steps=359
+Dec 29 20:17:07.470903 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s F4
+Dec 29 20:17:07.470903 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F4 call
+Dec 29 20:17:08.525096 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F4 -> boolean true
+Dec 29 20:17:12.555710 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:17:12.556776 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=2 steps=359
+Dec 29 20:17:12.556776 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:17:12.561215 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 0
+Dec 29 20:17:12.561215 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=0 steps=359
+Dec 29 20:17:15.249017 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s F5
+Dec 29 20:17:15.249017 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F5 call
+Dec 29 20:17:15.740602 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F5 -> boolean true
+Dec 29 20:17:20.324665 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:17:20.324665 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=0 steps=359
+Dec 29 20:17:20.325398 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:17:20.325398 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 0
+Dec 29 20:17:20.325398 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=0 steps=359
+Dec 29 20:17:22.989997 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s F6
+Dec 29 20:17:22.989997 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F6 call
+Dec 29 20:17:23.512808 mpc-live-iii az01-launch-MPC[7974]: [probe40] save F6 -> boolean true
+Dec 29 20:17:39.831527 mpc-live-iii az01-launch-MPC[7974]: [probe40] step e 1 0
+Dec 29 20:17:39.887717 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 1,0 column=1 row=0 hasclip=true size=14
+Dec 29 20:17:42.449279 mpc-live-iii az01-launch-MPC[7974]: [probe40] step a
+Dec 29 20:17:42.449279 mpc-live-iii az01-launch-MPC[7974]: [probe40] version 3.11.0.12 steps=359 mode=Track Edit
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 0 'Probe' Drum
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 1 'DrmSynth' Plugin
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 2 'Bass' Plugin
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 3 'Lead' Plugin
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 4 'Lead 2' Plugin
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 5 'Pad' Plugin
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 6 'Cuts2' Drum
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] current track 'DrmSynth' selected clip 1,0 size=14
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,0 'PROBE 300'
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,1 'PROBE 300'
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,2 'PROBE 300'
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,3 'Probe 3'
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,4 'PROBE 300'
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,5 'Probe 5'
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,6 'PROBE 300'
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,7 'Probe 7'
+Dec 29 20:17:42.450074 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 1,0 'DrmSynth'
+Dec 29 20:17:42.451440 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 2,0 'Bass'
+Dec 29 20:17:42.451440 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 3,0 'Lead'
+Dec 29 20:17:42.451440 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 4,0 'Lead 2'
+Dec 29 20:17:42.451440 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 5,0 'Pad'
+Dec 29 20:17:42.451440 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 6,0 'Cuts2'
+Dec 29 20:17:45.149502 mpc-live-iii az01-launch-MPC[7974]: [probe40] step m
+Dec 29 20:17:45.149502 mpc-live-iii az01-launch-MPC[7974]: [probe40] preset index=13 name='Grimey Ripper'
+Dec 29 20:17:45.149502 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 0 call
+Dec 29 20:17:45.150359 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 0 -> string(7) 'Default'
+Dec 29 20:17:45.150549 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 1 call
+Dec 29 20:17:45.150671 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 1 -> string(10) 'Its A Trap'
+Dec 29 20:17:45.150671 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 2 call
+Dec 29 20:17:45.150671 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 2 -> string(12) 'Lost in Trap'
+Dec 29 20:17:45.150671 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 3 call
+Dec 29 20:17:45.150983 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 3 -> string(11) 'The Bouncer'
+Dec 29 20:17:45.150983 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 4 call
+Dec 29 20:17:45.150983 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 4 -> string(14) 'Low End Shaker'
+Dec 29 20:17:45.150983 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 5 call
+Dec 29 20:17:45.150983 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 5 -> string(12) 'High Pitcher'
+Dec 29 20:17:47.800051 mpc-live-iii az01-launch-MPC[7974]: [probe40] step n
+Dec 29 20:17:47.800051 mpc-live-iii az01-launch-MPC[7974]: [probe40] preset before 13 steps=359
+Dec 29 20:17:47.800839 mpc-live-iii az01-launch-MPC[7974]: [probe40] NextPluginPreset call
+Dec 29 20:17:47.850194 mpc-live-iii az01-launch-MPC[7974]: [probe40] NextPluginPreset ->
+Dec 29 20:17:47.850194 mpc-live-iii az01-launch-MPC[7974]: [probe40] preset after 14 name='Timbas Choice' steps=358
+Dec 29 20:17:52.376860 mpc-live-iii az01-launch-MPC[7974]: [probe40] step m
+Dec 29 20:17:52.376860 mpc-live-iii az01-launch-MPC[7974]: [probe40] preset index=14 name='Timbas Choice'
+Dec 29 20:17:52.376860 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 0 call
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 0 -> string(7) 'Default'
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 1 call
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 1 -> string(10) 'Its A Trap'
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 2 call
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 2 -> string(12) 'Lost in Trap'
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 3 call
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 3 -> string(11) 'The Bouncer'
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 4 call
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 4 -> string(14) 'Low End Shaker'
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 5 call
+Dec 29 20:17:52.377720 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 5 -> string(12) 'High Pitcher'
+Dec 29 20:17:54.977193 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:17:54.977193 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=14 steps=358
+Dec 29 20:17:54.977929 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:17:55.031246 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 0
+Dec 29 20:17:55.031246 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=14 steps=358
+Dec 29 20:17:57.639105 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 0 12
+Dec 29 20:17:57.639105 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:17:57.650074 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:17:57.691471 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,12 column=0 row=12 hasclip=true size=0
+Dec 29 20:18:00.350767 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g n0 37 0 1.0 240
+Dec 29 20:18:00.350767 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n0 size=0 steps=358
+Dec 29 20:18:00.350767 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n0 call
+Dec 29 20:18:00.358974 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n0 -> string(2341) '1752.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSK2hqDSdUS0UOdZifUIWryKk9Fbfq5np06pKFaK6L2zUYj3JLXbq.NVf8PzMcFWruHguDw2.6f75AYm+jCwhcplRwdTdsbrv+8RhIUpDftbR0Rgc8baNZfkRwdTdsbrv+8RhIUpDftbRw4Oe1pkoBpgxO1XHMz1kWLUN8fxxNcwGI3UvOyqLuvBc5DdBn87xVYK4wdq+lmd+JwP91e7fHDTqE7GvdJFiBbK4wdq+lmd+J3UvOyqLuvBoWGDJuVu.iTK4wdq+lmd+9bkWerFqIu4ljo.0PfMNuL2hqDSdUS0UujXRkJAnKmTfifvLlao2qGW9Cm1in7kr1Rdr25u4o2uvkvg10ut+g6g9k0sfYRWG41q8FYgtR4+sjG6s9ad58aQOIf254.ydzeR6xmeiTczsjG6s9ad58aOX8yvvsFR1NbLBiBwrpBSrmIk7SmfX82.ecG1JTj9T4wWXPtaOKEPuEmFpVIDFZIgEZN9DNn3x1p.hMqjBBqTsjG6s9ad586I2ohSaJr'
+Dec 29 20:18:00.358974 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n0 after size=3 steps=359
+Dec 29 20:18:03.158392 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g n960 37 960 1.0 240
+Dec 29 20:18:03.158392 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n960 size=3 steps=359
+Dec 29 20:18:03.158392 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n960 call
+Dec 29 20:18:03.165947 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n960 -> string(2352) '1760.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqIdGxHoNqihC7eaihzwpssAC7QDbL5HSTK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLsqgJ4ZuUmsCeqlSR8gIygweK4wdq+lmd+d8dDeqvnumUhMZTGTr302WK4wdq+lmd+pgJ4ZuUmsCeJkK6iAzF0pXK4wdq+lmd+lwDvN4TSwZl2PD1nKgYWMHOELjQcCbPH0Rdr25u4o2uiXsS8F4qvniNIcOBdXly+2Rdr25u4o2uBhlS122oiuqIpXysMv7fumXfnZaLmvoWsjG6s9ad58aCmZ3n2U8i0BBidY3J3a5ZT4zCJK6zEeztkpZmhH90L1gdoKOTLPcI4Ot97wwCdmWf011af0NrKrjXRkJAnKmTtujRZAvAJKT.zI2m.U7aD85ILPw14V7osjG6s9ad58K.kBUXa3L'
+Dec 29 20:18:03.165947 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n960 after size=6 steps=360
+Dec 29 20:18:05.808833 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g n1920 37 1920 1.0 240
+Dec 29 20:18:05.808833 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n1920 size=6 steps=360
+Dec 29 20:18:05.808833 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n1920 call
+Dec 29 20:18:05.816374 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n1920 -> string(2352) '1760.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqkD1xeQKgH7HNnUglzYJHlKdjZbQ4UoB6.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyjuLGws1KoTFxH5h9M.ld3SK4wdq+lmd+lwUESzlV.3CjDQ0xO+0am5.ecG1JTj9TkuLGws1KoTFQjIn.05c7wx.ecG1JTj9T0FdR2baMthCAOEUNVkDU6aBMI.GN6qcR2Rdr25u4o2ui7JpBjUQXjaD8kt9Ah9f+MvW2gsBEoOUWpQOu06ZxxRaC.6QMuWhScQpJRNhizgFC70cXqPQ5SEFFLd1cG4olt7Qkaq1G6V0qPPFu0Ov1X9RhIUpDftbRkorOHVrnPFiFeHg.i6B7hnzHXB+W2N6A0Rdr25u4o2umbmJNsovRMhHZZb9YF0ULUriEpWsTL78sjG6s9ad58KCdA+1H8B'
+Dec 29 20:18:05.816374 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n1920 after size=9 steps=361
+Dec 29 20:18:08.461396 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g n2880 37 2880 1.0 240
+Dec 29 20:18:08.461396 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n2880 size=9 steps=361
+Dec 29 20:18:08.462187 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n2880 call
+Dec 29 20:18:08.468995 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n2880 -> string(2352) '1760.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSK+gPQUcfDzpINnUglzYJHlKdjZbQ4UoB6.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyjuLGws1KoTFxH5h9M.ld3SK4wdq+lmd+lwUESzlV.3CjDQ0xO+0am5.ecG1JTj9TkuLGws1KoTFQjIn.05c7wx.ecG1JTj9T0FdR2baMthCAOEUNVkDU6aBMI.GN6qcR2Rdr25u4o2ui7JpBjUQXjaD8kt9Ah9f+MvW2gsBEoOUWpQOu06ZxxRaC.6QMuWhScQpJRNhizgFC70cXqPQ5SEFFLd1cG4olt7Qkaq1G6V0qPPFu0Ov1X9RhIUpDftbRkorOHVrnPFiFeHg.i6B7hnzHXB+W2N6A0Rdr25u4o2umbmJNsovRMhHZZb9YF0ULUriEpWsTL78sjG6s9ad58KCdA+1H8B'
+Dec 29 20:18:08.468995 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n2880 after size=12 steps=362
+Dec 29 20:18:11.113751 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 7 v 0 0.7
+Dec 29 20:18:11.113751 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=12 steps=362
+Dec 29 20:18:11.113751 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:18:11.121931 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(420) '312.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSK2hqDSdUS0UOdZifUIWryKDVZkBB7zJm4pKFaK6L2zUYj3JLXbq.NVf8PzMcFWruHguDw2.6f75AYm+jCwhcplRwdTdsbrv+8RhIUpDftbR0Rgc8baNZfkRwdTdsbrv+8RhIUpDftbRw4Oe1pkoBpgxO1XHMz1kWLUN8fxxNcwGkZJCTkaAkZljRq4LQugvkrb+vGo3ByLYZYBOkuVJUoce6Q+szzJ5UPf011af0NrKrjXRkJAnKmTaKRKy9Az7BiGspL.MJHk4.9Ukk23Z0LDqPPFu0Ov1X9RhIUpDftbRMBO5pVBhj.Lr6TOx4.XiSFpV.MAAaDiSv4UjPO+TU3Q'
+Dec 29 20:18:11.121931 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=13 steps=363
+Dec 29 20:18:14.166486 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 7 v 960 0.0
+Dec 29 20:18:14.166486 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=13 steps=363
+Dec 29 20:18:14.167316 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:18:14.174227 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(410) '304.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqIdGxHoNqihC7eaihzwpssNbbpQ1rTYGcK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLs6u8LWtETL7zG8YwdbYqVDamNgm.ZOurU1Rdr25u4o2uqaiOKL00Wf6aYltYOPCgf2Rdr25u4o2u6.AfcdvAoeGdczsGA+C1G0Rdr25u4o2uY3f6G4Co0KZuRuxUHPy.A1sWY7fZnKuhP6oLBt5R1J6Gf05GqbuwLC'
+Dec 29 20:18:14.174227 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=14 steps=364
+Dec 29 20:18:16.818991 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 7 v 1920 0.7
+Dec 29 20:18:16.819688 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=14 steps=364
+Dec 29 20:18:16.819688 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:18:16.826666 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(431) '320.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSqkD1xeQKgH7HNnUglzYJHl7460tMYd1.6.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyX.XYMnTORB6WbKihK5QyaaiQM5zkKa450Rdr25u4o2u+cLNcU9tA2wKrGdN2R6BJzRdr25u4o2u7UvcmmljXWCpfWdlsonNHiMysE77HgHwicKaRoIvZheK4wdq+lmd+1Ao03MFJzZXd5tGlhUHWAw.ecG1JTj9T4xeUgIwDFXHPat.qwWyeDH'
+Dec 29 20:18:16.826666 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=15 steps=365
+Dec 29 20:18:19.474422 mpc-live-iii az01-launch-MPC[7974]: [probe40] step i p 7 v 2880 0.0
+Dec 29 20:18:19.475172 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p size=15 steps=365
+Dec 29 20:18:19.475172 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p call
+Dec 29 20:18:19.482078 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p -> string(410) '304.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSK+gPQUcfDzpINnUglzYJHl7460tMYd1.6.ecG1JTj9TMewExPsbaXqh2ODgsNnW27RhIUpDftbR4yJDD38BiBcxO1XHMz1kWLUN8fxxNcwGw802PJKjgOHxO1XHMz1kWLUN8fxxNcwGcPTZ4m6tePF6r3oKA.3e.wKfpC6y2tWyX.XYMnTORB6WbKihK5QyaaiQM5zkKa450Rdr25u4o2u+cLNcU9tA2wKrGdN2R6BJzRdr25u4o2u7UvcmmljXWC0P5IUjkK.RzRdr25u4o2uQQuDZ3bw0rpJu77U5jEDsol.gflGzDi56dh64ZfW3Gq4vRSzEfCGXA'
+Dec 29 20:18:19.482078 mpc-live-iii az01-launch-MPC[7974]: [probe40] automation p after size=16 steps=366
+Dec 29 20:18:22.123826 mpc-live-iii az01-launch-MPC[7974]: [probe40] step a
+Dec 29 20:18:22.123826 mpc-live-iii az01-launch-MPC[7974]: [probe40] version 3.11.0.12 steps=366 mode=Track Edit
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 0 'Probe' Drum
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 1 'DrmSynth' Plugin
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 2 'Bass' Plugin
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 3 'Lead' Plugin
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 4 'Lead 2' Plugin
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 5 'Pad' Plugin
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 6 'Cuts2' Drum
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] current track 'Probe' selected clip 0,12 size=16
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,0 'PROBE 300'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,1 'PROBE 300'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,2 'PROBE 300'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,3 'Probe 3'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,4 'PROBE 300'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,5 'Probe 5'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,6 'PROBE 300'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,7 'Probe 7'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 1,0 'DrmSynth'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 2,0 'Bass'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 3,0 'Lead'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 4,0 'Lead 2'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 5,0 'Pad'
+Dec 29 20:18:22.124636 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 6,0 'Cuts2'
+Dec 29 20:18:28.575663 mpc-live-iii az01-launch-MPC[7974]: [probe40] step e 1 0
+Dec 29 20:18:28.631174 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 1,0 column=1 row=0 hasclip=true size=14
+Dec 29 20:18:31.237022 mpc-live-iii az01-launch-MPC[7974]: [probe40] step m
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preset index=13 name='Grimey Ripper'
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 0 call
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 0 -> string(7) 'Default'
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 1 call
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 1 -> string(10) 'Its A Trap'
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 2 call
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 2 -> string(12) 'Lost in Trap'
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 3 call
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 3 -> string(11) 'The Bouncer'
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 4 call
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 4 -> string(14) 'Low End Shaker'
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 5 call
+Dec 29 20:18:31.237731 mpc-live-iii az01-launch-MPC[7974]: [probe40] preview 5 -> string(12) 'High Pitcher'
+Dec 29 20:18:33.890264 mpc-live-iii az01-launch-MPC[7974]: [probe40] step e 0 12
+Dec 29 20:18:33.933554 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,12 column=0 row=12 hasclip=true size=16
+Dec 29 20:21:56.433971 mpc-live-iii az01-launch-MPC[7974]: [probe40] step a
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] version 3.11.0.12 steps=366 mode=Clip Editor
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 0 'Probe' Drum
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 1 'DrmSynth' Plugin
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 2 'Bass' Plugin
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 3 'Lead' Plugin
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 4 'Lead 2' Plugin
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 5 'Pad' Plugin
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] track 6 'Cuts2' Drum
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] current track 'Probe' selected clip 0,12 size=16
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,0 'PROBE 300'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,1 'PROBE 300'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,2 'PROBE 300'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,3 'Probe 3'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,4 'PROBE 300'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,5 'Probe 5'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,6 'PROBE 300'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 0,7 'Probe 7'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 1,0 'DrmSynth'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 2,0 'Bass'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 3,0 'Lead'
+Dec 29 20:21:56.434703 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 4,0 'Lead 2'
+Dec 29 20:21:56.436348 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 5,0 'Pad'
+Dec 29 20:21:56.436348 mpc-live-iii az01-launch-MPC[7974]: [probe40] clip 6,0 'Cuts2'
+Dec 29 20:22:03.041491 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s G1
+Dec 29 20:22:03.041491 mpc-live-iii az01-launch-MPC[7974]: [probe40] save G1 call
+Dec 29 20:22:03.804147 mpc-live-iii az01-launch-MPC[7974]: [probe40] save G1 -> boolean true
+Dec 29 20:22:55.845572 mpc-live-iii az01-launch-MPC[7974]: [probe40] step e 0 9
+Dec 29 20:22:55.853019 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,9 column=0 row=9 hasclip=true size=4
+Dec 29 20:22:58.491389 mpc-live-iii az01-launch-MPC[7974]: [probe40] step q /tmp/mpcprobe/t.mpcpattern
+Dec 29 20:22:58.491389 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mpcpattern call
+Dec 29 20:22:58.501852 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mpcpattern -> boolean true
+Dec 29 20:22:58.501852 mpc-live-iii az01-launch-MPC[7974]: [probe40] after load size=4 steps=367
+Dec 29 20:23:13.499517 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s H1
+Dec 29 20:23:13.499517 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H1 call
+Dec 29 20:23:14.270660 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H1 -> boolean true
+Dec 29 20:23:19.013243 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:23:19.013537 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=4 steps=367
+Dec 29 20:23:19.013537 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:23:19.017503 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 0
+Dec 29 20:23:19.017503 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=4 steps=367
+Dec 29 20:23:21.638849 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s H2
+Dec 29 20:23:21.638849 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H2 call
+Dec 29 20:23:22.384009 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H2 -> boolean true
+Dec 29 20:23:26.770709 mpc-live-iii az01-launch-MPC[7974]: [probe40] step q /tmp/mpcprobe/t.mid
+Dec 29 20:23:26.770709 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mid call
+Dec 29 20:23:27.176852 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mid -> boolean true
+Dec 29 20:23:27.176852 mpc-live-iii az01-launch-MPC[7974]: [probe40] after load size=4 steps=367
+Dec 29 20:23:35.814189 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s H3
+Dec 29 20:23:35.814189 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H3 call
+Dec 29 20:23:36.564619 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H3 -> boolean true
+Dec 29 20:23:48.076568 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:23:48.076568 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=4 steps=367
+Dec 29 20:23:48.076568 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:23:48.077411 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 1
+Dec 29 20:23:48.077411 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=4 steps=367
+Dec 29 20:23:50.721031 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s H4
+Dec 29 20:23:50.721031 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H4 call
+Dec 29 20:23:51.496772 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H4 -> boolean true
+Dec 29 20:24:03.000245 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:24:03.000245 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=4 steps=367
+Dec 29 20:24:03.000387 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:24:03.000387 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 1
+Dec 29 20:24:03.000387 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=4 steps=367
+Dec 29 20:24:05.659899 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s H5
+Dec 29 20:24:05.659899 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H5 call
+Dec 29 20:24:06.429378 mpc-live-iii az01-launch-MPC[7974]: [probe40] save H5 -> boolean true
+Dec 29 20:24:26.446043 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 0 13
+Dec 29 20:24:26.446043 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:24:26.455581 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:24:26.462664 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,13 column=0 row=13 hasclip=true size=0
+Dec 29 20:24:30.168306 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g n 37 480 1.0 240
+Dec 29 20:24:30.168306 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n size=0 steps=368
+Dec 29 20:24:30.168306 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n call
+Dec 29 20:24:30.175288 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n -> string(2352) '1760.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSKNJ8zDry11DB7eaihzwpssAC7QDbL5HSTK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLsqgJ4ZuUmsCeqlSR8gIygweK4wdq+lmd+d8dDeqvnumUhMZTGTr302WK4wdq+lmd+pgJ4ZuUmsCeJkK6iAzF0pXK4wdq+lmd+lwDvN4TSwZl2PD1nKgYWMHOELjQcCbPH0Rdr25u4o2uiXsS8F4qvniNIcOBdXly+2Rdr25u4o2uBhlS122oiuqIpXysMv7fumXfnZaLmvoWsjG6s9ad58aCmZ3n2U8i0BBidY3J3a5ZT4zCJK6zEeztkpZmhH90L1gdoKOTLPcI4Ot97wwCdmWf011af0NrKrjXRkJAnKmTtujRZAvAJKT.zI2m.U7aD85ILPw14V7osjG6s9ad58K.kBUXa3L'
+Dec 29 20:24:30.175288 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n after size=5 steps=369
+Dec 29 20:24:33.871612 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s I13a
+Dec 29 20:24:33.871612 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I13a call
+Dec 29 20:24:34.640399 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I13a -> boolean true
+Dec 29 20:24:39.021311 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d before
+Dec 29 20:24:39.021311 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before steps=369 canredo=false
+Dec 29 20:24:42.694642 mpc-live-iii az01-launch-MPC[7974]: [probe40] step q /tmp/mpcprobe/t.mid
+Dec 29 20:24:42.694642 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mid call
+Dec 29 20:24:43.073524 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mid -> boolean true
+Dec 29 20:24:43.073524 mpc-live-iii az01-launch-MPC[7974]: [probe40] after load size=4 steps=370
+Dec 29 20:24:46.362140 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d loaded
+Dec 29 20:24:46.362140 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo loaded steps=370 canredo=false
+Dec 29 20:24:49.997311 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s I13b
+Dec 29 20:24:49.997311 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I13b call
+Dec 29 20:24:50.789239 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I13b -> boolean true
+Dec 29 20:24:55.206267 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:24:55.206267 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=4 steps=370
+Dec 29 20:24:55.206267 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:24:55.206711 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 1
+Dec 29 20:24:55.206711 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=4 steps=370
+Dec 29 20:24:59.441214 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d undone
+Dec 29 20:24:59.441214 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo undone steps=370 canredo=false
+Dec 29 20:25:03.146431 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s I13c
+Dec 29 20:25:03.146431 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I13c call
+Dec 29 20:25:03.933995 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I13c -> boolean true
+Dec 29 20:25:08.311662 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 0 14
+Dec 29 20:25:08.311662 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:25:08.321029 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:25:08.328160 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,14 column=0 row=14 hasclip=true size=0
+Dec 29 20:25:11.951263 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g n 37 480 1.0 240
+Dec 29 20:25:11.951263 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n size=0 steps=371
+Dec 29 20:25:11.952055 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n call
+Dec 29 20:25:11.958197 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n -> string(2352) '1760.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSKNJ8zDry11DB7eaihzwpssAC7QDbL5HSTK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLsqgJ4ZuUmsCeqlSR8gIygweK4wdq+lmd+d8dDeqvnumUhMZTGTr302WK4wdq+lmd+pgJ4ZuUmsCeJkK6iAzF0pXK4wdq+lmd+lwDvN4TSwZl2PD1nKgYWMHOELjQcCbPH0Rdr25u4o2uiXsS8F4qvniNIcOBdXly+2Rdr25u4o2uBhlS122oiuqIpXysMv7fumXfnZaLmvoWsjG6s9ad58aCmZ3n2U8i0BBidY3J3a5ZT4zCJK6zEeztkpZmhH90L1gdoKOTLPcI4Ot97wwCdmWf011af0NrKrjXRkJAnKmTtujRZAvAJKT.zI2m.U7aD85ILPw14V7osjG6s9ad58K.kBUXa3L'
+Dec 29 20:25:11.958197 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n after size=5 steps=372
+Dec 29 20:25:15.652122 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s I14a
+Dec 29 20:25:15.652122 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I14a call
+Dec 29 20:25:16.420759 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I14a -> boolean true
+Dec 29 20:25:20.797860 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d before
+Dec 29 20:25:20.797860 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before steps=372 canredo=false
+Dec 29 20:25:24.471183 mpc-live-iii az01-launch-MPC[7974]: [probe40] step q /tmp/mpcprobe/t.mpcpattern
+Dec 29 20:25:24.471183 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mpcpattern call
+Dec 29 20:25:24.482278 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mpcpattern -> boolean true
+Dec 29 20:25:24.482278 mpc-live-iii az01-launch-MPC[7974]: [probe40] after load size=4 steps=373
+Dec 29 20:25:28.084474 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d loaded
+Dec 29 20:25:28.084474 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo loaded steps=373 canredo=false
+Dec 29 20:25:31.813283 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s I14b
+Dec 29 20:25:31.813283 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I14b call
+Dec 29 20:25:32.594526 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I14b -> boolean true
+Dec 29 20:25:36.975646 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:25:36.975646 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=4 steps=373
+Dec 29 20:25:36.975646 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:25:36.979753 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 0
+Dec 29 20:25:36.979753 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=5 steps=373
+Dec 29 20:25:40.646016 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d undone
+Dec 29 20:25:40.646016 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo undone steps=373 canredo=true
+Dec 29 20:25:44.959142 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s I14c
+Dec 29 20:25:44.959142 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I14c call
+Dec 29 20:25:45.742244 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I14c -> boolean true
+Dec 29 20:25:50.055394 mpc-live-iii az01-launch-MPC[7974]: [probe40] step k 0 15
+Dec 29 20:25:50.055394 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip call
+Dec 29 20:25:50.064285 mpc-live-iii az01-launch-MPC[7974]: [probe40] CreateClip ->
+Dec 29 20:25:50.071002 mpc-live-iii az01-launch-MPC[7974]: [probe40] select 0,15 column=0 row=15 hasclip=true size=0
+Dec 29 20:25:53.725882 mpc-live-iii az01-launch-MPC[7974]: [probe40] step g n 37 480 1.0 240
+Dec 29 20:25:53.725882 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n size=0 steps=373
+Dec 29 20:25:53.725882 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n call
+Dec 29 20:25:53.732806 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n -> string(2352) '1760.4yQOgm3mc5zHXVDrpoEA8H2O7QJtvLSlWuGw2JL56YEoRChGkFY.c2Rdr25u4o2uLfZtfwNfaSKNJ8zDry11DB7eaihzwpssAC7QDbL5HSTK4wdq+lmd+93xJoQtl+b7qV+LqOiSy4YXPdsN6NxJJfgJvU..0ATugH+cTpR8Wi1.ecG1JTj9TIj0gMIaWb11gH+cTpR8Wi1.ecG1JTj9Tg0mz1Le+3mMNjPAGdDppPKst18dkqfLsqgJ4ZuUmsCeqlSR8gIygweK4wdq+lmd+d8dDeqvnumUhMZTGTr302WK4wdq+lmd+pgJ4ZuUmsCeJkK6iAzF0pXK4wdq+lmd+lwDvN4TSwZl2PD1nKgYWMHOELjQcCbPH0Rdr25u4o2uiXsS8F4qvniNIcOBdXly+2Rdr25u4o2uBhlS122oiuqIpXysMv7fumXfnZaLmvoWsjG6s9ad58aCmZ3n2U8i0BBidY3J3a5ZT4zCJK6zEeztkpZmhH90L1gdoKOTLPcI4Ot97wwCdmWf011af0NrKrjXRkJAnKmTtujRZAvAJKT.zI2m.U7aD85ILPw14V7osjG6s9ad58K.kBUXa3L'
+Dec 29 20:25:53.732806 mpc-live-iii az01-launch-MPC[7974]: [probe40] create n after size=5 steps=374
+Dec 29 20:25:57.361024 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s I15a
+Dec 29 20:25:57.361024 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I15a call
+Dec 29 20:25:58.140375 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I15a -> boolean true
+Dec 29 20:26:02.561137 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d before
+Dec 29 20:26:02.561137 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before steps=374 canredo=false
+Dec 29 20:26:06.509208 mpc-live-iii az01-launch-MPC[7974]: [probe40] step q /tmp/mpcprobe/t.mid
+Dec 29 20:26:06.509208 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mid call
+Dec 29 20:26:06.899341 mpc-live-iii az01-launch-MPC[7974]: [probe40] Load /tmp/mpcprobe/t.mid -> boolean true
+Dec 29 20:26:06.899341 mpc-live-iii az01-launch-MPC[7974]: [probe40] after load size=4 steps=375
+Dec 29 20:26:10.338310 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d loaded
+Dec 29 20:26:10.338310 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo loaded steps=375 canredo=false
+Dec 29 20:26:14.019968 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s I15b
+Dec 29 20:26:14.019968 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I15b call
+Dec 29 20:26:14.814441 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I15b -> boolean true
+Dec 29 20:26:19.345896 mpc-live-iii az01-launch-MPC[7974]: [probe40] step u
+Dec 29 20:26:19.345896 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo before size=4 steps=375
+Dec 29 20:26:19.345896 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo call
+Dec 29 20:26:19.346294 mpc-live-iii az01-launch-MPC[7974]: [probe40] Undo -> number 1
+Dec 29 20:26:19.346294 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo after size=4 steps=375
+Dec 29 20:26:23.032471 mpc-live-iii az01-launch-MPC[7974]: [probe40] step d undone
+Dec 29 20:26:23.032471 mpc-live-iii az01-launch-MPC[7974]: [probe40] undo undone steps=375 canredo=false
+Dec 29 20:26:26.720648 mpc-live-iii az01-launch-MPC[7974]: [probe40] step s I15c
+Dec 29 20:26:26.720648 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I15c call
+Dec 29 20:26:27.506179 mpc-live-iii az01-launch-MPC[7974]: [probe40] save I15c -> boolean true

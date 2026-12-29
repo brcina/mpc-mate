@@ -81,6 +81,8 @@ Answered without the device (2026-12-25):
 
 ## Outcome
 
+Raw output of the device sessions: [scenes and undo (Q7 to Q9)](output-scenes.txt), [the other questions](output-api.txt).
+
 _After the session: answers with date and firmware. They also go into `docs/lua-api/notes.json` and the follow-ups._
 
 **Q7, Q7b, Q8, Q9 on 2026-12-29**, MPC Live III, firmware 3.11.0.12, a new, unsaved project, a script of its own next to
