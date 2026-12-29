@@ -104,30 +104,40 @@ Checked once, after three specs whose build started on 2026-12-30 or later are f
 
 ## Acceptance criteria
 
-- [ ] For a spec whose card was held through at least two columns, the count shows the cost of each of these steps and the runs of agents (D4, D5).
-- [ ] A conversation in which two cards were held one after the other is split between the two specs (D4).
-- [ ] After `/clear` and after leaving Claude Code the card of this conversation is free and in the same column; a card held by another
+- [x] For a spec whose card was held through at least two columns, the count shows the cost of each of these steps and the runs of agents (D4, D5).
+- [x] A conversation in which two cards were held one after the other is split between the two specs (D4).
+- [x] After `/clear` and after leaving Claude Code the card of this conversation is free and in the same column; a card held by another
       conversation stays held (D10).
-- [ ] Two conversations that take the same card one after the other both count for the spec (D4, D10).
-- [ ] An agent counts for the spec and step in which it was started (D4).
-- [ ] A card that came back to a column has one number for it, the sum of both stretches (D4).
-- [ ] A card moved by the user in the browser is counted by the column it lies in (D4).
-- [ ] A model without a price is named in the output (D5).
-- [ ] Work without a card appears as "no spec", with its share (D4).
-- [ ] The parts add up to the total of the same period (D4).
-- [ ] A saved number is still there when the logs it came from are gone, and a count from incomplete logs does not
+- [x] Two conversations that take the same card one after the other both count for the spec (D4, D10).
+- [x] An agent counts for the spec and step in which it was started (D4).
+- [x] A card that came back to a column has one number for it, the sum of both stretches (D4).
+- [x] A card moved by the user in the browser is counted by the column it lies in (D4).
+- [x] A model without a price is named in the output (D5).
+- [x] Work without a card appears as "no spec", with its share (D4).
+- [x] The parts add up to the total of the same period (D4).
+- [x] A saved number is still there when the logs it came from are gone, and a count from incomplete logs does not
       replace it (D6).
-- [ ] A step whose count was forgotten is counted at the next one; without logs it says `not measured` (D6).
-- [ ] The average context per call since 2026-12-30 can be shown, also for days whose logs are gone (D6, D8).
-- [ ] With three earlier values, a step at more than twice their average and at least 2 dollars is reported; with two values, at exactly twice the
+- [x] A step whose count was forgotten is counted at the next one; without logs it says `not measured` (D6).
+- [x] The average context per call since 2026-12-30 can be shown, also for days whose logs are gone (D6, D8).
+- [x] With three earlier values, a step at more than twice their average and at least 2 dollars is reported; with two values, at exactly twice the
       average, or below 2 dollars it is not (D7).
-- [ ] The value of the step itself is not part of the average, and only the last ten others are (D7).
-- [ ] The alert names the step, its cost, the usual cost and a likely reason (D6).
-- [ ] The rules to count before moving a card, to ask the user and write down the answer, to write the cause to a missed finding, and to check
+- [x] The value of the step itself is not part of the average, and only the last ten others are (D7).
+- [x] The alert names the step, its cost, the usual cost and a likely reason (D6).
+- [x] The rules to count before moving a card, to ask the user and write down the answer, to write the cause to a missed finding, and to check
       cost and quality after three specs stand where the assistant reads them (D6,
       D9).
-- [ ] The process log has an entry with the cost per step of a real spec next to what each step brought (D5).
+- [x] The process log has an entry with the cost per step of a real spec next to what each step brought (D5).
 
 ## Outcome
 
-_After the build: findings, deviations._
+2026-12-29: every step of [manual-test.md](manual-test.md) passed, the automated tests are green. The criteria on counting and on the alert
+rest on the tests of the script, which is not part of this repo.
+
+- The hook was tried with its script given to the trial conversations: in the folder above it points to `main`, so it works only after the
+  merge and does nothing until then.
+- After a move, the first count can lack the new column: the call that counts is not in the log yet. It is added at the next count.
+- An agent started in the same step as the move counts for the old column. Rule added: move first, then start.
+- Changed after the AI review ([design.md](design.md)): which logs were read is saved, archiving a card gives it back, every card of a command is
+  noted, an earlier step that grew is compared again.
+- The entry of 063 in the process log is incomplete: the count started during its build.
+- The check of cost and quality follows after three specs (see "Does it work?").

@@ -99,6 +99,11 @@ it is moved; `npm run card-links` sets them for all cards.
 - A card of somebody else is released by the user only, also when its agent has stopped. So use `--take-over` only to give back your
   own card, or when the user says so.
 - One agent, one card. Give it back when your step is finished and the next one is not yours.
+- A conversation gives its card back when it ends, also before it hands the work over to another conversation; the next one takes it
+  again, and so does a conversation that is continued. A hook at the end of a conversation runs `tools/give-back.ts`, which releases only
+  the card this conversation took. After a crash it may not run; then the user releases the card.
+- Take the card before starting an agent for the spec: the agent counts for the card held at that moment and the column
+  it lies in. So move the card first and start the agent afterwards, not in the same step.
 - Look at your card before each new step. If somebody has moved it, stop and ask.
 - **Building:** the user says once that work goes on. Each agent then takes the top card in Ready that waits for nothing, checks that the
   [Definition of Ready](#definition-of-ready) is met, and builds it up to Manual test. There it gives the card back and takes the next one, until
@@ -113,6 +118,24 @@ it is moved; `npm run card-links` sets them for all cards.
 A parked or dropped spec loses its card (`task archive 62`); if it is parked, its title goes back to the follow-ups, and
 `task restore 62` brings the card back when it is taken up again. The part of `ROADMAP.md`
 between the marks is never edited by hand, and changes there do not reach the board.
+
+### Cost of a step
+
+What is spent while a conversation holds a card counts for that spec, in the column where the card lies
+([063](specs/063-cost-of-ai-work/)). `npm run backlog` notes who takes and gives back a card in `holds.jsonl`, next to the board.
+
+The script that counts, the saved numbers and the measurements are **not part of this repo**: they read the local logs of one computer.
+Who has no `tools/cost.py` in the folder of the board leaves these steps out.
+
+- **Before moving a card**, count: `python3 tools/cost.py step 063`, run in the folder of the board. A step whose count was forgotten is
+  counted at the next one, the last ones after the merge, before the card is taken off.
+- **After an alert** (a step cost more than twice its usual amount), tell the user the step, the cost, the usual cost and the likely reason,
+  ask whether it was worth it, and save the answer as a neutral summary: `python3 tools/cost.py answer 063 Build "…"`. Nothing is stopped.
+  Without an alert, say nothing about cost.
+- **Process log:** `python3 tools/cost.py log 063` prints the table with the cost per step.
+- **After three specs** whose build started on 2026-12-30 or later are finished, check once and write the result into "Outcome" of 063:
+  is the average context per call below 130,000 tokens (`python3 tools/cost.py period 2026-12-30`), and were on average at most two
+  findings per spec missed? An important missed finding that saving could have caused changes or takes back that rule at once.
 
 ### Challenging an idea
 
@@ -392,7 +415,10 @@ whether the review is worth it. The assistant sorts the findings:
 | important | Would have caused trouble in use, and there is proof        | How to see it, what happens, what should happen, what it leads to, the proof |
 | small     | True, but hardly matters: wording, docs, a gap in a test    | One sentence                                                                 |
 | dropped   | Wrong, or a matter of taste                                 | One sentence and the reason                                                  |
-| missed    | Found later, although it could be seen in the code reviewed | One sentence and who found it                                                |
+| missed    | Found later, although it could be seen in the code reviewed | One sentence, who found it, and whether saving could be the cause            |
+
+Saving could be the cause when a decision was lost with a new conversation, a place was not read, or a weaker model did the work
+([063/D9](specs/063-cost-of-ai-work/decisions.md)); the assistant judges this, the user can object.
 
 Without proof a finding is never important. The file is committed on `main` like the rest of the spec, before the card moves to
 Manual test, so that the card can link to it. The numbers and the important findings, in one

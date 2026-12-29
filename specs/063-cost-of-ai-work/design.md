@@ -139,12 +139,12 @@ take it away. The code of Backlog.md does not protect against this.
 
 Starts when 046 is merged.
 
-- [ ] `holds.ts`, `backlog.ts`, `board.ts` with tests
-- [ ] `give-back.ts` with tests; hook in the folder above
-- [ ] `calls.py` with tests; `usage.py` uses it, output compared
-- [ ] `cost.py`: `step`, `log`, `period` with tests
-- [ ] `cost.py`: alert, `checks.jsonl`, `answer` with tests
-- [ ] Rules in `AGENTS.md` and `CONTRIBUTING.md`: count before moving a card, ask after an alert and save the answer, give the card back and take it
+- [x] `holds.ts`, `backlog.ts`, `board.ts` with tests
+- [x] `give-back.ts` with tests; hook in the folder above
+- [x] `calls.py` with tests; `usage.py` uses it, output compared
+- [x] `cost.py`: `step`, `log`, `period` with tests
+- [x] `cost.py`: alert, `checks.jsonl`, `answer` with tests
+- [x] Rules in `AGENTS.md` and `CONTRIBUTING.md`: count before moving a card, ask after an alert and save the answer, give the card back and take it
       again, take the card before starting an agent, cause of a missed finding, check after three specs, the script is not part of this repo
-- [ ] Template of `review.md`: cause under "Missed"; `docs/process-log.md`: new form of the table; `docs/workflow.md`: counting and giving back
-- [ ] First entry in the process log with the cost per step of a real spec
+- [x] Template of `review.md`: cause under "Missed"; `docs/process-log.md`: new form of the table; `docs/workflow.md`: counting and giving back
+- [x] First entry in the process log with the cost per step of a real spec
