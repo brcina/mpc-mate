@@ -45,6 +45,17 @@ nothing run):
 - Installing adds the library to `LD_PRELOAD` of the MPC service and restarts the app; an uninstaller and a switch-off file exist.
   After every firmware update it has to be installed again.
 
+**Two ways, one research** (user, 2026-12-29: reading the song from memory is to be researched too). It is the same question, so it stays
+in this spec. Order proposed by the assistant:
+
+1. **Memory from outside** (`/proc/<pid>/mem` over SSH, reading only): nothing is installed, no restart, and no foreign code in the
+   app. The profile `gen2-3.11.0.12` of the bridge (`src/profiles.c`) names the type addresses of project, track, clip and note list and
+   the offsets between them, so the search has a start; this checks these numbers on the Live III as well, before any code
+   relies on them. Hard: the bridge finds the start of the song by a hook, and the clip of a track and scene by calling a function
+   of the app. Neither can be done from outside; the start has to be searched by the type address, and the table of clips
+   worked out. The MPC may also change the notes while they are read, so a read has to be repeated and compared.
+2. **Clip Bridge**, if the first way fails or is too slow, or if changing notes becomes the aim, which reading memory cannot do.
+
 ## Direction (user, 2026-12-20)
 
 A mix of sources: the copy of 007 (with 033), the Lua script for what it can tell, and the Clip Bridge as an optional
@@ -64,8 +75,9 @@ unsaved work if the app falls (assistant's reservation).
 
 **To find out on the device** (draft, 2026-12-29; throwaway project, each step after a yes of the user):
 
-1. Does the bridge load on the Live III with 3.11.0.12 (`hello`, `ready=1`), next to the script of `mpc-mate`?
-2. Are the notes from `READ` the same as in a copy saved right after, for a plugin track and a drum kit?
+0. Memory from outside: does the build ID of the app match the profile, are project, tracks and clips found, and do points 2 to 5 hold?
+1. Bridge, if still needed: does it load on the Live III with 3.11.0.12 (`hello`, `ready=1`), next to the script of `mpc-mate`?
+2. Are the notes read live the same as in a copy saved right after, for a plugin track and a drum kit?
 3. Does it work while the MPC plays, and does the user notice anything (sound, screen)?
 4. Does a hash per clip change with every kind of edit: a note added, moved, longer, louder? Does `rev`?
 5. How long does it take to read all clips of a song?

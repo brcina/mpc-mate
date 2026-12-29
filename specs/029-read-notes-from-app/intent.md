@@ -7,12 +7,14 @@ _Draft of the assistant (2026-12-29), waits for the approval of the user. To be 
 
 ## Motivation
 
-I want the assistant to know my song as it is right now, also while it plays, without the MPC saving a copy each time. There is
-now an add-on by another developer that promises this for my MPC and its current version, but nobody has tried it on this model.
+I want the assistant to know my song as it is right now, also while it plays, without the MPC saving a copy each time. Two
+ways are to be tried: looking into the memory of the running MPC from outside, and an add-on by another developer that promises
+this for my MPC and its current version, but that nobody has tried on this model.
 
 ## Result
 
-We know whether the assistant can read the notes of my song live and correctly, without disturbing me or the MPC. The question is
+We know whether, and in which of the two ways, the assistant can read the notes of my song live and correctly, without disturbing
+me or the MPC. The question is
 answered when the notes read live are the same as in a saved copy, also while the music plays, or when we know why it does
 not work.
 
@@ -24,4 +26,5 @@ not work.
 
 ## Effort
 
-Small to medium: one session on the MPC. The add-on is installed for it and removed afterwards; the MPC app restarts both times.
+Medium: looking into the memory needs no installation and comes first, but finding the song there is the harder work. The add-on
+is only installed if it is still needed; it is removed afterwards, and the MPC app restarts both times.
