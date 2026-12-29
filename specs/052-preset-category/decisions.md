@@ -30,7 +30,7 @@
 - **Instruments only, effects later** (user, 2026-12-29): most effects have no category, and those that have one say what the preset is meant for
   ("Drums"), not what the sound is. The way is the same, so effects can be added without rebuilding.
 
-The entries D1 to D7 sum up the rules for the build. D1 and D7 are decisions of the user; D2 to D6 come from the device test and the
+The entries D1 to D8 sum up the rules for the build. D1, D7 and D8 are decisions of the user; D2 to D6 come from the device test and the
 requirements review (2026-12-29) and are proposals of the assistant.
 
 ## D1 Looked up on the MPC each time
@@ -80,3 +80,12 @@ requirements review (2026-12-29) and are proposals of the assistant.
   and the assistant understands names such as "Sub Thing" better.
 - **Because:** "User" alone does not tell the sound, and the user chose the name, so it says more than that of a factory preset.
 - **Consequence:** the intent changed and is approved again. An entry of the user in [055](../055-plugin-database/intent.md) will replace the guess.
+
+## D8 The same name elsewhere is an assumption
+
+- **Decided** (user, 2026-12-29): if the preset stands somewhere else in a category, an assumption may be made from it.
+- **How** (proposal of the assistant): only among the presets of the same plugin, exactly the same name, shown as `probably …` with all
+  categories found, without `Preview`. For presets of the user and when number and name do not fit (D2). A preset that was found but has no
+  category stays `category unknown`, as the intent says.
+- **Instead of:** searching all plugins: the same name there is another sound, and all folders would have to be read.
+- **Because:** it costs nothing, the names are read anyway, and it is a better hint than the wording of the name.
