@@ -35,7 +35,8 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 ## D3 The test project is a file in the repo, copied to the MPC for every run
 
 - **Decided:** the user makes the project once on the MPC (`mpc-mate-test`), it is committed, and every run copies it fresh (user,
-  2026-12-29). Four tracks without clips: `Lead` and `Lead 2` (plugin with a sound), `Drums Synth` (DrumSynth), `Drums` (drum track, empty kit).
+  2026-12-29). Four tracks without clips: `Lead` and `Lead 2` (plugin with a sound), `DrmSynth` (DrumSynth), `Drums` (drum track, empty kit).
+  It lies in `test/fixtures/mpc-mate-test.xpj`, saved with firmware 3.11.0.12.
 - **Instead of:** a project that stays on the MPC and is cleaned up after each run.
 - **Because:** every run starts the same, also after one that broke off, and nothing has to be cleaned up.
 - **Consequence:** no samples in it, as the repo is public; the file is checked for private content before it is committed.
