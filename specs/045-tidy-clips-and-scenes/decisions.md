@@ -4,6 +4,13 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
 decided, what else was possible, why this one. Newest at the bottom. Older specs keep their decisions in
 [requirements.md](requirements.md).
 
+## Challenge
+
+- **Cheaper way?** Doing it by hand on the MPC. Fine for one name, not for a whole song.
+- **If we do nothing?** Nothing breaks; the names stay wrong, and talking about parts by name does not work well.
+- **Conflicts with something we decided?** Yes: so far the assistant never touches clips of mine. This is the first time that it can
+  delete my work, hence the safety copy.
+
 ## D1 The clips carry the name of the scene
 
 - **Decided:** Names of scenes stay out. The name of a clip holds the name of its scene, e.g. `Drums Chorus`, `Bass Chorus`
