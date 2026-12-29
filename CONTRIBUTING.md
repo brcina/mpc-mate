@@ -254,7 +254,8 @@ without a pull request, with these steps:
 - [ ] The few scripts that will be used again are in `specs/NNN-short-title/tools/`, with a `README.md`: what each
       does, what it is kept for, how to run and remove it. They stay trial code: what becomes
       part of the tool is made again in the build, with tests and review.
-- [ ] The branch is deleted, after asking the user.
+- [ ] The branch gets the local tag `archive/NNN-short-title` (with `-2` if taken) and is deleted with its worktree, without asking:
+      the tag keeps every commit.
 - [ ] The card of a research with a spec of its own is in "Done".
 
 Then the requirements or the design go on where they stopped. If several specs wait for the same answer, the research gets
