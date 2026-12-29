@@ -17,7 +17,7 @@
 ## Grill phase (user, 2026-12-29)
 
 - **D1 Replacing the original stays in this spec**, not in one of its own. — _because_ the user wants to be able to change the clip itself.
-  Consequence: the build waits for [062](../062-permissions/requirements.md), and a new ADR changes ADR 0004.
+  Consequence: a new ADR changes ADR 0004. The build does not wait for [062](../062-permissions/requirements.md) (D13).
 - **D2 The changed clip is loaded as a `.mpcpattern`, not written note by note.** The tool reads the clip from a fresh copy, changes the notes
   and loads all events at once. — _because_ it is one undo step, and velocity, length and timing are all in the file.
 - **D3 The file goes to the MPC over SSH, the command to load it over SysEx**, as today. — _because_ a script cannot write files, and reading
@@ -44,6 +44,10 @@
   the number of 045/D6; counted per song, one request for four clips would already push out the first original.
 - **D12 Name and tracks** (assistant, not objected to): the trial clip is called like the original with an addition (`Bass v2`), a replaced clip
   keeps its name; every type of track that holds notes, as in [048](../048-write-on-every-track-type/decisions.md), audio stays out.
+- **D13 Until 062 is there, the assistant always asks before it writes** (user, 2026-12-30): it says what it will change in which clip and waits
+  for the yes, for the trial clip, for replacing and for a direct change (D6). [062](../062-permissions/intent.md) loosens this later. — _because_ asking
+  every time is the strict case and needs no settings, so 049 can be built first. Known gap: as in 008/D16 the tool is marked as writing and its
+  description demands the question, but nothing in the tool enforces it.
 
 **Device test, to do** (in `mpc-mate-test`, only when the MPC is free):
 
