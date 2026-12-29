@@ -31,3 +31,30 @@ Talk on 2026-12-29. Basis: the names in the official SDK (`api-reference.md`, 3.
 - **Instead of:** keeping 030 parked.
 - **Because:** the SDK gives the list that 030 wanted to make.
 - **Consequence:** the dump script of [006](../006-probe-exporter-save/tools/dump/probe.lua) stays as the way back.
+
+## D3 Two files, one per source
+
+- **Decided:** `api.json` (program of 3.10) stays as it is; what the SDK says gets a file of its own beside it (user, 2026-12-29).
+- **Instead of:** one merged file.
+- **Because:** each source can be renewed without the other, and it stays visible who says what.
+
+## D4 A test comes before the SDK
+
+- **Decided:** where a test on a device and the SDK disagree, the entry shows the test first, with its firmware, and then what the SDK says
+  (user, 2026-12-29).
+- **Instead of:** the newer source wins.
+- **Because:** a test shows what happened. The firmware has to be there: many tests are from 3.10 and may be out of date.
+
+## D5 Facts from the SDK, not its texts
+
+- **Decided:** names, arguments and types are taken over, descriptions stay our own words; the reference links to the SDK (user, 2026-12-29).
+- **Instead of:** copying the descriptions, which the MIT licence allows with its notice.
+- **Because:** texts would have to be kept up twice. It also fits 028/D5, no text of Akai in our files.
+- **Consequence:** the few new entries need a description by hand in `notes.json`.
+
+## D6 Type of a property, and whether it can be written
+
+- **Decided:** both are taken over as well (proposal of the assistant, covered by "types" in D5).
+- **Instead of:** only the names of properties, as today.
+- **Because:** our reference has neither, and the SDK gives them for all its properties. Whether a script can write a value is the first
+  question when a feature is planned (example: name of a scene, Q7b in [040](../040-lua-api-probe/requirements.md)).
