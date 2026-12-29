@@ -7,8 +7,10 @@ How [requirements.md](requirements.md) is built. **Status:** draft 2026-12-29
 The category is in the file name of the preset (`005-Bass-Dim Dog.xpl`). When a song is shown, one more SSH call lists the file names of the
 preset folders of the plugins in it; mpc-mate compares them with number and name from the project file.
 
-- **Clean, because** it uses the source the MPC itself uses, fits the existing way (files go over SSH) and keeps nothing that can go out of date.
-- **Considered:** a list on the laptop (outdated after a new expansion), the Lua API (no categories), a screenshot (only what is on the
+- **Clean, because** it uses the source the MPC itself uses and fits the existing way (files go over SSH).
+- **A new expansion is there at once:** the folders are read fresh at every view. If it has moved the number stored in an older song, mpc-mate
+  notices that number and name do not fit and finds the preset again by its name ([D9](decisions.md)).
+- **Considered:** a list on the laptop (not taken: it would be outdated after a new expansion), the Lua API (no categories), a screenshot (only what is on the
   screen). Details: [decisions.md](decisions.md).
 - **New:** one module, `src/presets.ts`. No new dependency, no stored data, no ADR.
 - **Cost:** about 0.1–0.2 s per view.
@@ -50,23 +52,23 @@ sequenceDiagram
 ```mermaid
 flowchart TB
   start["Plugin, preset name, number"] --> pos{"File at this number<br/>has this name?"}
-  pos -- yes --> cat{"Category in<br/>the file name?"}
+  pos -- yes --> found["Preset found"]
+  pos -- "no: collision" --> again{"How often is the name<br/>in this plugin?"}
+  again -- once --> found
+  again -- several times --> prob["category unknown,<br/>probably Bass Thump<br/>or Bass Bright"]
+  again -- never --> unknown["category unknown"]
+  found --> own{"Preset of<br/>the user?"}
+  own -- yes --> user["category User<br/>(+ probably …, if another<br/>has the same name)"]
+  own -- no --> cat{"Category in<br/>the file name?"}
   cat -- yes --> show["category Bass"]
-  cat -- no --> unknown["category unknown"]
-  pos -- no --> own{"Preset of<br/>the user?"}
-  own -- yes --> user["category User"]
-  own -- no --> unknown2["category unknown"]
-  user --> same{"Same name elsewhere<br/>in this plugin?"}
-  unknown2 --> same
-  same -- yes --> prob["… , probably Pad<br/>(same name)"]
-  same -- no --> plain["stays as it is"]
+  cat -- no --> unknown
 
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   classDef side fill:#9ca3af,stroke:#374151,color:#000
-  class start,pos,cat,own,same ai
-  class show,user,prob,plain result
-  class unknown,unknown2 side
+  class start,pos,again,found,own,cat ai
+  class show,user,prob result
+  class unknown side
 ```
 
 ## Modules
@@ -93,7 +95,7 @@ name (`AIR Music Technology - MPC - DrumSynthMulti`). Fits all 12 instruments of
 | --------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `FACTORY` | `<root>/<plugin>/Presets` with root `/usr/share/Akai/Content/Synths`, `/synths/Synths`, `/nvme/Synths`, `/media/*/Synths` |
 | `BANK`    | `/nvme/Plugin Expansions/<plugin>/Preset Banks/*`                                                                         |
-| `USER`    | `/nvme/MPC Documents/Plugin Presets/Instruments/<plugin>`                                                                 |
+| `USER`    | `/nvme/MPC Documents/Plugin Presets/Instruments/<plugin>`, `/media/*/Plugin Presets/Instruments/<plugin>`                 |
 
 For each folder that exists: a line `DIR<TAB>kind<TAB>plugin<TAB>path`, then a line `XPL<TAB>name` per visible `.xpl` file; at the end `END`.
 Without `END` the output was cut off and counts as not read. The roots are a parameter, as in `discoveryScript`.
@@ -104,9 +106,12 @@ Without `END` the output was cut off and counts as not read. The roots are a par
 **Splitting a file name:** remove `.xpl` and the leading `digits-`. What is left is either exactly the name of the preset (no category) or ends in
 `-<name of the preset>`; what stands before it is the category. For the assumption (D8) every file of the plugin is tried in this way.
 
-**Preset of the user:** the number is not below the count of factory and expansion presets, and `<name>.xpl` is in the folder `USER`.
+**Preset of the user:** a number not below the count of factory and expansion presets fits if `<name>.xpl` is in a folder `USER`; the order
+among the presets of the user is not known and not needed.
 
-**No factory folder, or more than one** for a plugin: positions mean nothing, so `category unknown`, without an assumption.
+**Collision:** otherwise, if number and name do not fit, every file of the plugin (`FACTORY`, `BANK`, `USER`) with the name counts. Exactly one: found. Several: the categories without `Preview`, each once; if none is left, only `category unknown`.
+
+**No factory folder, or more than one** for a plugin: the numbers mean nothing, which counts as a collision, so the name decides.
 
 ## Errors
 
@@ -117,7 +122,7 @@ Without `END` the output was cut off and counts as not read. The roots are a par
 ## Testing
 
 - `test/presets.test.ts`: finding the category with made-up file names in the form of the real ones, one test per acceptance criterion:
-  position, wrong position, same name twice, bank, preset of the user, two-part category, `INIT.xpl` last, cut-off output.
+  position, collision with the name once, several times and never, same name twice, bank, preset of the user, two-part category, `INIT.xpl` last, cut-off output.
 - The script runs in the local `sh` on folders in a temp directory, with names that hold spaces, quotes and `:`.
 - `render.test.ts`, `cli.test.ts`, `mcp.test.ts`: the three places, both "not read" lines, the instructions; fake SSH as in the other tests. The
   memo keeps no categories: two calls with different folders give different results.
@@ -127,7 +132,7 @@ Without `END` the output was cut off and counts as not read. The roots are a par
 
 - [ ] Read plugin description and `programNumber` (`raw.ts`, `parse.ts`, `model.ts`)
 - [ ] `presets.ts`: script and reading its output
-- [ ] `presets.ts`: finding the category, with the assumption
+- [ ] `presets.ts`: finding the category, with collision and assumption
 - [ ] Connect in `current.ts` and `cli.ts`, lines for "not read"
 - [ ] Output in `render.ts`
 - [ ] Instructions in `mcp.ts`
