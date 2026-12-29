@@ -25,7 +25,7 @@
 
 **After the device test (user, 2026-12-30)**
 
-- **D7 The note of a pad is taken from the last copy that is there**, whatever its age, and no new one is taken. Without a copy of the open
+- **D7 (which copy: D13) The note of a pad is taken from the last copy that is there**, whatever its age, and no new one is taken. Without a copy of the open
   song, or if the track is not in it, A01 = 36, A02 = 37, … holds, and the answer says that the pads were not checked. Replaces D1. —
   _because_ the pad note map can be changed on the MPC, for one pad or with a preset for the whole kit (Edit Pad Note Map, user guide v3.10.1,
   p. 127), and D2 looks into that copy anyway, so writing stays fast. The script cannot read the map. Known gap: a map changed after the
@@ -38,11 +38,19 @@
   test (D11). How the clips sound is therefore not checked.
 - **D11 The end-to-end test gets a group for writing per track type** (assistant, from the rule "New behaviour" in
   `CONTRIBUTING.md`).
-
 - **D12 Pads are always named as pads, also on a CV track of type Drum** (A01 = 0, A02 = 1, … there); a Melodic CV track takes note numbers.
   Which of the two it is comes from the last copy, as in D7. If the copy does not say it, pads and note numbers are both accepted,
   pads with A01 = 0, and the answer says that the pads were not checked. Replaces D9. — _because_ the user wants to speak of drum pads
   in one way everywhere. Known gap: a type switched after the last copy.
+- **D13 "The last copy" is the copy of the open song that was read last**, saved or never saved, and nobody checks whether the same song is still
+  open. Instead of: a short look over SSH for clips with pads (0.5 to 0.9 s without a connection), which the assistant had proposed. —
+  _because_ writing stays as fast as today and needs only the cable (035). Known gap: after another song was opened on the MPC and not read
+  yet, the pads of the song before may be used. To make this visible, every remark and refusal that rests on the copy names its song and
+  age (assistant).
+- **D14 A clip on a CV track of type Drum is shown with pads when it is read as well**, only the pad, without a sound. — _because_ of D12: one way
+  to speak of pads, for reading and writing.
+- **D15 If the copy has the track with another type than the MPC, the track counts as not in the copy** (assistant, from the requirements
+  review).
 
 **Answered by the device test (2026-12-29)**
 
