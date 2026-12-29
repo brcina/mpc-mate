@@ -24,7 +24,7 @@ the device one after the other.
 - [ ] ⇉ [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Idea, challenged (2026-12-29, user); requirements exist as a draft; before 042 (user)
 - [ ] ⇉ [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · Idea, challenged (2026-12-29, user)
 - [ ] ⇉ [043 True error reasons](specs/043-true-error-reasons/) · Idea, challenged (2026-12-29, user); best before 045, 048 and 049
-- [ ] ⇉ [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea (2026-12-29), intent waits for the approval of the user
+- [ ] ⇉ [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea, challenged (2026-12-29, user)
 - [ ] ⇉ [046 Backlog board](specs/046-backlog-board/) · Idea, challenged (2026-12-29, user); first a trial in a throwaway folder
 - [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · Idea (2026-12-29), intent waits for the outcome of 029 (user)
 - [ ] ⇉ [048 Write on every track type](specs/048-write-on-every-track-type/) · Idea, challenged (2026-12-29, user)
@@ -74,7 +74,7 @@ error from it in the conversation tests of 024); v2 comes first (2026-12-11).
 - [ ] [013 Content-based naming of clips and scenes](specs/013-content-based-naming/) · Idea
 - [ ] [014 Shared notation for ideas](specs/014-shared-notation/) · Idea
 - [ ] [018 Song notes for the assistant](specs/018-song-notes/) · Idea
-- [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · Idea (2026-12-29), not so important (user), intent waits for the approval of the user
+- [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · Idea, challenged (2026-12-29, user), not so important
 
 Without a spec yet, ideas:
 
