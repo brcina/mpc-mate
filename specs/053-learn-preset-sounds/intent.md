@@ -11,8 +11,8 @@ to listen and tell it, again and again, and its advice on which sound fits or wh
 
 ## Result
 
-The assistant plays a preset, listens to it and keeps what it has learned in a collection of its own. So it knows the sound in every song and can
-use that in its advice.
+The tool plays a preset, measures how it sounds and keeps that in a collection of its own. The assistant then knows the sound in every song
+and uses it in its advice.
 
 ## Not included
 
@@ -22,4 +22,4 @@ use that in its advice.
 
 ## Effort
 
-Large: whether the assistant can play and record a preset by itself has to be researched first.
+Large: whether the tool can play and record a preset by itself has to be researched first.
