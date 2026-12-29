@@ -119,10 +119,6 @@ Two processes writing the same local copy at once can leave the `.xpj` of one be
 semitone is assumed. Velocity not recorded yet; the other types not tried. Then a spec to read the values (pitch
 for keygroup notes, length for tuned drum hits). (Device session 022, 2026-12-11)
 
-### Chop slices on the device (pointer)
-
-Chop slices on the device: see "Unsorted" (021, test 6 of 022 postponed).
-
 ### Scale bug reported to Akai
 
 (SDK 2026-12-20: the WAV key chunk `atem` cannot store the same seven scales either and writes `Chromatic`; so it
@@ -194,10 +190,6 @@ the cut of the parts, for code that writes on the MPC, and for the merge).
 First try: the next spec with more than one part; 041 is a single part. Then change `CONTRIBUTING.md` (Review),
 `docs/workflow.md` and the template of `design.md`.
 
-### Current state lost when a save takes longer than 60 s
-
-Current state: lost when a save takes longer than its 60 s, though the journal has the line already (009 review, 2026-12-20)
-
 ### Split src/source.ts
 
 `src/source.ts` holds more than its name says: `resolveSource` (where the project comes from: a local file, a
@@ -237,11 +229,6 @@ SDK: while the MPC saves, the old project is moved to a hidden `.MPC_tmp_backups
 
 SDK: `sliceInfo.End` is "exclusive" there, we count the last frame (`End` − `Start` + 1, spec 017, measured on a
 WAV). One frame of difference at most; look when a length is checked to the sample.
-
-### 007: connection lost without a FIN
-
-007: a connection lost without a FIN (Wi-Fi gone) lets the shell on the MPC run on for up to 70 s, then `cat`
-blocks until TCP gives up; lock and copy stay meanwhile and other calls wait. Only read from the code. (AI review of 007, 2026-12-20)
 
 ### hoistLegends finds grids by their line text
 

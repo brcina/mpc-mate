@@ -145,21 +145,18 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 "Settled" in [FOLLOW-UPS.md](FOLLOW-UPS.md#settled). Still open:
 
 - [ ] [16 Levels](FOLLOW-UPS.md#16-levels)
-- [ ] [Chop slices on the device (pointer)](FOLLOW-UPS.md#chop-slices-on-the-device-pointer)
 - [ ] [Scale bug reported to Akai](FOLLOW-UPS.md#scale-bug-reported-to-akai)
 
 ### Unsorted
 
 - [ ] [When the user reads the code, and when not](FOLLOW-UPS.md#when-the-user-reads-the-code-and-when-not)
 - [ ] [Smaller reviews: split a spec into parts that are reviewed one by one](FOLLOW-UPS.md#smaller-reviews-split-a-spec-into-parts-that-are-reviewed-one-by-one)
-- [ ] [Current state lost when a save takes longer than 60 s](FOLLOW-UPS.md#current-state-lost-when-a-save-takes-longer-than-60-s)
 - [ ] [Split src/source.ts](FOLLOW-UPS.md#split-srcsourcets)
 - [ ] [Gather the texts of the tool in one place](FOLLOW-UPS.md#gather-the-texts-of-the-tool-in-one-place)
 - [ ] [Launchers](FOLLOW-UPS.md#launchers)
 - [ ] [SDK: a clip with its own time signature](FOLLOW-UPS.md#sdk-a-clip-with-its-own-time-signature)
 - [ ] [SDK: hidden backup folder while the MPC saves](FOLLOW-UPS.md#sdk-hidden-backup-folder-while-the-mpc-saves)
 - [ ] [SDK: sliceInfo End is exclusive](FOLLOW-UPS.md#sdk-sliceinfo-end-is-exclusive)
-- [ ] [007: connection lost without a FIN](FOLLOW-UPS.md#007-connection-lost-without-a-fin)
 - [ ] [hoistLegends finds grids by their line text](FOLLOW-UPS.md#hoistlegends-finds-grids-by-their-line-text)
 - [ ] [Chop slice with End not after Start](FOLLOW-UPS.md#chop-slice-with-end-not-after-start)
 - [ ] [Chop slices on the device: manual test 3 of 021](FOLLOW-UPS.md#chop-slices-on-the-device-manual-test-3-of-021)
