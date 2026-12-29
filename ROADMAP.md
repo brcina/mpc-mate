@@ -170,6 +170,7 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 - [ ] [A fresh session for every approval](FOLLOW-UPS.md#a-fresh-session-for-every-approval)
 - [ ] [script install with source and target](FOLLOW-UPS.md#script-install-with-source-and-target)
 - [ ] [A copy takes away the warning about unsaved changes](FOLLOW-UPS.md#a-copy-takes-away-the-warning-about-unsaved-changes)
+- [ ] [Presets with a space at the end of the name](FOLLOW-UPS.md#presets-with-a-space-at-the-end-of-the-name)
 
 ## Under observation
 

@@ -329,6 +329,12 @@ After `mpc.project.Save` to another file the MPC loads a project without asking 
 when a song is opened by hand after a copy, and whether AutoSave still runs. If it does not ask, the user has to be told; the
 end-to-end test, too, says nothing when it stops after its safety copy (AI review of 038, 2026-12-29).
 
+### Presets with a space at the end of the name
+
+Some preset files have a space before `.xpl` (`0154-Keys-Crystal Breath .xpl`, most of them in OPx-4). Not checked: whether the project stores
+the name with that space. If not, mpc-mate reports such a preset as not found. To check: load it on the MPC, save, read `presetName` in the
+file. (AI review of 052, 2026-12-30)
+
 ## Under observation
 
 ### Touchscreen lag

@@ -104,7 +104,7 @@ Without `END` the output was cut off and counts as not read. The roots are a par
 (not by language, not by number). mpc-mate sorts, not the MPC. `programNumber` is the index in this list, from 0.
 
 **Splitting a file name:** remove `.xpl` and the leading `digits-`. What is left is either exactly the name of the preset (no category) or ends in
-`-<name of the preset>`; what stands before it is the category. For the assumption (D8) every file of the plugin is tried in this way.
+`-<name of the preset>`; what stands before it is the category. For the assumption (D8) every factory and expansion file of the plugin is tried in this way; a file of the user is only its name, so a hyphen there makes no category.
 
 **Preset of the user:** a number not below the count of factory and expansion presets fits if `<name>.xpl` is in a folder `USER`; the order
 among the presets of the user is not known and not needed.
