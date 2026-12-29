@@ -10,7 +10,6 @@ can run the tests yourself, with a real machine or with the desktop software".
 
 ## Open questions
 
-- Does the run need a dedicated test project on the device (name, content), and who creates it?
 - How is it kept out of `npm test`? Own command (e.g. `npm run e2e:device`), run only on the user's word, because it
   writes to the device.
 - Desktop software: do device scripts load there at all (`research.md` says unconfirmed)? Is the Lua API the same?
@@ -105,7 +104,7 @@ _Grill phase started on 2026-12-29._
 
 **Decisions**
 
-- **D1, D2** in [decisions.md](decisions.md): how the test project is opened, and what is open afterwards.
+- **D1 to D3** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from.
 
 **Non-goals**
 
