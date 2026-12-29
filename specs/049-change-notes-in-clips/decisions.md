@@ -31,6 +31,9 @@
 - **D7 The end-to-end test on the device gets groups for this spec** ([038](../038-e2e-on-device/requirements.md), D12 there): changed clip in a free
   scene, replacing, one Undo, bringing the original back from the laptop, refusal when the clip has changed in between; with automation, ratchet and
   modifiers. The manual test keeps only hearing and judging.
+- **D8 The assistant decides musically, the tool calculates.** The assistant names which notes (sound, place, every second one, …) and what
+  happens to them, also with chance within a limit; the tool applies it and reports what it changed. Single notes can be changed as
+  well. Instead of: new values for every note from the assistant (slow, sounds even), or fixed styles in the tool (always the same).
 
 **Device test, to do** (in `mpc-mate-test`, only when the MPC is free):
 
