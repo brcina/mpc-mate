@@ -74,6 +74,20 @@ the user has approved it, goes to requirements. A bug that is small and not urge
 anything else parked on the side; several of them may later be collected in one spec, as in
 [020](specs/020-cleanup-v1.1/).
 
+### Three levels
+
+Each file goes one level of abstraction down and follows from the one above (user, 2026-12-29):
+
+| File              | Question                                | Written for                       | Example (045)                                                   |
+| ----------------- | --------------------------------------- | --------------------------------- | --------------------------------------------------------------- |
+| `intent.md`       | What do we want, what do we expect?     | The user, without technical terms | "There is a safety copy that I can open on the MPC."            |
+| `requirements.md` | What exactly does it do, in every case? | User and assistant                | "If saving the copy fails, nothing is changed; three are kept." |
+| `design.md`       | How is it built?                        | Who builds it                     | Modules, commands to the script, file names                     |
+
+The intent is where user and assistant agree on what is wanted. If a lower level shows that an expectation cannot be met or has to
+change, the intent is changed first and approved again. What the user would notice is asked in plain words, also when it
+comes up in the requirements.
+
 ### Approving the intent
 
 The user reads and approves every `intent.md`, also the short one of a bug, before anything else is written from it: requirements,

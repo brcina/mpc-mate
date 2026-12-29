@@ -39,6 +39,23 @@ flowchart TB
 
 Between "Ready" and "build it" any amount of time can pass. Several specs can be ready and wait.
 
+### Three levels
+
+Each file is one level of abstraction below the one before. The user approves the top one.
+
+```mermaid
+flowchart TB
+  i["intent.md<br/>What do we want,<br/>what do we expect?<br/>no technical terms"] --> r["requirements.md<br/>What exactly does it do,<br/>in every case?"]
+  r --> d["design.md<br/>How is it built?"]
+  i -- "every expectation<br/>is tried" --> m["manual-test.md"]
+  r -. "an expectation<br/>cannot be met" .-> i
+
+  classDef user fill:#f59e0b,stroke:#92400e,color:#000
+  classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
+  class i user
+  class r,d,m ai
+```
+
 ## 2. Spec phase: reading and editing a text
 
 The same round for `requirements.md` and then for `design.md` with `manual-test.md`, as often as the user wants to read them. Neither needs an approval: the spec is ready when the [Definition of Ready](../CONTRIBUTING.md#definition-of-ready) is met, and "build it" is the approval. `intent.md` is different: the user reads and approves it before anything else is written from it, after the [idea is challenged](#2a-the-idea-phase).
