@@ -30,8 +30,9 @@ Decisions, with reasons: [decisions.md](decisions.md).
 
 ### In place already
 
-The habits for reading (D1) and the list of models (D3) are in `AGENTS.md` and `CONTRIBUTING.md`. The language server (D2) is not
-set up yet: the user installs it, and "Outcome" says from when on it was in use.
+The habits for reading (D1) and the list of models (D3) are in `AGENTS.md` and `CONTRIBUTING.md`. The language server (D2) is in use
+since 2026-12-29, tried with one TypeScript and one Lua file. Its first answer for TypeScript lacked the uses in the tests, a later one was
+complete: right after the start an answer may have gaps.
 
 ### Counting a step
 
