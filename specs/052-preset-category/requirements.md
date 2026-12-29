@@ -16,7 +16,7 @@ the manual test refer to the numbers.
 
 ## Open questions
 
-See "Still open" and the planned device test below.
+- What is shown for a preset the user has saved? The MPC lists it under "User"; its file has no category. See "Still open".
 
 ## Requirements
 
@@ -25,8 +25,13 @@ _Outcome of the grill phase. What and why, no implementation._
 Decisions, with reasons: [decisions.md](decisions.md).
 
 - The category comes from the file name of the preset, read over SSH when a song is shown, only for the instrument plugins in it.
-- It is shown only if `programNumber` and name lead to the same file; otherwise, or if the file name has none, `category unknown`.
-- It is written as in the file name, also in capitals (`BASS`).
+- `programNumber` is the position, counted from 0, in the factory presets sorted by file name, followed by those of the expansion of the
+  plugin. The category is shown only if the file at this position has the name of the preset; otherwise, or if the file name has none,
+  `category unknown`. So with several expansions of one plugin, whose order is not checked, a wrong category is not shown, at worst none.
+- It is what stands between the number and the name in the file name, written as there, also in capitals (`BASS`), in two parts
+  (`Icicle-Lead`, 100 presets of OPx-4) or when it says nothing about the sound (`Preview`, for example in Hype and Fabric).
+- A preset changed in the song keeps its category: name and number stay the same.
+- The preset folders are read each time, nothing is kept on the laptop (0.1–0.2 s, see "Device test").
 - If the preset folders cannot be read, the song is still shown, with `category unknown`; the same for a local `.xpj` without the MPC.
 - Nothing is written to the MPC.
 
@@ -36,7 +41,8 @@ Decisions, with reasons: [decisions.md](decisions.md).
 - What the user tells about a sound: [055](../055-plugin-database/intent.md).
 - Searching all presets: [follow-up](../../FOLLOW-UPS.md#search-the-presets-of-the-mpc).
 
-User-visible behaviour (proposal): the category stands behind the name of the preset, wherever that is shown.
+User-visible behaviour (proposal): the category stands behind the name of the preset, wherever a result made from the project file shows it.
+The line "In front of you" and the live state stay as they are: the script reports the name of the preset, not its number.
 
 ```text
 Bass · Plugin Homage · preset "Dim Dog" · category Bass
@@ -47,9 +53,12 @@ Keys · Plugin Homage · preset "Epic Upright" · category unknown
 
 - [ ] (E1) "Dim Dog" of Homage is shown with the category Bass.
 - [ ] (E1) Two presets of one plugin with the same name and different categories each get their own.
-- [ ] (E1) A preset of an expansion gets its category.
+- [ ] (E1) A preset of an expansion gets its category ("Stratosphere" of the Jura expansion, 563).
+- [ ] (E1) A category in two parts is shown whole (`Icicle-Lead`).
+- [ ] (E1) A preset changed in the song (`presetEdited`) is shown with the category of the preset.
 - [ ] (E2) "Epic Upright" of Homage is shown with `category unknown`.
 - [ ] (E2) If number and name do not fit together, `category unknown` is shown.
+- [ ] (E2) A preset of the user with the name of a factory preset ("Spit Bass" of Jura, 631) does not get the category of the factory preset.
 - [ ] The song is shown also when the preset folders cannot be read.
 
 ## Outcome
@@ -104,7 +113,7 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
   sample projects except those below.
   - **Expansion presets follow the factory presets:** OPx-4 has 672 factory presets; the numbers 799, 801, 804 and 808
     of the samples are the positions 127, 129, 132 and 136 in the bank, all four with the right name. Not checked: the
-    order with more than one bank, and Jura.
+    order with more than one bank. (Jura: confirmed on the device the same day, see "Device test".)
   - **"Orchestra"** (AIR Channel Strip 16, Limiter 7, Reverb 43, one sample project) has no factory file of that name,
     and another preset is at that position. Unknown.
   - An edited preset (`presetEdited`) keeps name and number (Dim Dog, Eightball).
@@ -121,8 +130,8 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 
 ### Still open
 
-The planned device checks were done on 2026-12-29, see "Device test" below. To settle from them: what is shown for a preset of the user, which
-has no file among the factory and expansion presets (the MPC shows "User").
+The device checks are done, their results are worked into the requirements. One decision of the user is left: what is shown for a preset the
+user has saved. Its number lies behind the factory and expansion presets, so without a rule of its own it is `category unknown`.
 
 ### Device test (2026-12-29, az0x 5.0.18, MPC application 3.11.0.12)
 
@@ -155,4 +164,3 @@ Bright` as 133, both matching the position in the folder. Name and `programNumbe
 
 **Not checked:** whether `GetPluginPresetNamePreview` gives a category in the name for Homage; it needs a script of its own on the MPC.
 The screen was not looked at for the categories of "Behave", "Stratosphere" and the two "Spit Bass".
-

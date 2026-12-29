@@ -60,4 +60,4 @@ flowchart TB
   class unknown side
 ```
 
-Presets of an expansion come after the factory presets. Seen with OPx-4, still to be checked with Jura.
+Presets of an expansion come after the factory presets, those of the user after both (OPx-4 and Jura, 2026-12-29).
