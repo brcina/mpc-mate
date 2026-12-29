@@ -18,10 +18,16 @@
     "build-script": "node tools/build-script.ts",
     "install-script": "npm run build-script && node src/cli.ts script install build/mpcmate.lua",
     "new-spec": "node tools/new-spec.ts",
+    "new-card": "node tools/new-card.ts",
+    "board": "node tools/board.ts",
+    "backlog": "node tools/backlog.ts",
+    "roadmap": "node tools/roadmap.ts",
+    "card-links": "node tools/card-links.ts",
     "links": "remark . --quiet --frail --ignore-path .prettierignore"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
+    "backlog.md": "2.1.1",
     "prettier": "^3.10.1",
     "remark-cli": "^12.0.1",
     "remark-validate-links": "^13.1.0",

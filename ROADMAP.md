@@ -1,49 +1,59 @@
 # Roadmap
 
-Order and status of all work, one line each. What an entry is about is in its spec ([`intent.md`](specs/README.md) in the
-folder); entries without a spec are in [FOLLOW-UPS.md](FOLLOW-UPS.md).
-Phases: Idea → Requirements → Design → Ready → Build → Review → Done ([CONTRIBUTING.md](CONTRIBUTING.md#workflow)).
-Idea has states: _challenged_ (`intent.md` confirmed), _parked_, _dropped_ ([how an idea is challenged](CONTRIBUTING.md#challenging-an-idea)); a line says which, and the kind (feature, bug, research) if it is not a feature.
+What is planned, where each spec stands and what is finished. What an entry is about is in its spec
+([`intent.md`](specs/README.md) in the folder); entries without a spec on the board are in [FOLLOW-UPS.md](FOLLOW-UPS.md).
 
-**Ready** means: nothing left to decide. Once the user starts the build, it runs without further input up to the
-manual test. ✅ marks these entries. 🚧 marks the entry being worked on now, ⏸ an entry on
-hold.
+## Open specs
 
-## Now (v1)
+Made from the [board](CONTRIBUTING.md#the-board), as of the last update. A spec is listed under the step that comes next, the first
+one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.md#the-board).
 
-Done. Open points: [Follow-ups](#follow-ups).
+<!-- board: made with "npm run roadmap", do not edit by hand -->
 
-## Next (v1.1: gaps found in daily use)
+### Intent
 
-First the tool is used in daily work for a while, new findings may change the order (2026-12-26).
+- [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · improvement · waits for 029
 
-⇉ marks entries that wait for no other one and can be worked on side by side. For the text of the specs this holds without
-limits. 043, 045, 048, 056 and 058 change the same script on the MPC: they can be built in parallel on branches, but are merged and tried on
-the device one after the other.
+### Requirements
 
-- [ ] ⇉ [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Idea, challenged (2026-12-29, user); requirements exist as a draft; before 042 (user)
-- [ ] ⇉ [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [043 True error reasons](specs/043-true-error-reasons/) · Idea, challenged (2026-12-29, user); best before 045, 048 and 049
-- [ ] ⇉ [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [046 Backlog board](specs/046-backlog-board/) · Requirements (2026-12-29): draft, two open questions
-- [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · Idea (2026-12-29), intent waits for the outcome of 029 (user)
-- [ ] ⇉ [048 Write on every track type](specs/048-write-on-every-track-type/) · Idea, challenged (2026-12-29, user)
-- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · Idea, challenged (2026-12-29, user); needs Q10 of 040, on drum kits 048
-- [ ] [050 Write automation](specs/050-write-automation/) · Idea, challenged (2026-12-29, user), a must for the user; needs Q11 of 040
-- [ ] ⇉ [051 Clips by name](specs/051-clips-by-name/) · Idea, challenged (2026-12-29, user)
-- [ ] [052 Preset category](specs/052-preset-category/) · Idea, challenged (2026-12-29, user); after 055
-- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea, challenged (2026-12-29, user); after 055; research first
-- [ ] ⇉ [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
-- [ ] [055 Plugin database](specs/055-plugin-database/) · Idea, challenged (2026-12-29, user); before 052 and 053; needs Q12 of 040
-- [ ] ⇉ [056 Longer clips](specs/056-longer-clips/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [057 Misleading output](specs/057-misleading-output/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [060 Read the mix](specs/060-read-mix/) · Idea, challenged (2026-12-29, user); the settings first, the real level needs research (053, 054)
-- [ ] [061 Change settings](specs/061-change-settings/) · Idea, challenged (2026-12-29, user); after 060
-- [ ] ⇉ [062 Permissions](specs/062-permissions/) · Idea, challenged (2026-12-29, user); before 045, 049, 050 and 061
-- [ ] ⇉ [063 Cost of AI work](specs/063-cost-of-ai-work/) · Idea, challenged (improvement, 2026-12-29, user)
+- [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
+- [ ] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) · research
+- [ ] [062 Permissions](specs/062-permissions/) · feature
+- [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
+- [ ] [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · improvement
+- [ ] [043 True error reasons](specs/043-true-error-reasons/) · improvement
+- [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · improvement
+- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
+- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 040, 062
+- [ ] [050 Write automation](specs/050-write-automation/) · feature · waits for 040, 062
+- [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
+- [ ] [052 Preset category](specs/052-preset-category/) · improvement · waits for 055
+- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · feature · waits for 055
+- [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · research
+- [ ] [055 Plugin database](specs/055-plugin-database/) · feature · waits for 040
+- [ ] [056 Longer clips](specs/056-longer-clips/) · improvement
+- [ ] [057 Misleading output](specs/057-misleading-output/) · improvement
+- [ ] [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · improvement
+- [ ] [060 Read the mix](specs/060-read-mix/) · feature
+- [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
+- [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
 
-## Then (v2: Lua script on the MPC)
+### Ready
+
+- [ ] [063 Cost of AI work](specs/063-cost-of-ai-work/) · improvement · waits for 046
+
+### Pull request
+
+- [ ] [046 Backlog board](specs/046-backlog-board/) · improvement
+
+<!-- /board -->
+
+043, 045, 048, 056 and 058 change the same script on the MPC: they can be built in parallel on branches, but are merged and
+tried on the device one after the other.
+
+## Finished
+
+<!-- finished -->
 
 - [x] [005 Hello World: a signed Lua script runs on the MPC](specs/005-script-signing/) · Done (2026-12-11, PR #18)
 - [x] [025 Build and sign a Lua script](specs/025-script-build/) · Done (2026-12-11, PR #17)
@@ -55,29 +65,54 @@ the device one after the other.
 - [x] [008 Write notes into clips](specs/008-write-notes/) · Done (2026-12-20, PR #22)
 - [x] [009 Current state via Lua (v3)](specs/009-live-state/) · Done (2026-12-20, PR #24)
 - [x] [041 `script install` instead of `script deploy`](specs/041-script-install/) · Done (2026-12-26, PR #26)
-- [ ] ⏸ [031 Load test: our changes do not disturb the MPC](specs/031-load-test/) · Idea, on hold until the setup of the user suits it (2026-12-26)
 - [x] [032 Read the signing salt from the MPC with a command](specs/032-read-salt/) · Closed, replaced by 037 (2026-12-20)
 - [x] [037 Scripts without signing, with a reload command](specs/037-scripts-without-signing/) · Done (2026-12-20, PR #23)
-- [ ] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) · Idea, challenged (research, 2026-12-25, user): Q7 to Q9 answered (2026-12-29); Q1, Q2, Q4, Q10 to Q12 in the next device session, Q6 parked
-- [ ] [033 Copy without samples](specs/033-copy-without-samples/) · Idea (2026-12-20)
-
-## Later
-
 - [x] [039 Research: talk to the script over USB MIDI](specs/039-script-over-usb-midi/) · Done (research, 2026-12-20): works; the open points were settled in the hand test of 035
 - [x] [035 Faster commands](specs/035-faster-commands/) · Done (2026-12-25, PR #25)
-- [ ] [034 Write sequences](specs/034-write-sequences/) · Idea (2026-12-20, user)
-- [ ] [038 End-to-end tests on the device](specs/038-e2e-on-device/) · Idea (2026-12-20, user)
-- [ ] [036 Release versions](specs/036-release-versions/) · Idea, parked until someone else wants to use the tool (2026-12-26)
-- [ ] ⇉ [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · Idea, challenged (research, 2026-12-29, user): next, before 047; memory of the app first, then the bridge
-- [ ] [030 Own list of Lua names, as an exchangeable input of the extraction](specs/030-own-list-of-lua-names/) · Idea, probably obsolete (2026-12-20)
-- [ ] [010 Mixdown analysis (v4)](specs/010-mixdown-analysis/) · Idea
-- [ ] [011 Performance on the device](specs/011-performance/) · Idea
-- [ ] [013 Content-based naming of clips and scenes](specs/013-content-based-naming/) · Idea
-- [ ] [014 Shared notation for ideas](specs/014-shared-notation/) · Idea
-- [ ] [018 Song notes for the assistant](specs/018-song-notes/) · Idea
-- [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · Idea, challenged (2026-12-29, user), not so important
+- [x] Rename to `mpc-mate` (2026-12-20, branch `chore/rename-mpc-mate`): `mpc-bridge` was used by others
+- [x] [024 Assistant interface](specs/024-assistant-interface/) (2026-12-11, PR #16)
+- [x] [023 Device findings](specs/023-device-findings/) (2026-12-11, PR #15)
+- [x] [022 Device questions](specs/022-device-questions/) (2026-12-11, no code)
+- [x] [021 Length of tuned pads and chop slices](specs/021-tune-and-chop-length/) (2026-12-11, PR #14)
+- [x] [020 Cleanup v1.1](specs/020-cleanup-v1.1/) (2026-12-11, PR #13)
+- [x] [019 Clip play range](specs/019-clip-play-range/) (2026-12-11, PR #10)
+- [x] [017 Sample length and pad settings](specs/017-sample-length-pad-settings/) (2026-12-11, PR #8)
+- [x] [016 Narrower queries](specs/016-narrower-queries/) (2026-12-11, PR #7)
+- [x] [015 Sounding pitch](specs/015-sounding-pitch/) (2026-12-11, PR #6)
+- [x] [004 MCP server](specs/004-mcp-server/) (2026-11-30, PR #3)
+- [x] [003 CLI: `fetch` and `list` over SSH](specs/003-cli-fetch-list/) (2026-11-30, PR #2)
+- [x] [012 Song model: sequences, arrangement, locators, clip matrix](specs/012-song-model/) (2026-11-29, PR #1)
+- [x] [002 Clarify AutoSave behaviour](specs/002-clarify-autosave/) (2026-11-29)
 
-Without a spec yet, ideas:
+- [x] SSH access to the MPC Live III: firmware `3.10.1.12`, developer mode on, reachable over SSH on the home Wi-Fi
+      (not the guest Wi-Fi: client isolation)
+- [x] `.xpj` format verified on real projects and documented → [`docs/xpj-format.md`](docs/xpj-format.md);
+      "Lead 2" in Berlin-35 confirmed on the device (notes past the clip end do not play)
+- [x] Parser + song model (TypeScript) with tests against the sample projects (`src/`, `test/`)
+- [x] Text output (`src/render.ts`, `src/theory.ts`): overview with key estimate, notes per bar with chord names,
+      drum step grid with pad/sample names
+- [x] Local CLI: `overview`, `track`, `tracks` (`src/cli.ts`)
+
+## Ideas
+
+Not on the board until they are taken up.
+
+With a spec folder from earlier:
+
+- [ ] [001 Secure SSH access](FOLLOW-UPS.md#001-secure-ssh-access) · before the next trip
+- [ ] [010 Mixdown analysis (v4)](FOLLOW-UPS.md#010-mixdown-analysis-v4)
+- [ ] [011 Performance on the device](FOLLOW-UPS.md#011-performance-on-the-device)
+- [ ] [013 Content-based naming of clips and scenes](FOLLOW-UPS.md#013-content-based-naming-of-clips-and-scenes)
+- [ ] [014 Shared notation for ideas](FOLLOW-UPS.md#014-shared-notation-for-ideas)
+- [ ] [018 Song notes for the assistant](FOLLOW-UPS.md#018-song-notes-for-the-assistant)
+- [ ] [030 Own list of Lua names, as an exchangeable input of the extraction](FOLLOW-UPS.md#030-own-list-of-lua-names-as-an-exchangeable-input-of-the-extraction) · probably obsolete (2026-12-20)
+- [ ] [031 Load test: our changes do not disturb the MPC](FOLLOW-UPS.md#031-load-test-our-changes-do-not-disturb-the-mpc) · on hold until the setup of the user suits it (2026-12-26)
+- [ ] [033 Copy without samples](FOLLOW-UPS.md#033-copy-without-samples)
+- [ ] [034 Write sequences](FOLLOW-UPS.md#034-write-sequences)
+- [ ] [036 Release versions](FOLLOW-UPS.md#036-release-versions) · parked until someone else wants to use the tool (2026-12-26)
+- [ ] [038 End-to-end tests on the device](FOLLOW-UPS.md#038-end-to-end-tests-on-the-device)
+
+Without a spec:
 
 - [ ] [Watch for new MPC versions automatically](FOLLOW-UPS.md#watch-for-new-mpc-versions-automatically)
 - [ ] [Raspberry Pi next to the MPC](FOLLOW-UPS.md#raspberry-pi-next-to-the-mpc)
@@ -116,6 +151,7 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 
 ### Unsorted
 
+- [ ] [When the user reads the code, and when not](FOLLOW-UPS.md#when-the-user-reads-the-code-and-when-not)
 - [ ] [Smaller reviews: split a spec into parts that are reviewed one by one](FOLLOW-UPS.md#smaller-reviews-split-a-spec-into-parts-that-are-reviewed-one-by-one)
 - [ ] [Current state lost when a save takes longer than 60 s](FOLLOW-UPS.md#current-state-lost-when-a-save-takes-longer-than-60-s)
 - [ ] [Overview and current state wait for each other](FOLLOW-UPS.md#overview-and-current-state-wait-for-each-other)
@@ -161,33 +197,3 @@ Things for some day, without a task: [Radar](FOLLOW-UPS.md#radar) in the follow-
 - [x] [Second way to the script over MIDI (now 039)](FOLLOW-UPS.md#second-way-to-the-script-over-midi-now-039) · Done with 035: it is the only way now
 - [x] [Two tracks with the same name](FOLLOW-UPS.md#two-tracks-with-the-same-name)
 - [x] [After the update to 3.11](FOLLOW-UPS.md#after-the-update-to-311)
-
-## On the device
-
-- [ ] [001 Secure SSH access](specs/001-secure-ssh/) · Idea · before the next trip
-
-## Done
-
-- [x] Rename to `mpc-mate` (2026-12-20, branch `chore/rename-mpc-mate`): `mpc-bridge` was used by others
-- [x] [024 Assistant interface](specs/024-assistant-interface/) (2026-12-11, PR #16)
-- [x] [023 Device findings](specs/023-device-findings/) (2026-12-11, PR #15)
-- [x] [022 Device questions](specs/022-device-questions/) (2026-12-11, no code)
-- [x] [021 Length of tuned pads and chop slices](specs/021-tune-and-chop-length/) (2026-12-11, PR #14)
-- [x] [020 Cleanup v1.1](specs/020-cleanup-v1.1/) (2026-12-11, PR #13)
-- [x] [019 Clip play range](specs/019-clip-play-range/) (2026-12-11, PR #10)
-- [x] [017 Sample length and pad settings](specs/017-sample-length-pad-settings/) (2026-12-11, PR #8)
-- [x] [016 Narrower queries](specs/016-narrower-queries/) (2026-12-11, PR #7)
-- [x] [015 Sounding pitch](specs/015-sounding-pitch/) (2026-12-11, PR #6)
-- [x] [004 MCP server](specs/004-mcp-server/) (2026-11-30, PR #3)
-- [x] [003 CLI: `fetch` and `list` over SSH](specs/003-cli-fetch-list/) (2026-11-30, PR #2)
-- [x] [012 Song model: sequences, arrangement, locators, clip matrix](specs/012-song-model/) (2026-11-29, PR #1)
-- [x] [002 Clarify AutoSave behaviour](specs/002-clarify-autosave/) (2026-11-29)
-
-- [x] SSH access to the MPC Live III: firmware `3.10.1.12`, developer mode on, reachable over SSH on the home Wi-Fi
-      (not the guest Wi-Fi: client isolation)
-- [x] `.xpj` format verified on real projects and documented → [`docs/xpj-format.md`](docs/xpj-format.md);
-      "Lead 2" in Berlin-35 confirmed on the device (notes past the clip end do not play)
-- [x] Parser + song model (TypeScript) with tests against the sample projects (`src/`, `test/`)
-- [x] Text output (`src/render.ts`, `src/theory.ts`): overview with key estimate, notes per bar with chord names,
-      drum step grid with pad/sample names
-- [x] Local CLI: `overview`, `track`, `tracks` (`src/cli.ts`)

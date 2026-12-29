@@ -27,45 +27,113 @@ It has two halves:
 - **Spec phase, on `main`, without a pull request.** The spec is text; the user reads and edits it in a Markdown editor
   until the spec is [ready](#definition-of-ready).
 - **Build phase, on a branch, one pull request.** The AI assistant builds on its own; the user comes back in for the
-  manual test, the code review and the merge.
+  manual test, the code review if [needed](#is-the-code-review-needed), and the merge.
 
-| Phase            | What happens                                                                                                                                                                                                                                                                                                                                                                            | Where    | Result                                                    |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| **Idea**         | `npm run new-spec -- short-title` (for a bug `-- short-title bug`) creates `specs/NNN-short-title/` from the template with the next free number (never reused). The assistant [challenges the idea](#challenging-an-idea) and writes `intent.md`; the user reads the file and [approves it](#approving-the-intent), or parks or drops the idea. Add the line it prints to `ROADMAP.md`. | `main`   | `intent.md`, state in `ROADMAP.md`                        |
-| **Requirements** | Grill phase against `intent.md`: work through the open questions until nothing essential is left open. Then the requirements review (below). The user may [read and edit](#editing-a-spec); the spec is then checked against the [Definition of Ready](#definition-of-ready).                                                                                                           | `main`   | `requirements.md`: what and why                           |
-| **Design**       | Derive the technical plan and the [manual test](#manual-test) from the finished requirements. The user may [read and edit](#editing-a-spec).                                                                                                                                                                                                                                            | `main`   | `design.md`: how, ending with the tasks; `manual-test.md` |
-| **Ready**        | The [Definition of Ready](#definition-of-ready) is met. Nothing happens until the user explicitly starts the build ("build it" is the approval), so specs can be prepared ahead.                                                                                                                                                                                                        | –        | –                                                         |
-| **Build**        | Code and tests against requirements and design, tasks ticked off                                                                                                                                                                                                                                                                                                                        | a branch | Code, tests                                               |
-| **Review**       | See [Review](#review)                                                                                                                                                                                                                                                                                                                                                                   | a branch | Pull request, merged by the user                          |
-| **Done**         | Findings under "Outcome", deviations written back into the spec, checkbox in `ROADMAP.md`                                                                                                                                                                                                                                                                                               | a branch | –                                                         |
+| Phase            | What happens                                                                                                                                                                                                                                                                                                                                                                                                                                      | Where    | Result                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| **Idea**         | A line in `FOLLOW-UPS.md`, no card.                                                                                                                                                                                                                                                                                                                                                                                                               | `main`   | –                                                         |
+| **Intent**       | The idea is taken up: `npm run new-spec -- short-title` (add `bug`, `improvement` or `research` if it is not a feature) creates `specs/NNN-short-title/` from the template with the next free number (never reused) and puts its card on [the board](#the-board). The assistant [challenges the idea](#challenging-an-idea) and writes `intent.md`; the user reads the file and [approves it](#approving-the-intent), or parks or drops the idea. | `main`   | `intent.md`, a card                                       |
+| **Requirements** | Grill phase against `intent.md`: work through the open questions until nothing essential is left open. Then the requirements review (below). The user may [read and edit](#editing-a-spec); the spec is then checked against the [Definition of Ready](#definition-of-ready).                                                                                                                                                                     | `main`   | `requirements.md`: what and why                           |
+| **Design**       | Derive the technical plan and the [manual test](#manual-test) from the finished requirements. The user may [read and edit](#editing-a-spec).                                                                                                                                                                                                                                                                                                      | `main`   | `design.md`: how, ending with the tasks; `manual-test.md` |
+| **Ready**        | The [Definition of Ready](#definition-of-ready) is met: the spec is free to build. An agent takes the top card once the user has said that work goes on; no "build it" for each spec.                                                                                                                                                                                                                                                             | –        | –                                                         |
+| **Build**        | Code and tests against requirements and design, tasks ticked off                                                                                                                                                                                                                                                                                                                                                                                  | a branch | Code, tests                                               |
+| **Review**       | See [Review](#review)                                                                                                                                                                                                                                                                                                                                                                                                                             | a branch | Pull request, merged by the user                          |
+| **Done**         | Merged. Findings under "Outcome" and deviations are in the spec already, written before the pull request; the card is moved to "Done"                                                                                                                                                                                                                                                                                                             | `main`   | –                                                         |
 
-The build branch is called `spec/NNN-short-title`. A spec on `main` is not necessarily ready: only its phase in
-`ROADMAP.md` says so.
+The build branch is called `spec/NNN-short-title`. A spec on `main` is not necessarily ready: only its card says so. On the board
+the phase Review has four columns, one per step.
 
 Shortcuts are fine: small pieces of work may skip the design, pure probes need no long grill phase.
 
+### The board
+
+The state of every open spec lies on one [Backlog.md](https://github.com/MrLesk/Backlog.md) board, the only place for status
+([ADR 0013](docs/adr/0013-state-on-a-board-outside-the-repo.md)). It lies outside this repo, so that there is one state and not one
+per branch. The public overview in [ROADMAP.md](ROADMAP.md) is made from it.
+
+```sh
+npm run board -- <folder>                           # make a board of your own from ROADMAP.md, once; <folder> outside this repo
+npm run backlog -- browser                          # open it, then /board
+npm run backlog -- task list --plain                # the same as text, without the names
+npm run backlog -- task view 62 --plain             # one card, with the name of who holds it
+npm run backlog -- task edit 62 -a @name            # take a card
+npm run backlog -- task edit 62 -s "AI review"      # move a card
+npm run backlog -- task edit 62 --add-dep 40        # 062 waits for 040; --remove-dep takes it away
+npm run backlog -- task edit 62 --clear-assignees   # give it back: refused at first, it prints a code
+npm run backlog -- task edit 62 --clear-assignees --take-over <code>   # repeat it with the code
+npm run new-card -- 034                             # a card for an idea that has a spec folder already
+npm run roadmap                                     # write the open specs into ROADMAP.md, before each push of main
+```
+
+A card lies in the column of the step that comes next; the top card of a column has priority.
+
+**The card being worked on** stands at the top of its column and carries the name of who works on it. The assistant does
+both as soon as it starts: `task edit 63 -a @name --ordinal <smaller than the top card's>`. After moving the card to another column the
+name is still there, so only `task edit 63 --ordinal <…>`: with `-a` Backlog.md refuses even your own card. `task view 47 --plain` shows the
+ordinal of a card; it cannot be negative.
+
+**What is next?** Read the board from right to left, and each column from top to bottom: what is almost finished comes first.
+Skip a card that waits for another open spec. The columns do not show this; the page `/flow` does, and
+`task view 47 --plain` under "Depends on".
+
+A card links to `intent.md`, `decisions.md` and the results of its finished steps (`requirements.md`, `design.md`, `manual-test.md`, after the AI review `review.md`). The links follow shortly after
+it is moved; `npm run card-links` sets them for all cards.
+
+| Column       | What has to be done                                    | Who                | The card moves on when                                                     |
+| ------------ | ------------------------------------------------------ | ------------------ | -------------------------------------------------------------------------- |
+| Intent       | Write `intent.md`, read it                             | user and assistant | the user has approved it                                                   |
+| Requirements | Settle the open questions, requirements review         | user and assistant | no question is open                                                        |
+| Design       | Write `design.md` and `manual-test.md`                 | assistant          | the Definition of Ready is met                                             |
+| Ready        | Free to build: take the top card                       | assistant          | an agent has taken it                                                      |
+| Build        | Code and tests                                         | assistant          | the tasks are ticked off and the tests pass                                |
+| AI review    | Review by a separate agent, fix the findings           | assistant          | the real findings are settled                                              |
+| Manual test  | Go through `manual-test.md`                            | user and assistant | it has passed; with an error back to Build                                 |
+| Code review  | Read the code, if [needed](#is-the-code-review-needed) | user               | the comments are settled, or the reason for leaving it out is written down |
+| Pull request | Check on GitHub, merge                                 | user               | it is merged                                                               |
+| Done         | `npm run roadmap`, then take the card off              | assistant          | –                                                                          |
+
+**Rules when several agents work at the same time:**
+
+- Take a card before doing anything for the spec, also before moving it. It is yours when `-a` has ended with exit code 0. If it is refused, it
+  belongs to somebody else: take the next one. Backlog.md protects only the name, not the column.
+- A card of somebody else is released by the user only, also when its agent has stopped. So use `--take-over` only to give back your
+  own card, or when the user says so.
+- One agent, one card. Give it back when your step is finished and the next one is not yours.
+- Look at your card before each new step. If somebody has moved it, stop and ask.
+- **Building:** the user says once that work goes on. Each agent then takes the top card in Ready that waits for nothing, checks that the
+  [Definition of Ready](#definition-of-ready) is met, and builds it up to Manual test. There it gives the card back and takes the next one, until
+  Ready is empty or two specs are in the build. If the definition is not met, the card goes back to the column where something is
+  missing. A question for the user stops the build of that spec.
+- Moving a card approves nothing: the tick in `intent.md` and the merge are up to the user, also a write to the MPC. To hold a spec back, the
+  user drags it out of Ready.
+- Change cards only with `npm run backlog` or in the browser, never a copy of the files.
+- At most two specs between Build and Pull request. Each build has a git worktree of its own (`npm install` there first).
+- There is only one MPC: one agent at a time uses it.
+
+A parked or dropped spec loses its card (`task archive 62`); if it is parked, its title goes back to the follow-ups, and
+`task restore 62` brings the card back when it is taken up again. The part of `ROADMAP.md`
+between the marks is never edited by hand, and changes there do not reach the board.
+
 ### Challenging an idea
 
-The Idea phase is not a form to fill in: the assistant argues with the user before anything is written down. Questions,
+The Intent phase is not a form to fill in: the assistant argues with the user before anything is written down. Questions,
 the answers in short go into `decisions.md` ("Challenge"), what the user wants and expects into `intent.md`:
 
 1. **Why?** What is missing or wanted, in everyday words?
 2. **What do we gain?** What is different afterwards for the user?
-3. **Is there a cheaper way?** Something that exists already, a smaller step, a setting?
+3. **Is there another clean way that costs less?** Something that exists already, a smaller step, a setting? Clean means: it solves the cause,
+   fits the architecture and need not be redone later. A hack is not a cheaper way, its cost only comes later. If only a hack is
+   cheaper, the assistant says so and names what it would cost later.
 4. **What if we do nothing?** What does it cost, and how soon?
 5. **Is it worth it, and does it fit?** Effort against gain, and conflicts with other specs.
 
-The result is a verdict by the user, kept in the phase of `ROADMAP.md` (the only place for status):
+The result is a verdict by the user:
 
-| State in the roadmap | Meaning                                                                              |
-| -------------------- | ------------------------------------------------------------------------------------ |
-| idea                 | Named, not yet challenged                                                            |
-| challenged           | `intent.md` read and approved by the user; the grill phase may start                 |
-| parked               | Good, but not now; the reason is in `intent.md`                                      |
-| dropped              | Not worth it; the entry stays as a record, with the reason, so it is not asked again |
-
-These three are sub-states of the phase Idea, not phases of their own: `challenged` is the end of Idea and leads into
-Requirements, `parked` and `dropped` are exits from Idea. A spec that is already further along is not parked this way.
+| Verdict  | Meaning                                                                                                      |
+| -------- | ------------------------------------------------------------------------------------------------------------ |
+| approved | `intent.md` read and approved by the user; the card moves to Requirements, the grill phase may start         |
+| parked   | Good, but not now; the reason is in `intent.md`, the card is taken off the board                             |
+| dropped  | Not worth it; the folder stays as a record, with the reason, so it is not asked again; the card is taken off |
 
 **Kinds.** Every spec has a kind in `intent.md`: _feature_ and _improvement_ are challenged as above; _research_ names
 its question and when it is answered ([Research](#research)). A **bug whose aim is obvious** is not challenged: its
@@ -98,8 +166,8 @@ one acceptance criterion and a step in `manual-test.md`.
 A yes in the conversation to single points is not the approval; the user has to have seen the finished page.
 
 **The box.** Every `intent.md` has the line `- [ ] Approved by the user` below its kind. The user ticks it in the editor and saves; that is the
-approval. The assistant ticks it only when the user clearly approves the page in the conversation. It then adds the date, sets
-`challenged` in `ROADMAP.md` and commits. Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
+approval. The assistant ticks it only when the user clearly approves the page in the conversation. It then adds the date, commits,
+and moves the card to Requirements. Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
 If the intent changes later in something the user would notice, the assistant removes the tick, says what has changed, and the user
 approves it again. Specs that were done before 2026-12-29 have no box.
 
@@ -117,22 +185,26 @@ Requirements, design and manual test go back and forth as files, one round at a 
 3. When the user says they are finished, the assistant reads the diff, answers every `> ?` line, works the result into
    the text in English, removes the line and commits. The repo is public, so a `> ?` line is never committed.
 
-Apart from the [intent](#approving-the-intent), the user does not have to approve each file. The phase in `ROADMAP.md` moves on when the
-[Definition of Ready](#definition-of-ready) is met; the user's explicit "build it" is the approval.
+Apart from the [intent](#approving-the-intent), the user does not have to approve each file. The card moves to Ready when the
+[Definition of Ready](#definition-of-ready) is met; from then on it may be built without asking again.
 
 ### Definition of Ready
 
-A spec is ready when all of this is true. The assistant reports it as a short list (met or not), with the acceptance
-criteria and the non-goals, before the user says "build it":
+A spec is ready when all of this is true. Nobody asks the user again before the build, so the assistant checks it strictly and reports it as
+a short list (met or not), with the acceptance criteria and the non-goals, when it moves the card to Ready:
 
-1. `intent.md` is approved by the user (box ticked, `challenged`).
+1. `intent.md` is approved by the user (box ticked).
 2. Every open question from the grill phase is decided. "We do not need this" is a decision: it goes into the spec as a
    non-goal or a follow-up and does not hold the spec back.
 3. The requirements review has run and its findings are sorted (real or noise, real ones settled).
 4. Every acceptance criterion can be tested and traces to a decision.
 5. `design.md` covers every criterion, `manual-test.md` as well, and every expectation (E1, E2, …) is tried there.
+   Under "Chosen way" it says why this way is clean, not a hack, and what else was considered.
 6. Questions about the device are checked on the device, or marked `unknown`.
 7. No conflict with other specs.
+8. The user has read "Chosen way" in `design.md` if the spec brings new parts, a new dependency, a new format of stored data, another way of
+   talking to the MPC, or a new or changed ADR. The assistant says which of these applies. Otherwise intent and requirements are
+   enough. The user never has to read the whole design: the spec check holds it against the requirements.
 
 ### Research
 
@@ -159,7 +231,7 @@ without a pull request, with these steps:
       does, what it is kept for, how to run and remove it. They stay trial code: what becomes
       part of the tool is made again in the build, with tests and review.
 - [ ] The branch is deleted, after asking the user.
-- [ ] `ROADMAP.md`: a research with a spec of its own is "Done (research)".
+- [ ] The card of a research with a spec of its own is in "Done".
 
 Then the requirements or the design go on where they stopped. If several specs wait for the same answer, the research gets
 a spec of its own, without design and build (example: [006](specs/006-probe-exporter-save/requirements.md)).
@@ -198,7 +270,7 @@ groups and trigger modes, the device showed that warp did not act as the manual 
 ### Unknown stays visible
 
 What a spec does not resolve is marked in the output (`length unknown`, `trigger mode 5 unknown`), not left out or
-guessed, and gets a follow-up in `ROADMAP.md`. A missing field reads as "nothing there"; a marked one lets the
+guessed, and gets a [follow-up](FOLLOW-UPS.md). A missing field reads as "nothing there"; a marked one lets the
 assistant say it does not know. Introduced with 017 (2026-12-06).
 
 ### Requirements review
@@ -229,6 +301,19 @@ on `main`, rebase the branch and go on. How much the user has to approve depends
 - **Internals** of `design.md` or a small improvement already settled in the conversation: the assistant commits it and
   names it before the code review. In doubt it asks.
 
+**A hack is not built silently.** If the clean way of the design turns out not to work, or only a workaround would, the build of that spec
+stops and the assistant asks the user, with what the workaround would cost later. If the user accepts it, it goes into `decisions.md` with the reason.
+
+**A bug gets a test first**, in a spec as well as for a small fix or a finding of a review:
+
+1. Write a test that shows the bug and see it fail, for the right reason. Without a failing test the cause is usually not understood yet.
+2. Fix the cause until the test passes. The commit message or the outcome says that it failed before.
+3. The test stays.
+
+Exceptions, each with its reason in the spec or the commit message: a bug that shows only on the MPC becomes a step of the manual test (first
+check whether the answer of the MPC can be recorded and played back in a test); a bug that comes and goes gets a test that forces the order of events or
+repeats it many times; where no behaviour changes (typing errors, docs) no test is needed.
+
 Only the record of the build is written on the branch: ticked tasks, ticked criteria and "Outcome".
 
 ### Review
@@ -240,9 +325,11 @@ artificially small).
 1. `npm test`, `npm run typecheck`, `npm run format:check` and `npm run links` green: the same steps as the check on GitHub.
 2. AI review by a separate agent in a fresh context: it knows nothing of the conversation that wrote the code and
    gets only the branch diff, the spec (requirements, design) and the standards (this file, ADRs, glossary). It
-   checks two things: does the code do what the spec asks, nothing missing, nothing extra; does it follow the
-   standards. Findings are fixed on the branch or answered. Each finding is marked real (fixed) or noise (dropped) in
-   the commit message, so the value of the review stays visible; deferred ones go into [FOLLOW-UPS.md](FOLLOW-UPS.md), with a title line under "Follow-ups" in `ROADMAP.md`.
+   checks three things: does the code do what the spec asks, nothing missing, nothing extra; does it follow the
+   standards; is it built the clean way the design chose, or did a hack slip in during the build. The last one is only the safety net, the way itself is settled in the
+   design. A finding that claims a bug comes with proof: a failing test or the steps that show it. Without proof it is a guess,
+   which is checked first and not fixed on suspicion. Findings are fixed on the branch or answered, and each is
+   written down in `review.md` ([below](#findings-of-the-ai-review)); deferred ones go into [FOLLOW-UPS.md](FOLLOW-UPS.md), with a title line under "Follow-ups" in `ROADMAP.md`.
 3. Manual test along `specs/NNN-title/manual-test.md` (see [below](#manual-test)).
 4. No second AI review after the review fixes, as a rule: the tests and step 1 are enough. One short review of a fix
    commit alone, by a separate agent as in step 2, only when the fix touches something that is costly to get wrong:
@@ -250,7 +337,7 @@ artificially small).
    never a review of a review fix. The commit message says which kind it was. The full review (step 2) runs again only
    after a larger change that is not a review fix. The assistant starts these on its own. Small findings that do not
    block the merge go into [FOLLOW-UPS.md](FOLLOW-UPS.md), with a title line in `ROADMAP.md`.
-5. The user reviews the code locally with [difit](https://github.com/yoshiko-pg/difit) and hands the comments to the
+5. If the code review is [needed](#is-the-code-review-needed), the user reviews the code locally with [difit](https://github.com/yoshiko-pg/difit) and hands the comments to the
    AI assistant, which fixes them on the branch. The review shows code only: the spec is ready before the build, so
    `specs/` and `ROADMAP.md` are left out. The assistant can start difit itself in the background: closing the browser
    tab ends difit, which then prints all comments for the assistant. Started by hand, "Copy All Prompt" copies them. No
@@ -269,9 +356,9 @@ artificially small).
    as for `main` ("Conventions"): the content is the same before and after. What the reviews found is in the
    [process log](#process-log) by then.
 
-   Pull request, after asking the user. Only when every step of `manual-test.md` has passed and every acceptance
-   criterion is ticked; what does not apply is named with the reason. The same commit round fills in "Outcome", the
-   phase in `ROADMAP.md` and the entry in the [process log](#process-log).
+   Pull request, after asking the user; if the code review was left out, the assistant pushes the branch and opens it without asking. Only when every step of `manual-test.md` has passed and every acceptance
+   criterion is ticked; what does not apply is named with the reason. The same commit round fills in "Outcome"
+   and the entry in the [process log](#process-log).
    Description: what it delivers in one sentence and the link to the spec; no checklist, no review findings. The
    template `.github/pull_request_template.md` gives the sections (what changes, side effects, tested, left out).
    The review has already happened; the pull request is the gate (`test`) and the summary with a number to point to.
@@ -282,6 +369,36 @@ artificially small).
    never merges.
 
 Work without a spec (docs, tooling) takes the same steps; the manual test is left out where nothing can be tried.
+
+#### Is the code review needed?
+
+The assistant decides after the manual test and does not ask. The user reads the code when it
+
+- can damage music or the MPC, concerns access or rights, or is hard to take back,
+- is the first of a new pattern, or differs from the approved design,
+- is not covered by tests and the manual test,
+- or when the assistant has doubts.
+
+Otherwise the code review is left out: the assistant writes the reason into the process log and in one sentence onto the card, moves the card on and
+opens the pull request. The user can still read the code there, and the merge stays with the user.
+
+#### Findings of the AI review
+
+`specs/NNN-title/review.md` (template: `specs/_template/review.md`) lets the user follow a finding without reading code, and shows over time
+whether the review is worth it. The assistant sorts the findings:
+
+| Kind      | Meaning                                                     | What is written down                                                         |
+| --------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| important | Would have caused trouble in use, and there is proof        | How to see it, what happens, what should happen, what it leads to, the proof |
+| small     | True, but hardly matters: wording, docs, a gap in a test    | One sentence                                                                 |
+| dropped   | Wrong, or a matter of taste                                 | One sentence and the reason                                                  |
+| missed    | Found later, although it could be seen in the code reviewed | One sentence and who found it                                                |
+
+Without proof a finding is never important. The file is committed on `main` like the rest of the spec, before the card moves to
+Manual test, so that the card can link to it. The numbers and the important findings, in one
+sentence each, go onto the card as a comment (`npm run backlog -- task edit 62 --comment "…" --author claude`), not into the conversation; the
+file is not opened for the user. The assistant asks in the conversation only if a fix changes behaviour or architecture. The user can ask to see a
+finding: the assistant then runs its test without and with the fix. The file is public: neutral summaries only, like the process log.
 
 #### Manual test
 
@@ -305,8 +422,10 @@ The workflow is meant to get better all the time, with facts instead of impressi
 holds one entry per spec: what each step brought and cost, and who found what, in which step, and where it could have been
 found earlier.
 
-- **Writing:** the assistant, once per spec, right before the pull request, briefly. It takes the findings from the commit
-  messages, the outcome and `decisions.md` and examines nothing again. What comes up after the merge is added on `main`.
+- **Writing:** the assistant, once per spec, right before the pull request, briefly. It takes the findings from
+  `review.md`, the commit messages, the outcome and `decisions.md` and examines nothing again. What comes up after the merge is added on `main`.
+- **AI review:** the numbers from `review.md` go into the table [What the AI review finds](docs/process-log.md#what-the-ai-review-finds). Important
+  findings and few missed ones speak for the review, not many findings.
 - **Reading:** after every three specs the assistant goes through the log with the user and proposes at most one change to
   the workflow. The change and its reason go into the log, the rule into this file. If two such looks change nothing, the
   log is dropped.
@@ -347,23 +466,24 @@ Local branches without a pull request are rebased and merged with `--ff-only`, w
 
 ### Where things live
 
-| What         | Where                                      | Holds                                                                                                                                                                                            |
-| ------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Roadmap      | [ROADMAP.md](ROADMAP.md)                   | Order, phase and link of every spec. The only place for status.                                                                                                                                  |
-| Follow-ups   | [FOLLOW-UPS.md](FOLLOW-UPS.md)             | Text of everything without a spec: ideas, small fixes, untested cases. The titles are in the roadmap.                                                                                            |
-| Intent       | `specs/NNN-title/intent.md`                | _Why_, for the person: one page without technical terms. Motivation, the result in two sentences, what is not included, effort (small, medium, large). The name is our own, not from a standard. |
-| Requirements | `specs/NNN-title/requirements.md`          | _What and why_: goal, non-goals, user-visible behaviour, acceptance criteria. No implementation.                                                                                                 |
-| Decisions    | `specs/NNN-title/decisions.md`             | Decisions of this spec with reasons (D1, D2, …, never renumbered). Specs before 040 keep them in `requirements.md`.                                                                              |
-| Design       | `specs/NNN-title/design.md`                | _How_: modules, interfaces, data formats, errors, testing, tasks.                                                                                                                                |
-| Trial tools  | `specs/NNN-title/tools/`                   | Scripts of a [research](#research) that will be used again, with a `README.md`. Not part of the tool, not covered by `npm test`.                                                                 |
-| Manual test  | `specs/NNN-title/manual-test.md`           | What to try by hand, step by step.                                                                                                                                                               |
-| ADR          | [docs/adr/](docs/adr/README.md)            | A decision that outlives a single spec.                                                                                                                                                          |
-| Glossary     | [GLOSSARY.md](GLOSSARY.md)                 | Fixed terms.                                                                                                                                                                                     |
-| Workflow     | [docs/workflow.md](docs/workflow.md)       | This workflow as diagrams. The rules are here, not there.                                                                                                                                        |
-| Process log  | [docs/process-log.md](docs/process-log.md) | What each step of the workflow brought, per spec, and what was changed because of it.                                                                                                            |
-| Research     | [docs/research.md](docs/research.md)       | Research, rejected paths, device findings.                                                                                                                                                       |
-| API gaps     | [docs/api-gaps.md](docs/api-gaps.md)       | What we cannot build because the Lua API lacks it, and what we do instead.                                                                                                                       |
-| Format       | [docs/xpj-format.md](docs/xpj-format.md)   | The `.xpj` file format, verified on the device.                                                                                                                                                  |
+| What         | Where                                         | Holds                                                                                                                                                                                            |
+| ------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Board        | outside the repo, see [The board](#the-board) | One card per open spec: column, order, who works on it. The only place for status.                                                                                                               |
+| Roadmap      | [ROADMAP.md](ROADMAP.md)                      | The open specs, made from the board; finished specs; titles of the follow-ups.                                                                                                                   |
+| Follow-ups   | [FOLLOW-UPS.md](FOLLOW-UPS.md)                | Text of everything without a spec: ideas, small fixes, untested cases. The titles are in the roadmap.                                                                                            |
+| Intent       | `specs/NNN-title/intent.md`                   | _Why_, for the person: one page without technical terms. Motivation, the result in two sentences, what is not included, effort (small, medium, large). The name is our own, not from a standard. |
+| Requirements | `specs/NNN-title/requirements.md`             | _What and why_: goal, non-goals, user-visible behaviour, acceptance criteria. No implementation.                                                                                                 |
+| Decisions    | `specs/NNN-title/decisions.md`                | Decisions of this spec with reasons (D1, D2, …, never renumbered). Specs before 040 keep them in `requirements.md`.                                                                              |
+| Design       | `specs/NNN-title/design.md`                   | _How_: modules, interfaces, data formats, errors, testing, tasks.                                                                                                                                |
+| Trial tools  | `specs/NNN-title/tools/`                      | Scripts of a [research](#research) that will be used again, with a `README.md`. Not part of the tool, not covered by `npm test`.                                                                 |
+| Manual test  | `specs/NNN-title/manual-test.md`              | What to try by hand, step by step.                                                                                                                                                               |
+| ADR          | [docs/adr/](docs/adr/README.md)               | A decision that outlives a single spec.                                                                                                                                                          |
+| Glossary     | [GLOSSARY.md](GLOSSARY.md)                    | Fixed terms.                                                                                                                                                                                     |
+| Workflow     | [docs/workflow.md](docs/workflow.md)          | This workflow as diagrams. The rules are here, not there.                                                                                                                                        |
+| Process log  | [docs/process-log.md](docs/process-log.md)    | What each step of the workflow brought, per spec, and what was changed because of it.                                                                                                            |
+| Research     | [docs/research.md](docs/research.md)          | Research, rejected paths, device findings.                                                                                                                                                       |
+| API gaps     | [docs/api-gaps.md](docs/api-gaps.md)          | What we cannot build because the Lua API lacks it, and what we do instead.                                                                                                                       |
+| Format       | [docs/xpj-format.md](docs/xpj-format.md)      | The `.xpj` file format, verified on the device.                                                                                                                                                  |
 
 **Requirements or design?** Whatever a user sees or decides (commands, output, messages, configuration) is a
 requirement. How it is built (modules, algorithms, commands on the device, cache file layout) is design.
@@ -402,7 +522,8 @@ requirement. How it is built (modules, algorithms, commands on the device, cache
   no `enum`, no parameter properties, imports with a `.ts` extension.
 - **Dependencies** (ADR 0002), each with its purpose:
   - `commander`: CLI commands, options and help;
-  - `@modelcontextprotocol/server` and the `zod` it requires: MCP server and tool input schemas (spec 004).
+  - `@modelcontextprotocol/server` and the `zod` it requires: MCP server and tool input schemas (spec 004);
+  - `backlog.md`, for development only: the board (spec 046). The version is fixed, as its files and output change quickly.
 - **Terms** as in the [glossary](GLOSSARY.md). Scenes and tracks are numbered from 1 for the user, from 0 in code;
   note names with C3 = 60.
 - **Song content** means audible notes only (`audibleNotes()`, [ADR 0003](docs/adr/0003-audible-notes-only.md)).
@@ -418,7 +539,7 @@ requirement. How it is built (modules, algorithms, commands on the device, cache
 - **Comments and function docs in code**: short, one sentence, only where the why is not obvious. No references to
   the docs from code.
 - **Done** means the check on GitHub is green, the pull request is merged after the user's review and
-  manual test, and the phase in `ROADMAP.md` is updated.
+  manual test, and the card is in "Done".
 
 ## Public repo
 

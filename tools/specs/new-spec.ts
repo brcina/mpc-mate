@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { KINDS } from "./overview.ts";
 
 /** Folder names below `specs/`, now and in the history of all branches: a deleted spec keeps its number. */
 export function specNames(root: string): string[] {
@@ -20,11 +21,11 @@ export function nextNumber(names: string[]): string {
 }
 
 /** Creates `specs/NNN-title/` with `intent.md`, `requirements.md` and `decisions.md` from the template and returns the folder name. */
-export function createSpec(root: string, title: string, kind = "feature"): string {
-  if (kind !== "feature" && kind !== "bug") throw new Error(`"${kind}": the kind is feature (default) or bug`);
+export function createSpec(root: string, title: string, kind = "feature", cards: string[] = []): string {
+  if (!KINDS.includes(kind)) throw new Error(`"${kind}": the kind is ${KINDS.join(", ")}`);
   if (!/^[a-z0-9.]+(-[a-z0-9.]+)*$/.test(title) || /^\d{3}-/.test(title))
     throw new Error(`"${title}": use a short title like write-notes, lower case with hyphens, without the number`);
-  const number = nextNumber(specNames(root));
+  const number = nextNumber([...specNames(root), ...cards.map((card) => `${card}-`)]);
   const folder = `${number}-${title}`;
   mkdirSync(join(root, "specs", folder));
   for (const file of ["intent.md", "requirements.md", "decisions.md"]) {
@@ -35,12 +36,8 @@ export function createSpec(root: string, title: string, kind = "feature"): strin
   return folder;
 }
 
-/** The line for ROADMAP.md; where it belongs there is a decision, so it is only printed. */
-export function roadmapLine(folder: string): string {
-  return `- [ ] [${folder.slice(0, 3)} ${heading(folder.slice(4))}](specs/${folder}/) · Phase: Idea`;
-}
-
-function heading(title: string): string {
+/** `write-notes` as a title: `Write notes`. */
+export function heading(title: string): string {
   const words = title.replaceAll("-", " ");
   return words.charAt(0).toUpperCase() + words.slice(1);
 }

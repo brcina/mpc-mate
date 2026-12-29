@@ -44,6 +44,23 @@ settled by the assistant and are open to objection, as is D13, which came up in 
 - **D13 `npm run new-spec` also makes the card, `npm run new-card -- 034` makes one for an idea that has a folder.** Backlog.md numbers its
   cards itself, so a card made there would not have the number of its spec.
 
+From the manual test on 2026-12-29, decided by the user:
+
+- **D14 A card links to the results of all finished steps.** `intent.md` is always there, because it has to be read for the approval, and so is `decisions.md` if there is one; in Design also `requirements.md`, from
+  Ready on also `design.md` and `manual-test.md`. A click shows the file. Backlog.md runs a command of ours whenever a card is moved, also in the
+  browser, so nobody has to remember it.
+- **D15 The board is read from right to left and from top to bottom, waiting cards are skipped.** Before, only the order in a column was
+  settled, and 047 looked as if it was next.
+- **D16 A spec in Ready is built without asking again** (changes D5). The user says once that work goes on, and the agents take the cards
+  from the top, one after the other, up to the manual test. Until now each spec waited for its own "build it", although the intent was approved. In
+  return the Definition of Ready is checked strictly, and the user first reads "Chosen way" in the design if the spec changes the architecture (Definition of Ready, 8). D8 (two specs in the build) stays, so that nothing untested piles up.
+- **D17 The findings of the AI review stand in `review.md`, and the card links to it from Manual test on.** Until now only the number of real
+  findings was kept, and the assistant alone judged what is real. Now the user can follow each important finding without reading code, and the
+  missed ones are counted too. The file lies on `main`, because the links of the cards lead there; on the branch it could be opened only after the merge.
+  The summary goes onto the card as a comment, not into the conversation.
+- **D18 The assistant decides whether the user has to read the code, and does not ask.** If not, it writes down the reason and goes on up to the
+  pull request. The criteria come from the follow-up about it. The merge stays with the user. For 046 the code review is left out.
+
 ## Trial (2026-12-29, Backlog.md 2.1.1, throwaway folder)
 
 - The numbers of our specs can be kept as card numbers, by editing the files.

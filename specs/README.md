@@ -11,5 +11,5 @@ One folder per piece of work:
 | `manual-test.md`  | What to try by hand, and the results                                                                                                                |
 | `tools/`          | Optional: trial scripts of a research that will be used again, with a `README.md`. Not product code                                                 |
 
-Order and status: [ROADMAP.md](../ROADMAP.md); a spec here may still be a draft, the phase there says so. How specs are
+Order and status: on [the board](../CONTRIBUTING.md#the-board), as an overview in [ROADMAP.md](../ROADMAP.md); a spec here may still be a draft. How specs are
 written: [CONTRIBUTING.md](../CONTRIBUTING.md#workflow). Templates: [`_template/`](_template/).

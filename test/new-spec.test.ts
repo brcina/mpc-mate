@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import assert from "node:assert/strict";
-import { createSpec, nextNumber, roadmapLine } from "../tools/specs/new-spec.ts";
+import { createSpec, nextNumber } from "../tools/specs/new-spec.ts";
 
 test("next number: one above the highest, gaps stay, other names are ignored", () => {
   assert.equal(nextNumber(["001-a", "007-b", "README.md", "_template"]), "008");
@@ -63,8 +63,4 @@ test("createSpec: skips numbers of deleted specs and of other branches", (t) => 
   for (const bad of ["Write Notes", "007-write-notes", "../x", ""])
     assert.throws(() => createSpec(root, bad), /short title/);
   assert.equal(existsSync(join(root, "specs/007-write-notes")), false);
-});
-
-test("roadmap line", () => {
-  assert.equal(roadmapLine("006-write-notes"), "- [ ] [006 Write notes](specs/006-write-notes/) · Phase: Idea");
 });

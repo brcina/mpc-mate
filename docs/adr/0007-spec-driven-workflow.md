@@ -1,6 +1,6 @@
 # 0007 Spec-driven workflow: idea → requirements → design → code
 
-**Status:** Accepted, amended by [0008](0008-spec-on-main-pr-for-build.md) (2026-12-12) · **Date:** 2026-11-29 · **Spec:** – · Supersedes [0006](0006-ticket-grill-spec-workflow.md)
+**Status:** Accepted, amended by [0008](0008-spec-on-main-pr-for-build.md) (2026-12-12) and [0013](0013-state-on-a-board-outside-the-repo.md) (2026-12-29) · **Date:** 2026-11-29 · **Spec:** – · Supersedes [0006](0006-ticket-grill-spec-workflow.md)
 
 ## Context
 

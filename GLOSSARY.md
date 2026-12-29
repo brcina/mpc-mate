@@ -85,5 +85,6 @@ One term = one meaning, in conversations, specs and code. Code names in `backtic
 | **Requirements** | `requirements.md`: what and why, decisions, acceptance criteria. Starts as the idea.                        |
 | **Grill phase**  | Systematically questioning the requirements until nothing essential is left open.                           |
 | **Design**       | `design.md`: how the requirements are built, ending with the tasks.                                         |
-| **Roadmap**      | `ROADMAP.md`: order and status of all specs.                                                                |
+| **Board**        | One card per open spec, in the column of its next step. Lies outside the repo, the only place for status.   |
+| **Roadmap**      | `ROADMAP.md`: the open specs, made from the board, and the finished ones.                                   |
 | **ADR**          | Recorded decision in `docs/adr/` that outlives a single spec.                                               |
