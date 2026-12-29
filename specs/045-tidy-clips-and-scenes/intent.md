@@ -16,13 +16,13 @@ names, but today I have to enter each of them myself.
 
 ## Afterwards
 
-The assistant proposes a list of names and of scenes to delete. After my yes it renames the clips and deletes the scenes, says
-what was done, and it can be undone.
+The assistant proposes a list of names and of scenes to delete. After my yes it makes a safety copy
+of the project, renames, copies and moves clips and scenes, deletes what is no longer needed and says what was done.
 
 ## Not included
 
 - Names of scenes, as long as no safe way is known (see the open questions).
-- Changing notes, moving clips, names of tracks.
+- Changing notes, names of tracks.
 - Finding names without being asked ([013](../013-content-based-naming/requirements.md)).
 
 ## Challenge
