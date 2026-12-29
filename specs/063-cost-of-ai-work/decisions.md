@@ -116,3 +116,15 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
 - **Because:** the numbers exist already. Fewer findings can mean better code or a worse review. A second review would cost what was saved.
 - **Consequence:** the starting value is thin, only 046 with two missed findings, so the cause counts more than the number. The assistant judges the
   cause itself; the user can object. Mistakes that nobody notices are not counted.
+
+## D10 Each conversation gives its card back at the end, a hook makes sure of it
+
+- **Decided:** a conversation gives its card back when it ends, and the next one takes it again. A hook at the end of a conversation, also on
+  `/clear`, gives the card back if the assistant has not done it (user, 2026-12-29). Adds to D4.
+- **Instead of:** a name of its own for each conversation; the rule alone; a hook after every answer (`Stop`).
+- **Because:** the board refuses a card that is held, also under the same name, so a second conversation would count as "no spec". Conversations
+  often end with `/clear`, where the assistant has no turn left to give the card back. `Stop` runs after every answer, so the card would be lost
+  in the middle of the work.
+- **Consequence:** the hook gives back only the card that this conversation took. After a crash it may not run; then the user releases the card. A
+  conversation that is continued takes the card again. Of two conversations on one spec at the same time, only the one with the card
+  counts for it.

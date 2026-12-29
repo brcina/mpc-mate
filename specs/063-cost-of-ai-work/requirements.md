@@ -20,7 +20,7 @@ The result of [intent.md](intent.md), taken apart: what the user can try and ans
 
 ## Open questions
 
-None. Settled in D4 to D9.
+None. Settled in D4 to D10.
 
 ## Requirements
 
@@ -50,6 +50,13 @@ set up yet: the user installs it, and "Outcome" says from when on it was in use.
   gone, the process log says `not measured`. A saved number is never replaced by one from incomplete logs.
 - Every count also saves the figures of the period: the average context per call, the share of "no spec" and the total.
 - Work before the board is not split by spec and step.
+
+### Giving the card back
+
+- A conversation gives its card back when it ends, also before it hands the work over to another conversation; the next one takes it again (D10).
+- If a conversation ends with a card still held, also on `/clear`, a hook gives it back. It releases only the card this conversation took, never
+  one of another conversation, and does not change the column.
+- A conversation that is continued takes the card again before it goes on.
 
 ### Alert
 
@@ -96,6 +103,9 @@ Checked once, after three specs whose build started on 2026-12-30 or later are f
 
 - [ ] For a spec whose card was held through at least two columns, the count shows the cost of each of these steps and the runs of agents (D4, D5).
 - [ ] A conversation in which two cards were held one after the other is split between the two specs (D4).
+- [ ] After `/clear` and after leaving Claude Code the card of this conversation is free and in the same column; a card held by another
+      conversation stays held (D10).
+- [ ] Two conversations that take the same card one after the other both count for the spec (D4, D10).
 - [ ] An agent counts for the spec and step in which it was started (D4).
 - [ ] A card that came back to a column has one number for it, the sum of both stretches (D4).
 - [ ] A card moved by the user in the browser is counted by the column it lies in (D4).
