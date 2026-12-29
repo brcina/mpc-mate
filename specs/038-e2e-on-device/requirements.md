@@ -15,8 +15,7 @@ can run the tests yourself, with a real machine or with the desktop software".
 - When does it run: after every build, or only on the user's word?
 - What counts as "clearly worse" for the time of the answers (D4)?
 - Does it stop at the first failure or go on, and what does the user see at the end?
-- On the device: does the project file from the repo open without a dialog (D3)? Does selecting a track or changing the view count as an
-  unsaved change, and how do large songs and other kinds of tracks compare (T2)?
+- On the device: how do large songs and other kinds of tracks compare (T2)?
 
 ## Found before the grill phase (2026-12-29)
 
@@ -98,6 +97,20 @@ Auto Load is the way out if `Load` does not work: it changes the startup setting
 - **Also seen:** a project that was never saved has an empty path in `CurrentProject`. After a restart of the app the file still names the last
   project, although none is open.
 - Auto Load and Remote Screen are not needed for opening the test project.
+
+**Results, second round** (2026-12-29, same device and firmware, only the test project `mpc-mate-test`)
+
+- **T6, the file from the repo:** opens in 3.1 s without a dialog, also without its `_[ProjectData]` folder. Tried right after a restart of the
+  app, once the script had closed the dialog `New Project`.
+- **T7, only selecting:** it does get into the saved file. Selecting a track changes `currentTrackIndex` and moves `recordArm` to that
+  track, selecting a clip slot changes `currentClipRow`, another screen changes `engineMode`. Tried with calls of the script, not by touch.
+- **Without any change** a copy can differ as well: on loading, the MPC points the 16 targets in `qlinkPadSceneModeAssignments` at the selected
+  track (`track`, and `instrumentIndex` from 257 to 0 on the first load). A file saved after another track was selected
+  therefore differs from its own copy (16 to 32 places).
+- **With these fields left out**, together with the two from T1, nothing was left but the real change (one step of tempo).
+  The price: a song in which only the record arm or the target track of these Q-Links was changed counts as unchanged.
+- **Also seen:** `mpc.commandManager.NumCommands()` stayed 0 while selecting and was 1 after the change of tempo; loading sets it back to 0.
+  Not tried: what it says after saving.
 
 ## Requirements
 
