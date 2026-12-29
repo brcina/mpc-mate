@@ -2,7 +2,7 @@
 
 **Kind:** improvement
 
-- [ ] Approved by the user
+- [x] Approved by the user (2026-12-29)
 
 _The user chose Backlog.md as a start after
 comparing several boards._

@@ -25,7 +25,7 @@ the device one after the other.
 - [ ] ⇉ [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · Idea, challenged (2026-12-29, user)
 - [ ] ⇉ [043 True error reasons](specs/043-true-error-reasons/) · Idea, challenged (2026-12-29, user); best before 045, 048 and 049
 - [ ] ⇉ [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [046 Backlog board](specs/046-backlog-board/) · Idea (2026-12-29), trial done; the intent has changed and waits for the approval of the user
+- [ ] ⇉ [046 Backlog board](specs/046-backlog-board/) · Requirements (2026-12-29): draft, two open questions
 - [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · Idea (2026-12-29), intent waits for the outcome of 029 (user)
 - [ ] ⇉ [048 Write on every track type](specs/048-write-on-every-track-type/) · Idea, challenged (2026-12-29, user)
 - [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · Idea, challenged (2026-12-29, user); needs Q10 of 040, on drum kits 048
