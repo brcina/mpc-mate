@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-_Draft of the assistant (2026-12-29), waits for the approval of the user. A must for the user; the examples are the assistant's._
+_Approved by the user (2026-12-29). A must for the user; the examples are the assistant's._
 
 ## Motivation
 

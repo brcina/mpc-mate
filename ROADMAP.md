@@ -23,9 +23,11 @@ First the tool is used in daily work for a while, new findings may change the or
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [046 Backlog board](specs/046-backlog-board/) · Idea, challenged (2026-12-29, user); first a trial in a throwaway folder
 - [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · Idea (2026-12-29), intent waits for the outcome of 029 (user)
-- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · Idea (2026-12-29), intent waits for the approval of the user
-- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · Idea (2026-12-29), intent waits for the approval of the user; needs Q10 of 040, on drum kits 048
-- [ ] [050 Write automation](specs/050-write-automation/) · Idea (2026-12-29), a must for the user; intent waits for the approval of the user; needs Q11 of 040
+- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · Idea, challenged (2026-12-29, user)
+- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · Idea, challenged (2026-12-29, user); needs Q10 of 040, on drum kits 048
+- [ ] [050 Write automation](specs/050-write-automation/) · Idea, challenged (2026-12-29, user), a must for the user; needs Q11 of 040
+- [ ] [051 Clips by name](specs/051-clips-by-name/) · Idea (2026-12-29), intent waits for the approval of the user
+- [ ] [052 Preset knowledge](specs/052-preset-knowledge/) · Idea (2026-12-29), intent waits for the approval of the user
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).

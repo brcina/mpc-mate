@@ -76,12 +76,16 @@ changed ("Save a copy only when something changed"); test `Save` during playback
 
 ### Written clip found in another scene
 
+Now in [051](specs/051-clips-by-name/) (2026-12-29).
+
 Daily use, 2026-12-29: `write_clip` reported scene 5 for a clip; later it lay in scene 3 with all its notes, scenes 4 and 5 were no
 longer there, scene 6 was unchanged. Cause unknown. The script checks after `CreateClip` that the slot holds a clip and is
 selected, so a move on the device is more likely than a wrong write; not proven. Do: when it happens again, read right
 after the write and compare. The assistant should read again before it names a scene it wrote to earlier.
 
 ### Learn how a preset sounds and keep it
+
+Now in [052](specs/052-preset-knowledge/) (2026-12-29).
 
 Idea (daily use, 2026-12-29): the assistant knows only the name of a preset. It should find out once how the preset sounds and
 keep that for every song: held or decaying, release time, sounding octave, bright or dark, a rhythm of its own; per track also
@@ -147,6 +151,8 @@ State id in the source line (`state 3f9a1c`), only when daily use asks for it; m
 
 ### Preset categories
 
+Now in [052](specs/052-preset-knowledge/) (2026-12-29).
+
 Preset categories ("Bass Warm"), moved from the Follow-ups (2026-12-11): not in the project file. On the MPC
 they are in the file names of `/synths/Synths/<plugin>/Presets/` (`0089-Bass Warm-Analog Thump Sub.xpl`), found
 for 8 of 19 presets of the samples. Open: the other places (Jura, DrumSynth, Bassline, Native Instruments,
@@ -167,6 +173,8 @@ Writing it is [050](specs/050-write-automation/) (2026-12-29).
 ## B · Assistant interface
 
 ### Show all scene and clip names in the overview
+
+Now in [051](specs/051-clips-by-name/) (2026-12-29).
 
 Show all scene and clip names in `overview`, nothing filtered: the user refers to parts by name, and the
 assistant sees name and notes side by side and can judge a misleading name better than a rule in the code.
