@@ -31,6 +31,11 @@ factory presets). A sound such as "warm" is only found if the name or the catego
 [053](specs/053-learn-preset-sounds/intent.md). Open: how the list stays current, as a new expansion moves positions.
 The user has favourite presets on the MPC, they should be read as well (user, 2026-12-29). Not checked: where the MPC keeps them.
 
+### Open a project on the MPC from outside
+
+The user asked the assistant to open a project for them (device check of 052, 2026-12-29); `mpc-mate` has no way to do it. Not checked:
+whether the Lua API offers it, and what happens to unsaved changes of the open project.
+
 ### Category of effect presets
 
 [052](specs/052-preset-category/requirements.md) shows the category of instrument presets only; effects are to follow (user, 2026-12-29). Same way,
