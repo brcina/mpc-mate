@@ -111,11 +111,6 @@ by Lua (popup name from the SDK, not tried). First a trial: screenshot, then ren
 Two processes writing the same local copy at once can leave the `.xpj` of one beside the metadata of the other
 (007 review)
 
-### Lock wait for a copy has no limit
-
-Waiting for the lock of a copy has no limit: after the Wi-Fi drops while a large copy is being sent, the next read
-can hang until the old connection times out (007 review)
-
 ## C · Device questions: still open
 
 ### 16 Levels
@@ -203,11 +198,6 @@ First try: the next spec with more than one part; 041 is a single part. Then cha
 
 Current state: lost when a save takes longer than its 60 s, though the journal has the line already (009 review, 2026-12-20)
 
-### Overview and current state wait for each other
-
-Current state: an overview on a young copy and `get_current_state` at the same time wait for each other, close to the 3 s
-of the overview line; share one reading if T5 of the hand test shows it (009 review, 2026-12-20)
-
 ### Split src/source.ts
 
 `src/source.ts` holds more than its name says: `resolveSource` (where the project comes from: a local file, a
@@ -251,8 +241,7 @@ WAV). One frame of difference at most; look when a length is checked to the samp
 ### 007: connection lost without a FIN
 
 007: a connection lost without a FIN (Wi-Fi gone) lets the shell on the MPC run on for up to 70 s, then `cat`
-blocks until TCP gives up; lock and copy stay meanwhile and other calls wait. Belongs to "lock wait without
-limit"; only read from the code. (AI review of 007, 2026-12-20)
+blocks until TCP gives up; lock and copy stay meanwhile and other calls wait. Only read from the code. (AI review of 007, 2026-12-20)
 
 ### hoistLegends finds grids by their line text
 
@@ -269,12 +258,6 @@ wrong. Keep holes instead (`slices[i]` undefined). Not seen in any Bible WAV. (C
 
 Chop slices on the device: manual test 3 of 021 postponed. Chop a loop non-destructively into 4 slices on the
 MPC, save, and check the lengths the tool gives against Chop Mode and by ear. (Manual test of 021, 2026-12-11)
-
-### notes fit puts one scale first
-
-"notes fit" groups scales with the same notes (`B Major = G# Natural Minor = C# Dorian …`) and puts first the one
-whose root the bass plays most (by length): the bass often marks the root, not a rule. Today the five places
-fill up with names of the same notes. (Build of 023, 2026-12-11)
 
 ### Note Off pad cut at the loop end
 
@@ -307,6 +290,18 @@ No formatter or linter is configured for `src/mpc/`; the style is held by habit 
 line (`if ok then return value end`). Research first what is common for Lua (user, 2026-12-25): which formatter and
 style guides are widespread, how they treat one-line `if`s, whether the firmware's Lua version is supported. StyLua is
 a candidate with the option `collapse_simple_statement` (from memory, not checked). Then decide and format.
+
+### A fresh session for every approval
+
+Idea of the user (2026-12-29): a file that goes to the user for approval is opened by a fresh session, which also reacts when the
+file is closed. Possible with what is there: `TAB=abnahme tools/opus.sh "<task>"`; the new session starts `tools/review-file.sh`
+itself, so the old one has nothing to react to. On OK it ticks the box and hands the next step to `grillen`.
+
+- Write everything decided into the files first, the new session does not know the conversation.
+- A tab of its own: `grillen` cannot clear itself, `opus.sh` stops when the tab is working.
+- Try first: what `opus.sh` does to a tab while its review is still open.
+- Which files: only `intent.md` has to be approved today. Proposal of the assistant: bind the rule to "a file goes to the user
+  for approval", not to a file name; not for "show me". Not decided.
 
 ## Under observation
 
@@ -372,22 +367,6 @@ After the update to 3.11: unsigned scripts load, switching the enhancement off a
 
 Two tracks with the same name do not occur: the MPC numbers equal names itself (manual test of 008, 2026-12-20), so the
 functions of `mpc.tracks` that want a name reach the right one.
-
-### Second way to the script over MIDI (now 039)
-
-A second way to the script over MIDI (user, 2026-12-20, only an idea, nothing checked): a command and its answer as SysEx
-over the MPC's USB MIDI ports instead of SSH and the journal; it could make `state` take milliseconds. Open: does the
-laptop see the ports, does the script receive reliably, and is a second access next to SSH worth keeping up.
-
-Done with 035 (2026-12-25): it is the only way for commands now, SSH carries the files.
-
-### Selected clip and track in the overview
-
-Done with [009](specs/009-live-state/requirements.md): the current state names the selected clip and track (checked in the code, 2026-12-29).
-
-The overview names the selected clip and track, and they can be asked for directly (daily use, 2026-12-12: "what
-is in the clip I have selected?" could not be answered). The project file has `currentTrackIndex` and
-`currentClipRow`, meaning not checked
 
 ### 030 Own list of Lua names
 

@@ -38,7 +38,7 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
 
-### Design
+### Ready
 
 - [ ] [038 End-to-end tests on the device](specs/038-e2e-on-device/) · feature
 
@@ -124,7 +124,6 @@ Gaps found in daily use:
 
 - [ ] [Operate the screen of the MPC over the network](FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)
 - [ ] [Two processes writing the same copy](FOLLOW-UPS.md#two-processes-writing-the-same-copy)
-- [ ] [Lock wait for a copy has no limit](FOLLOW-UPS.md#lock-wait-for-a-copy-has-no-limit)
 
 ## Follow-ups
 
@@ -154,7 +153,6 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 - [ ] [When the user reads the code, and when not](FOLLOW-UPS.md#when-the-user-reads-the-code-and-when-not)
 - [ ] [Smaller reviews: split a spec into parts that are reviewed one by one](FOLLOW-UPS.md#smaller-reviews-split-a-spec-into-parts-that-are-reviewed-one-by-one)
 - [ ] [Current state lost when a save takes longer than 60 s](FOLLOW-UPS.md#current-state-lost-when-a-save-takes-longer-than-60-s)
-- [ ] [Overview and current state wait for each other](FOLLOW-UPS.md#overview-and-current-state-wait-for-each-other)
 - [ ] [Split src/source.ts](FOLLOW-UPS.md#split-srcsourcets)
 - [ ] [Gather the texts of the tool in one place](FOLLOW-UPS.md#gather-the-texts-of-the-tool-in-one-place)
 - [ ] [Launchers](FOLLOW-UPS.md#launchers)
@@ -165,13 +163,14 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 - [ ] [hoistLegends finds grids by their line text](FOLLOW-UPS.md#hoistlegends-finds-grids-by-their-line-text)
 - [ ] [Chop slice with End not after Start](FOLLOW-UPS.md#chop-slice-with-end-not-after-start)
 - [ ] [Chop slices on the device: manual test 3 of 021](FOLLOW-UPS.md#chop-slices-on-the-device-manual-test-3-of-021)
-- [ ] [notes fit puts one scale first](FOLLOW-UPS.md#notes-fit-puts-one-scale-first)
 - [ ] [Note Off pad cut at the loop end](FOLLOW-UPS.md#note-off-pad-cut-at-the-loop-end)
 - [ ] [Notes past the end of a clip with loop off](FOLLOW-UPS.md#notes-past-the-end-of-a-clip-with-loop-off)
 - [ ] [Ratchets on a note cut at the loop end](FOLLOW-UPS.md#ratchets-on-a-note-cut-at-the-loop-end)
 - [ ] [Scales not saved one by one in 022](FOLLOW-UPS.md#scales-not-saved-one-by-one-in-022)
 - [ ] [script install restart: what it does not notice](FOLLOW-UPS.md#script-install-restart-what-it-does-not-notice)
 - [ ] [Formatter for the Lua code](FOLLOW-UPS.md#formatter-for-the-lua-code)
+- [ ] [A card taken again without a note can be released by the hook](FOLLOW-UPS.md#a-card-taken-again-without-a-note-can-be-released-by-the-hook)
+- [ ] [A fresh session for every approval](FOLLOW-UPS.md#a-fresh-session-for-every-approval)
 
 ## Under observation
 
@@ -188,13 +187,11 @@ Things for some day, without a task: [Radar](FOLLOW-UPS.md#radar) in the follow-
 
 ## Settled follow-ups
 
-- [x] [Selected clip and track in the overview](FOLLOW-UPS.md#selected-clip-and-track-in-the-overview) · Done with 009
 - [x] [Notes across a range boundary](FOLLOW-UPS.md#notes-across-a-range-boundary)
 - [x] [Scales the MPC does not save](FOLLOW-UPS.md#scales-the-mpc-does-not-save)
 - [x] [Note Off with Pad Loop](FOLLOW-UPS.md#note-off-with-pad-loop)
 - [x] [Polyphony 1](FOLLOW-UPS.md#polyphony-1)
 - [x] [Official SDK compared with our docs](FOLLOW-UPS.md#official-sdk-compared-with-our-docs)
-- [x] [Second way to the script over MIDI (now 039)](FOLLOW-UPS.md#second-way-to-the-script-over-midi-now-039) · Done with 035: it is the only way now
 - [x] [Two tracks with the same name](FOLLOW-UPS.md#two-tracks-with-the-same-name)
 - [x] [After the update to 3.11](FOLLOW-UPS.md#after-the-update-to-311)
 - [x] [030 Own list of Lua names](FOLLOW-UPS.md#030-own-list-of-lua-names) · dropped, D2 of 064
