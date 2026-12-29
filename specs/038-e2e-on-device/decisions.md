@@ -22,10 +22,11 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 
 ## D1 The script opens the test project itself
 
-- **Decided:** `mpc.project.Load`, only after the check that the open song is saved and unchanged (from the device tests of 2026-12-29).
+- **Decided:** `mpc.project.Load` (from the device tests of 2026-12-29). The check before it, that the open song is saved and unchanged, was
+  replaced by D5 on the same day.
 - **Instead of:** Auto Load, which changes the startup setting of the user, or tapping through Remote Screen.
 - **Because:** it works in 4 seconds without a dialog and without a restart.
-- **Consequence:** the MPC drops unsaved changes without a question, so the check before it must never be skipped.
+- **Consequence:** the MPC drops unsaved changes without a question, so the safety copy before it (D5) must never be skipped.
 
 ## D2 The test does not open the earlier song again
 
@@ -55,3 +56,13 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 - **Instead of:** also testing the refusal while playing and with a dialog open. For that the test has to press Play or open windows on the MPC;
   that is a second step.
 - **Consequence:** by hand remain the cable, recording, the switches in the Preferences and the sound.
+
+## D5 A safety copy of the open song before every run, in a folder of its own
+
+- **Decided** (user, 2026-12-29): before the test loads its project, it saves a copy of the open song, with samples, in an extra folder. Only
+  the end-to-end test does this. If the copy fails, the test does not start.
+- **Instead of:** comparing the open song with its file and not starting if they differ (first version of D1), or asking the undo list.
+- **Because:** the MPC does not say whether something is unsaved. The comparison takes unchanged songs for changed ones (T8). The undo list
+  tells what can be undone, not what is saved; whether it counts the knobs of a plugin was not tried. The copy is right in every case.
+- **Consequence:** a run takes some seconds more (4.3 s for a song with 169 MB of samples) and the copies need space. The test runs also with
+  unsaved changes; the user finds them in the copy, not in the song itself.

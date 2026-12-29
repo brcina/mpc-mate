@@ -15,8 +15,7 @@ can run the tests yourself, with a real machine or with the desktop software".
 - When does it run: after every build, or only on the user's word?
 - What counts as "clearly worse" for the time of the answers (D4)?
 - Does it stop at the first failure or go on, and what does the user see at the end?
-- What takes the place of the comparison in D1, as T8 shows that it does not work for real songs? Proposal: a safety copy of the open song
-  before each run, without a comparison. It changes the intent ("does not start").
+- How many safety copies are kept (D5)?
 
 ## Found before the grill phase (2026-12-29)
 
@@ -69,7 +68,7 @@ From the MPC SDK (3.11) and the Live III/XL user guide (3.10.1). Nothing here wa
 ## Opening the test project (proposal, 2026-12-29)
 
 1. Refuse while playing, recording or with a dialog open, as today.
-2. Save a copy of the open project and compare it with its file. Different, or never saved: do not start.
+2. Save a safety copy of the open project in a folder of its own; if that fails, do not start (D5).
 3. `mpc.project.Load` of the test project; go on only when `CurrentProject` names it.
 4. After the test the test project stays open; the user opens the earlier song again (D2).
 
@@ -92,7 +91,7 @@ Auto Load is the way out if `Load` does not work: it changes the startup setting
 - **T2:** yes. One step of tempo was the only difference. Not tried: whether only selecting a track or changing the view counts as a change;
   other kinds of tracks and larger projects.
 - **T3:** opens in 3.9 s, no dialog, no restart. Both scripts kept running, and `CurrentProject` named the project.
-- **T4:** the change is dropped **without a question** (tried twice). So step 2 above is what protects the song of the user.
+- **T4:** the change is dropped **without a question** (tried twice). So the safety copy (D5) is what protects the song of the user.
 - **T5:** the MPC shows "Project file not found", and `Load` returns `false` only when the dialog is closed. The open project stays. So the
   test has to check first that the file is there.
 - **Also seen:** a project that was never saved has an empty path in `CurrentProject`. After a restart of the app the file still names the last
@@ -131,7 +130,7 @@ _Grill phase started on 2026-12-29._
 
 **Decisions**
 
-- **D1 to D4** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
+- **D1 to D5** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
   first version tests.
 
 **Non-goals**

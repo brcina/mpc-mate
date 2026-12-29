@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-- [x] Approved by the user (2026-12-29)
+- [ ] Approved by the user
 
 ## Motivation
 
@@ -16,8 +16,8 @@ broken. By hand I only try what is new and what has to be heard, seen or judged.
 
 ## Not included
 
-- Running while I work on a song: the MPC is switched on, connected and free for the test. If a song with unsaved changes is open, the test
-  does not start, so nothing of my music is lost.
+- Running while I work on a song: the MPC is switched on, connected and free for the test. If a song is open, the test first saves a safety
+  copy of it in a folder of its own, also with changes I have not saved. Without that copy it does not start, so nothing of my music is lost.
 - Judging sound, looks and the answers of the assistant: that stays with me.
 - The MPC software for the computer: only the real device is tested.
 
