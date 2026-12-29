@@ -29,16 +29,13 @@ From the SDK (MPC 3.11) and the program of 3.10.1.12, read 2026-12-29:
     or name the number as well. The clips can be told apart by their names (`Drums Verse 2`).
   - The target: only an empty row, or a new one by `InsertRows`; never over clips.
   - Not tried on the device: an empty scene as the source, clips with notes, loop and automation, drum and plugin tracks together.
-- **Safety copy** (D3). One per tidying, not one per step, as saving blocks the screen for a moment and copies the samples (100 to
-  470 MB)? Proposal: a folder of its own with date and time in the name, the last three are kept, and the user can open them on
-  the MPC like any project. Is there enough room, and does `project.Save(path)` leave the open project where it is?
-  The script writes to one path only today; ADR 0009 has to be amended.
+- **Safety copy** (D3, D6). Where does the folder lie, so that the user can open a copy on the MPC like any project? Is there
+  enough room, and does `project.Save(path)` leave the open project where it is? What counts as one tidying (proposal: the list
+  the user said yes to)? The script writes to one path only today; ADR 0009 has to be amended.
 - **Moving** (D2). Does `CopyClip` work for drum tracks, and do notes, length, loop and automation come along? What happens to a clip
   that is playing or used elsewhere?
 - **Is it still unchanged?** (D4) By which signs does the tool see that the user has edited a clip or scene it made: the number of
   events (`GetSize()`), or the notes from a fresh copy?
-- **Deleting.** May the assistant delete only scenes whose clips all lie in another scene with the same notes, or any scene
-  after a yes? Proposal: only such duplicates at first.
 - **The right clip.** Clips move while the user works. The command names track, scene **and** the old name, and the script
   refuses when the name does not match. A scene to delete: its name and its clips have to match as well.
 - **Order.** Rename first, delete afterwards from the bottom up, so that the numbers stay right?

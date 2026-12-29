@@ -36,3 +36,18 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
 - **Because:** Undo works only as long as nothing else was done, and would take changes of the user along.
 - **Consequence:** the assistant deletes only what it made itself and what is still unchanged; otherwise it asks. A rename is taken
   back by setting the old name. What was deleted comes back only from the safety copy, or by Undo right afterwards by the user.
+
+## D5 Any scene may be deleted after a yes
+
+- **Decided:** the assistant may delete any scene once the user has said yes to it (user, 2026-12-29).
+- **Instead of:** only scenes whose clips all lie in another scene with the same notes.
+- **Because:** the safety copy (D3) covers a mistake.
+- **Consequence:** before it asks, the assistant says which clips of the scene exist nowhere else.
+
+## D6 One safety copy per tidying, the last three are kept
+
+- **Decided:** one safety copy before each tidying, not before each step, in a folder of its own with the date in its name; the last
+  three are kept (user, 2026-12-29).
+- **Instead of:** one per step, or keeping all.
+- **Because:** saving blocks the MPC for a moment, and a copy with samples can take 100 to 470 MB.
+- **Consequence:** the oldest is deleted when a fourth is made; only copies the tool made itself are ever deleted.
