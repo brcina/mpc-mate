@@ -8,11 +8,17 @@ The AI runs tests itself against the real MPC (over SSH), so a script change is 
 against the made-up MPC in `test/lua`. Idea of the user (2026-12-20): "some kind of e2e framework with the MPC, so you
 can run the tests yourself, with a real machine or with the desktop software".
 
-## Open questions
+## Expectations
 
-- How is it kept out of `npm test`? Own command (e.g. `npm run e2e:device`), run only on the user's word, because it
-  writes to the device.
-- How many safety copies are kept (D5)?
+The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no.
+
+- **E1** One command runs the whole test on my MPC, and I do not have to press anything on the way.
+- **E2** At the end I see for each group whether it works, and for a failure what was expected and what came.
+- **E3** If something is really broken, the test says so.
+- **E4** A song that was open, with changes I had not saved, lies in a safety copy that I can open on the MPC. My own file is untouched.
+- **E5** If the MPC is not free or the copy fails, the test does not start and says why.
+- **E6** I am told when the MPC answers clearly slower than usual.
+- **E7** Before I test by hand, the test has already run.
 
 ## Found before the grill phase (2026-12-29)
 
@@ -127,18 +133,56 @@ _Grill phase started on 2026-12-29._
 
 **Decisions**
 
-- **D1 to D8** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
-  first version tests, the safety copy, when it runs, the time of the answers, failures and the report.
+- **D1 to D10** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
+  first version tests, the safety copy, when it runs, the time of the answers, failures and the report, how many safety copies, the command.
 
 **Non-goals**
 
 - Replacing `manual-test.md` for what only a human sees or hears.
 - The desktop software (intent).
-- The refusal while playing and with a dialog open: a second step (D4).
+- Testing that `write` is refused while the MPC plays or a dialog is open: a second step (D4). The test itself does look at both before it starts.
+- Finding out whether the open song has unsaved changes (D5).
+- Opening the earlier song again (D2).
+- Fields of the project file that nobody asked for: the test checks the clips it made and that the others are unchanged.
 
 ## Acceptance criteria
 
-- [ ] To be set in the grill phase.
+Start and safety (E1, E4, E5):
+
+- [ ] D10: one command runs all groups without anything being pressed on the MPC; `npm test` does not start it and needs no MPC.
+- [ ] D5: with a song open that has an unsaved change, there is a new copy in the folder for it before the test project is loaded. The copy opens
+      on the MPC and holds the change; the file of the song has the same checksum as before.
+- [ ] D5: a song that was never saved is copied as well.
+- [ ] D5: if the copy fails, the test ends with the reason, and the song is still open.
+- [ ] D9: after four runs with a song open there are three copies, the oldest is gone, and nothing else in the folder is touched. With the
+      test project open no copy is made and none is deleted.
+- [ ] D1: while the MPC plays, records or shows a dialog, or if it does not answer, the test ends with the reason before anything is written.
+- [ ] D3: every run starts from the file in the repo; what an earlier run left of the test project, its AutoSave folder included, is removed before.
+- [ ] D1: nothing is written before the MPC names the test project as the open one.
+
+Groups (E1, E3; D4):
+
+- [ ] Install: after the install the script answers with the identifier of the build just made.
+- [ ] Write: a clip of 8 notes and one of 256 on a plugin track, and one on the drum machine, are in the project file with the pitch, start, length and
+      velocity that were sent.
+- [ ] Copy: the copy has the notes of the original and two more; the original is unchanged.
+- [ ] Refuse: occupied slot, unknown track, scene 99, drum kit, invalid notes and read-only mode are each refused with their reason; afterwards
+      the clips are the same as before.
+- [ ] Take back: the clip is gone; after a change by someone else it is refused and the clip is still there.
+- [ ] Each group has failed at least once against code broken on purpose for it. What was broken is noted in "Outcome".
+
+Failures and report (E2, E6):
+
+- [ ] D8: when one group fails, the others still run, each on a freshly loaded test project; the exit code is not 0.
+- [ ] D8: the run ends at once, with the reason, when the install fails, the MPC no longer answers, a dialog is open or another project is open.
+- [ ] D8: the report has one line per group, for a failure what was expected and what came, the number of failed groups, and the place of a new
+      safety copy. The project file of a failed group is on the laptop.
+- [ ] D7: the median of 20 calls each of `ping` and `state` is shown; from 100 ms there is a warning, and the exit code does not change. The
+      times for 8 and 256 notes are shown.
+
+Workflow (E7):
+
+- [ ] D6: `CONTRIBUTING.md` says when the test runs, who starts it and that the assistant asks first; `docs/workflow.md` shows it.
 
 ## Outcome
 

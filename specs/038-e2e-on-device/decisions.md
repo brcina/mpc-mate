@@ -95,3 +95,15 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 - **Instead of:** stopping at the first failure.
 - **Because:** one run shows everything that is broken, and a failure does not carry over into the next group.
 - **Consequence:** about 3 s more per group for loading. If all is well, the assistant reports it to the user in one sentence.
+
+## D9 The last three safety copies are kept
+
+- **Decided** (user, 2026-12-29): the last three, as in 045/D6. The oldest is deleted only when the new one is complete. If the test project of the
+  test itself is open, no copy is made. The name of a copy holds the name of the song and the date.
+- **Because:** the test project stays open after a run (D2); three runs in a row would otherwise push out the copies of real songs.
+- **Consequence:** unsaved work that is missed only after three more runs with a song open is gone. So the report names the place of a new copy.
+
+## D10 A command of its own, not part of `npm test`
+
+- **Decided** (assistant, told to the user on 2026-12-29): the test has its own command, a script without AI.
+- **Because:** it writes to the MPC and needs it switched on; `npm test` runs everywhere, also on GitHub.
