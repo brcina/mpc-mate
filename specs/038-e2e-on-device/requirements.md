@@ -85,6 +85,20 @@ Auto Load is the way out if `Load` does not work: it changes the startup setting
 | T4  | `Load` with an unsaved change in the test project | Does it ask, refuse or drop the change?                      |
 | T5  | `Load` of a path that does not exist              | Does it return `false`, and is the open project still there? |
 
+**Results** (2026-12-29, MPC Live III, firmware 3.11.0.12, a project with 7 tracks that the user gave up)
+
+- **T1:** equal, apart from two things: the order of the samples of a drum program, and `LoopCrossfadeLength`, which changes between 0 and
+  -1. With the samples sorted and that field left out there was no difference (two projects).
+- **T2:** yes. One step of tempo was the only difference. Not tried: whether only selecting a track or changing the view counts as a change;
+  other kinds of tracks and larger projects.
+- **T3:** opens in 3.9 s, no dialog, no restart. Both scripts kept running, and `CurrentProject` named the project.
+- **T4:** the change is dropped **without a question** (tried twice). So step 2 above is what protects the song of the user.
+- **T5:** the MPC shows "Project file not found", and `Load` returns `false` only when the dialog is closed. The open project stays. So the
+  test has to check first that the file is there.
+- **Also seen:** a project that was never saved has an empty path in `CurrentProject`. After a restart of the app the file still names the last
+  project, although none is open.
+- Auto Load and Remote Screen are not needed for opening the test project.
+
 ## Requirements
 
 _Grill phase started on 2026-12-29._

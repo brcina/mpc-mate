@@ -970,7 +970,7 @@ Buttons: `arp`, `assignA`, `assignB`, `clip`, `clipStop`, `copy`, `cursorDown`, 
 | `AdvanceGlobalAutomationFilterType()`                                                                        | Next automation mode: read, write, off.                                                                         | seen, program         |
 | `ImportMpc2ProjectToClips(filepath: string) → boolean`                                                       | Opens an MPC 2 project as clips. Warnings about the conversion are taken as settled.                            | seen, program         |
 | `ImportMpc2ProjectToSequences(filepath: string) → boolean`                                                   | Opens an MPC 2 project as sequences. Warnings about the conversion are taken as settled.                        | seen, program         |
-| `Load(filepath: string) → boolean`                                                                           | Opens a project or another file.                                                                                | seen, program         |
+| `Load(filepath: string) → boolean`                                                                           | Opens a project or another file.                                                                                | seen, program, tested |
 | `LoadSequence(filepath: string, loadProgram: boolean, replaceProject: boolean) → boolean`                    | Loads a `.sxq` file, with or without its program, into this project or instead of it.                           | seen, program         |
 | `LoadTrack(filepath: string, loadClips: boolean, loadArrange: boolean) → boolean`                            | Loads an `.xtk` file, with its clips, its arrangement, or both.                                                 | seen, program         |
 | `New(createDefaultTracks: boolean)`                                                                          | New project, with or without the default tracks.                                                                | seen, program         |
@@ -986,6 +986,8 @@ Tested:
 - `Save("/tmp/x.xpj")`: Leaves the undo history and the unsaved mark of the open project alone and does not write `CurrentProject`. _(mpc-mate 007, MPC Live III, 3.10.1.12, 2026-12-12)_
 - `GlobalAutomationFilterType`: Can be written. _(open-mpc C15, MPC Live II, 3.10.1)_
 - `BPM.value`: The tempo of the sequence as long as the master tempo is off. _(mpc-mate 006, MPC Live III, 3.10.1.12, 2026-12-12)_
+- `Load("/nvme/x/a.xpj")`: `true` after 3.9 s (7 tracks). Opens the project without a dialog and without a restart of the app; scripts go on running and `CurrentProject` names it. Unsaved changes of the project open before are dropped without a question. _(mpc-mate 038, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `Load("/nvme/x/missing.xpj")`: Shows the dialog "Project file not found" and returns `false` only after it is closed. The open project stays, with its unsaved changes. _(mpc-mate 038, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.engine`
 
