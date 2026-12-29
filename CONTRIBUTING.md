@@ -330,6 +330,10 @@ and catches contradictions between stacked specs before the build.
   unclear, no code. A weaker model fills fewer gaps with its own assumptions, so ambiguities surface.
 - **Build** with Sonnet.
 - **Review** with Opus, in a fresh context.
+- **Searching and summing up** (many files, web pages, long outputs) with Haiku, in an agent, so that only the answer enters the conversation.
+- **The conversation itself**, chosen when it starts: Opus for challenging an idea, the grill phase, design and hard bugs; Sonnet for the board,
+  status, docs, Git, the manual test and small fixes. Never switch in the middle: the whole conversation is then read again at full price. No
+  Haiku here, above 100,000 tokens it costs five times as much ([063/D3](specs/063-cost-of-ai-work/decisions.md)).
 
 #### Merge rule
 

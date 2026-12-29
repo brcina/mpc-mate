@@ -39,3 +39,15 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
 - **Consequence:** the rule in `AGENTS.md` is needed, because agents tend not to use such a tool by themselves: in
   [another study](https://arxiv.org/abs/2602.20048) 58 % of the runs did not. How much it saves here is not measured yet. Looked at
   again if the project becomes much larger.
+
+## D3 The model follows the kind of work, also in the conversation itself
+
+- **Decided:** Opus for challenging, grilling, design, hard bugs and the code review; Sonnet for the build, the requirements review and conversations
+  about board, status, docs, Git, manual tests and small fixes; Haiku for the spec check and for searching in an agent. The list is under
+  "Models" in `CONTRIBUTING.md` (user, 2026-12-29).
+- **Instead of:** Opus for nearly every conversation; Sonnet for the code review as well; `opusplan`, which switches the model in the middle.
+- **Because:** conversations with Opus are 264 of 462 dollars, and Sonnet costs half per token. Sonnet for the code review would save only about
+  4 % and let the model that built the code check it. In a [test by CodeRabbit](https://coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review) Sonnet 5.6 found
+  70 % of the known mistakes, Opus 5.6 74 % (medium effort).
+- **Consequence:** at most 29 % less, if every conversation ran on Sonnet; the real saving is smaller and not measured yet. Whoever starts a
+  conversation has to choose the model.
