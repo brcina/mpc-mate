@@ -154,7 +154,7 @@ Nothing. The device checks are done and worked into the requirements; presets sa
 
 Not checked, accepted (a wrong guess costs little):
 
-- presets of the user saved on a drive: their folder is not known, so they are `category unknown`;
+- whether the MPC saves presets of the user in the folder on the drive as in the internal one (the folder is there, empty);
 - what the screen shows for a category in two parts (`Icicle-Lead`): a look in the manual test;
 - the order with several expansions of one plugin, and whether the MPC corrects the number in an old song after an update or a new
   expansion: if the position is wrong, the name nearly always differs and the category is unknown.
@@ -187,6 +187,15 @@ Bright` as 133, both matching the position in the folder. Name and `programNumbe
   with the user); the list is then the same as before.
 - Not checked: the order of several presets of the user, presets of the user saved on a drive, other plugins, whether the MPC asks for a
   category when saving.
+
+**The planned lookup, tried read-only** (2026-12-29, one SSH call over 12 instrument plugins, 4 runs):
+
+- 526 ms, then 432–453 ms; an empty call 305 ms. So 0.1–0.2 s for the lookup is confirmed.
+- All 12 factory folders are found by the name made from the plugin description, each in exactly one place. The counts are the same as in the
+  lists (Jura 503 + 128, OPx-4 672 + 200).
+- The folder of an expansion also holds files that are not presets (`bankimage.png`, `info.txt`): only `.xpl` counts.
+- Presets of the user have a second place: `/media/<drive>/Plugin Presets/Instruments/`, empty at this time. The lookup reads it too.
+- There is one expansion each for Jura and OPx-4, so the order of several cannot be checked on this MPC.
 
 **Not checked:** whether `GetPluginPresetNamePreview` gives a category in the name for Homage; it needs a script of its own on the MPC.
 The screen was not looked at for the categories of "Behave", "Stratosphere" and the two "Spit Bass".
