@@ -16,11 +16,10 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 
 ### Requirements
 
-- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
-- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 062
+- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature
+- [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
 - [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
-- [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
 - [ ] [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · improvement
 - [ ] [043 True error reasons](specs/043-true-error-reasons/) · improvement
@@ -37,6 +36,10 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
 
 ### Design
+
+- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
+
+### Manual test
 
 - [ ] [052 Preset category](specs/052-preset-category/) · improvement
 
