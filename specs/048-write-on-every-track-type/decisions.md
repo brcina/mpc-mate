@@ -14,7 +14,9 @@
 - **D1 Pads have fixed notes: A01 = 36, A02 = 37, …**, with an offset in the config if it is needed. Not read from the copy. — _because_ it
   held for every pad with a sound in 389 drum programs, and writing stays as fast as today. Known gap: with a changed pad note map
   (Edit Pad Note Map on the MPC) the wrong sound plays, and nobody is told.
-- **D2 A pad without a sound is refused**, and the pads with a sound are named. Open: Q1.
+- **D2 A pad without a sound is written, with a warning.** The tool looks into the last copy that is there, whatever its age, and takes no new
+  one; without a copy the answer says that the pads were not checked (this last part: assistant). — _because_ a refusal would be wrong when a
+  sample was loaded after that copy, and a fresh copy before each beat would make writing slow. Replaces the refusal agreed first.
 - **D3 On a drum kit only pads are accepted**, no note numbers.
 - **D4 Drum plugins keep note numbers** until [055](../055-plugin-database/requirements.md) knows the sounds.
 - **D5 A clip may be copied between tracks of different types.** — _because_ the user wants to try that now and then.
@@ -23,9 +25,7 @@
 
 **Open**
 
-- **Q1** D1 and D2 pull against each other: without the copy the tool does not know which pads have a sound. Proposal of the
-  assistant, waiting for the user: look into the last copy that is there and only warn, as it may be older than a sample just loaded.
-  The other way: a fresh copy before each beat, and refuse.
+- **Q1** Which pads have a sound, without a copy: answered, D2.
 - **Q2** CV tracks have a type Melodic or Drum (MPC user guide 3.10.1, "CV Tracks"): are notes or pads given there?
 - **Q3** Clip tracks: the SDK names the type, the user guide does not list it as a track type. Can MPC 3 make one at all?
 
