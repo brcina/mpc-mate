@@ -8,7 +8,12 @@
 - **Cheaper way?** The user says once how a preset sounds, and it is kept in the same collection. Works without recording and could be the first
   step.
 - **If we do nothing?** The user listens and explains again in every song (daily use, 2026-12-29).
-- **Main risk:** it is open whether a preset can be played and recorded from outside at all; `mpc.exporter` crashed the app (006). Research
-  first.
+- **Main risk: recording, not playing** (user, 2026-12-29). Playing should work, as the tool is connected over USB MIDI like any controller;
+  not tried yet. Ways to record, none checked, in the order in which the research tries them:
+  1. Sound over USB to the laptop, if the MPC offers it. Nothing to install.
+  2. The MPC records itself, and the file is fetched over SSH. Open: can a script start it, and the recording lands in the project.
+  3. A plugin of our own on the track (idea of the user), with the official SDK. It hears only this sound and could measure by itself,
+     but has to be built, installed and maintained, and a fault can crash the app.
+- **Open:** only the preset loaded on the track can be played. Going through many presets needs a way to switch them from outside.
 - **Weak point:** a preset the user has changed no longer sounds as it was learned.
 - **Conflicts with something we decided?** None. [018](../018-song-notes/requirements.md) keeps notes per song, this per preset.

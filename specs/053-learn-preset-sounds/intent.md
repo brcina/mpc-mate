@@ -22,4 +22,4 @@ and uses it in its advice.
 
 ## Effort
 
-Large: whether the tool can play and record a preset by itself has to be researched first.
+Large: playing a preset should work, how the tool can record it has to be researched first.
