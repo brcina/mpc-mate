@@ -28,11 +28,14 @@ Decisions, with reasons: [decisions.md](decisions.md).
 - Behind each instrument preset of the song stands the category the MPC has for it, looked up on the MPC when the song is shown (D1, D2).
 - It is written as in the file name, also in capitals (`BASS`), in two parts (`Icicle-Lead`, 100 presets of OPx-4) or when it says nothing
   about the sound (`Preview`, for example in Hype and Fabric) (D3).
-- If there is none, or number and name of the preset do not lead to the same file, `category unknown` is shown (D2).
+- If there is none, `category unknown` is shown (D2).
+- If number and name do not lead to the same file (for example after a new expansion), mpc-mate notices it and finds the preset again by its
+  name: exactly one file of that name in the plugin, also among the presets of the user, counts as found. With several, all their categories
+  are named as `probably …`; with none it is `category unknown` (D9).
 - A preset saved by the user is shown with `category User`. The assistant adds which category the name suggests and says that this is a
   guess; if the name suggests none, it says only "User" (D7).
-- If a preset of the same plugin with the same name has a category, this is shown as an assumption: for a preset of the user, and when number
-  and name do not lead to the same file. Several categories are all named; `Preview` is left out (D8).
+- If a preset of the user has the name of another preset of the plugin that has a category, this is added as an assumption. Several
+  categories are all named; `Preview` is left out (D8).
 - A preset changed in the song keeps the category of the preset.
 - If the MPC could not be asked, the song is still shown, without categories, and one line says why. So "the MPC has none" and "not looked up"
   stay apart (D4).
@@ -57,7 +60,7 @@ Track list:    Bass · Plugin Homage · preset "Dim Dog" · category Bass
                Keys · Plugin Homage · preset "Epic Upright" · category unknown
                Lead · Plugin Jura · preset "My Warm Bass" · category User
                Sub · Plugin Jura · preset "Spit Bass" · category User, probably Bass Thump or Bass Bright (same name)
-               Pad · Plugin OPx-4 · preset "Anax Pad" · category unknown, probably Pad (same name)
+               Lead · Plugin Jura · preset "Spit Bass" · category unknown, probably Bass Thump or Bass Bright (same name)
 Short form:    Bass (Homage, preset "Dim Dog", category Bass)
 Not looked up: Preset categories not read: the MPC does not answer.
                Preset categories not read: local file.
@@ -68,12 +71,13 @@ Not looked up: Preset categories not read: the MPC does not answer.
 - [ ] (E1) "Dim Dog" of Homage is shown with the category Bass: in the track list, in the short form and in the head of a clip.
 - [ ] (E1) Two presets of one plugin with the same name and different categories each get their own ("Spit Bass" of Jura, 84 and 133).
 - [ ] (E1) A preset of an expansion gets its category ("Stratosphere" of the Jura expansion, 563).
-- [ ] (E1) After a new expansion the next view shows the categories of its presets, without a restart or a command. If the numbers have moved
-      for an older song, the category is still shown as `probably …` by the name.
+- [ ] (E1) After a new expansion the next view shows the categories of its presets, without a restart or a command.
 - [ ] (E1) Categories are shown as written in the file name: `BASS`, `Icicle-Lead`, `Preview`.
 - [ ] (E1) A preset changed in the song (`presetEdited`) is shown with the category of the preset.
 - [ ] (E2) "Epic Upright" of Homage is shown with `category unknown`.
-- [ ] (E2) If number and name do not fit together, `category unknown` is shown, with `probably …` if the name exists elsewhere in the plugin.
+- [ ] (E1) If number and name do not fit together and the name exists once in the plugin, the category of that preset is shown; if it is one
+      of the user, `category User`.
+- [ ] (E2) If the name exists several times then, `category unknown, probably …` names their categories; if it does not exist, `category unknown`.
 - [ ] (E2) "Epic Upright", found by number and name but without a category, gets no assumption.
 - [ ] (E3) A preset of the user with the name of a factory preset ("Spit Bass" of Jura, 631) is shown with `category User, probably Bass
 Thump or Bass Bright (same name)`.

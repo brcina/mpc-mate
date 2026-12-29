@@ -30,7 +30,7 @@
 - **Instruments only, effects later** (user, 2026-12-29): most effects have no category, and those that have one say what the preset is meant for
   ("Drums"), not what the sound is. The way is the same, so effects can be added without rebuilding.
 
-The entries D1 to D8 sum up the rules for the build. D1, D7 and D8 are decisions of the user; D2 to D6 come from the device test and the
+The entries D1 to D9 sum up the rules for the build. D1, D7, D8 and D9 are decisions of the user; D2 to D6 come from the device test and the
 requirements review (2026-12-29) and are proposals of the assistant.
 
 ## D1 Looked up on the MPC each time
@@ -89,3 +89,13 @@ requirements review (2026-12-29) and are proposals of the assistant.
   category stays `category unknown`, as the intent says.
 - **Instead of:** searching all plugins: the same name there is another sound, and all folders would have to be read.
 - **Because:** it costs nothing, the names are read anyway, and it is a better hint than the wording of the name.
+
+## D9 A collision is noticed and resolved
+
+- **Decided** (user, 2026-12-30): if number and name collide, for example because a new expansion has moved the numbers, mpc-mate notices
+  it and tries to refresh. Replaces the last part of D2 and the second case of D8.
+- **How** (proposal of the assistant): it looks for the name among all presets of the plugin, those of the user included. Exactly one file:
+  found, its category is shown without `probably`. Several: `category unknown, probably …`. None: `category unknown`.
+- **Instead of:** taking a new copy of the project: the file names are read fresh at every view and the copy is at most 30 seconds old, so
+  only the number stored in the song can be out of date. Correcting it there would be a write to the song.
+- **Because:** a name that exists once in the plugin leaves no doubt which preset is meant, unless the right one was deleted.
