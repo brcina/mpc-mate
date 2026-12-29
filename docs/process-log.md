@@ -4,6 +4,12 @@ What each step of the [workflow](../CONTRIBUTING.md#workflow) brings, one entry 
 with facts: which step needs the user, which one can an AI do alone, which one finds nothing. The rules for writing and
 reading it are in [CONTRIBUTING.md](../CONTRIBUTING.md#process-log).
 
+The table of a step has one row per column of the board, "Intent" to "Pull request", with what the step brought next to what it cost:
+dollars at fixed list prices and the number of runs of agents, printed by `tools/cost.py log NNN` ([063](../specs/063-cost-of-ai-work/)).
+The dollars are a weight for comparing, not a bill. `not measured` means the logs were gone, `incomplete` that the step began before
+it was counted. Below the table: the answers to alerts and the share of work that belongs to no spec. Reviews by agents are named in the
+row of their step. Steps after the entry was written are added on `main` after the merge.
+
 **Could have been found in** is the column that counts: the earliest step in which the finding could have come up.
 
 ## Changes to the workflow so far
@@ -140,3 +146,29 @@ What stands out:
 - **The test on the device finds what no review sees**: the tune of the drum program (021), what the overview says about a
   track (008), what `ping` says when the script is silent (035).
 - **"Real" was judged by the assistant itself**, so the numbers are rather too good.
+
+## 063 Cost of AI work (2026-12-29)
+
+Workflow only, no change to the tool; the script that counts is not part of this repo. The first spec with cost per step, counted only from
+the build on. [Requirements](../specs/063-cost-of-ai-work/requirements.md)
+
+| Step         | Who      | Result                                                                                                            | Cost                      |
+| ------------ | -------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Intent       | user, AI | before the count existed                                                                                          | –                         |
+| Requirements | user, AI | before the count existed; requirements review 8 findings, 8 real                                                  | –                         |
+| Design       | AI, user | before the count existed                                                                                          | –                         |
+| Build        | AI       | spec check 13 open points, none blocking; code and tests. The AI review was started while the card still lay here | $1.58, 1 run (incomplete) |
+| AI review    | Opus     | build: 4 important findings, fixed; fixes: no important one                                                       | $1.30, 1 run              |
+| Manual test  | AI, user | passed: part A by the AI, part B by the user                                                                      | –                         |
+| Code review  | AI       | left out: no music, MPC or rights concerned, easy to take back, covered by tests, manual test and two AI reviews  | –                         |
+| Pull request | user     | –                                                                                                                 | –                         |
+
+No spec: 43% of $5.06 since 2026-12-29.
+
+| #   | Finding                                                            | Found by     | Step      | Kind            | Could have been found in                      |
+| --- | ------------------------------------------------------------------ | ------------ | --------- | --------------- | --------------------------------------------- |
+| 1   | A measured cost turned into "not measured" after a log was deleted | AI review    | AI review | wrong number    | design: when is something missing?            |
+| 2   | An archived card kept the other cards held                         | AI review    | AI review | lock            | build: a test with two cards                  |
+| 3   | The value of an option was noted as the card                       | AI review    | AI review | lock            | build: a test with another order of arguments |
+| 4   | No alert for a step that grew after its count                      | AI review    | AI review | missed case     | design: held against the requirement          |
+| 5   | The flag `--force` kept a take from being noted                    | short review | AI review | broken by a fix | review fix                                    |

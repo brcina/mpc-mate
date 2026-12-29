@@ -61,6 +61,11 @@ Everything read stays in the conversation and is read again at every step ([063]
   search. Run `cd` into this repo first, also for a worktree: from a folder above that ignores it in Git, the tool hides all uses and says "Nothing
   was found elsewhere". How the parts fit together: [docs/architecture.md](docs/architecture.md).
 
+## Cost and the card
+
+- Before moving a card, count the step; after an alert ask the user and save the answer ("Cost of a step" in `CONTRIBUTING.md`).
+- Give the card back when the conversation ends or hands the work over, and take it again when it goes on. Take it before starting an agent.
+
 ## Working with the user
 
 - Before a push of `main`: `npm run roadmap`, and commit `ROADMAP.md` if it has changed.

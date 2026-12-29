@@ -110,7 +110,7 @@ export function readCards(root: string, board: string, only?: string): Card[] {
   });
 }
 
-function specNumber(id: string): string {
+export function specNumber(id: string): string {
   const digits = /^SPEC-(\d+)$/i.exec(id)?.[1];
   if (digits === undefined) throw new Error(`card ${id}: the number of a card has the form SPEC-062`);
   return digits.padStart(3, "0");
@@ -196,6 +196,25 @@ export function updateLinks(root: string, board: string, id?: string): void {
     const change = links.length > 0 ? links.flatMap((link) => ["--ref", link]) : ["--clear-refs"];
     // refused if somebody has changed the card in the meantime
     backlog(board, "task", "edit", card.number, ...change, "--revision", task.revision);
+  }
+}
+
+/** The name on a card, or undefined if nobody holds it. */
+export function cardHolder(board: string, id: string): string | undefined {
+  const { task } = JSON.parse(backlog(board, "task", "view", id, "--json")) as { task: { assignees: string[] } };
+  return task.assignees[0];
+}
+
+/** Takes the name off a card; the column stays. */
+export function releaseCard(board: string, id: string): void {
+  const args = ["task", "edit", id, "--clear-assignees"];
+  try {
+    backlog(board, ...args);
+  } catch (error) {
+    // Backlog.md refuses first and names the code that confirms
+    const code = /--take-over (\w+)/.exec((error as Error).message)?.[1];
+    if (code === undefined) throw error;
+    backlog(board, ...args, "--take-over", code);
   }
 }
 

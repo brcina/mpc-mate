@@ -25,4 +25,5 @@ With the reason.
 
 ## Missed
 
-Found later, by whom and in which step.
+Found later, by whom and in which step. Could saving be the cause (a decision lost with a new conversation, a place not
+read, a weaker model)?

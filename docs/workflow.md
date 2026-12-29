@@ -229,6 +229,24 @@ flowchart LR
 
 The board lies outside the repo, so there is one state for everybody and not one per branch.
 
+What a step costs is counted from the card: who held it, and in which column it lay ([CONTRIBUTING.md](../CONTRIBUTING.md#cost-of-a-step)).
+
+```mermaid
+flowchart LR
+    take["Conversation<br/>takes the card"] --> work["Works, starts agents"]
+    work --> count["Counts the step"]
+    count --> dear{"More than twice<br/>the usual?"}
+    dear -- "yes" --> ask["User: was it worth it?"]
+    dear -- "no" --> move["Moves the card"]
+    ask --> move
+    move --> back["Gives the card back,<br/>at the latest by the hook"]
+
+    classDef user fill:#f59e0b,stroke:#92400e,color:#000
+    classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
+    class ask user
+    class take,work,count,move,back ai
+```
+
 ```mermaid
 flowchart LR
   user(["You"]) -- "move cards<br/>in the browser" --> board[("Board<br/>one card per spec")]
