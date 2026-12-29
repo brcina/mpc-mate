@@ -14,7 +14,7 @@ First the text, then the code. The spec is written on `main`, only the build get
 flowchart TB
   subgraph spec["SPEC PHASE · on main, no pull request"]
     direction LR
-    idea["Idea:<br/>challenge it,<br/>write intent.md"] --> okidea{{"User confirms,<br/>parks or drops"}}
+    idea["Idea:<br/>challenge it,<br/>write intent.md"] --> okidea{{"User approves<br/>intent.md,<br/>parks or drops"}}
     okidea --> req["Requirements<br/>what and why"]
     req --> design["Design and<br/>manual test"]
     design --> ready(["Ready:<br/>Definition of Ready met"])
@@ -41,7 +41,7 @@ Between "Ready" and "build it" any amount of time can pass. Several specs can be
 
 ## 2. Spec phase: reading and editing a text
 
-The same round for `requirements.md` and then for `design.md` with `manual-test.md`, as often as the user wants to read them. No file needs an approval: the spec is ready when the [Definition of Ready](../CONTRIBUTING.md#definition-of-ready) is met, and "build it" is the approval. `intent.md` is confirmed in the same way before, after the [idea is challenged](#2a-the-idea-phase).
+The same round for `requirements.md` and then for `design.md` with `manual-test.md`, as often as the user wants to read them. Neither needs an approval: the spec is ready when the [Definition of Ready](../CONTRIBUTING.md#definition-of-ready) is met, and "build it" is the approval. `intent.md` is different: the user reads and approves it before anything else is written from it, after the [idea is challenged](#2a-the-idea-phase).
 
 ```mermaid
 flowchart TB
@@ -65,7 +65,8 @@ looks for contradictions and gaps.
 ## 2a. The idea phase
 
 Every idea is challenged first, with five questions ([CONTRIBUTING.md](../CONTRIBUTING.md#challenging-an-idea)). A bug whose
-aim is obvious skips that and goes straight on with three short parts. What is small and not urgent is parked.
+aim is obvious skips that: three short parts are enough. In both cases the user approves the page, as everything else is written
+from it. What is small and not urgent is parked.
 
 ```mermaid
 flowchart TB
@@ -73,12 +74,13 @@ flowchart TB
   kind -- "small, not urgent" --> park["Line in FOLLOW-UPS.md,<br/>title in the roadmap"]
   kind -- "bug, aim obvious" --> bug["intent.md short:<br/>now, expected, must stay"]
   kind -- "feature, improvement,<br/>research" --> ch["Challenge:<br/>why, gain, cheaper way,<br/>doing nothing, worth"]
-  ch --> intent["Write intent.md"]
-  intent --> ok{"User:<br/>go, park or drop?"}
-  ok -- "go" --> req(["Requirements<br/>grill phase"])
+  ch --> intent["Write intent.md,<br/>commit, open it"]
+  intent --> ok{"User reads intent.md:<br/>approve, change,<br/>park or drop?"}
+  ok -- "change" --> intent
+  ok -- "approve" --> req(["Requirements<br/>grill phase"])
   ok -- "park" --> parked(["parked<br/>reason in intent.md"])
   ok -- "drop" --> dropped(["dropped<br/>reason stays"])
-  bug --> req
+  bug --> intent
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff

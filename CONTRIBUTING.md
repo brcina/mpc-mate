@@ -29,15 +29,15 @@ It has two halves:
 - **Build phase, on a branch, one pull request.** The AI assistant builds on its own; the user comes back in for the
   manual test, the code review and the merge.
 
-| Phase            | What happens                                                                                                                                                                                                                                                                                                                                | Where    | Result                                                    |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| **Idea**         | `npm run new-spec -- short-title` (for a bug `-- short-title bug`) creates `specs/NNN-short-title/` from the template with the next free number (never reused). The assistant [challenges the idea](#challenging-an-idea) and writes `intent.md`; the user confirms it, or parks or drops the idea. Add the line it prints to `ROADMAP.md`. | `main`   | `intent.md`, state in `ROADMAP.md`                        |
-| **Requirements** | Grill phase against `intent.md`: work through the open questions until nothing essential is left open. Then the requirements review (below). The user may [read and edit](#editing-a-spec); the spec is then checked against the [Definition of Ready](#definition-of-ready).                                                               | `main`   | `requirements.md`: what and why                           |
-| **Design**       | Derive the technical plan and the [manual test](#manual-test) from the finished requirements. The user may [read and edit](#editing-a-spec).                                                                                                                                                                                                | `main`   | `design.md`: how, ending with the tasks; `manual-test.md` |
-| **Ready**        | The [Definition of Ready](#definition-of-ready) is met. Nothing happens until the user explicitly starts the build ("build it" is the approval), so specs can be prepared ahead.                                                                                                                                                            | –        | –                                                         |
-| **Build**        | Code and tests against requirements and design, tasks ticked off                                                                                                                                                                                                                                                                            | a branch | Code, tests                                               |
-| **Review**       | See [Review](#review)                                                                                                                                                                                                                                                                                                                       | a branch | Pull request, merged by the user                          |
-| **Done**         | Findings under "Outcome", deviations written back into the spec, checkbox in `ROADMAP.md`                                                                                                                                                                                                                                                   | a branch | –                                                         |
+| Phase            | What happens                                                                                                                                                                                                                                                                                                                                                                            | Where    | Result                                                    |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| **Idea**         | `npm run new-spec -- short-title` (for a bug `-- short-title bug`) creates `specs/NNN-short-title/` from the template with the next free number (never reused). The assistant [challenges the idea](#challenging-an-idea) and writes `intent.md`; the user reads the file and [approves it](#approving-the-intent), or parks or drops the idea. Add the line it prints to `ROADMAP.md`. | `main`   | `intent.md`, state in `ROADMAP.md`                        |
+| **Requirements** | Grill phase against `intent.md`: work through the open questions until nothing essential is left open. Then the requirements review (below). The user may [read and edit](#editing-a-spec); the spec is then checked against the [Definition of Ready](#definition-of-ready).                                                                                                           | `main`   | `requirements.md`: what and why                           |
+| **Design**       | Derive the technical plan and the [manual test](#manual-test) from the finished requirements. The user may [read and edit](#editing-a-spec).                                                                                                                                                                                                                                            | `main`   | `design.md`: how, ending with the tasks; `manual-test.md` |
+| **Ready**        | The [Definition of Ready](#definition-of-ready) is met. Nothing happens until the user explicitly starts the build ("build it" is the approval), so specs can be prepared ahead.                                                                                                                                                                                                        | –        | –                                                         |
+| **Build**        | Code and tests against requirements and design, tasks ticked off                                                                                                                                                                                                                                                                                                                        | a branch | Code, tests                                               |
+| **Review**       | See [Review](#review)                                                                                                                                                                                                                                                                                                                                                                   | a branch | Pull request, merged by the user                          |
+| **Done**         | Findings under "Outcome", deviations written back into the spec, checkbox in `ROADMAP.md`                                                                                                                                                                                                                                                                                               | a branch | –                                                         |
 
 The build branch is called `spec/NNN-short-title`. A spec on `main` is not necessarily ready: only its phase in
 `ROADMAP.md` says so.
@@ -60,7 +60,7 @@ The result is a verdict by the user, kept in the phase of `ROADMAP.md` (the only
 | State in the roadmap | Meaning                                                                              |
 | -------------------- | ------------------------------------------------------------------------------------ |
 | idea                 | Named, not yet challenged                                                            |
-| challenged           | `intent.md` confirmed by the user; the grill phase may start                         |
+| challenged           | `intent.md` read and approved by the user; the grill phase may start                 |
 | parked               | Good, but not now; the reason is in `intent.md`                                      |
 | dropped              | Not worth it; the entry stays as a record, with the reason, so it is not asked again |
 
@@ -69,10 +69,20 @@ Requirements, `parked` and `dropped` are exits from Idea. A spec that is already
 
 **Kinds.** Every spec has a kind in `intent.md`: _feature_ and _improvement_ are challenged as above; _research_ names
 its question and when it is answered ([Research](#research)). A **bug whose aim is obvious** is not challenged: its
-`intent.md` has three short parts (_Now_, _Expected_, _Must stay_, from the template `intent-bug.md`) and goes straight
-to requirements. A bug that is small and not urgent is not a spec but a line in [FOLLOW-UPS.md](FOLLOW-UPS.md), like
+`intent.md` has three short parts (_Now_, _Expected_, _Must stay_, from the template `intent-bug.md`) and, once
+the user has approved it, goes to requirements. A bug that is small and not urgent is not a spec but a line in [FOLLOW-UPS.md](FOLLOW-UPS.md), like
 anything else parked on the side; several of them may later be collected in one spec, as in
 [020](specs/020-cleanup-v1.1/).
+
+### Approving the intent
+
+The user reads and approves every `intent.md`, also the short one of a bug, before anything else is written from it: requirements,
+design, manual test and code all follow from this page. The assistant commits the file, opens it for the user and waits.
+A yes in the conversation to single points is not the approval; the user has to have seen the finished page. If the intent
+changes later in something the user would notice, they approve it again.
+
+Introduced on 2026-12-29: the intent of 045 had been marked as confirmed, and requirements were written from it, before the
+user had read it.
 
 ### Editing a spec
 
@@ -85,7 +95,7 @@ Requirements, design and manual test go back and forth as files, one round at a 
 3. When the user says they are finished, the assistant reads the diff, answers every `> ?` line, works the result into
    the text in English, removes the line and commits. The repo is public, so a `> ?` line is never committed.
 
-The user does not have to approve each file. The phase in `ROADMAP.md` moves on when the
+Apart from the [intent](#approving-the-intent), the user does not have to approve each file. The phase in `ROADMAP.md` moves on when the
 [Definition of Ready](#definition-of-ready) is met; the user's explicit "build it" is the approval.
 
 ### Definition of Ready
@@ -93,7 +103,7 @@ The user does not have to approve each file. The phase in `ROADMAP.md` moves on 
 A spec is ready when all of this is true. The assistant reports it as a short list (met or not), with the acceptance
 criteria and the non-goals, before the user says "build it":
 
-1. `intent.md` is confirmed (`challenged`).
+1. `intent.md` is approved by the user (`challenged`).
 2. Every open question from the grill phase is decided. "We do not need this" is a decision: it goes into the spec as a
    non-goal or a follow-up and does not hold the spec back.
 3. The requirements review has run and its findings are sorted (real or noise, real ones settled).
