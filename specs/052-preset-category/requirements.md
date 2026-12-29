@@ -95,6 +95,7 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 - **Presets without a category** (from the lists, 2026-12-29), in instruments that have categories otherwise:
   - "Init" in nearly every instrument, "Default" in the DrumSynth plugins;
   - the first preset of most instruments, a real sound: "Epic Upright" (Homage), "King Kobra" (Nacht), "Retro Lead" (Odyssey, Mini D).
+    The screen of the MPC shows none for "Epic Upright" either, it stands at the very top of the list (user, 2026-12-29).
   - "Init" is not always without one: the single DrumSynth plugins have several, each with a category (`001-Eighty-Init`,
     `025-Ninety-Init` in the kick), and Hype has a category "Init". So "Init" gets no rule of its own, name and `programNumber` decide.
 - **Presets of the user:** none for an instrument at this time (one for an insert effect).
@@ -103,8 +104,6 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 
 - Does the position also count on for Jura? Expected for the bank "Jura Midnight Moods" (128 presets after 503 factory
   presets): "Behave" is saved as 503, "Stratosphere" as 563.
-
-- What does the MPC show for the first preset of an instrument, whose file name has no category ("Epic Upright" of Homage)?
 
 ### Planned device test: same name, different category (idea of the user)
 
