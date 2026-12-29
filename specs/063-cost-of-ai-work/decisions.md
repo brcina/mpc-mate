@@ -51,3 +51,14 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
   70 % of the known mistakes, Opus 5.6 74 % (medium effort).
 - **Consequence:** at most 29 % less, if every conversation ran on Sonnet; the real saving is smaller and not measured yet. Whoever starts a
   conversation has to choose the model.
+
+## D4 The card says which spec and which step a conversation counts for
+
+- **Decided:** from the moment the assistant takes a card until it gives it back or takes another one, the conversation counts for that spec. The
+  step is the column in which the card lies at that time. Agents count for the stretch of conversation that started them. Everything without a
+  card is shown as "no spec" (user, 2026-12-29).
+- **Instead of:** assigning whole conversations; guessing from the branch or from the file names in the commands.
+- **Because:** nearly every long conversation touches several specs, the branch was not recorded before 2026-12-27, and specs are written on
+  `main` anyway. Taking the card first is a rule already, and both the command and the change of column are recorded with their time.
+- **Consequence:** needs the board (046). Work before the board cannot be split by spec and step. An idea thrown in while a card is held counts
+  for that card. The share of "no spec" is always shown: if it is large, the count is worth little.
