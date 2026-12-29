@@ -85,3 +85,13 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 - **Instead of:** comparing with the run before, where it could get a little slower each time without anybody noticing.
 - **Because:** 035 asks for a median under 0.1 s and measured 49 ms. The cause can also be the MPC or the USB connection.
 - **Consequence:** a limit for writing is set when there are values from a few runs.
+
+## D8 It goes on after a failure, except where that makes no sense or is risky
+
+- **Decided** (user, 2026-12-29): when a group fails, the others still run. The test project is loaded fresh before each group. The run ends at
+  once when the safety copy or the install fails, the MPC no longer answers, a dialog is open, or another project than the test project is open.
+- **At the end** there is one line per group (`ok`, or `FAILED` with what was expected and what came), the times, the number of failed groups and
+  the place of the safety copy. The project file of a failed group is kept on the laptop.
+- **Instead of:** stopping at the first failure.
+- **Because:** one run shows everything that is broken, and a failure does not carry over into the next group.
+- **Consequence:** about 3 s more per group for loading. If all is well, the assistant reports it to the user in one sentence.
