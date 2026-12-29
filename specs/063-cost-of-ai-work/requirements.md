@@ -30,17 +30,25 @@ Decisions, with reasons: [decisions.md](decisions.md).
 
 ### In place already
 
-The habits for reading (D1) and the list of models (D3) are in `AGENTS.md` and `CONTRIBUTING.md`. The language server (D2) is set up by the user.
+The habits for reading (D1) and the list of models (D3) are in `AGENTS.md` and `CONTRIBUTING.md`. The language server (D2) is not
+set up yet: the user installs it, and "Outcome" says from when on it was in use.
 
 ### Counting a step
 
 - The cost of a step is everything spent while the assistant held the card of the spec and the card lay in that column, in dollars at the fixed
   list prices of 2026-12-29 (D4, D5). Agents count for the stretch of conversation that started them.
-- If a card comes back to a column, for example from Manual test to Build, both stretches are added up.
+- The column comes from the history of the card, so a move by the user in the browser counts as well. It has to be readable after the card is
+  taken off the board.
+- There is one number per spec and step. If a card comes back to a column, for example from Manual test to Build, both stretches are added up
+  and the number is replaced.
+- A call that stands in several logs counts once. Conversations at the same time are added up.
 - Work without a card is "no spec". Its share is shown with every count (D4).
 - A model without a price is named in the output, never counted as zero without a word.
-- The assistant counts before it moves the card on, and the number is saved, because the local logs do not last (D6). A step that was not
-  counted is made up for at the next one; if its logs are gone, the process log says `not measured`.
+- The assistant counts before it moves the card on, and the number is saved, because the local logs do not last (D6). What comes after that count
+  in the same step (the alert, the answer, the move) is added at the next count.
+- A step that was not counted is made up for at the next one, the last ones after the merge, before the card is taken off. If its logs are
+  gone, the process log says `not measured`. A saved number is never replaced by one from incomplete logs.
+- Every count also saves the figures of the period: the average context per call, the share of "no spec" and the total.
 - Work before the board is not split by spec and step.
 
 ### Alert
@@ -52,20 +60,25 @@ The habits for reading (D1) and the list of models (D3) are in `AGENTS.md` and `
   063, Requirements: $14.00, usually $6.00. Likely reason: three research agents. Was it worth it?
   ```
 
+- Compared is the whole number of the step, also when the card came back. A step raises an alert again only if the card came back to it. Steps
+  that are still open are not part of an average.
 - The answer goes into the process log as a neutral summary. Nothing is stopped or held back.
 
 ### Where the numbers stand
 
 - **Process log (public):** per spec and step the dollars and the number of runs of agents, in the column "Cost", and the share of "no spec". No times, no
   content of conversations (D5).
+- The table of a new entry has one row per column of the board, "Intent" instead of "Idea"; what a step brought stands next to its cost. Reviews
+  by agents are named in the row of their step. The steps after the entry was written are added on `main` after the merge. Older entries stay as
+  they are.
 - **Outside this repo:** the script that counts, the saved numbers and the measurements per period (D5). Somebody who checks out this project does not
   get them, and `CONTRIBUTING.md` says so.
 
 ### Does it work?
 
-Checked once, after three specs finished since 2026-12-30, and written into "Outcome". It does not hold back the merge.
+Checked once, after three specs whose build started on 2026-12-30 or later are finished, and written into "Outcome". It does not hold back the merge.
 
-- **Cost:** the average context per call in conversations is below 130,000 tokens (D8). It is read together with the cost per step.
+- **Cost:** the average context per call in conversations, without agents, is below 130,000 tokens, over all work since 2026-12-30 (D8). It is read together with the cost per step.
 - **Quality:** on average at most two missed findings per spec (D9).
 - Each finding under "Missed" in `review.md` says whether saving could be the cause. An important one with such a cause changes or takes
   back the rule at once (D9).
@@ -84,15 +97,23 @@ Checked once, after three specs finished since 2026-12-30, and written into "Out
 - [ ] For a spec whose card was held through at least two columns, the count shows the cost of each of these steps and the runs of agents (D4, D5).
 - [ ] A conversation in which two cards were held one after the other is split between the two specs (D4).
 - [ ] An agent counts for the spec and step in which it was started (D4).
+- [ ] A card that came back to a column has one number for it, the sum of both stretches (D4).
+- [ ] A card moved by the user in the browser is counted by the column it lies in (D4).
+- [ ] A model without a price is named in the output (D5).
 - [ ] Work without a card appears as "no spec", with its share (D4).
 - [ ] The parts add up to the total of the same period (D4).
-- [ ] A saved number is still there when the logs it came from are gone (D6).
+- [ ] A saved number is still there when the logs it came from are gone, and a count from incomplete logs does not
+      replace it (D6).
+- [ ] A step whose count was forgotten is counted at the next one; without logs it says `not measured` (D6).
+- [ ] The average context per call since 2026-12-30 can be shown, also for days whose logs are gone (D6, D8).
 - [ ] With three earlier values, a step at more than twice their average and at least 2 dollars is reported; with two values, at exactly twice the
       average, or below 2 dollars it is not (D7).
 - [ ] The value of the step itself is not part of the average, and only the last ten others are (D7).
-- [ ] The rules to count before moving a card, to ask the user, and to write the cause to a missed finding stand where the assistant reads them (D6,
+- [ ] The alert names the step, its cost, the usual cost and a likely reason (D6).
+- [ ] The rules to count before moving a card, to ask the user and write down the answer, to write the cause to a missed finding, and to check
+      cost and quality after three specs stand where the assistant reads them (D6,
       D9).
-- [ ] The process log has an entry with the cost per step of a real spec (D5).
+- [ ] The process log has an entry with the cost per step of a real spec next to what each step brought (D5).
 
 ## Outcome
 
