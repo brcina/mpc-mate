@@ -15,7 +15,7 @@
 - **What is read from the MPC wins** (user, 2026-12-29): if the MPC has a category for a preset, it counts, also when the user has an entry of
   their own in 055. The entry of the user only fills the gap.
 - **052 before 055** (user, 2026-12-29): the MPC has a category for nearly every instrument preset (at most 2 without one per plugin, except
-  Fabric Piano, Fabric Electric Piano and Flex Beat Player), so there is little for an entry of the user to fill. That fallback moves to
+  Fabric Piano, Fabric Electric Piano and Flex Beat Player; Ring The Alarm has none either, not checked whether it is an instrument), so there is little for an entry of the user to fill. That fallback moves to
   055; until then such a sound is shown with an unknown category. The intent was changed for this and approved again.
 
 ## Requirements
@@ -29,3 +29,44 @@
   `FileSizeMB`, none lists a folder. So SSH stays, unless a later version brings one.
 - **Instruments only, effects later** (user, 2026-12-29): most effects have no category, and those that have one say what the preset is meant for
   ("Drums"), not what the sound is. The way is the same, so effects can be added without rebuilding.
+
+The entries D1 to D6 sum up the rules for the build. D1 is the decision of the user above; D2 to D6 come from the device test and the
+requirements review (2026-12-29) and are proposals of the assistant.
+
+## D1 Looked up on the MPC each time
+
+- **Decided:** the file names are read over SSH when a song is shown, only for its instrument plugins; no list on the laptop (user, 2026-12-29).
+- **Because:** see above; the measured 0.1–0.2 s need no cache.
+
+## D2 Number and name have to lead to the same file
+
+- **Decided:** `programNumber` is the position, counted from 0, among the `.xpl` files of the factory presets in name order (`INIT.xpl` after the
+  numbered ones), followed by those of the expansion. The category counts only if the file there has exactly the name of the preset.
+- **Instead of:** the name alone (ambiguous, "Spit Bass" of Jura; a preset of the user can have the name of a factory preset), or the name as a
+  second way when the number does not fit.
+- **Because:** no category is better than a wrong one. A wrong one stays possible only if positions have shifted and a preset of the same name
+  lies exactly there.
+
+## D3 Written as in the file name
+
+- **Decided:** everything between the number and the name, unchanged.
+- **Instead of:** one spelling for all, or leaving out `Preview`.
+- **Because:** nothing to maintain. For `Icicle-Lead` the SDK speaks of a group and a folder; how the screen shows them is not checked.
+
+## D4 "None" and "not looked up" are different
+
+- **Decided:** `category unknown` means that the MPC was asked and gave none. If it was not asked, one line gives the reason. A local `.xpj` is
+  never looked up.
+- **Because:** otherwise the assistant would say the MPC has none although nobody looked. A local file does not contact the MPC today, and it may
+  come from another device.
+
+## D5 The assistant does not guess
+
+- **Decided:** the instructions of the MCP server change: the category counts, not the name.
+- **Because:** today they call the name a hint at the role, against E2.
+
+## D6 Live state without category
+
+- **Decided:** "In front of you" and the live state stay as they are.
+- **Instead of:** having the script send the number too (`PluginPresetIndex` exists in the API).
+- **Because:** the track list of the song has the category; the script need not change for it.

@@ -61,3 +61,5 @@ flowchart TB
 ```
 
 Presets of an expansion come after the factory presets, those of the user after both (OPx-4 and Jura, 2026-12-29).
+
+If the MPC cannot be asked, or the song is a local file, none of this runs: one line says why ([D4](decisions.md)).

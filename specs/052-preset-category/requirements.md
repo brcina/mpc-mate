@@ -24,16 +24,17 @@ _Outcome of the grill phase. What and why, no implementation._
 
 Decisions, with reasons: [decisions.md](decisions.md).
 
-- The category comes from the file name of the preset, read over SSH when a song is shown, only for the instrument plugins in it.
-- `programNumber` is the position, counted from 0, in the factory presets sorted by file name, followed by those of the expansion of the
-  plugin. The category is shown only if the file at this position has the name of the preset; otherwise, or if the file name has none,
-  `category unknown`. So with several expansions of one plugin, whose order is not checked, a wrong category is not shown, at worst none.
-- It is what stands between the number and the name in the file name, written as there, also in capitals (`BASS`), in two parts
-  (`Icicle-Lead`, 100 presets of OPx-4) or when it says nothing about the sound (`Preview`, for example in Hype and Fabric).
-- A preset changed in the song keeps its category: name and number stay the same.
-- The preset folders are read each time, nothing is kept on the laptop (0.1–0.2 s, see "Device test").
-- If the preset folders cannot be read, the song is still shown, with `category unknown`; the same for a local `.xpj` without the MPC.
-- Nothing is written to the MPC.
+- Behind each instrument preset of the song stands the category the MPC has for it, looked up on the MPC when the song is shown (D1, D2).
+- It is written as in the file name, also in capitals (`BASS`), in two parts (`Icicle-Lead`, 100 presets of OPx-4) or when it says nothing
+  about the sound (`Preview`, for example in Hype and Fabric) (D3).
+- If there is none, or number and name of the preset do not lead to the same file, `category unknown` is shown (D2).
+- A preset changed in the song keeps the category of the preset.
+- If the MPC could not be asked, the song is still shown, without categories, and one line says why. So "the MPC has none" and "not looked up"
+  stay apart (D4).
+- A local `.xpj` is never looked up, also when the MPC is on; the line says so (D4).
+- The instructions for the assistant say that the category counts, and that for `category unknown` it says so and does not guess from the name.
+  Today they call the name of a preset a hint at the role of the track (D5).
+- Nothing is written to the MPC, nothing is kept on the laptop.
 
 **Non-goals**
 
@@ -41,25 +42,33 @@ Decisions, with reasons: [decisions.md](decisions.md).
 - What the user tells about a sound: [055](../055-plugin-database/intent.md).
 - Searching all presets: [follow-up](../../FOLLOW-UPS.md#search-the-presets-of-the-mpc).
 
-User-visible behaviour (proposal): the category stands behind the name of the preset, wherever a result made from the project file shows it.
-The line "In front of you" and the live state stay as they are: the script reports the name of the preset, not its number.
+- The line "In front of you" and the live state: they stay as they are (D6).
+
+User-visible behaviour (proposal): the category stands behind the name of the preset, wherever a result made from the project file shows it. A
+plugin track without the name of a preset gets no hint.
 
 ```text
-Bass · Plugin Homage · preset "Dim Dog" · category Bass
-Keys · Plugin Homage · preset "Epic Upright" · category unknown
+Track list:    Bass · Plugin Homage · preset "Dim Dog" · category Bass
+               Keys · Plugin Homage · preset "Epic Upright" · category unknown
+Short form:    Bass (Homage, preset "Dim Dog", category Bass)
+Not looked up: Preset categories not read: the MPC does not answer.
+               Preset categories not read: local file.
 ```
 
 ## Acceptance criteria
 
-- [ ] (E1) "Dim Dog" of Homage is shown with the category Bass.
-- [ ] (E1) Two presets of one plugin with the same name and different categories each get their own.
+- [ ] (E1) "Dim Dog" of Homage is shown with the category Bass: in the track list, in the short form and in the head of a clip.
+- [ ] (E1) Two presets of one plugin with the same name and different categories each get their own ("Spit Bass" of Jura, 84 and 133).
 - [ ] (E1) A preset of an expansion gets its category ("Stratosphere" of the Jura expansion, 563).
-- [ ] (E1) A category in two parts is shown whole (`Icicle-Lead`).
+- [ ] (E1) Categories are shown as written in the file name: `BASS`, `Icicle-Lead`, `Preview`.
 - [ ] (E1) A preset changed in the song (`presetEdited`) is shown with the category of the preset.
 - [ ] (E2) "Epic Upright" of Homage is shown with `category unknown`.
 - [ ] (E2) If number and name do not fit together, `category unknown` is shown.
 - [ ] (E2) A preset of the user with the name of a factory preset ("Spit Bass" of Jura, 631) does not get the category of the factory preset.
-- [ ] The song is shown also when the preset folders cannot be read.
+- [ ] (E2) The instructions for the assistant forbid guessing a category from the name.
+- [ ] (E1) If the preset folders cannot be read, the song is shown with the reason and without `category unknown`.
+- [ ] (E1) A local `.xpj` is shown with the line for a local file, without contacting the MPC.
+- [ ] Effects and the live state are shown as before.
 
 ## Outcome
 
@@ -132,6 +141,12 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 
 The device checks are done, their results are worked into the requirements. One decision of the user is left: what is shown for a preset the
 user has saved. Its number lies behind the factory and expansion presets, so without a rule of its own it is `category unknown`.
+
+Not checked, accepted (a wrong guess costs little):
+
+- what the screen shows for a category in two parts (`Icicle-Lead`): a look in the manual test;
+- the order with several expansions of one plugin, and whether the MPC corrects the number in an old song after an update or a new
+  expansion: if the position is wrong, the name nearly always differs and the category is unknown.
 
 ### Device test (2026-12-29, az0x 5.0.18, MPC application 3.11.0.12)
 
