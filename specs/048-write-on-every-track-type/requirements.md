@@ -14,7 +14,7 @@ the manual test refer to the numbers.
 
 - **E1** I ask for a beat on my drum kit, and it is there as a new clip.
 - **E2** For a drum kit the assistant speaks of pads and sounds, not of note numbers.
-- **E3** I ask for a bass line or a melody on a keygroup, plugin, MIDI or CV track, and it is there as a new clip.
+- **E3** I ask for a bass line or a melody on a keygroup, plugin, MIDI or melodic CV track, and it is there as a new clip.
 - **E4** If a pad of the beat has no sound, I am told, and the beat is written all the same.
 - **E5** I can have a clip copied to a track of another kind, with notes added.
 - **E6** On an audio track nothing is written, and I am told why.
@@ -36,11 +36,13 @@ while the MPC stands still, 1 to 64 beats, take back, no fresh copy before a wri
 | Drum                                           | pads `A01` to `H16`        | D3       |
 | Keygroup, MIDI                                 | note numbers 0 to 127      | D6       |
 | Plugin, drum plugins (e.g. DrumSynth) included | note numbers 0 to 127      | D4, D6   |
-| CV, set to Melodic or Drum                     | note numbers 0 to 127      | D9       |
+| CV of type Drum                                | pads `A01` to `H16`        | D12      |
+| CV of type Melodic                             | note numbers 0 to 127      | D12      |
+| CV, type not known from the last copy          | pads or note numbers       | D12      |
 | Audio                                          | refused, it holds no notes | D6       |
 | Anything else (e.g. output, send, submix)      | refused, with the type     | D6       |
 
-- One clip takes either pads or note numbers. Pads on a track without pads, note numbers on a drum track, both in one request, a note with
+- One clip takes either pads or note numbers. Pads on a track without pads, note numbers on a track with pads, both in one request, a note with
   both or neither, and a pad that does not exist are refused with the reason, and nothing is written.
 - Start, length and velocity are given as before, for pads as well.
 - The rules hold for new clips and for the notes added to a copy.
@@ -50,11 +52,15 @@ while the MPC stands still, 1 to 64 beats, take back, no fresh copy before a wri
 - The note of a pad comes from the last copy of the **open** song, whatever its age. A copy of another song is never used, also when it has a track
   of the same name.
 - Without such a copy, or if the drum track is not in it, the usual layout holds: A01 = 36 up to F12 = 127, then F13 = 0 up to H16 = 35.
+- On a CV track the usual layout is A01 = 0, A02 = 1, … up to H16 = 127.
+- Whether a CV track is Drum or Melodic comes from the same copy. A refusal because of it names the age of the copy, as the type can have been
+  switched since.
 - If several pads have the same note, all of them play, as on the MPC.
 
 **What the answer says about pads (D2, D7)**
 
-- Pads of the request without a sound in the copy are named, with the age of the copy. The clip is written.
+- Pads of the request without a sound in the copy are named, with the age of the copy. The clip is written. Not on a CV track: its sounds are
+  outside the MPC.
 - If the pads could not be looked up, the answer says so. The clip is written.
 - If every pad has a sound, nothing is said about pads.
 
@@ -78,13 +84,14 @@ Not written: Vocals is an audio track, it holds recordings, not notes.
 
 - `write_clip`, the instructions of the MCP server and [usage](../../docs/usage.md) no longer say "plugin tracks only". They tell the assistant to give
   pads on a drum track, to look up which sound lies on which pad before it suggests a beat, and to name pads and sounds to the user.
+- The overview says of a CV track of type Drum that it is one, so that the assistant knows to give pads (D12).
 
 **Non-goals**
 
 - Audio tracks, changing an existing clip ([049](../049-change-notes-in-clips/intent.md)), making a kit or choosing its sounds (intent).
 - Translating notes in a copy between types, or a hint about them (D8).
 - Naming the drums of a drum plugin ([055](../055-plugin-database/requirements.md), D4).
-- Pads on a CV track of type Drum (D9).
+- Showing the notes of a CV track of type Drum as pads when a clip is read.
 - A fresh copy before a beat, or noticing a pad note map changed after the last copy (D7, known gap).
 - An offset for the pads in the configuration (D1, no longer needed with D7).
 - Checking how the clips sound, and what comes out of MIDI and CV (D10, not checked).
@@ -99,10 +106,13 @@ End-to-end test on the MPC (D11), each compared with the saved project:
 - [ ] A copy from a plugin track to a drum track and from a drum track to a keygroup track holds the notes of the source unchanged, the added
       ones and the length of the source; the answer has no hint about the types (E5; D5, D8).
 - [ ] An audio track is refused as target and as source, with the reason, and the project is unchanged (E6; D6).
-- [ ] Note numbers on a drum track and pads on a keygroup and a CV track are refused, and the project is unchanged (E2; D3, D9).
+- [ ] Note numbers on a drum track and pads on a keygroup track are refused, and the project is unchanged (E2; D3).
 
 Tests without the MPC:
 
+- [ ] On a CV track that is Drum in the copy, pads are written by its map and note numbers are refused; on a Melodic one it is the other way round;
+      without a copy both are written, pads with A01 = 0 and the remark that they were not checked. No answer speaks of missing sounds (E2; D12).
+- [ ] The overview marks a CV track of type Drum (E2; D12).
 - [ ] With a changed pad note map in the copy, the notes of that map are written (E1; D7).
 - [ ] Without a copy, with a copy of another song only, and with a copy that lacks the track, the usual layout is used, also for F12, F13 and
       H16, and the answer says that the pads were not checked (E4; D2, D7).

@@ -32,12 +32,17 @@
   last copy, then the wrong sound plays and nobody is told.
 - **D8 A copy between tracks of different types says nothing about the note numbers**, also not from or to a drum kit. The user does not
   want a hint; the assistant had proposed one.
-- **D9 A CV track always takes note numbers**, also when it is set to Drum on the MPC. — _because_ the grid shows a keyboard there, and the
+- **D9 (replaced by D12) A CV track always takes note numbers**, also when it is set to Drum on the MPC. — _because_ the grid shows a keyboard there, and the
   script sees only `CV`. So pads exist on tracks of type Drum only.
 - **D10 No listening step in the manual test.** — _because_ the user does not need one; whether the notes arrive is checked by the end-to-end
   test (D11). How the clips sound is therefore not checked.
 - **D11 The end-to-end test gets a group for writing per track type** (assistant, from the rule "New behaviour" in
   `CONTRIBUTING.md`).
+
+- **D12 Pads are always named as pads, also on a CV track of type Drum** (A01 = 0, A02 = 1, … there); a Melodic CV track takes note numbers.
+  Which of the two it is comes from the last copy, as in D7. If the copy does not say it, pads and note numbers are both accepted,
+  pads with A01 = 0, and the answer says that the pads were not checked. Replaces D9. — _because_ the user wants to speak of drum pads
+  in one way everywhere. Known gap: a type switched after the last copy.
 
 **Answered by the device test (2026-12-29)**
 
@@ -45,7 +50,7 @@
 - **Q2** CV tracks: a new one is Melodic (`cv.isDrumProgram` false in the file) and takes notes like any other track.
   Switched to Drum (on the MPC, 2026-12-30), the program's pad note map says pad A01 = note 0, A02 = 1, …, B01 = 16, and not
   36, 37, …: D1 does not hold for CV. A clip written to it arrives as written, and the grid still shows a keyboard, not
-  pads. The script only sees the type `CV`; Melodic or Drum is in the saved copy only. Decided in D9.
+  pads. The script only sees the type `CV`; Melodic or Drum is in the saved copy only. Decided in D12.
 - **Q3** There is no clip track. `CreateTrack("Clip")` ends without error and makes no track; the SDK says "Clip"
   programs are an MPC 2 kind that no longer exists (`refs/mpc-sdk/features/formats/programs/README.md`). D6 therefore
   means drum, keygroup, plugin, MIDI and CV.
