@@ -36,6 +36,13 @@ The user has favourite presets on the MPC, they should be read as well (user, 20
 The user asked the assistant to open a project for them (device check of 052, 2026-12-29); `mpc-mate` has no way to do it. Not checked:
 whether the Lua API offers it, and what happens to unsaved changes of the open project.
 
+### Save and current project through the Lua API
+
+Saving, asking which project is open and the like should go through the script (Lua API) instead of SSH (user, 2026-12-29). Saving
+already does: the script calls `mpc.project.Save`. Which project is open is still read over SSH from `CurrentProject`. Not checked:
+whether the Lua API names the open project (no such entry under `mpc.project` in the reference) and whether the files of a copy can
+come back without SSH.
+
 ### Category of effect presets
 
 [052](specs/052-preset-category/requirements.md) shows the category of instrument presets only; effects are to follow (user, 2026-12-29). Same way,

@@ -148,6 +148,7 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 
 ### Unsorted
 
+- [ ] [Save and current project through the Lua API](FOLLOW-UPS.md#save-and-current-project-through-the-lua-api)
 - [ ] [When the user reads the code, and when not](FOLLOW-UPS.md#when-the-user-reads-the-code-and-when-not)
 - [ ] [Smaller reviews: split a spec into parts that are reviewed one by one](FOLLOW-UPS.md#smaller-reviews-split-a-spec-into-parts-that-are-reviewed-one-by-one)
 - [ ] [Split src/source.ts](FOLLOW-UPS.md#split-srcsourcets)
