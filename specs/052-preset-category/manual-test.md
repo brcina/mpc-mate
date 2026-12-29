@@ -60,6 +60,13 @@ The assistant checks:
 - The preset folders on the MPC are unchanged.
 - How long the overview takes with and without the lookup.
 
-## Afterwards
+## Test 6: collision (E1, E2)
 
-1. Delete your two test presets on the MPC.
+1. Delete your two test presets on the MPC. The tracks that use them stay in the project.
+2. Ask again: "Which sounds are in my song?"
+
+You should see:
+
+- The assistant tells you that two presets no longer fit: "My Warm Bass" is not found, "Spit Bass" is not clear, because several have this name.
+- "My Warm Bass" is `category unknown`, "Spit Bass" `category unknown, probably Bass Thump or Bass Bright`.
+- When you ask once more, it does not repeat the message.

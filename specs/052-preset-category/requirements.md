@@ -51,7 +51,6 @@ Decisions, with reasons: [decisions.md](decisions.md).
 - Effects: later.
 - What the user tells about a sound: [055](../055-plugin-database/intent.md).
 - Searching all presets: [follow-up](../../FOLLOW-UPS.md#search-the-presets-of-the-mpc).
-
 - The line "In front of you" and the live state: they stay as they are (D6).
 
 User-visible behaviour (proposal): the category stands behind the name of the preset, wherever a result made from the project file shows it. A

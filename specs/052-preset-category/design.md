@@ -1,6 +1,6 @@
 # 052 Design
 
-How [requirements.md](requirements.md) is built. **Status:** draft 2026-12-29
+How [requirements.md](requirements.md) is built. **Status:** read by the user 2026-12-30
 
 ## Chosen way
 
@@ -9,7 +9,7 @@ preset folders of the plugins in it; mpc-mate compares them with number and name
 
 - **Clean, because** it uses the source the MPC itself uses and fits the existing way (files go over SSH).
 - **A new expansion is there at once:** the folders are read fresh at every view. If it has moved the number stored in an older song, mpc-mate
-  notices that number and name do not fit and finds the preset again by its name ([D9](decisions.md)).
+  notices that number and name do not fit and finds the preset again by its name and says so ([D9](decisions.md)).
 - **Considered:** a list on the laptop (not taken: it would be outdated after a new expansion), the Lua API (no categories), a screenshot (only what is on the
   screen). Details: [decisions.md](decisions.md).
 - **New:** one module, `src/presets.ts`. No new dependency, no stored data, no ADR.
@@ -81,7 +81,7 @@ project)`, which returns a project with the categories and never throws.
 - `src/current.ts` (MCP) and `src/cli.ts` (`overview`, `sequence`, `material`): call it where `loadSampleFiles` is called, at the same time as it. `current.ts` keeps
   the parsed project in a memo, so the categories go into a copy, never into the memo.
 - `src/render.ts`: one helper writes `preset "…"` with the category; `trackDescription` and `trackTag` both use it.
-- `src/mcp.ts`: the sentence "A preset name hints at a track's role …" is replaced (D5, D7, D8).
+- `src/mcp.ts`: the sentence "A preset name hints at a track's role …" is replaced (D5, D7, D8); a collision is passed on to the user once (D9).
 - `docs/architecture.md`: preset folders in the table and the sequence diagram; `docs/xpj-format.md`: `programNumber`, folder names.
 
 ## Interfaces and data
@@ -111,6 +111,9 @@ among the presets of the user is not known and not needed.
 
 **Collision:** otherwise, if number and name do not fit, every file of the plugin (`FACTORY`, `BANK`, `USER`) with the name counts. Exactly one: found. Several: the categories without `Preview`, each once; if none is left, only `category unknown`.
 
+**The user is told:** `presets.ts` collects the collisions; one line (`Preset numbers do not fit the MPC …`, wording in the requirements) stands
+below the line `Source: …`, like the line for "not read". It is part of `presetNotice`.
+
 **No factory folder, or more than one** for a plugin: the numbers mean nothing, which counts as a collision, so the name decides.
 
 ## Errors
@@ -124,7 +127,7 @@ among the presets of the user is not known and not needed.
 - `test/presets.test.ts`: finding the category with made-up file names in the form of the real ones, one test per acceptance criterion:
   position, collision with the name once, several times and never, same name twice, bank, preset of the user, two-part category, `INIT.xpl` last, cut-off output.
 - The script runs in the local `sh` on folders in a temp directory, with names that hold spaces, quotes and `:`.
-- `render.test.ts`, `cli.test.ts`, `mcp.test.ts`: the three places, both "not read" lines, the instructions; fake SSH as in the other tests. The
+- `render.test.ts`, `cli.test.ts`, `mcp.test.ts`: the three places, both "not read" lines, the line for a collision (and none without one), the instructions; fake SSH as in the other tests. The
   memo keeps no categories: two calls with different folders give different results.
 - The real lists in `samples/052-presets/` stay local and are not used by the tests.
 
@@ -133,7 +136,7 @@ among the presets of the user is not known and not needed.
 - [ ] Read plugin description and `programNumber` (`raw.ts`, `parse.ts`, `model.ts`)
 - [ ] `presets.ts`: script and reading its output
 - [ ] `presets.ts`: finding the category, with collision and assumption
-- [ ] Connect in `current.ts` and `cli.ts`, lines for "not read"
+- [ ] Connect in `current.ts` and `cli.ts`, lines for "not read" and for a collision
 - [ ] Output in `render.ts`
 - [ ] Instructions in `mcp.ts`
 - [ ] `docs/architecture.md`, `docs/xpj-format.md`, README if it shows the output
