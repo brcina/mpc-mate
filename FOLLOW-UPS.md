@@ -61,6 +61,8 @@ Drum kits need "Write clips on every track type" first.
 
 ### Read notes while the MPC plays
 
+Now in [047](specs/047-reading-undisturbed/) (2026-12-29).
+
 `get_material` refuses while the MPC plays (007/D6), so the user has to stop the music (daily use, 2026-12-29). The rule is a
 precaution: saving during playback was never tried (006, 007). Ways: give the last copy with its age when nothing was
 changed ("Save a copy only when something changed"); test `Save` during playback on the device; live notes (029).
@@ -129,6 +131,8 @@ is in the clip I have selected?" could not be answered). The project file has `c
 `currentClipRow`, meaning not checked
 
 ### State id in the source line
+
+Now in [047](specs/047-reading-undisturbed/) (2026-12-29).
 
 State id in the source line (`state 3f9a1c`), only when daily use asks for it; moved from the Follow-ups
 (2026-12-11). Two saves within one minute look the same to the assistant; with an id a tool could answer
@@ -226,6 +230,8 @@ First try: the next spec with more than one part; 041 is a single part. Then cha
 `docs/workflow.md` and the template of `design.md`.
 
 ### Save a copy only when something changed
+
+Now in [047](specs/047-reading-undisturbed/) (2026-12-29).
 
 Found in the review of 035 (user, 2026-12-25): does every reading tool have to save a copy? Today a copy older than
 `copyMaxAgeSeconds` (30) is taken again, which blocks the screen of the MPC for a moment, also when nothing was changed.

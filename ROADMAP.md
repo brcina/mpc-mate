@@ -22,6 +22,7 @@ First the tool is used in daily work for a while, new findings may change the or
 - [ ] [043 Safer writing](specs/043-safer-writing/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [046 Backlog board](specs/046-backlog-board/) · Idea, challenged (2026-12-29, user); first a trial in a throwaway folder
+- [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · Idea (2026-12-29), intent waits for the approval of the user
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).
@@ -51,7 +52,7 @@ error from it in the conversation tests of 024); v2 comes first (2026-12-11).
 - [ ] [034 Write sequences](specs/034-write-sequences/) · Idea (2026-12-20, user)
 - [ ] [038 End-to-end tests on the device](specs/038-e2e-on-device/) · Idea (2026-12-20, user)
 - [ ] [036 Release versions](specs/036-release-versions/) · Idea, parked until someone else wants to use the tool (2026-12-26)
-- [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · Idea, set aside by the user (2026-12-12)
+- [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · Idea, set aside (2026-12-12); the user wants it researched (2026-12-29), no date yet
 - [ ] [030 Own list of Lua names, as an exchangeable input of the extraction](specs/030-own-list-of-lua-names/) · Idea, probably obsolete (2026-12-20)
 - [ ] [010 Mixdown analysis (v4)](specs/010-mixdown-analysis/) · Idea
 - [ ] [011 Performance on the device](specs/011-performance/) · Idea
