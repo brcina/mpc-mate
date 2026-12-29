@@ -68,6 +68,8 @@ Not looked up: Preset categories not read: the MPC does not answer.
 - [ ] (E1) "Dim Dog" of Homage is shown with the category Bass: in the track list, in the short form and in the head of a clip.
 - [ ] (E1) Two presets of one plugin with the same name and different categories each get their own ("Spit Bass" of Jura, 84 and 133).
 - [ ] (E1) A preset of an expansion gets its category ("Stratosphere" of the Jura expansion, 563).
+- [ ] (E1) After a new expansion the next view shows the categories of its presets, without a restart or a command. If the numbers have moved
+      for an older song, the category is still shown as `probably …` by the name.
 - [ ] (E1) Categories are shown as written in the file name: `BASS`, `Icicle-Lead`, `Preview`.
 - [ ] (E1) A preset changed in the song (`presetEdited`) is shown with the category of the preset.
 - [ ] (E2) "Epic Upright" of Homage is shown with `category unknown`.
