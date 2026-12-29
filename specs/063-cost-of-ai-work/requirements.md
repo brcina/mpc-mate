@@ -1,37 +1,98 @@
-# 063 Cost of ai work
+# 063 Cost of AI work
 
-**Area:** code | device | both · **Version:** v1 | v2 | … · **Depends on:** – · **Design:** –
+**Area:** workflow, no change to the tool or the device · **Depends on:** 046 (the board) · **Design:** –
 
 ## Goal
 
-What should work afterwards, and why does it matter?
+The work with the AI costs clearly less without getting worse, and for each finished spec it is visible what each step cost and what it
+brought. Why: [intent.md](intent.md).
 
 ## Expectations
 
-The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no. The acceptance criteria and
-the manual test refer to the numbers.
+The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no.
 
-- **E1** …
+- **E1** For a finished spec I see in the process log what each step cost, next to what it brought.
+- **E2** I am told when a step cost more than twice its average, with the likely reason, and my answer is written down.
+- **E3** As long as a step costs the usual amount, I hear nothing about it.
+- **E4** I see how much of the work could not be assigned to any spec.
+- **E5** After three finished specs I see whether a call of the model reads less than 130,000 tokens on average.
+- **E6** After three finished specs I see whether more mistakes slip through the review than before, and whether saving could be the cause.
 
 ## Open questions
 
-- …
+None. Settled in D4 to D9.
 
 ## Requirements
 
-_Outcome of the grill phase. What and why, no implementation._
-
 Decisions, with reasons: [decisions.md](decisions.md).
+
+"Step" means a column of the board from Intent to Pull request. One answer of the model is a "call".
+
+### In place already
+
+The habits for reading (D1) and the list of models (D3) are in `AGENTS.md` and `CONTRIBUTING.md`. The language server (D2) is set up by the user.
+
+### Counting a step
+
+- The cost of a step is everything spent while the assistant held the card of the spec and the card lay in that column, in dollars at the fixed
+  list prices of 2026-12-29 (D4, D5). Agents count for the stretch of conversation that started them.
+- If a card comes back to a column, for example from Manual test to Build, both stretches are added up.
+- Work without a card is "no spec". Its share is shown with every count (D4).
+- A model without a price is named in the output, never counted as zero without a word.
+- The assistant counts before it moves the card on, and the number is saved, because the local logs do not last (D6). A step that was not
+  counted is made up for at the next one; if its logs are gone, the process log says `not measured`.
+- Work before the board is not split by spec and step.
+
+### Alert
+
+- A step is compared with the average of the last ten values of the same step from other specs (D7).
+- The assistant tells the user if there are at least three such values, the step cost more than twice their average, and it cost at least 2 dollars:
+
+  ```text
+  063, Requirements: $14.00, usually $6.00. Likely reason: three research agents. Was it worth it?
+  ```
+
+- The answer goes into the process log as a neutral summary. Nothing is stopped or held back.
+
+### Where the numbers stand
+
+- **Process log (public):** per spec and step the dollars and the number of runs of agents, in the column "Cost", and the share of "no spec". No times, no
+  content of conversations (D5).
+- **Outside this repo:** the script that counts, the saved numbers and the measurements per period (D5). Somebody who checks out this project does not
+  get them, and `CONTRIBUTING.md` says so.
+
+### Does it work?
+
+Checked once, after three specs finished since 2026-12-30, and written into "Outcome". It does not hold back the merge.
+
+- **Cost:** the average context per call in conversations is below 130,000 tokens (D8). It is read together with the cost per step.
+- **Quality:** on average at most two missed findings per spec (D9).
+- Each finding under "Missed" in `review.md` says whether saving could be the cause. An important one with such a cause changes or takes
+  back the rule at once (D9).
 
 **Non-goals**
 
-- …
-
-User-visible behaviour: commands, output examples, messages, configuration.
+- A weaker model for the code review.
+- A hard limit that stops the work.
+- The exact bill, and any other currency.
+- Splitting the work before the board by spec and step.
+- Counting after every answer with a hook.
+- A second review to find what nobody noticed.
 
 ## Acceptance criteria
 
-- [ ] …
+- [ ] For a spec whose card was held through at least two columns, the count shows the cost of each of these steps and the runs of agents (D4, D5).
+- [ ] A conversation in which two cards were held one after the other is split between the two specs (D4).
+- [ ] An agent counts for the spec and step in which it was started (D4).
+- [ ] Work without a card appears as "no spec", with its share (D4).
+- [ ] The parts add up to the total of the same period (D4).
+- [ ] A saved number is still there when the logs it came from are gone (D6).
+- [ ] With three earlier values, a step at more than twice their average and at least 2 dollars is reported; with two values, at exactly twice the
+      average, or below 2 dollars it is not (D7).
+- [ ] The value of the step itself is not part of the average, and only the last ten others are (D7).
+- [ ] The rules to count before moving a card, to ask the user, and to write the cause to a missed finding stand where the assistant reads them (D6,
+      D9).
+- [ ] The process log has an entry with the cost per step of a real spec (D5).
 
 ## Outcome
 
