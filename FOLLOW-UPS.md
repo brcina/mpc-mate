@@ -31,6 +31,12 @@ factory presets). A sound such as "warm" is only found if the name or the catego
 [053](specs/053-learn-preset-sounds/intent.md). Open: how the list stays current, as a new expansion moves positions.
 The user has favourite presets on the MPC, they should be read as well (user, 2026-12-29). Not checked: where the MPC keeps them.
 
+### Category of effect presets
+
+[052](specs/052-preset-category/requirements.md) shows the category of instrument presets only; effects are to follow (user, 2026-12-29). Same way,
+the file names on the MPC. Most effects have no category: leave the hint out there instead of "category unknown". Open: the preset
+"Orchestra" (Channel Strip, Limiter, Reverb) has no file of that name.
+
 ### History of project states
 
 History of project states ("what changed since yesterday?"), maybe offline work on a project with the

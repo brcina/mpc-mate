@@ -115,6 +115,7 @@ Without a spec:
 - [ ] [Watch for new MPC versions automatically](FOLLOW-UPS.md#watch-for-new-mpc-versions-automatically)
 - [ ] [Raspberry Pi next to the MPC](FOLLOW-UPS.md#raspberry-pi-next-to-the-mpc)
 - [ ] [Search the presets of the MPC](FOLLOW-UPS.md#search-the-presets-of-the-mpc)
+- [ ] [Category of effect presets](FOLLOW-UPS.md#category-of-effect-presets)
 - [ ] [History of project states](FOLLOW-UPS.md#history-of-project-states)
 - [ ] [Claude Desktop with the README config](FOLLOW-UPS.md#claude-desktop-with-the-readme-config)
 
