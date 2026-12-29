@@ -28,12 +28,11 @@ From the SDK (MPC 3.11) and the program of 3.10.1.12, read 2026-12-29:
   - The copy has the same name, a script cannot make it `Verse 2`. Then a name alone does not say which scene is meant: ask,
     or name the number as well. The clips can be told apart by their names (`Drums Verse 2`).
   - The target: only an empty row, or a new one by `InsertRows`; never over clips.
-  - Not tried on the device: an empty scene as the source, clips with notes, loop and automation, drum and plugin tracks together.
+  - What is not tried yet: T1 and T2 below.
 - **Safety copy** (D3, D6). Where does the folder lie, so that the user can open a copy on the MPC like any project? Is there
   enough room, and does `project.Save(path)` leave the open project where it is? What counts as one tidying (proposal: the list
   the user said yes to)? The script writes to one path only today; ADR 0009 has to be amended.
-- **Moving** (D2). Does `CopyClip` work for drum tracks, and do notes, length, loop and automation come along? What happens to a clip
-  that is playing or used elsewhere?
+- **Moving** (D2). T3 below. What happens to a clip that is used elsewhere?
 - **Is it still unchanged?** (D4) By which signs does the tool see that the user has edited a clip or scene it made: the number of
   events (`GetSize()`), or the notes from a fresh copy?
 - **The right clip.** Clips move while the user works. The command names track, scene **and** the old name, and the script
@@ -42,6 +41,25 @@ From the SDK (MPC 3.11) and the program of 3.10.1.12, read 2026-12-29:
 - **While playing.** Refuse, like `write_clip`? A rename may be harmless, not tried.
 - **One command or several?** A list in one command (all or nothing) or one call per clip.
 - **Other names in use.** Arrangement clips and master tracks: left out?
+
+## Device checks
+
+**Done** (2026-12-29, firmware 3.11.0.12, one empty clip on a drum track), details in [040](../040-lua-api-probe/requirements.md#outcome):
+`CopyRow` takes the name along; renaming a clip, copying, inserting and deleting a scene are one undo step each; the name of a
+scene cannot be written.
+
+**Planned**, before the requirements are finished. In a copy of a real song with drum, plugin and audio tracks, never in the song itself;
+the user opens it and says yes before the script goes onto the MPC. After each step the copy of the project is read and compared.
+
+| No. | Question                                                                | Good if                                                                    | For    |
+| --- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------ |
+| T1  | `CopyRow` of a scene with clips on drum, plugin and audio tracks        | Notes, length, loop and automation are the same in the copy                | Copy   |
+| T2  | `CopyRow` of an empty, named scene                                      | The new row has the name                                                   | Copy   |
+| T3  | `CopyClip` into another scene of the same track, drum, plugin and audio | As T1; the clip keeps its name                                             | D2     |
+| T4  | `DeleteClip` and `DeleteRow` with notes, then Undo on the MPC           | Everything is back, notes included                                         | D4, D5 |
+| T5  | `project.Save(path)` into the folder of the safety copies               | The open project keeps its name and path; time and size are noted          | D3     |
+| T6  | The user opens the safety copy on the MPC                               | It opens with all samples and sounds the same                              | D3     |
+| T7  | `SetClipName` while the MPC plays                                       | No interruption that can be heard; only needed if it shall be allowed then | –      |
 
 ## Requirements
 
