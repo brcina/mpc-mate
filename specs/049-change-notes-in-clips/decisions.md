@@ -38,6 +38,12 @@
   the modifiers per note, and the length and loop of the clip. The assistant had proposed to leave modifiers and clip length for later. — _because_
   the file holds all of it anyway, the length has to be set after loading in any case, and [056](../056-longer-clips/intent.md) leaves out making
   existing clips longer. What does not work in the device test stays out, with the reason.
+- **D10 One clip per call.** Several clips are several calls, for the user still one request. — _because_ each clip has its own undo, and an error
+  in the second leaves the first one finished.
+- **D11 The last three originals per clip are kept on the laptop** (number: assistant; the user found 20 per song too many). — _because_ three is
+  the number of 045/D6; counted per song, one request for four clips would already push out the first original.
+- **D12 Name and tracks** (assistant, not objected to): the trial clip is called like the original with an addition (`Bass v2`), a replaced clip
+  keeps its name; every type of track that holds notes, as in [048](../048-write-on-every-track-type/decisions.md), audio stays out.
 
 **Device test, to do** (in `mpc-mate-test`, only when the MPC is free):
 
