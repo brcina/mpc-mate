@@ -10,8 +10,6 @@ can run the tests yourself, with a real machine or with the desktop software".
 
 ## Open questions
 
-- Device: install the script, restart the app, write a clip, read the copy, assert the notes, take back, assert nothing
-  is left. Does a project stay open after the restart, or must the user open a test project first?
 - Does the run need a dedicated test project on the device (name, content), and who creates it?
 - How is it kept out of `npm test`? Own command (e.g. `npm run e2e:device`), run only on the user's word, because it
   writes to the device.
@@ -29,9 +27,67 @@ can run the tests yourself, with a real machine or with the desktop software".
 - The protocol has touch, mouse and some keys. It has no events for pads, buttons or Q-Links. One client at a time.
 - The password lies in `.env` (ignored by git), at present as the bare value without a name.
 
+## Research before the grill phase (2026-12-29)
+
+From the MPC SDK (3.11) and the Live III/XL user guide (3.10.1). Nothing here was tried on the device for this spec.
+
+**Restart and open project**
+
+- `systemctl restart acvs` restarts the app (already used by `src/install.ts`); unsaved changes are lost (SDK,
+  `features/code/launchers/docs/launching.md`).
+- No "reopen last project" setting was found. Preferences > Project Load/Save has "User Auto Load File" (`.xpj`/`.xpm`);
+  with New Project Dialog `Off` it is loaded on startup (guide p. 66).
+- `mpc.project.Load(filepath)` returns a boolean, "loads a file at the given path" (SDK, controller script `api-reference.md`). Whether it
+  asks about unsaved changes is not documented, and we have never called it.
+- Whether the app restarts: opening a saved project did not restart it (007 and 009, same process), a new project did (009). 037 says that
+  opening another project does; so a test must be able to stand both.
+
+**Without the touchscreen**
+
+- `mpc.controlSurface` simulates pads, buttons, data dial and Q-Links, "mainly for test automation";
+  `mpc.tui.MouseDown/MouseUp/MouseDrag` simulates the pointer (`api-reference.md`).
+
+**Desktop software**
+
+- Controller scripts load there (from 3.10.0, `docs/faq.md`), but it exists for macOS and Windows only. On the user's
+  Linux machine this half has no supported path.
+
+**Remote Screen** (SDK, `features/protocols/screen-sharing/`)
+
+- The setting and the password survive a restart. How soon port 7447 listens after one is not documented.
+- One client only; with "Allow Remote Control" off, input is discarded silently.
+
+**No emulator, headless MPC or test runner** was found.
+
+**Unsaved changes**
+
+- No function or property for "has unsaved changes" was found in the SDK or in our API reference.
+- `mpc.project.Save(path)` writes the current state to a second file and leaves the open project alone (006, 007). Compared with the saved
+  file, it could show unsaved changes. Not tried: whether the two are equal when nothing was changed.
+- `/data/Settings/MPC/CurrentProject` names the open project and is written when one is loaded (007), so the test can check what is open.
+
+## Opening the test project (proposal, 2026-12-29)
+
+1. Refuse while playing, recording or with a dialog open, as today.
+2. Save a copy of the open project and compare it with its file. Different, or never saved: do not start.
+3. `mpc.project.Load` of the test project; go on only when `CurrentProject` names it.
+4. After the test, open the earlier project again.
+
+Auto Load is the way out if `Load` does not work: it changes the startup setting of the user. Remote Screen comes last.
+
+**Device tests, with a probe script next to ours and two projects made for it**
+
+| Nr. | What                                              | Question                                                     |
+| --- | ------------------------------------------------- | ------------------------------------------------------------ |
+| T1  | Copy of a project just opened, against its file   | Are they equal, or which fields differ without a change?     |
+| T2  | The same after one small change                   | Is the change found?                                         |
+| T3  | `Load` of the second project, nothing unsaved     | Does it open, is there a dialog, does the app restart?       |
+| T4  | `Load` with an unsaved change in the test project | Does it ask, refuse or drop the change?                      |
+| T5  | `Load` of a path that does not exist              | Does it return `false`, and is the open project still there? |
+
 ## Requirements
 
-_Idea only; the grill phase has not started. Not planned for 2026-12-20; the user said "not today"._
+_Grill phase started on 2026-12-29._
 
 **Decisions**
 
