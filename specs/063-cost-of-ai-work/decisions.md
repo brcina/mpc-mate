@@ -95,3 +95,13 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
   alert.
 - **Consequence:** no alerts for the first three specs, some false ones after that. Large specs raise one more often; "it was large" is a
   valid answer, and often a sign that the spec should have been split. The 2 dollars are a guess and are looked at again after the first specs.
+
+## D8 The goal of 130,000 tokens stays, measured over a period
+
+- **Decided:** the average context per call of the model stays below 130,000 tokens, measured over all conversations since 2026-12-30 and checked
+  after three finished specs. It does not hold back the merge; the result is added to "Outcome" later (user, 2026-12-29).
+- **Instead of:** a goal per spec; a goal without a number.
+- **Because:** recalculated from our logs, about 131,000 is what comes out if a conversation ends at 250,000 tokens at the latest, with 33 more
+  restarts in a month. A rough figure: it assumes that a new conversation goes on with 50,000 tokens. A single long grill phase may lie above.
+- **Consequence:** the average can also fall because there are more and smaller calls, so it counts only together with the cost per step (D5). If the
+  goal is missed, we look for the reason and change a rule.
