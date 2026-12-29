@@ -17,20 +17,25 @@ Done. Open points: [Follow-ups](#follow-ups).
 
 First the tool is used in daily work for a while, new findings may change the order (2026-12-26).
 
-- [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Idea, challenged (2026-12-29, user); requirements exist as a draft; before 042 (user)
-- [ ] [042 Assistant output](specs/042-assistant-output/) · Idea (2026-12-26), draft of the intent, not yet challenged
-- [ ] [043 Safer writing](specs/043-safer-writing/) · Idea (2026-12-26), draft of the intent, not yet challenged
+⇉ marks entries that wait for no other one and can be worked on side by side. For the text of the specs this holds without
+limits. 043, 045, 048 and 056 change the same script on the MPC: they can be built in parallel on branches, but are merged and tried on
+the device one after the other.
+
+- [ ] ⇉ [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Idea, challenged (2026-12-29, user); requirements exist as a draft; before 042 (user)
+- [ ] ⇉ [042 Assistant output](specs/042-assistant-output/) · Idea (2026-12-26), draft of the intent, not yet challenged
+- [ ] ⇉ [043 Safer writing](specs/043-safer-writing/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea (2026-12-26), draft of the intent, not yet challenged
-- [ ] [046 Backlog board](specs/046-backlog-board/) · Idea, challenged (2026-12-29, user); first a trial in a throwaway folder
+- [ ] ⇉ [046 Backlog board](specs/046-backlog-board/) · Idea, challenged (2026-12-29, user); first a trial in a throwaway folder
 - [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · Idea (2026-12-29), intent waits for the outcome of 029 (user)
-- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · Idea, challenged (2026-12-29, user)
+- [ ] ⇉ [048 Write on every track type](specs/048-write-on-every-track-type/) · Idea, challenged (2026-12-29, user)
 - [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · Idea, challenged (2026-12-29, user); needs Q10 of 040, on drum kits 048
 - [ ] [050 Write automation](specs/050-write-automation/) · Idea, challenged (2026-12-29, user), a must for the user; needs Q11 of 040
-- [ ] [051 Clips by name](specs/051-clips-by-name/) · Idea, challenged (2026-12-29, user)
+- [ ] ⇉ [051 Clips by name](specs/051-clips-by-name/) · Idea, challenged (2026-12-29, user)
 - [ ] [052 Preset category](specs/052-preset-category/) · Idea, challenged (2026-12-29, user); after 055
 - [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea, challenged (2026-12-29, user); after 055; research first
-- [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
+- [ ] ⇉ [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
 - [ ] [055 Plugin database](specs/055-plugin-database/) · Idea, challenged (2026-12-29, user); before 052 and 053; needs Q12 of 040
+- [ ] ⇉ [056 Longer clips](specs/056-longer-clips/) · Idea (2026-12-29), intent waits for the approval of the user
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).
@@ -60,7 +65,7 @@ error from it in the conversation tests of 024); v2 comes first (2026-12-11).
 - [ ] [034 Write sequences](specs/034-write-sequences/) · Idea (2026-12-20, user)
 - [ ] [038 End-to-end tests on the device](specs/038-e2e-on-device/) · Idea (2026-12-20, user)
 - [ ] [036 Release versions](specs/036-release-versions/) · Idea, parked until someone else wants to use the tool (2026-12-26)
-- [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · Idea, challenged (research, 2026-12-29, user): next, before 047; memory of the app first, then the bridge
+- [ ] ⇉ [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · Idea, challenged (research, 2026-12-29, user): next, before 047; memory of the app first, then the bridge
 - [ ] [030 Own list of Lua names, as an exchangeable input of the extraction](specs/030-own-list-of-lua-names/) · Idea, probably obsolete (2026-12-20)
 - [ ] [010 Mixdown analysis (v4)](specs/010-mixdown-analysis/) · Idea
 - [ ] [011 Performance on the device](specs/011-performance/) · Idea

@@ -4,11 +4,12 @@
 
 ## Goal
 
-A refused write names the true reason, the assistant sees which tracks exist, and longer clips can be written.
+A refused write names the true reason, and the assistant sees which tracks exist.
 
 ## Open questions
 
-Taken over from the follow-ups (2026-12-26), nothing decided.
+Taken over from the follow-ups (2026-12-26), nothing decided. The point about longer clips is a spec of its own now:
+[056](../056-longer-clips/requirements.md) (user, 2026-12-29).
 
 ### Script: checks before a write lose the reason of the MPC
 
@@ -32,16 +33,6 @@ the clips that are started, so a track without a started clip (here `Lead`) does
 tell from it which tracks exist. The track names came only from a refused `write` ("Tracks: …"). To talk over with the
 user: should `state` also list the tracks (name and type, from `normalTracks`; the script knows both), and how long may
 the line get with 8 to 64 tracks. Touches 009/D4 and the state line of 035.
-
-### Clips longer than 64 beats
-
-Found in the review of 035 (user, 2026-12-25): `write` takes 1 to 64 beats; more is refused with a message, nothing is cut.
-No technical reason is known, the limit comes from the old rule of at most 16 bars (008/D11). Proposal: drop it in the
-tool (`MAX_BEATS`) and in the script (`well_formed`, 61440 pulses), the limit of 256 notes stays. Then try a clip of 128
-beats on the MPC. The length of the sequence as a fixed length was talked about and is not proposed: a clip of 2 bars
-shall loop in a sequence of 32; the assistant sees the lengths in the overview and can suggest one.
-Daily use (2026-12-29): 16 bars were too short for a lead; wanted is no limit at all. With longer clips the 256 notes per
-write may become the next limit; the number is a guess, so measure the time of a write with more notes in the same session.
 
 ## Requirements
 
