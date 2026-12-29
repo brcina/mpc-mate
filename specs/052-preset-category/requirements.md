@@ -13,7 +13,6 @@ the manual test refer to the numbers.
 
 - **E1** I ask what a sound in my song is, and the assistant names the category the MPC shows ("Dim Dog" of Homage: Bass).
 - **E2** For a sound without a category on the MPC ("Epic Upright" of Homage) the assistant says that it is unknown and does not guess one.
-
 - **E3** For a preset I saved myself the assistant says "User", as the MPC does, and which category the name suggests, marked as a guess.
 
 ## Open questions
@@ -36,8 +35,8 @@ Decisions, with reasons: [decisions.md](decisions.md).
 - If the MPC could not be asked, the song is still shown, without categories, and one line says why. So "the MPC has none" and "not looked up"
   stay apart (D4).
 - A local `.xpj` is never looked up, also when the MPC is on; the line says so (D4).
-- The instructions for the assistant say that the category counts, and that for `category unknown` it says so and does not guess from the name; only for `category User` it may (D7).
-  Today they call the name of a preset a hint at the role of the track (D5).
+- The instructions for the assistant say that the category counts, and that for `category unknown` it says so and does not guess from the
+  name; only for `category User` it may (D7). Today they call the name of a preset a hint at the role of the track (D5).
 - Nothing is written to the MPC, nothing is kept on the laptop.
 
 **Non-goals**
