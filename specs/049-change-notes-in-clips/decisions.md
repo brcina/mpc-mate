@@ -25,6 +25,12 @@
 - **D4 The original is kept as a file on the laptop before it is replaced**, so that it can come back when Undo no longer helps. Instead of: a
   clip in a free scene, which clutters the song. So the safety copy of 045 is not needed here. **Only if** automation in the file arrives (device
   test); otherwise the original is kept with `CopyClip` in a free scene.
+- **D5 First a trial clip in a free scene, then the decision.** When the user takes the new version, it goes into the place of the original and
+  the tool deletes the trial clip, but only one it made itself and that is unchanged since; otherwise it asks. — _because_ nothing piles up.
+- **D6 Changing the clip directly, without a trial clip, only when the user says so.** — _because_ the detour is a nuisance for a small change.
+- **D7 The end-to-end test on the device gets groups for this spec** ([038](../038-e2e-on-device/requirements.md), D12 there): changed clip in a free
+  scene, replacing, one Undo, bringing the original back from the laptop, refusal when the clip has changed in between; with automation, ratchet and
+  modifiers. The manual test keeps only hearing and judging.
 
 **Device test, to do** (in `mpc-mate-test`, only when the MPC is free):
 
