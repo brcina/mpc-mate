@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-_Approved by the user (2026-12-29); changed afterwards because of the plugin database (055), waits for a new approval._
+_Approved by the user (2026-12-29), again after the change for the plugin database (055)._
 
 ## Motivation
 

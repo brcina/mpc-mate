@@ -138,6 +138,8 @@ can hang until the old connection times out (007 review)
 
 ### Selected clip and track in the overview
 
+Done with [009](specs/009-live-state/requirements.md): the current state names the selected clip and track (checked in the code, 2026-12-29).
+
 The overview names the selected clip and track, and they can be asked for directly (daily use, 2026-12-12: "what
 is in the clip I have selected?" could not be answered). The project file has `currentTrackIndex` and
 `currentClipRow`, meaning not checked

@@ -27,10 +27,10 @@ First the tool is used in daily work for a while, new findings may change the or
 - [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · Idea, challenged (2026-12-29, user); needs Q10 of 040, on drum kits 048
 - [ ] [050 Write automation](specs/050-write-automation/) · Idea, challenged (2026-12-29, user), a must for the user; needs Q11 of 040
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · Idea, challenged (2026-12-29, user)
-- [ ] [052 Preset category](specs/052-preset-category/) · Idea (2026-12-29), intent changed because of 055, waits for a new approval of the user; after 055
-- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea (2026-12-29), intent changed because of 055, waits for a new approval of the user; after 055; research first
+- [ ] [052 Preset category](specs/052-preset-category/) · Idea, challenged (2026-12-29, user); after 055
+- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea, challenged (2026-12-29, user); after 055; research first
 - [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
-- [ ] [055 Plugin database](specs/055-plugin-database/) · Idea (2026-12-29), intent waits for the approval of the user; before 052 and 053; needs Q12 of 040
+- [ ] [055 Plugin database](specs/055-plugin-database/) · Idea, challenged (2026-12-29, user); before 052 and 053; needs Q12 of 040
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).
@@ -88,7 +88,6 @@ Gaps found in daily use:
 - [ ] [Script installed but not loaded costs every read 10 s](FOLLOW-UPS.md#script-installed-but-not-loaded-costs-every-read-10-s)
 - [ ] [Two processes writing the same copy](FOLLOW-UPS.md#two-processes-writing-the-same-copy)
 - [ ] [Lock wait for a copy has no limit](FOLLOW-UPS.md#lock-wait-for-a-copy-has-no-limit)
-- [ ] [Selected clip and track in the overview](FOLLOW-UPS.md#selected-clip-and-track-in-the-overview)
 - [ ] [State id in the source line](FOLLOW-UPS.md#state-id-in-the-source-line)
 - [ ] [Preset categories](FOLLOW-UPS.md#preset-categories)
 - [ ] [Automation](FOLLOW-UPS.md#automation)
@@ -169,6 +168,7 @@ Things for some day, without a task: [Radar](FOLLOW-UPS.md#radar) in the follow-
 
 ## Settled follow-ups
 
+- [x] [Selected clip and track in the overview](FOLLOW-UPS.md#selected-clip-and-track-in-the-overview) · Done with 009
 - [x] [Notes across a range boundary](FOLLOW-UPS.md#notes-across-a-range-boundary)
 - [x] [Scales the MPC does not save](FOLLOW-UPS.md#scales-the-mpc-does-not-save)
 - [x] [Note Off with Pad Loop](FOLLOW-UPS.md#note-off-with-pad-loop)
