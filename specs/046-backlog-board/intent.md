@@ -2,7 +2,7 @@
 
 **Kind:** improvement
 
-- [x] Approved by the user (2026-12-29)
+- [ ] Approved by the user
 
 _The user chose Backlog.md as a start after
 comparing several boards._
@@ -16,13 +16,15 @@ that I have to read, and nothing shows who has taken what.
 ## Result
 
 I open the board and see at a glance which phase each piece of work is in and who is working on it. Several agents can each
-take a card without two of them taking the same one, and the state is kept in one place only.
+take a card without two of them taking the same one, and the state is kept in one place only. Anyone who looks at the public project
+can read there what is planned and where each piece stands.
 
 ## Not included
 
 - Starting or steering agents: the board shows the state, it does not give out the work.
 - Fewer questions to me: my approvals, the talks about requirements and the tests on the MPC still need me.
-- My private notes and findings: this project is public, and the board is too.
+- The board itself in public: it lies in my private folder. The public project only gets an overview made from it, without my
+  private notes and findings.
 
 ## Effort
 
