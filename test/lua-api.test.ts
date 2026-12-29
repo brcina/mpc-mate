@@ -6,12 +6,15 @@ import assert from "node:assert/strict";
 import {
   type Api,
   loadApi,
+  loadJoined,
   loadNotes,
   luaReference,
   type Notes,
   REFERENCE_PATH,
   staleNotes,
 } from "../tools/lua-api/reference.ts";
+import { join as joinSources } from "../tools/lua-api/join.ts";
+import type { Sdk } from "../tools/lua-api/sdk.ts";
 
 const api: Api = {
   firmware: "2",
@@ -44,11 +47,13 @@ const notes: Notes = {
     },
   },
 };
+const noSdk: Sdk = { firmware: "3", tables: {} };
+const reference = (n: Notes, a: Api = api, sdk = noSdk) => luaReference(joinSources(a, sdk), n);
 /** The Markdown without the padding of the tables. */
-const flat = async (n: Notes = notes) => (await luaReference(api, n)).replace(/ +/g, " ");
+const flat = async (n: Notes = notes) => (await reference(n)).replace(/ +/g, " ");
 
 test("028/D1: docs/lua-api/reference.md is up to date (npm run lua-api)", async () => {
-  assert.equal(readFileSync(REFERENCE_PATH, "utf8"), await luaReference(loadApi(), loadNotes()), "run npm run lua-api");
+  assert.equal(readFileSync(REFERENCE_PATH, "utf8"), await luaReference(loadJoined(), loadNotes()), "run npm run lua-api");
 });
 
 test("028/D2: an entry shows arguments, types and where they come from", async () => {
@@ -92,7 +97,7 @@ test("028: the contents show chapters and the tables as a tree", async () => {
     "dev",
   ];
   const tree = { ...api, tables: Object.fromEntries(names.map((n) => [n, t])) };
-  const doc = await luaReference(tree, { "mpc.tracks.all[i]": { short: "one track" } });
+  const doc = await reference({ "mpc.tracks.all[i]": { short: "one track" } }, tree);
   const toc = doc.split("## Contents")[1]!.split("\n## ")[0]!;
   assert.deepEqual(
     toc
@@ -146,12 +151,12 @@ test("028/D3: a note for something that does not exist is reported and left out"
     "mpc.gone": { about: "Stale table" },
     Files: { tests: { Old: [] } },
   };
-  assert.deepEqual(staleNotes(api, stale), ["mpc.a: Gone", "mpc.a: Lost", "mpc.gone", "Files: Old"]);
-  assert.doesNotMatch(await luaReference(api, stale), /Gone|Lost|Stale/);
+  assert.deepEqual(staleNotes(joinSources(api, noSdk), stale), ["mpc.a: Gone", "mpc.a: Lost", "mpc.gone", "Files: Old"]);
+  assert.doesNotMatch(await reference(stale), /Gone|Lost|Stale/);
 });
 
 test("028/D3: notes.json describes nothing that is gone", () => {
-  assert.deepEqual(staleNotes(loadApi(), loadNotes()), []);
+  assert.deepEqual(staleNotes(loadJoined(), loadNotes()), []);
 });
 
 test("028/D7: every entry has a description", () => {
@@ -168,7 +173,7 @@ test("028/D2: the crashes of 006 are in the reference", () => {
 const cache = join(homedir(), ".cache/mpc-mate/firmware");
 const local = globSync(join(cache, "*/registrations.json"));
 test("028/D5: no text of Akai in the published files", { skip: local.length === 0 }, () => {
-  const files = ["README.md", "reference.md", "api.json", "notes.json"].map(
+  const files = ["README.md", "reference.md", "api.json", "sdk.json", "notes.json"].map(
     (f) => new URL(`../docs/lua-api/${f}`, import.meta.url),
   );
   const words = (s: string) => s.toLowerCase().match(/[\w.]+/g) ?? [];

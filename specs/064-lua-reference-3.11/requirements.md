@@ -66,23 +66,38 @@ Decisions, with reasons: [decisions.md](decisions.md).
 
 ## Acceptance criteria
 
-- [ ] **A1** (E1, R7) `reference.md` has a section `mpc.filesystem` with four functions; "out of reach" is gone, and none of the four is listed a
+- [x] **A1** (E1, R7) `reference.md` has a section `mpc.filesystem` with four functions; "out of reach" is gone, and none of the four is listed a
       second time.
-- [ ] **A2** (E2, R5) A function known from all sources shows `seen, program, SDK, tested`; one that is only in the SDK shows `SDK`.
-- [ ] **A3** (R6, D6) `JumpByBar` shows the type of its argument. `Volume` of a track shows `number` and writable, `VolumeDB` read-only, `Colour` as
+- [x] **A2** (E2, R5) A function known from all sources shows `seen, program, SDK, tested`; one that is only in the SDK shows `SDK`.
+- [x] **A3** (R6, D6) `JumpByBar` shows the type of its argument. `Volume` of a track shows `number` and writable, `VolumeDB` read-only, `Colour` as
       unclear.
-- [ ] **A4** (E3, R9) At `SetCurrentTrack` the test with its firmware comes before what the SDK says.
-- [ ] **A5** (E4, R2) A run on the same SDK changes no file. With a changed page as test data the report names one new, one changed and one
+- [x] **A4** (E3, R9) At `SetCurrentTrack` the test with its firmware comes before what the SDK says.
+- [x] **A5** (E4, R2) A run on the same SDK changes no file. With a changed page as test data the report names one new, one changed and one
       removed entry.
-- [ ] **A6** (R3) With an unknown table in the page the command ends with an error that names it, and the file stays as it was.
-- [ ] **A7** (R4) Tests and `npm run lua-api` pass without `../refs/mpc-sdk`.
-- [ ] **A8** (R1) The file from the SDK has all tables and members of the page: the counts per table are checked against the page where the SDK is
+- [x] **A6** (R3) With an unknown table in the page the command ends with an error that names it, and the file stays as it was.
+- [x] **A7** (R4) Tests and `npm run lua-api` pass without `../refs/mpc-sdk`.
+- [x] **A8** (R1) The file from the SDK has all tables and members of the page: the counts per table are checked against the page where the SDK is
       present.
-- [ ] **A9** (R8) Every entry of `api.json` is still in the reference.
-- [ ] **A10** (R10) No entry is without a description, and no sentence of the SDK is in our files (the check of 028/D5, extended to the
+- [x] **A9** (R8) Every entry of `api.json` is still in the reference.
+- [x] **A10** (R10) No entry is without a description, and no sentence of the SDK is in our files (the check of 028/D5, extended to the
       SDK where it is present).
-- [ ] **A11** (R11) The README describes the way after an update, and its commands work.
+- [x] **A11** (R11) The README describes the way after an update, and its commands work.
 
 ## Outcome
 
-_After the build: findings, deviations._
+Built on 2026-12-29 (SDK commit 980ef41).
+
+- The sources agree almost everywhere: no real difference of arguments or types, one vaguer type (`GetSampleMetadata`), so the
+  reference has no "sources differ" list so far.
+- All five other results marked "differs" got what the SDK says, except `HandleMIDISysex`: the SDK says nothing about the
+  bytes that break a message.
+- A function leaves "not seen by a script" only if the SDK lists the same arguments in exactly one table that the program does
+  not have; otherwise it stays there.
+- `mpc.masterClipMatrix.selectedClip.events` is in `sdk.json` as a copy. `GetName` and `SetName` of a property get no entry of
+  their own from the SDK. `mpc.force.qlinks[i]` has no mark `SDK`.
+- The hint of the contents for functions no script has seen no longer says "out of reach" (A1).
+
+Manual test on 2026-12-29: all four tests passed, without the MPC. Test 4 was run by the assistant, the user judged its output.
+
+- A7: run in a copy without the SDK: 544 tests pass, 2 that need the SDK are skipped, `npm run lua-api` changes nothing.
+- A11: the way over the SDK was run. The way over the program is the one of 028 and was not run again, it needs the MPC.

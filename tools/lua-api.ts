@@ -1,8 +1,8 @@
-/** Writes docs/lua-api/reference.md from api.json and notes.json (028). */
+/** Writes docs/lua-api/reference.md from api.json, sdk.json and notes.json (028, 064). */
 import { writeFileSync } from "node:fs";
-import { loadApi, loadNotes, luaReference, REFERENCE_PATH, staleNotes } from "./lua-api/reference.ts";
+import { loadJoined, loadNotes, luaReference, REFERENCE_PATH, staleNotes } from "./lua-api/reference.ts";
 
-const api = loadApi();
+const api = loadJoined();
 const notes = loadNotes();
 writeFileSync(REFERENCE_PATH, await luaReference(api, notes));
 console.log(`wrote ${REFERENCE_PATH.pathname}`);

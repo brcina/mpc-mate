@@ -1,0 +1,6452 @@
+{
+  "firmware": "3.11",
+  "tables": {
+    "dev": {
+      "functions": {
+        "ResetControls": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "dev.mappings.script": {
+      "functions": {
+        "AddNoteToScript": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "AddCCToScript": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "CC",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveNoteToScript": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveCCToScript": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "CC",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetHandleSysex": {
+          "params": [
+            {
+              "name": "value",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsNoteMappedToScript": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsCCMappedToScript": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "cc",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        }
+      },
+      "properties": {}
+    },
+    "dev.mappings.pads": {
+      "functions": {
+        "AddNoteToMpcPad": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "padIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "AddNoteToMpcPadQuadrant": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "padIndex",
+              "type": "integer"
+            },
+            {
+              "name": "quadrantIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "AddNoteToForcePad": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "padIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "AddNoteToVirtualPad": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "padIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveNoteToMpcPad": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveNoteToMpcPadQuadrant": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveNoteToForcePad": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveNoteToVirtualPad": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsMpcPadMapped": {
+          "params": [
+            {
+              "name": "padIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsMpcPadQuadrantMapped": {
+          "params": [
+            {
+              "name": "padIndex",
+              "type": "integer"
+            },
+            {
+              "name": "quadrantIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsForcePadMapped": {
+          "params": [
+            {
+              "name": "padIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsVirtualPadMapped": {
+          "params": [
+            {
+              "name": "padIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        }
+      },
+      "properties": {}
+    },
+    "dev.mappings.controlSurface": {
+      "functions": {
+        "AddNoteToControl": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "controlKey",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "AddCCToControl": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "cc",
+              "type": "integer"
+            },
+            {
+              "name": "controlKey",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveNoteToControl": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveCCToControl": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "cc",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsControlMapped": {
+          "params": [
+            {
+              "name": "controlKey",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        }
+      },
+      "properties": {}
+    },
+    "dev.mappings.controlSurface.qlinks": {
+      "functions": {
+        "AddAbsoluteCCToQLink": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "cc",
+              "type": "integer"
+            },
+            {
+              "name": "qlinkIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "AddInfiniteCCToQLink": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "cc",
+              "type": "integer"
+            },
+            {
+              "name": "qlinkIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveAbsoluteCCToQLink": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "cc",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveInfiniteCCToQLink": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "cc",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsQLinkMappedAbsolute": {
+          "params": [
+            {
+              "name": "qlinkIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsQLinkMappedInfinite": {
+          "params": [
+            {
+              "name": "qlinkIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SetInfiniteCCMagnitude": {
+          "params": [
+            {
+              "name": "magnitude",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetQLinkFineAdjust": {
+          "params": [
+            {
+              "name": "fineAdjust",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "dev.mappings.tracks.mutes": {
+      "functions": {
+        "AddNoteToTrackMute": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveNoteToTrackMute": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsTrackMuteMappedFromNote": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        }
+      },
+      "properties": {}
+    },
+    "dev.midiOut": {
+      "functions": {
+        "SendMIDINoteOn": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "velocity",
+              "type": "integer"
+            },
+            {
+              "name": "outputIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SendMIDINoteOff": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "velocity",
+              "type": "integer"
+            },
+            {
+              "name": "outputIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SendMIDICC": {
+          "params": [
+            {
+              "name": "channel",
+              "type": "integer"
+            },
+            {
+              "name": "cc",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "integer"
+            },
+            {
+              "name": "outputIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SendMIDISysex": {
+          "params": [
+            {
+              "name": "bytes",
+              "type": "string"
+            },
+            {
+              "name": "outputIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "dev.timer": {
+      "functions": {
+        "Start": {
+          "params": [
+            {
+              "name": "intervalMs",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Stop": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Now": {
+          "params": [],
+          "returns": "integer"
+        }
+      },
+      "properties": {}
+    },
+    "dev.clipMatrixAperture": {
+      "functions": {
+        "GetColumns": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetRows": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetGlobalColumns": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetGlobalRows": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SetGlobalColumns": {
+          "params": [
+            {
+              "name": "columns",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetGlobalRows": {
+          "params": [
+            {
+              "name": "rows",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetMinX": {
+          "params": [
+            {
+              "name": "minX",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetMinY": {
+          "params": [
+            {
+              "name": "minY",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetFollowOffsetX": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetFollowOffsetY": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SetFollowOffsetX": {
+          "params": [
+            {
+              "name": "offsetX",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetFollowOffsetY": {
+          "params": [
+            {
+              "name": "offsetY",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveTo": {
+          "params": [
+            {
+              "name": "x",
+              "type": "integer"
+            },
+            {
+              "name": "y",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveToColumn": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveToRow": {
+          "params": [
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveLeft": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveRight": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveUp": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveDown": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "BankLeft": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "BankRight": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "BankUp": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "BankDown": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsVisibleColumn": {
+          "params": [
+            {
+              "name": "index",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsVisibleRow": {
+          "params": [
+            {
+              "name": "index",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsVisible": {
+          "params": [
+            {
+              "name": "x",
+              "type": "integer"
+            },
+            {
+              "name": "y",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ToLocalColumn": {
+          "params": [
+            {
+              "name": "globalIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "ToLocalRow": {
+          "params": [
+            {
+              "name": "globalIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "ToGlobalColumn": {
+          "params": [
+            {
+              "name": "localIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "ToGlobalRow": {
+          "params": [
+            {
+              "name": "localIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "Show": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Hide": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "SetColumns": {
+          "params": [
+            {
+              "name": "columns",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetRows": {
+          "params": [
+            {
+              "name": "rows",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetFollowsTUI": {
+          "params": [
+            {
+              "name": "follow",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetFollowsTUIActiveMatrix": {
+          "params": [
+            {
+              "name": "follow",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetLabel": {
+          "params": [
+            {
+              "name": "label",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TriggerClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TriggerRow": {
+          "params": [
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "StopClipsOnTrack": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SelectClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SelectTrack": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {
+        "OriginX": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "OriginY": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "CanMoveLeft": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "CanMoveRight": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "CanMoveUp": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "CanMoveDown": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "ActiveMatrix": {
+          "type": "string",
+          "access": "read/write"
+        }
+      }
+    },
+    "dev.clipMatrixAperture.clipProperties[i][j]": {
+      "functions": {},
+      "properties": {
+        "Colour": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "IsArrangement": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "Name": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "Selected": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "State": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "dev.clipMatrixAperture.sceneProperties[i]": {
+      "functions": {},
+      "properties": {
+        "Colour": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "IsArrangement": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "Name": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "Selected": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "State": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "dev.clipMatrixAperture.trackProperties[i]": {
+      "functions": {},
+      "properties": {
+        "Colour": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "Type": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "Name": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "Selected": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "State": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc": {
+      "functions": {
+        "IsStandalone": {
+          "params": [],
+          "returns": "boolean"
+        },
+        "IsDesktop": {
+          "params": [],
+          "returns": "boolean"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.sequencer": {
+      "functions": {
+        "GetBPM": {
+          "property": "BPM",
+          "type": "number",
+          "access": "read-only"
+        },
+        "PlayheadPosition": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SetCountInEnable": {
+          "params": [
+            {
+              "name": "enable",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetCountInEnable": {
+          "params": [],
+          "returns": "boolean"
+        },
+        "GetLoopStart": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetEndOrLoop": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetTCPeriod": {
+          "params": [],
+          "returns": "integer"
+        },
+        "JumpToPulse": {
+          "params": [
+            {
+              "name": "pulse",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "JumpToSample": {
+          "params": [
+            {
+              "name": "position",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "JumpToBeginning": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "JumpToEnd": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "JumpByBar": {
+          "params": [
+            {
+              "name": "deltaBars",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "JumpByBeat": {
+          "params": [
+            {
+              "name": "deltaBeats",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "JumpByPulse": {
+          "params": [
+            {
+              "name": "deltaPulses",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "JumpByEvent": {
+          "params": [
+            {
+              "name": "deltaEvents",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsPlaying": {
+          "params": [],
+          "returns": "boolean"
+        },
+        "IsRecording": {
+          "params": [],
+          "returns": "boolean"
+        },
+        "Play": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "PlayStart": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "TogglePlay": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "TogglePlayStart": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Stop": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Record": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Overdub": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "RecordOff": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Locate": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "StepBack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "StepForward": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "BarBack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "BarForward": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "EventBack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "EventForward": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "SequenceStart": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "SequenceEnd": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "SetBPM": {
+          "params": [
+            {
+              "name": "bpm",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {
+        "Playing": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "RecordState": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "OverdubState": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "Loop": {
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "MetronomeEnabled": {
+          "type": "boolean",
+          "access": "read/write"
+        }
+      }
+    },
+    "mpc.sequencer.quantiser": {
+      "functions": {
+        "GetSwing": {
+          "property": "Swing",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetSwing": {
+          "property": "Swing",
+          "type": "number",
+          "access": "read/write"
+        },
+        "GetShift": {
+          "property": "Shift",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetShift": {
+          "property": "Shift",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "GetWindow": {
+          "property": "Window",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetWindow": {
+          "property": "Window",
+          "type": "number",
+          "access": "read/write"
+        },
+        "GetStrength": {
+          "property": "Strength",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetStrength": {
+          "property": "Strength",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetTimeDivision": {
+          "params": [
+            {
+              "name": "timeDivision",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTimeDivision": {
+          "params": [],
+          "returns": "string"
+        }
+      },
+      "properties": {
+        "Enabled": {
+          "type": "boolean",
+          "access": "read/write"
+        }
+      }
+    },
+    "mpc.sequencer.arpeggiator": {
+      "functions": {
+        "GetEnabled": {
+          "property": "Enabled",
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "SetEnabled": {
+          "property": "Enabled",
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "GetAction": {
+          "property": "Action",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetAction": {
+          "property": "Action",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "GetLatch": {
+          "property": "Latch",
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "SetLatch": {
+          "property": "Latch",
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "GetArpIndex": {
+          "property": "ArpIndex",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetArpIndex": {
+          "property": "ArpIndex",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "GetRhythmIndex": {
+          "property": "RhythmIndex",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetRhythmIndex": {
+          "property": "RhythmIndex",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "GetPatternIndex": {
+          "property": "PatternIndex",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetPatternIndex": {
+          "property": "PatternIndex",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "GetVelocity": {
+          "property": "Velocity",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetVelocity": {
+          "property": "Velocity",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "GetAftertouchAction": {
+          "property": "AftertouchAction",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetAftertouchAction": {
+          "property": "AftertouchAction",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "GetNoteLength": {
+          "property": "NoteLength",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetNoteLength": {
+          "property": "NoteLength",
+          "type": "number",
+          "access": "read/write"
+        },
+        "GetAccentVelocity": {
+          "property": "AccentVelocity",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetAccentVelocity": {
+          "property": "AccentVelocity",
+          "type": "number",
+          "access": "read/write"
+        },
+        "GetNonAccentVelocity": {
+          "property": "NonAccentVelocity",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetNonAccentVelocity": {
+          "property": "NonAccentVelocity",
+          "type": "number",
+          "access": "read/write"
+        },
+        "GetSwing": {
+          "property": "Swing",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetSwing": {
+          "property": "Swing",
+          "type": "number",
+          "access": "read/write"
+        },
+        "GetVariation": {
+          "property": "Variation",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetVariation": {
+          "property": "Variation",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "GetOctaves": {
+          "property": "Octaves",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetOctaves": {
+          "property": "Octaves",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "GetAccentProbability": {
+          "property": "AccentProbability",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetAccentProbability": {
+          "property": "AccentProbability",
+          "type": "number",
+          "access": "read/write"
+        },
+        "GetNonAccentProbability": {
+          "property": "NonAccentProbability",
+          "type": "number",
+          "access": "read/write"
+        },
+        "SetNonAccentProbability": {
+          "property": "NonAccentProbability",
+          "type": "number",
+          "access": "read/write"
+        },
+        "GetSustainPedalLatches": {
+          "property": "SustainPedalLatches",
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "SetSustainPedalLatches": {
+          "property": "SustainPedalLatches",
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "GetLatchMode": {
+          "property": "LatchMode",
+          "type": "integer",
+          "access": "read/write"
+        },
+        "SetLatchMode": {
+          "property": "LatchMode",
+          "type": "integer",
+          "access": "read/write"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.sequencer.recorderProperties": {
+      "functions": {
+        "EnablePunchIn": {
+          "params": [
+            {
+              "name": "enable",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetPunchInStartBBP": {
+          "params": [
+            {
+              "name": "bar",
+              "type": "integer"
+            },
+            {
+              "name": "beat",
+              "type": "integer"
+            },
+            {
+              "name": "pulse",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetPunchInEndBBP": {
+          "params": [
+            {
+              "name": "bar",
+              "type": "integer"
+            },
+            {
+              "name": "beat",
+              "type": "integer"
+            },
+            {
+              "name": "pulse",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.project": {
+      "functions": {
+        "New": {
+          "params": [
+            {
+              "name": "createDefaultTracks",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Load": {
+          "params": [
+            {
+              "name": "filepath",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "LoadTrack": {
+          "params": [
+            {
+              "name": "filepath",
+              "type": "string"
+            },
+            {
+              "name": "loadClips",
+              "type": "boolean"
+            },
+            {
+              "name": "loadArrange",
+              "type": "boolean"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "LoadSequence": {
+          "params": [
+            {
+              "name": "filepath",
+              "type": "string"
+            },
+            {
+              "name": "loadProgram",
+              "type": "boolean"
+            },
+            {
+              "name": "replaceProject",
+              "type": "boolean"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "Save": {
+          "params": [
+            {
+              "name": "filepath",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ImportMpc2ProjectToClips": {
+          "params": [
+            {
+              "name": "filepath",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ImportMpc2ProjectToSequences": {
+          "params": [
+            {
+              "name": "filepath",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SaveTrack": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "savePath",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SaveTrackFXRack": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "savePath",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "AdvanceGlobalAutomationFilterType": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {
+        "GlobalAutomationFilterType": {
+          "type": "string",
+          "access": "read/write"
+        },
+        "BPM": {
+          "type": "number",
+          "access": "read/write"
+        }
+      }
+    },
+    "mpc.tracks": {
+      "functions": {
+        "CreateTrack": {
+          "params": [
+            {
+              "name": "programType",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveAll": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Remove": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Size": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SizeNormalTracks": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SizeMasterTracks": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SizeMidiTracks": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SizeNonMidiTracks": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SetCurrentTrack": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetCurrentTrackName": {
+          "params": [],
+          "returns": "string"
+        },
+        "IsTrackAudio": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsTrackInstrument": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsTrackMaster": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsTrackPadBased": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsTrackMidiTriggered": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsTrackMixable": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "TrackSupportsSampleEditProgram": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "TrackSupportsLayers": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "TrackSupportsSixteenLevels": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "TrackAllNotesOff": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetTrackMuteGroupIndex": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "index",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackMuteGroupIndex": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackCVPort": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "port",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackCVPort": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackGatePort": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "port",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackGatePort": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackVelocityScale": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "scale",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackVelocityScale": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "number"
+        },
+        "SetTrackColour": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "colour",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackColour": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackPadsFollowTrackColour": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "followColour",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackPadsFollowTrackColour": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SetTrackSkipFromRowLaunch": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "skip",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackSkipFromRowLaunch": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SetTrackMidiBankEnable": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "enable",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackMidiBankEnable": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SetTrackMidiBankMsb": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "msb",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackMidiBankMsb": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackMidiBankLsb": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "lsb",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackMidiBankLsb": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackMidiProgramNumberEnable": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "enable",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackMidiProgramNumberEnable": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SetTrackMidiProgramNumber": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "number",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackMidiProgramNumber": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackVolume": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "volume",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackVolume": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "number"
+        },
+        "SetTrackPan": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "pan",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackPan": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "number"
+        },
+        "SetTrackInputPort": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "port",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackInputPort": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackInputChannel": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "channel",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackInputChannel": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackOutputPort": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "port",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackOutputPort": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackOutputChannel": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "channel",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackOutputChannel": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackMonitorState": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackMonitorState": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetTrackRecordArmed": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "arm",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackRecordArmed": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SetTrackTransposition": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "transposition",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackTransposition": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer"
+        },
+        "SetSendLevel": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "send",
+              "type": "integer"
+            },
+            {
+              "name": "level",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetSendLevel": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "send",
+              "type": "integer"
+            }
+          ],
+          "returns": "number"
+        },
+        "SetMute": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "isMute",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetMute": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SetSolo": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "isSolo",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetSolo": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "GetSoloMute": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "GetHasAutomation": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SetAutomationFilterType": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "automationType",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetAutomationFilterType": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "string"
+        },
+        "GetTrackLengthType": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "string"
+        },
+        "GetTrackIndependentLength": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "integer or nil"
+        },
+        "SetTrackIndependentLength": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "length",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetGlobalInsertEnabled": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "enabled",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetGlobalInsertEnabled": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SetInsertEnabled": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "slot",
+              "type": "integer"
+            },
+            {
+              "name": "enabled",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetInsertEnabled": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "slot",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ResetTrackChannelStrip": {
+          "params": [
+            {
+              "name": "trackName",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {
+        "Count": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.tracks.currentTrack": {
+      "functions": {
+        "Next": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Previous": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "NextPluginPreset": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "PrevPluginPreset": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "GetPluginPresetNamePreview": {
+          "params": [
+            {
+              "name": "presetIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        }
+      },
+      "properties": {
+        "Name": {
+          "type": "string",
+          "access": "read/write"
+        },
+        "Colour": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "Type": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "Volume": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "VolumeDB": {
+          "type": "number",
+          "access": "read-only"
+        },
+        "PluginPresetName": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "PluginPresetIndex": {
+          "type": "integer",
+          "access": "read/write"
+        },
+        "Index": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.tracks.currentTrack.currentInstrument": {
+      "functions": {},
+      "properties": {
+        "Volume": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "VolumeDB": {
+          "type": "number",
+          "access": "read-only"
+        },
+        "Pan": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "Index": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.tracks.normalTracks": {
+      "functions": {},
+      "properties": {
+        "Count": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.tracks.masterTracks": {
+      "functions": {},
+      "properties": {
+        "Count": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.tracks.normalTracks[i]": {
+      "functions": {},
+      "properties": {
+        "Volume": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "VolumeDB": {
+          "type": "number",
+          "access": "read-only"
+        },
+        "Pan": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "Colour": {
+          "type": "integer",
+          "access": "unclear"
+        },
+        "Mute": {
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "Solo": {
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "RecArm": {
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "Type": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "Name": {
+          "type": "string",
+          "access": "read/write"
+        },
+        "Send1": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "Send2": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "Send3": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "Send4": {
+          "type": "number",
+          "access": "read/write"
+        }
+      }
+    },
+    "mpc.tracks.masterTracks[i]": {
+      "functions": {},
+      "properties": {
+        "Volume": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "VolumeDB": {
+          "type": "number",
+          "access": "read-only"
+        },
+        "Pan": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "Colour": {
+          "type": "integer",
+          "access": "unclear"
+        },
+        "Mute": {
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "Solo": {
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "RecArm": {
+          "type": "boolean",
+          "access": "read/write"
+        },
+        "Type": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "Name": {
+          "type": "string",
+          "access": "read/write"
+        },
+        "Send1": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "Send2": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "Send3": {
+          "type": "number",
+          "access": "read/write"
+        },
+        "Send4": {
+          "type": "number",
+          "access": "read/write"
+        }
+      }
+    },
+    "mpc.engineMode": {
+      "functions": {
+        "RequestModeChange": {
+          "params": [
+            {
+              "name": "modeName",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {
+        "CurrentMode": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "CurrentPopup": {
+          "type": "string",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.commandManager": {
+      "functions": {
+        "Undo": {
+          "params": []
+        },
+        "Redo": {
+          "params": []
+        },
+        "CanUndo": {
+          "params": [],
+          "returns": "boolean"
+        },
+        "CanRedo": {
+          "params": [],
+          "returns": "boolean"
+        },
+        "UndoToIndex": {
+          "params": [
+            {
+              "name": "index",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "NumCommands": {
+          "params": [],
+          "returns": "integer"
+        },
+        "Reset": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.ui": {
+      "functions": {
+        "ShowTUIFeedback": {
+          "params": [
+            {
+              "name": "primary",
+              "type": "string"
+            },
+            {
+              "name": "secondary",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.ui.popups": {
+      "functions": {
+        "GetButtons": {
+          "params": [],
+          "returns": "list of string"
+        },
+        "PushButton": {
+          "params": [
+            {
+              "name": "buttonName",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ShowInfoPopup": {
+          "params": [
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "content",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "CloseCurrentPopup": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.features": {
+      "functions": {},
+      "properties": {
+        "EnvelopeFollowersFeatureEnabled": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "EnhancedKeygroupsFeatureEnabled": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "CVModulationFeatureEnabled": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "SuperWarpFeatureEnabled": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "UseClipWorkflow": {
+          "type": "boolean",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.clipMatrixAperture": {
+      "functions": {
+        "GetColumns": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetRows": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetGlobalColumns": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetGlobalRows": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SetGlobalColumns": {
+          "params": [
+            {
+              "name": "columns",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetGlobalRows": {
+          "params": [
+            {
+              "name": "rows",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetMinX": {
+          "params": [
+            {
+              "name": "minX",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetMinY": {
+          "params": [
+            {
+              "name": "minY",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetFollowOffsetX": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetFollowOffsetY": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SetFollowOffsetX": {
+          "params": [
+            {
+              "name": "offsetX",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetFollowOffsetY": {
+          "params": [
+            {
+              "name": "offsetY",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveTo": {
+          "params": [
+            {
+              "name": "x",
+              "type": "integer"
+            },
+            {
+              "name": "y",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveToColumn": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveToRow": {
+          "params": [
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveLeft": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveRight": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveUp": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MoveDown": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "BankLeft": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "BankRight": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "BankUp": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "BankDown": {
+          "params": [
+            {
+              "name": "amount",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsVisibleColumn": {
+          "params": [
+            {
+              "name": "index",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsVisibleRow": {
+          "params": [
+            {
+              "name": "index",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "IsVisible": {
+          "params": [
+            {
+              "name": "x",
+              "type": "integer"
+            },
+            {
+              "name": "y",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ToLocalColumn": {
+          "params": [
+            {
+              "name": "globalIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "ToLocalRow": {
+          "params": [
+            {
+              "name": "globalIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "ToGlobalColumn": {
+          "params": [
+            {
+              "name": "localIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "ToGlobalRow": {
+          "params": [
+            {
+              "name": "localIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        }
+      },
+      "properties": {
+        "OriginX": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "OriginY": {
+          "type": "integer",
+          "access": "read-only"
+        },
+        "CanMoveLeft": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "CanMoveRight": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "CanMoveUp": {
+          "type": "boolean",
+          "access": "read-only"
+        },
+        "CanMoveDown": {
+          "type": "boolean",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.clipMatrix": {
+      "functions": {
+        "CreateClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "HasClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SelectClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "DeleteClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "EditClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "CopyClip": {
+          "params": [
+            {
+              "name": "fromColumn",
+              "type": "integer"
+            },
+            {
+              "name": "fromRow",
+              "type": "integer"
+            },
+            {
+              "name": "toColumn",
+              "type": "integer"
+            },
+            {
+              "name": "toRow",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TriggerClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "FlattenClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "FlattenClipElastique": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetClipColour": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "GetClipName": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetClipName": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetClipStart": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "startPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetClipEnd": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "endPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetClipLoopStart": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "loopStartPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetClipLoopEnd": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "loopEndPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ClipIsPlaying": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ClipIsRecording": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ClipIsStopped": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "AllClipsStopped": {
+          "params": [],
+          "returns": "boolean"
+        },
+        "StopAllClips": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateDrumTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateAudioTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreatePluginTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateKeygroupTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateMidiTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateCVTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "SelectTrack": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "DeleteTrack": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "EditTrack": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "CopyTrack": {
+          "params": [
+            {
+              "name": "fromIndex",
+              "type": "integer"
+            },
+            {
+              "name": "toIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "StopTrackClips": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackColour": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "GetTrackName": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetTrackName": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TrackIsPlaying": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "TrackIsRecording": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "TrackIsStopped": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SelectRow": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ClearRow": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "DeleteRow": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "InsertRows": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            },
+            {
+              "name": "numRows",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "InsertRowAndCapture": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "CopyRow": {
+          "params": [
+            {
+              "name": "fromIndex",
+              "type": "integer"
+            },
+            {
+              "name": "toIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TriggerRow": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TriggerArrangeTrack": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetRowColour": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            },
+            {
+              "name": "colour",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetRowTempoTrigger": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            },
+            {
+              "name": "tempo",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetSelectedClipColumn": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetSelectedClipRow": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetColumns": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetRows": {
+          "params": [],
+          "returns": "integer"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.masterClipMatrix": {
+      "functions": {
+        "CreateClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "HasClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SelectClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "DeleteClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "EditClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "CopyClip": {
+          "params": [
+            {
+              "name": "fromColumn",
+              "type": "integer"
+            },
+            {
+              "name": "fromRow",
+              "type": "integer"
+            },
+            {
+              "name": "toColumn",
+              "type": "integer"
+            },
+            {
+              "name": "toRow",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TriggerClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "FlattenClip": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "FlattenClipElastique": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetClipColour": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "GetClipName": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetClipName": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetClipStart": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "startPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetClipEnd": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "endPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetClipLoopStart": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "loopStartPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetClipLoopEnd": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            },
+            {
+              "name": "loopEndPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ClipIsPlaying": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ClipIsRecording": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "ClipIsStopped": {
+          "params": [
+            {
+              "name": "column",
+              "type": "integer"
+            },
+            {
+              "name": "row",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "AllClipsStopped": {
+          "params": [],
+          "returns": "boolean"
+        },
+        "StopAllClips": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateDrumTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateAudioTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreatePluginTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateKeygroupTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateMidiTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "CreateCVTrack": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "SelectTrack": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "DeleteTrack": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "EditTrack": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "CopyTrack": {
+          "params": [
+            {
+              "name": "fromIndex",
+              "type": "integer"
+            },
+            {
+              "name": "toIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "StopTrackClips": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetTrackColour": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "integer"
+        },
+        "GetTrackName": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetTrackName": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TrackIsPlaying": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "TrackIsRecording": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "TrackIsStopped": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "SelectRow": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ClearRow": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "DeleteRow": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "InsertRows": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            },
+            {
+              "name": "numRows",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "InsertRowAndCapture": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "CopyRow": {
+          "params": [
+            {
+              "name": "fromIndex",
+              "type": "integer"
+            },
+            {
+              "name": "toIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TriggerRow": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TriggerArrangeTrack": {
+          "params": [
+            {
+              "name": "trackIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetRowColour": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            },
+            {
+              "name": "colour",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetRowTempoTrigger": {
+          "params": [
+            {
+              "name": "rowIndex",
+              "type": "integer"
+            },
+            {
+              "name": "tempo",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetSelectedClipColumn": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetSelectedClipRow": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetColumns": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetRows": {
+          "params": [],
+          "returns": "integer"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.clipMatrix.selectedClip.events": {
+      "functions": {
+        "CreateNoteEvent": {
+          "params": [
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "velocity",
+              "type": "number"
+            },
+            {
+              "name": "length",
+              "type": "integer"
+            },
+            {
+              "name": "probability",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateAudioEvent": {
+          "params": [
+            {
+              "name": "samplePath",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateTrackAutomationEvent": {
+          "params": [
+            {
+              "name": "paramIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramName",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateProgramAutomationEvent": {
+          "params": [
+            {
+              "name": "paramIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramName",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateInstrumentAutomationEvent": {
+          "params": [
+            {
+              "name": "instrumentIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramName",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateSequenceTempoChangeEvent": {
+          "params": [
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "bpm",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "DeleteEvent": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetSize": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetAudioEventAtTime": {
+          "params": [
+            {
+              "name": "time",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "MoveEvent": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "newPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetEventStart": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "newStart",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetEventEnd": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "newEnd",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SplitEvents": {
+          "params": [
+            {
+              "name": "into",
+              "type": "integer"
+            },
+            {
+              "name": "onlySelectedEvents",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetAudioMute": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "mute",
+              "type": "boolean"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioVolume": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "volume",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioReverse": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "reverse",
+              "type": "boolean"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioFadeIn": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "fadeIn",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioFadeOut": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "fadeOut",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioWarpEnabled": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "warpEnabled",
+              "type": "boolean"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetEventTempo": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "tempo",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioCoarseTune": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "coarseTune",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioFineTune": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "fineTune",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNote": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNoteVelocity": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "velocity",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNoteOnModifier": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "modifier",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNoteRatchet": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "ratchet",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAutomationValue": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.currentSequence.events": {
+      "functions": {
+        "CreateNoteEvent": {
+          "params": [
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "velocity",
+              "type": "number"
+            },
+            {
+              "name": "length",
+              "type": "integer"
+            },
+            {
+              "name": "probability",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateAudioEvent": {
+          "params": [
+            {
+              "name": "samplePath",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateTrackAutomationEvent": {
+          "params": [
+            {
+              "name": "paramIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramName",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateProgramAutomationEvent": {
+          "params": [
+            {
+              "name": "paramIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramName",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateInstrumentAutomationEvent": {
+          "params": [
+            {
+              "name": "instrumentIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramName",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateSequenceTempoChangeEvent": {
+          "params": [
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "bpm",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "DeleteEvent": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetSize": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetAudioEventAtTime": {
+          "params": [
+            {
+              "name": "time",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "MoveEvent": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "newPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetEventStart": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "newStart",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetEventEnd": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "newEnd",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SplitEvents": {
+          "params": [
+            {
+              "name": "into",
+              "type": "integer"
+            },
+            {
+              "name": "onlySelectedEvents",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetAudioMute": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "mute",
+              "type": "boolean"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioVolume": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "volume",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioReverse": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "reverse",
+              "type": "boolean"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioFadeIn": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "fadeIn",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioFadeOut": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "fadeOut",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioWarpEnabled": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "warpEnabled",
+              "type": "boolean"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetEventTempo": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "tempo",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioCoarseTune": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "coarseTune",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioFineTune": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "fineTune",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNote": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNoteVelocity": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "velocity",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNoteOnModifier": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "modifier",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNoteRatchet": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "ratchet",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAutomationValue": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.currentSequence": {
+      "functions": {
+        "GetBPM": {
+          "property": "BPM",
+          "type": "number",
+          "access": "read-only"
+        },
+        "SetBPM": {
+          "params": [
+            {
+              "name": "bpm",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetCurrentSequence": {
+          "params": [
+            {
+              "name": "index",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.song": {
+      "functions": {
+        "SetCurrentSong": {
+          "params": [
+            {
+              "name": "songIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetName": {
+          "params": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "PushStep": {
+          "params": [
+            {
+              "name": "sequenceIndex",
+              "type": "integer"
+            },
+            {
+              "name": "repeats",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "InsertStep": {
+          "params": [
+            {
+              "name": "stepIndex",
+              "type": "integer"
+            },
+            {
+              "name": "sequenceIndex",
+              "type": "integer"
+            },
+            {
+              "name": "repeats",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "DeleteStep": {
+          "params": [
+            {
+              "name": "stepIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ModifySequence": {
+          "params": [
+            {
+              "name": "stepIndex",
+              "type": "integer"
+            },
+            {
+              "name": "sequenceIndex",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ModifyRepeats": {
+          "params": [
+            {
+              "name": "stepIndex",
+              "type": "integer"
+            },
+            {
+              "name": "repeats",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Clear": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.samples": {
+      "functions": {
+        "AddSample": {
+          "params": [
+            {
+              "name": "filePath",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "RemoveSample": {
+          "params": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "RemoveAll": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "GetSampleNames": {
+          "params": [],
+          "returns": "list of string"
+        },
+        "GetSampleMetadata": {
+          "params": [
+            {
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "returns": "table"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.exporter": {
+      "functions": {
+        "ExportClip": {
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            },
+            {
+              "name": "trackName",
+              "type": "string"
+            },
+            {
+              "name": "clipIndex",
+              "type": "integer"
+            },
+            {
+              "name": "exportSettings"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ExportSequence": {
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            },
+            {
+              "name": "sequenceIndex",
+              "type": "integer"
+            },
+            {
+              "name": "exportSettings"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ExportSong": {
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            },
+            {
+              "name": "songIndex",
+              "type": "integer"
+            },
+            {
+              "name": "exportSettings"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.filesystem": {
+      "functions": {
+        "Delete": {
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "Write": {
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            },
+            {
+              "name": "data",
+              "type": "string"
+            },
+            {
+              "name": "mode",
+              "type": "string"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "Read": {
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            }
+          ],
+          "returns": "data"
+        },
+        "FileSizeMB": {
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            }
+          ],
+          "returns": "number"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.engine": {
+      "functions": {
+        "Version": {
+          "params": [],
+          "returns": "string"
+        },
+        "GetProduct": {
+          "params": [],
+          "returns": "string"
+        },
+        "GetHardwareProduct": {
+          "params": [],
+          "returns": "string"
+        },
+        "SetUserSetting": {
+          "params": [
+            {
+              "name": "key",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SyncThreads": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Quit": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.tui": {
+      "functions": {
+        "MouseDown": {
+          "params": [
+            {
+              "name": "x",
+              "type": "integer"
+            },
+            {
+              "name": "y",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MouseUp": {
+          "params": [
+            {
+              "name": "x",
+              "type": "integer"
+            },
+            {
+              "name": "y",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "MouseDrag": {
+          "params": [
+            {
+              "name": "x",
+              "type": "integer"
+            },
+            {
+              "name": "y",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Open": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.controlSurface": {
+      "functions": {
+        "GetAttachedDevice": {
+          "params": [],
+          "returns": "string"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.controlSurface.<button>": {
+      "functions": {
+        "Hold": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Release": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Press": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "DoublePress": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {},
+      "buttons": [
+        "main",
+        "menu",
+        "sampler",
+        "programEdit",
+        "programMixer",
+        "seqEdit",
+        "sampleEdit",
+        "song",
+        "stepSeq",
+        "nextSeq",
+        "trackMute",
+        "padAssign",
+        "project",
+        "noFilter",
+        "sequence",
+        "program",
+        "sample",
+        "fullLevel",
+        "browser",
+        "save",
+        "undo",
+        "copy",
+        "noteRepeat",
+        "window",
+        "sixteenLevel",
+        "padMixer",
+        "trackMixer",
+        "xyfx",
+        "padPerform",
+        "shift",
+        "tapTempo",
+        "inc",
+        "dec",
+        "cursorLeft",
+        "cursorRight",
+        "cursorUp",
+        "cursorDown",
+        "cursorCentre",
+        "record",
+        "overdub",
+        "stop",
+        "play",
+        "playStart",
+        "stepBack",
+        "stepForward",
+        "locate",
+        "barBack",
+        "barForward",
+        "erase",
+        "emulation",
+        "plusMinus",
+        "enter",
+        "fKey1",
+        "fKey2",
+        "fKey3",
+        "fKey4",
+        "fKey5",
+        "fKey6",
+        "bank1",
+        "bank2",
+        "bank3",
+        "bank4",
+        "keypad1",
+        "keypad2",
+        "keypad3",
+        "keypad4",
+        "keypad5",
+        "keypad6",
+        "keypad7",
+        "keypad8",
+        "keypad9",
+        "keypad10",
+        "tc",
+        "mix",
+        "mute",
+        "tracks",
+        "outputs",
+        "returns",
+        "submixes",
+        "trackDec",
+        "trackInc",
+        "qlink",
+        "trackFx",
+        "usbSelect",
+        "prePost",
+        "favourites",
+        "matrix",
+        "stem",
+        "chop",
+        "stepSeqAudition",
+        "padMute",
+        "trackSelect",
+        "programSelect",
+        "sampleSelect",
+        "sampleStart",
+        "sampleEnd",
+        "tune",
+        "mode",
+        "quantizeApply",
+        "tcOnOff",
+        "zoom",
+        "acvfStrip",
+        "arrange",
+        "loopOn",
+        "micSpeaker",
+        "recordToArrange",
+        "metronome",
+        "arp",
+        "arpLatch",
+        "octDown",
+        "octUp",
+        "chord",
+        "acvmMute",
+        "acvmMix",
+        "strip",
+        "touchFX",
+        "sounds",
+        "grid",
+        "keyboardControl",
+        "stepSeqSet",
+        "stepSeqPrev",
+        "stepSeqNext"
+      ]
+    },
+    "mpc.force.<button>": {
+      "functions": {
+        "Hold": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Release": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Press": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "DoublePress": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {},
+      "buttons": [
+        "menu",
+        "play",
+        "stop",
+        "record",
+        "undo",
+        "load",
+        "save",
+        "matrix",
+        "clip",
+        "mixer",
+        "shift",
+        "navigate",
+        "inc",
+        "dec",
+        "assignA",
+        "assignB",
+        "master",
+        "stopAll",
+        "qlink",
+        "launch",
+        "note",
+        "stepSeq",
+        "select",
+        "edit",
+        "copy",
+        "delete",
+        "arp",
+        "tap",
+        "mute",
+        "solo",
+        "recArm",
+        "clipStop",
+        "cursorLeft",
+        "cursorRight",
+        "cursorUp",
+        "cursorDown",
+        "trackSelect1",
+        "trackSelect2",
+        "trackSelect3",
+        "trackSelect4",
+        "trackSelect5",
+        "trackSelect6",
+        "trackSelect7",
+        "trackSelect8",
+        "trackAssign1",
+        "trackAssign2",
+        "trackAssign3",
+        "trackAssign4",
+        "trackAssign5",
+        "trackAssign6",
+        "trackAssign7",
+        "trackAssign8",
+        "rowLaunch1",
+        "rowLaunch2",
+        "rowLaunch3",
+        "rowLaunch4",
+        "rowLaunch5",
+        "rowLaunch6",
+        "rowLaunch7",
+        "rowLaunch8"
+      ]
+    },
+    "mpc.controlSurface.pads": {
+      "functions": {
+        "Tap": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Press": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            },
+            {
+              "name": "velocity",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Release": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "TapVirtual": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "PressVirtual": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            },
+            {
+              "name": "velocity",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ReleaseVirtual": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ReleaseAll": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "IsPadVisible": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "EnsurePadVisible": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsPressed": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "Velocity": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "number"
+        },
+        "LastHitPad": {
+          "params": [],
+          "returns": "integer"
+        },
+        "IsPressedVirtual": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "VelocityVirtual": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "number"
+        },
+        "LightRGBColor": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "LightBrightness": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "number"
+        }
+      },
+      "properties": {
+        "CurrentBank": {
+          "type": "integer",
+          "access": "read/write"
+        }
+      }
+    },
+    "mpc.controlSurface.pads[i]": {
+      "functions": {},
+      "properties": {
+        "Colour": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.controlSurface.pads.virtual[i]": {
+      "functions": {},
+      "properties": {
+        "Colour": {
+          "type": "integer",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.controlSurface.qlinks": {
+      "functions": {
+        "GetNumQLinks": {
+          "params": [],
+          "returns": "integer"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.force.qlinks": {
+      "functions": {
+        "GetNumQLinks": {
+          "params": [],
+          "returns": "integer"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.controlSurface.qlinks[i]": {
+      "functions": {
+        "Touch": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Twist": {
+          "params": [
+            {
+              "name": "delta",
+              "type": "integer"
+            },
+            {
+              "name": "fineAdjust",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetPosition": {
+          "params": [
+            {
+              "name": "position",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetPosition": {
+          "params": [],
+          "returns": "integer"
+        },
+        "SetValue": {
+          "params": [
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetValue": {
+          "params": [],
+          "returns": "number"
+        }
+      },
+      "properties": {
+        "TargetName": {
+          "type": "string",
+          "access": "read-only"
+        },
+        "ValueString": {
+          "type": "string",
+          "access": "read-only"
+        }
+      }
+    },
+    "mpc.controlSurface.stepSequencer": {
+      "functions": {
+        "GetCurrentMode": {
+          "params": [],
+          "returns": "string"
+        },
+        "Tap": {
+          "params": [
+            {
+              "name": "button",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Press": {
+          "params": [
+            {
+              "name": "button",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Release": {
+          "params": [
+            {
+              "name": "button",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "IsPressed": {
+          "params": [
+            {
+              "name": "button",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean or nil"
+        },
+        "LightRGBColour": {
+          "params": [
+            {
+              "name": "button",
+              "type": "integer"
+            }
+          ],
+          "returns": "string or nil"
+        },
+        "LightBrightness": {
+          "params": [
+            {
+              "name": "button",
+              "type": "integer"
+            }
+          ],
+          "returns": "number or nil"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.controlSurface.touchStrip": {
+      "functions": {
+        "Hold": {
+          "params": [
+            {
+              "name": "where",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Move": {
+          "params": [
+            {
+              "name": "where",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Release": {
+          "params": [],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.controlSurface.dataDial": {
+      "functions": {
+        "Hold": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Release": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Press": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "DoublePress": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Twist": {
+          "params": [
+            {
+              "name": "delta",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.force.dataDial": {
+      "functions": {
+        "Hold": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Release": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Press": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "DoublePress": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "Twist": {
+          "params": [
+            {
+              "name": "delta",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.force.pads": {
+      "functions": {
+        "Tap": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Press": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            },
+            {
+              "name": "velocity",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "Release": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "ReleaseAll": {
+          "params": [],
+          "returns": "nothing"
+        },
+        "IsPressed": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "boolean"
+        },
+        "Velocity": {
+          "params": [
+            {
+              "name": "pad",
+              "type": "integer"
+            }
+          ],
+          "returns": "number"
+        },
+        "LastHitPad": {
+          "params": [],
+          "returns": "integer"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.force.crossfader": {
+      "functions": {
+        "Move": {
+          "params": [
+            {
+              "name": "position",
+              "type": "number"
+            }
+          ],
+          "returns": "nothing"
+        }
+      },
+      "properties": {}
+    },
+    "mpc.masterClipMatrix.selectedClip.events": {
+      "functions": {
+        "CreateNoteEvent": {
+          "params": [
+            {
+              "name": "note",
+              "type": "integer"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "velocity",
+              "type": "number"
+            },
+            {
+              "name": "length",
+              "type": "integer"
+            },
+            {
+              "name": "probability",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateAudioEvent": {
+          "params": [
+            {
+              "name": "samplePath",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateTrackAutomationEvent": {
+          "params": [
+            {
+              "name": "paramIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramName",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateProgramAutomationEvent": {
+          "params": [
+            {
+              "name": "paramIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramName",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateInstrumentAutomationEvent": {
+          "params": [
+            {
+              "name": "instrumentIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramIndex",
+              "type": "integer"
+            },
+            {
+              "name": "paramName",
+              "type": "string"
+            },
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "CreateSequenceTempoChangeEvent": {
+          "params": [
+            {
+              "name": "timeCode",
+              "type": "integer"
+            },
+            {
+              "name": "bpm",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "DeleteEvent": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "GetSize": {
+          "params": [],
+          "returns": "integer"
+        },
+        "GetAudioEventAtTime": {
+          "params": [
+            {
+              "name": "time",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "MoveEvent": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "newPosition",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetEventStart": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "newStart",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetEventEnd": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "newEnd",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SplitEvents": {
+          "params": [
+            {
+              "name": "into",
+              "type": "integer"
+            },
+            {
+              "name": "onlySelectedEvents",
+              "type": "boolean"
+            }
+          ],
+          "returns": "nothing"
+        },
+        "SetAudioMute": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "mute",
+              "type": "boolean"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioVolume": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "volume",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioReverse": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "reverse",
+              "type": "boolean"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioFadeIn": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "fadeIn",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioFadeOut": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "fadeOut",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioWarpEnabled": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "warpEnabled",
+              "type": "boolean"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetEventTempo": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "tempo",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioCoarseTune": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "coarseTune",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAudioFineTune": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "fineTune",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNote": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "note",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNoteVelocity": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "velocity",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNoteOnModifier": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "modifier",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetNoteRatchet": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "ratchet",
+              "type": "integer"
+            }
+          ],
+          "returns": "string"
+        },
+        "SetAutomationValue": {
+          "params": [
+            {
+              "name": "encodedEvent",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "returns": "string"
+        }
+      },
+      "properties": {}
+    }
+  }
+}

@@ -9,7 +9,7 @@ documents the interface; this folder collects what was measured on a device and 
 
 The basis is the work of [open-mpc/mpc-controllers](https://github.com/open-mpc/mpc-controllers) (documentation under CC
 BY 4.0), whose list of names and test results are credited in the reference. New here are the arguments and types, read
-from the program itself. Firmware 3.10.1.12 on an MPC Live III unless noted; the loading rules above were checked on 3.11.0.12.
+from the program itself, joined with what the SDK says for 3.11. Firmware 3.10.1.12 on an MPC Live III unless noted; the loading rules above were checked on 3.11.0.12.
 
 ## From file to running script
 
@@ -32,6 +32,9 @@ from the program itself. Firmware 3.10.1.12 on an MPC Live III unless noted; the
 what is needed right away.
 
 ## Reading a file
+
+Since 3.11 the SDK lists `mpc.filesystem` ([reference](reference.md#mpcfilesystem)); nothing of it was tried here. What
+follows works without it.
 
 `io` and `os` are missing, but `loadfile` works. With it a script can read data that something else has written, such as a
 command from a computer over SSH (mpc-mate 007, 3.10.1.12):
@@ -139,17 +142,23 @@ laptop** and listens. On the MPC nothing is run; the program file is copied once
 5. **Assign them to tables.** `Press` exists for buttons, pads and the data dial. A registration goes to the tables it
    shares the most names with. If nothing fits well enough, the gap stays visible.
 
-**Step 2: build the document** (TypeScript, `tools/lua-api/reference.ts`, after every change of a description)
+**Step 2: read the SDK** (TypeScript, `tools/lua-api/sdk.ts`, for each new SDK)
+
+It takes names, arguments, types and access from the reference page of the SDK, no descriptions. A table or row it does
+not understand is an error, and nothing is written.
+
+**Step 3: build the document** (TypeScript, `tools/lua-api/join.ts` and `reference.ts`, after every change)
 
 ```
-api.json    names, arguments, types (generated)    ─┐
-                                                    ├─ npm run lua-api ─> reference.md
+api.json    from the program (generated)           ─┐
+sdk.json    from the SDK (generated)                ├─ npm run lua-api ─> reference.md
 notes.json  descriptions, test results (by hand)   ─┘
 ```
 
 | File                 | Written by        | Change it?                              |
 | -------------------- | ----------------- | --------------------------------------- |
 | `api.json`           | `extract.py`      | no                                      |
+| `sdk.json`           | `npm run lua-sdk` | no                                      |
 | `notes.json`         | hand              | yes, descriptions and test results      |
 | `reference.md`       | `npm run lua-api` | no                                      |
 | `registrations.json` | `extract.py`      | no; local only, holds the texts of Akai |
@@ -164,7 +173,19 @@ notes.json  descriptions, test results (by hand)   ─┘
 here (Unicorn) is maintained with Python bindings. Step 1 runs once per firmware and only hands over a JSON file, so
 nobody needs Python to use, build or test the reference.
 
-## A new firmware
+## After an update
+
+**The SDK first.** Update the local copy of the SDK (`git pull` in it), then:
+
+```sh
+npm run lua-sdk -- <folder of the SDK>   # without a folder: ../refs/mpc-sdk; says what is new, changed and gone
+npm run lua-api                          # build reference.md
+```
+
+New entries need a description in `notes.json`; `npm test` fails until they have one. A test that contradicts the SDK
+gets what the SDK says as `sdk`.
+
+**The program only if the SDK is missing something**, or there is no SDK for the firmware:
 
 ```sh
 # 1. Copy the program file from the MPC

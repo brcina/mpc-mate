@@ -269,7 +269,7 @@
       "RemoveAll": "Deletes every track the user created.",
       "ResetTrackChannelStrip": "Puts the mixer channel back to its defaults.",
       "SetAutomationFilterType": "Automation mode of the track.",
-      "SetCurrentTrack": "Selects a track. The program text speaks of the name, the argument itself has no name there.",
+      "SetCurrentTrack": "Selects a track. In a test it took the number over all tracks, not the name; see below.",
       "SetGlobalInsertEnabled": "Turns all inserts of the track on or off.",
       "SetInsertEnabled": "Turns one insert slot on or off.",
       "SetMute": "Mutes the track.",
@@ -314,7 +314,8 @@
           "status": "contradicts",
           "by": "open-mpc C7",
           "device": "MPC Live III",
-          "firmware": "3.10.1.8"
+          "firmware": "3.10.1.8",
+          "sdk": "it takes the name of the track."
         }
       ],
       "GetTrackRecordArmed": [
@@ -694,7 +695,8 @@
           "status": "contradicts",
           "by": "open-mpc FINDINGS 40",
           "device": "MPC Live III",
-          "firmware": "3.10.1.12"
+          "firmware": "3.10.1.12",
+          "sdk": "it triggers a clip and returns nothing."
         }
       ],
       "GetColumns": [
@@ -703,7 +705,8 @@
           "status": "contradicts",
           "by": "open-mpc FINDINGS 38",
           "device": "MPC Live III",
-          "firmware": "3.10.1.12"
+          "firmware": "3.10.1.12",
+          "sdk": "it gives the number of columns of the clip matrix."
         }
       ],
       "CreateClip": [
@@ -1049,7 +1052,8 @@
           "status": "contradicts",
           "by": "open-mpc C3",
           "device": "MPC Live III",
-          "firmware": "3.10.1.8"
+          "firmware": "3.10.1.8",
+          "sdk": "it sets the Q-Link to the given position."
         }
       ]
     }
@@ -1102,7 +1106,8 @@
           "status": "contradicts",
           "by": "open-mpc C15",
           "device": "MPC Live II",
-          "firmware": "3.10.1"
+          "firmware": "3.10.1",
+          "sdk": "the bank can be written."
         }
       ],
       "Tap": [
@@ -1416,7 +1421,8 @@
     "text": {
       "MouseDown": "Finger down.",
       "MouseDrag": "Finger moves.",
-      "MouseUp": "Finger up."
+      "MouseUp": "Finger up.",
+      "Open": "Opens the window of the touch screen, on the desktop only."
     }
   },
   "mpc.commandManager": {
@@ -1489,16 +1495,6 @@
       "RemoveSample": "Removes a sample."
     }
   },
-  "ScriptableFileHandler": {
-    "short": "read, write and delete files",
-    "about": "Reads and writes files. `mpc.filesystem`, where it would belong, holds only `Help` for a script on 3.10.1.12 (tested 2026-12-11), so these functions are out of reach.",
-    "text": {
-      "Delete": "Deletes a file or folder for good.",
-      "FileSizeMB": "Size of a file in megabytes.",
-      "Read": "Content of a file as bytes.",
-      "Write": "Writes a file; mode `a` appends, anything else replaces."
-    }
-  },
   "ScriptableControlSurfaceWrapper": {
     "short": "type of the control surface",
     "text": {
@@ -1525,5 +1521,33 @@
   },
   "mpc.currentSequence.events": {
     "short": "its events"
+  },
+  "mpc.filesystem": {
+    "short": "read, write and delete files",
+    "about": "Reads and writes files, since 3.11; nothing of it was tried. Give absolute paths.",
+    "text": {
+      "Delete": "Deletes a file, or a folder with everything in it, for good.",
+      "FileSizeMB": "Size of a file in megabytes, 0 if there is none.",
+      "Read": "Content of a file as bytes. By the SDK it drops spaces, tabs and line breaks, so text with a layout does not come back as it was (not tried).",
+      "Write": "Writes a file; mode `a` appends, anything else replaces."
+    }
+  },
+  "dev.clipMatrixAperture.clipProperties[i][j]": {
+    "short": "one clip of the window",
+    "about": "The clip at a column and row of the own window.",
+    "text": {
+      "Colour": "Colour of the clip.",
+      "IsArrangement": "Whether it is the arrangement of the track.",
+      "Name": "Name of the clip.",
+      "Selected": "Whether it is selected.",
+      "State": "What the clip is doing, as a number: 2 ready, 4 playing, 7 recording; `sceneProperties[i]` lists all."
+    }
+  },
+  "mpc.controlSurface.pads.virtual[i]": {
+    "short": "one pad of any bank",
+    "about": "A pad counted over all banks, from 0.",
+    "text": {
+      "Colour": "Colour of the pad."
+    }
   }
 }
