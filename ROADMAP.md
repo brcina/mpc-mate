@@ -38,13 +38,9 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
 
-### Ready
+### Build
 
 - [ ] [038 End-to-end tests on the device](specs/038-e2e-on-device/) · feature
-
-### Pull request
-
-- [ ] [063 Cost of AI work](specs/063-cost-of-ai-work/) · improvement
 
 <!-- /board -->
 
@@ -55,6 +51,7 @@ tried on the device one after the other.
 
 <!-- finished -->
 
+- [x] [063 Cost of AI work](specs/063-cost-of-ai-work/) (2026-12-29)
 - [x] [064 Lua reference 3.11](specs/064-lua-reference-3.11/) (2026-12-29)
 - [x] [046 Backlog board](specs/046-backlog-board/) (2026-12-29)
 - [x] [005 Hello World: a signed Lua script runs on the MPC](specs/005-script-signing/) · Done (2026-12-11, PR #18)
