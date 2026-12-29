@@ -84,3 +84,14 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
   time, although only the end of a step matters.
 - **Consequence:** the message comes after the money is spent; there is no hard limit (see the intent). If the count was forgotten, or the user moved
   the card, it is made up for at the next step, at the latest when the process log is written.
+
+## D7 The average of the same step, from three values on
+
+- **Decided:** a step is compared with the average of the last ten values of the same step from other specs. Alerts start when there are three such
+  values, and never for a step below 2 dollars (user, 2026-12-29).
+- **Instead of:** starting with the numbers of December 2026; taking the size of the spec out of the comparison.
+- **Because:** the numbers of December hold only the agents, not the conversation around them, so every new step would look too expensive. Ten
+  values let old, expensive ones drop out when the work gets cheaper. Without a lower limit a step of 0.50 instead of 0.20 dollars would raise an
+  alert.
+- **Consequence:** no alerts for the first three specs, some false ones after that. Large specs raise one more often; "it was large" is a
+  valid answer, and often a sign that the spec should have been split. The 2 dollars are a guess and are looked at again after the first specs.
