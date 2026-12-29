@@ -21,16 +21,16 @@ Reading only, in the next device session (not done with the test of 041, 2026-12
   whether `state` could give it without a copy and without Wi-Fi (2026-12-25). At most the key per **sample**: no known
   function says which sample lies on which pad, or gives the tune; the last copy could fill in the pads.
 - **Q2 Reading a file.** Does `mpc.filesystem.Read(path)` really drop spaces, tabs and line breaks, as the SDK says, and how
-  long does it take for 500 KB? ([Overview with less SSH](../../FOLLOW-UPS.md#overview-of-the-open-project-with-less-ssh-or-none))
+  long does it take for 500 KB? ([Overview with less SSH](../047-reading-undisturbed/requirements.md#overview-of-the-open-project-with-less-ssh-or-none))
 - **Q4 Undo steps.** Does `mpc.commandManager.NumCommands()` count changes of mixer, plugin knob, pad settings, tempo and
   names, and has the list a limit? The script only reads; the user makes the changes by hand, in a test project. Clip steps
   are known ([008](../008-write-notes/requirements.md), [033](../033-copy-without-samples/requirements.md)).
-  ([Save a copy only when something changed](../../FOLLOW-UPS.md#save-a-copy-only-when-something-changed))
+  ([Save a copy only when something changed](../047-reading-undisturbed/requirements.md#save-a-copy-only-when-something-changed))
 
 Parked, changes the project, needs a separate yes of the user:
 
 - **Q6** Does `project.Load` take a `.mpcpattern` or a `.mid`? The SDK describes loading them by the file browser only.
-  ([Follow-up](../../FOLLOW-UPS.md#sdk-does-projectload-take-mpcpattern-or-mid))
+  ([Follow-up](../049-change-notes-in-clips/requirements.md#sdk-does-projectload-take-mpcpattern-or-mid))
 
 For [045](../045-tidy-clips-and-scenes/requirements.md) (2026-12-29), these change the project, only in a throwaway project and with a
 separate yes of the user:

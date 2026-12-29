@@ -52,3 +52,17 @@ format of 012. (Device test of #3, 2026-11-30)
 Transpose split: the track header shows only the sum (`transpose +24`); with a sequence transpose the assistant
 took it for a change on every track. Show `transpose +24 (track +12, sequence +12)`? (Manual test 015,
 2026-12-11)
+
+Moved from the follow-ups on 2026-12-29, nothing decided:
+
+### Assistant takes the estimate as the song's key
+
+The assistant takes the estimate D# minor as the song's key and calls a scene with an unread tag by the scale
+in its name (024 conversation tests, before and after). Ideas: an overview line for an unread scene tag, and a
+stronger "Chromatic: one of seven scales" wording. (2026-12-11)
+
+### Key tag with a flat root names notes in sharps
+
+A key tag with a flat root names the scale's notes in sharps (024/D7):
+`key Eb Major (sequence name: D# F G G# A# C D)`. Spell the notes as the root is written, or add `= D#`. (AI
+review of 024, 2026-12-11)

@@ -23,7 +23,7 @@ the device one after the other.
 
 - [ ] ⇉ [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Idea, challenged (2026-12-29, user); requirements exist as a draft; before 042 (user)
 - [ ] ⇉ [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [043 True error reasons](specs/043-true-error-reasons/) · Idea, challenged (2026-12-29, user); best before 045, 048 and 049
+- [ ] ⇉ [043 True error reasons](specs/043-true-error-reasons/) · Idea (2026-12-29), intent widened, waits for a new approval of the user; best before 045, 048 and 049
 - [ ] ⇉ [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea, challenged (2026-12-29, user)
 - [ ] ⇉ [046 Backlog board](specs/046-backlog-board/) · Idea, challenged (2026-12-29, user); first a trial in a throwaway folder
 - [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · Idea (2026-12-29), intent waits for the outcome of 029 (user)
@@ -36,11 +36,10 @@ the device one after the other.
 - [ ] ⇉ [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
 - [ ] [055 Plugin database](specs/055-plugin-database/) · Idea, challenged (2026-12-29, user); before 052 and 053; needs Q12 of 040
 - [ ] ⇉ [056 Longer clips](specs/056-longer-clips/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [057 Misleading output](specs/057-misleading-output/) · Idea, challenged (2026-12-29, user)
+- [ ] ⇉ [057 Misleading output](specs/057-misleading-output/) · Idea (2026-12-29), intent widened, waits for a new approval of the user
 - [ ] ⇉ [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · Idea, challenged (2026-12-29, user)
-
-The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
-error from it in the conversation tests of 024); v2 comes first (2026-12-11).
+- [ ] ⇉ [060 Read the mix](specs/060-read-mix/) · Idea (2026-12-29), intent waits for the approval of the user; the settings first, the real level needs research (053, 054)
+- [ ] [061 Change settings](specs/061-change-settings/) · Idea (2026-12-29), intent waits for the approval of the user; after 060
 
 ## Then (v2: Lua script on the MPC)
 
@@ -80,25 +79,15 @@ Without a spec yet, ideas:
 
 - [ ] [Watch for new MPC versions automatically](FOLLOW-UPS.md#watch-for-new-mpc-versions-automatically)
 - [ ] [Raspberry Pi next to the MPC](FOLLOW-UPS.md#raspberry-pi-next-to-the-mpc)
-- [ ] [Write settings from the assistant](FOLLOW-UPS.md#write-settings-from-the-assistant)
 - [ ] [History of project states](FOLLOW-UPS.md#history-of-project-states)
 - [ ] [Claude Desktop with the README config](FOLLOW-UPS.md#claude-desktop-with-the-readme-config)
 
 Gaps found in daily use:
 
-- [ ] [Write clips on every track type](FOLLOW-UPS.md#write-clips-on-every-track-type)
-- [ ] [Change notes in an existing clip](FOLLOW-UPS.md#change-notes-in-an-existing-clip)
-- [ ] [Read notes while the MPC plays](FOLLOW-UPS.md#read-notes-while-the-mpc-plays)
-- [ ] [Written clip found in another scene](FOLLOW-UPS.md#written-clip-found-in-another-scene)
-- [ ] [Learn how a preset sounds and keep it](FOLLOW-UPS.md#learn-how-a-preset-sounds-and-keep-it)
 - [ ] [Operate the screen of the MPC over the network](FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)
 - [ ] [Lua reference still lists the names of 3.10](FOLLOW-UPS.md#lua-reference-still-lists-the-names-of-310)
-- [ ] [Script installed but not loaded costs every read 10 s](FOLLOW-UPS.md#script-installed-but-not-loaded-costs-every-read-10-s)
 - [ ] [Two processes writing the same copy](FOLLOW-UPS.md#two-processes-writing-the-same-copy)
 - [ ] [Lock wait for a copy has no limit](FOLLOW-UPS.md#lock-wait-for-a-copy-has-no-limit)
-- [ ] [State id in the source line](FOLLOW-UPS.md#state-id-in-the-source-line)
-- [ ] [Preset categories](FOLLOW-UPS.md#preset-categories)
-- [ ] [Automation](FOLLOW-UPS.md#automation)
 
 ## Follow-ups
 
@@ -111,10 +100,7 @@ Done in [020](specs/020-cleanup-v1.1/).
 
 ### B · Assistant interface (one spec ends with conversation tests)
 
-Texts and repeats done in [024](specs/024-assistant-interface/). The format changes below wait: none caused a wrong
-answer in the conversation tests of 024.
-
-- [ ] [Show all scene and clip names in the overview](FOLLOW-UPS.md#show-all-scene-and-clip-names-in-the-overview)
+Texts and repeats done in [024](specs/024-assistant-interface/). The rest is now [051](specs/051-clips-by-name/).
 
 ### C · Device questions (research first, then one device session)
 
@@ -128,29 +114,17 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 
 ### Unsorted
 
-- [ ] [Overview of the open project with less SSH, or none](FOLLOW-UPS.md#overview-of-the-open-project-with-less-ssh-or-none)
 - [ ] [Smaller reviews: split a spec into parts that are reviewed one by one](FOLLOW-UPS.md#smaller-reviews-split-a-spec-into-parts-that-are-reviewed-one-by-one)
-- [ ] [Save a copy only when something changed](FOLLOW-UPS.md#save-a-copy-only-when-something-changed)
-- [ ] [Is project.BPM the tempo of the selected sequence](FOLLOW-UPS.md#is-projectbpm-the-tempo-of-the-selected-sequence)
 - [ ] [Current state lost when a save takes longer than 60 s](FOLLOW-UPS.md#current-state-lost-when-a-save-takes-longer-than-60-s)
 - [ ] [Overview and current state wait for each other](FOLLOW-UPS.md#overview-and-current-state-wait-for-each-other)
-- [ ] [Take back with DeleteClip](FOLLOW-UPS.md#take-back-with-deleteclip)
 - [ ] [Split src/source.ts](FOLLOW-UPS.md#split-srcsourcets)
 - [ ] [Gather the texts of the tool in one place](FOLLOW-UPS.md#gather-the-texts-of-the-tool-in-one-place)
 - [ ] [Launchers](FOLLOW-UPS.md#launchers)
 - [ ] [SDK: a clip with its own time signature](FOLLOW-UPS.md#sdk-a-clip-with-its-own-time-signature)
-- [ ] [SDK: show MIDI automation](FOLLOW-UPS.md#sdk-show-midi-automation)
 - [ ] [SDK: hidden backup folder while the MPC saves](FOLLOW-UPS.md#sdk-hidden-backup-folder-while-the-mpc-saves)
 - [ ] [SDK: sliceInfo End is exclusive](FOLLOW-UPS.md#sdk-sliceinfo-end-is-exclusive)
-- [ ] [SDK: does project.Load take .mpcpattern or .mid](FOLLOW-UPS.md#sdk-does-projectload-take-mpcpattern-or-mid)
-- [ ] [007: every device error becomes saving failed](FOLLOW-UPS.md#007-every-device-error-becomes-saving-failed)
-- [ ] [007: no check of free room on /nvme](FOLLOW-UPS.md#007-no-check-of-free-room-on-nvme)
 - [ ] [007: connection lost without a FIN](FOLLOW-UPS.md#007-connection-lost-without-a-fin)
-- [ ] [Write a part as a file instead of note by note](FOLLOW-UPS.md#write-a-part-as-a-file-instead-of-note-by-note)
-- [ ] [Assistant takes the estimate as the song's key](FOLLOW-UPS.md#assistant-takes-the-estimate-as-the-songs-key)
-- [ ] [Key tag with a flat root names notes in sharps](FOLLOW-UPS.md#key-tag-with-a-flat-root-names-notes-in-sharps)
 - [ ] [hoistLegends finds grids by their line text](FOLLOW-UPS.md#hoistlegends-finds-grids-by-their-line-text)
-- [ ] [Changed host key hint with an SSH alias or port](FOLLOW-UPS.md#changed-host-key-hint-with-an-ssh-alias-or-port)
 - [ ] [Chop slice with End not after Start](FOLLOW-UPS.md#chop-slice-with-end-not-after-start)
 - [ ] [Chop slices on the device: manual test 3 of 021](FOLLOW-UPS.md#chop-slices-on-the-device-manual-test-3-of-021)
 - [ ] [notes fit puts one scale first](FOLLOW-UPS.md#notes-fit-puts-one-scale-first)

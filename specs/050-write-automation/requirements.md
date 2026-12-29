@@ -36,3 +36,19 @@ User-visible behaviour: commands, output examples, messages, configuration.
 ## Outcome
 
 _After the build: findings, deviations._
+
+## Input for the grill phase
+
+Moved from the follow-ups on 2026-12-29, nothing decided:
+
+### Automation
+
+Automation, moved from the Follow-ups (2026-12-11): the overview only counts automation events (`parameter`
+numbers unknown). Which parameters are automated, and does it change how a pad sounds? (Spec 017, 2026-12-06)
+Writing it is [050](../050-write-automation/) (2026-12-29); the names of the knobs would come from
+[055](../055-plugin-database/).
+
+### SDK: show MIDI automation
+
+SDK: show MIDI automation (ids 0 to 127 are CC numbers, 128 pitch bend, 129 channel pressure, 130 program change,
+131 poly aftertouch) instead of only counting it; the other ids stay unknown.

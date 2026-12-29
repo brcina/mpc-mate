@@ -10,3 +10,5 @@
 - **Conflicts with something we decided?** None.
 - **Plugin database** (user, 2026-12-29): where the MPC has no category, the entry of the user from [055](../055-plugin-database/intent.md)
   counts. So 055 comes first.
+- **Another way to look:** a screenshot of the MPC ([follow-up](../../FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)) could show the category of a preset in the browser. Only if
+  file and API do not give it.

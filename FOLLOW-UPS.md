@@ -23,11 +23,6 @@ Pi may be the host and need not register as one); what still needs SSH (the copy
 does the assistant run on the Pi with the model in the cloud; how does the user talk to it (phone, tablet, voice);
 which model of the Pi is enough. Try with the laptop and a USB cable before buying anything.
 
-### Write settings from the assistant
-
-Write settings from the assistant (track transposition `SetTrackTransposition`, audio tuning); split off from 008 (user, 2026-12-20), not tried on the device. Needs a spec of its own.
-Knobs of plugins: their values can be read from the project file ([055](specs/055-plugin-database/), 2026-12-29).
-
 ### History of project states
 
 History of project states ("what changed since yesterday?"), maybe offline work on a project with the
@@ -39,60 +34,6 @@ Claude Desktop with the README config (absolute node path): connection and one q
 Moved out of v1.1 by the user (2026-12-11). (Device test of #3, 2026-11-30)
 
 ## Gaps found in daily use
-
-### Write clips on every track type
-
-Now in [048](specs/048-write-on-every-track-type/) (2026-12-29).
-
-`write_clip` refuses everything but plugin tracks (008/D12), because nothing else was tried on the device. Wanted (daily use,
-2026-12-29): no limit by track type, drum kits first. For drum kits the notes are known (`padNoteMap` in the copy), so the
-assistant could name pads (`A01`) instead of note numbers. Needs a device check per type (drum, keygroup, MIDI); an audio
-track has no notes and stays refused. Also open: the drum plugins, refused as drum machines today. Needs a spec.
-
-### Change notes in an existing clip
-
-Now in [049](specs/049-change-notes-in-clips/) (2026-12-29).
-
-Wanted (daily use, 2026-12-29): delete or change single notes in a clip of the user after asking, with undo; and hand over a
-part recorded with Note Repeat to have it humanised (velocity, length, timing, notes left out). The API cannot return the
-notes that are there, so a script cannot delete one of them directly (see [034](specs/034-write-sequences/requirements.md)). Two ways:
-
-1. **Small step:** the tool reads the clip from the copy and writes the changed version into an empty slot. Possible for the
-   assistant today on plugin tracks, but note by note; a tool that takes only the changes would save much. Keeps ADR 0004.
-2. **In place:** delete the clip and make it again in the same slot. Loses what the script cannot write (e.g. automation), and
-   changes [ADR 0004](docs/adr/0004-write-only-to-new-clips.md).
-
-Drum kits need "Write clips on every track type" first.
-
-Update 2026-12-29: a third way, the Clip Bridge deletes and replaces single notes as one undo step, by its documentation; not tried on
-the Live III, and it runs inside the app ([029](specs/029-read-notes-from-app/requirements.md)).
-
-### Read notes while the MPC plays
-
-Now in [047](specs/047-reading-undisturbed/) (2026-12-29).
-
-`get_material` refuses while the MPC plays (007/D6), so the user has to stop the music (daily use, 2026-12-29). The rule is a
-precaution: saving during playback was never tried (006, 007). Ways: give the last copy with its age when nothing was
-changed ("Save a copy only when something changed"); test `Save` during playback on the device; live notes (029).
-
-### Written clip found in another scene
-
-Now in [051](specs/051-clips-by-name/) (2026-12-29).
-
-Daily use, 2026-12-29: `write_clip` reported scene 5 for a clip; later it lay in scene 3 with all its notes, scenes 4 and 5 were no
-longer there, scene 6 was unchanged. Cause unknown. The script checks after `CreateClip` that the slot holds a clip and is
-selected, so a move on the device is more likely than a wrong write; not proven. Do: when it happens again, read right
-after the write and compare. The assistant should read again before it names a scene it wrote to earlier.
-
-### Learn how a preset sounds and keep it
-
-Now in [053](specs/053-learn-preset-sounds/) (2026-12-29).
-
-Idea (daily use, 2026-12-29): the assistant knows only the name of a preset. It should find out once how the preset sounds and
-keep that for every song: held or decaying, release time, sounding octave, bright or dark, a rhythm of its own; per track also
-the frequency range and where tracks overlap. Open: can a preset be played and recorded from outside at all (`mpc.exporter`
-crashed the app, 006)? Cheaper first step: the user says it once and it is kept ([018](specs/018-song-notes/requirements.md) is per
-song, this would be per preset). Analysis of audio: [010](specs/010-mixdown-analysis/requirements.md).
 
 ### Operate the screen of the MPC over the network
 
@@ -121,11 +62,6 @@ by Lua (popup name from the SDK, not tried). First a trial: screenshot, then ren
 `docs/lua-api/reference.md` still lists the names of 3.10 (`api.json` from the 3.10 binary): regenerate with the names of 3.11
 (`mpc.filesystem` is new; the official SDK lists them; spec 030 is related). Left out of 037.
 
-### Script installed but not loaded costs every read 10 s
-
-A script that is installed but not loaded (not yet started, or the enhancement is off) costs every read 10 s; remembering that for a
-while would help (007 review)
-
 ### Two processes writing the same copy
 
 Two processes writing the same local copy at once can leave the `.xpj` of one beside the metadata of the other
@@ -135,51 +71,6 @@ Two processes writing the same local copy at once can leave the `.xpj` of one be
 
 Waiting for the lock of a copy has no limit: after the Wi-Fi drops while a large copy is being sent, the next read
 can hang until the old connection times out (007 review)
-
-### State id in the source line
-
-Now in [047](specs/047-reading-undisturbed/) (2026-12-29).
-
-State id in the source line (`state 3f9a1c`), only when daily use asks for it; moved from the Follow-ups
-(2026-12-11). Two saves within one minute look the same to the assistant; with an id a tool could answer
-"unchanged" (like an HTTP ETag). (Device test of #3, 2026-11-30)
-
-### Preset categories
-
-Now in [052](specs/052-preset-category/) (2026-12-29).
-
-Preset categories ("Bass Warm"), moved from the Follow-ups (2026-12-11): not in the project file. On the MPC
-they are in the file names of `/synths/Synths/<plugin>/Presets/` (`0089-Bass Warm-Analog Thump Sub.xpl`), found
-for 8 of 19 presets of the samples. Open: the other places (Jura, DrumSynth, Bassline, Native Instruments,
-some OPx-4), duplicate names, whether `presetEdited` can be relied on. (Device test of #3, 2026-11-30)
-Update 2026-12-20 (manual test of 008, user): the overview now names the preset of each track; the category is wanted
-there. The SDK (`refs/mpc-sdk`, `features/code/plugins/docs/host-behaviour.md`) gives the scheme
-`NNN-Group-Folder-Name.xpl` and the file `programNumber` is the index; on the device the AIR plugins have their
-folders under `/usr/share/Akai/Content/Synths/<Maker - MPC - Plugin>/Presets/`, Homage and Feel It (Native
-Instruments) have none: category unknown there.
-Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, so exactly where no category is known.
-
-### Automation
-
-Automation, moved from the Follow-ups (2026-12-11): the overview only counts automation events (`parameter`
-numbers unknown). Which parameters are automated, and does it change how a pad sounds? (Spec 017, 2026-12-06)
-Writing it is [050](specs/050-write-automation/) (2026-12-29); the names of the knobs would come from
-[055](specs/055-plugin-database/).
-
-## B · Assistant interface
-
-### Show all scene and clip names in the overview
-
-Now in [051](specs/051-clips-by-name/) (2026-12-29).
-
-Show all scene and clip names in `overview`, nothing filtered: the user refers to parts by name, and the
-assistant sees name and notes side by side and can judge a misleading name better than a rule in the code.
-The note that names may be defaults or copy leftovers goes into the `get_overview` tool description (always
-sent, unlike the server `instructions`); wording still open, it must be general, not drawn from one project.
-Changes the names decision in 012; touches 004. (Device test of #2, 2026-11-29)
-Update 2026-12-29 (daily use): scene numbers in a conversation help little and go stale when clips move. Wanted besides: a clip
-can be asked for by its name (`get_material` requires a scene), and every written clip gets a telling name (`name` in
-`write_clip` is optional today).
 
 ## C · Device questions: still open
 
@@ -200,21 +91,6 @@ looks like a limit of the MPC, not a random fault. Not said for the project's Pa
 "Chromatic" in the file mean Chromatic again.
 
 ## Unsorted
-
-### Overview of the open project with less SSH, or none
-
-Asked in the review of 035 (user, 2026-12-25): could `get_overview` run over USB MIDI alone? Not as far as known: the
-script reads neither the name or path of the open project (`mpc.project` has none) nor files or notes. Two points:
-
-- **`Read` on 3.11:** `mpc.filesystem` has `Read(path)` now, but by the SDK it drops spaces, tabs and line breaks. A copy is
-  gzip and cannot be unpacked after that (tried on the laptop with four copies, 2026-12-25). Whether it is so on the
-  device is Q2 of [040](specs/040-lua-api-probe/requirements.md). If it is, a small helper on the MPC would have to write
-  the copy as base64 first (no spaces in it), as a script cannot start programs; the largest copy seen would be 503 KB, just
-  under the 127 parts of 4000 bytes an answer holds. Built only when an overview without Wi-Fi is really needed.
-- **No search for the open project:** every read lists the projects of all drives (`discover`), although the path in
-  `CurrentProject` is nearly enough for the open one. Needed besides: the time of that file, the start of the app, whether
-  the script is installed, and the name of the drive. Makes the code simpler; little time to win, as an overview on a young
-  copy takes about 0.4 s over the kept connection.
 
 ### Smaller reviews: split a spec into parts that are reviewed one by one
 
@@ -241,31 +117,6 @@ the cut of the parts, for code that writes on the MPC, and for the merge).
 First try: the next spec with more than one part; 041 is a single part. Then change `CONTRIBUTING.md` (Review),
 `docs/workflow.md` and the template of `design.md`.
 
-### Save a copy only when something changed
-
-Now in [047](specs/047-reading-undisturbed/) (2026-12-29).
-
-Found in the review of 035 (user, 2026-12-25): does every reading tool have to save a copy? Today a copy older than
-`copyMaxAgeSeconds` (30) is taken again, which blocks the screen of the MPC for a moment, also when nothing was changed.
-Idea: the script tells the number of undo steps (`mpc.commandManager.NumCommands()`, with `CanRedo()`, as undone steps
-count too); if it is the same as at the last copy, in the same project and start of the app, the copy is used again,
-perhaps also while the MPC plays.
-
-First a test on the device: does every change count as a step (notes, mixer, a knob in a plugin, pad settings, tempo,
-recording, names)? Where it does not, the old copy would be given as current, which 007 rules out. Needs a spec. The test is
-Q4 of [040](specs/040-lua-api-probe/requirements.md). Known already: an undo followed by one new change gives the same number
-as before ([033](specs/033-copy-without-samples/requirements.md)), so the number at the last copy is not enough; the script
-would have to notice the undo in between.
-
-Update 2026-12-29 (daily use): the saving disturbs. The sound goes on, but a dialog appears for a moment and the MPC cannot be
-operated meanwhile. Cheap relief until then: a higher `copyMaxAgeSeconds`, at the price of older data.
-
-### Is project.BPM the tempo of the selected sequence
-
-No: by the SDK `project.BPM` is the tempo of the sequencer, `mpc.currentSequence.GetBPM()` that of the current sequence
-(looked up 2026-12-25, not measured). Left to do: `state` reads the second one as well and names it, instead of only
-"project tempo"; compare both once in a project whose sequences differ in tempo (009, Q1)
-
 ### Current state lost when a save takes longer than 60 s
 
 Current state: lost when a save takes longer than its 60 s, though the journal has the line already (009 review, 2026-12-20)
@@ -274,15 +125,6 @@ Current state: lost when a save takes longer than its 60 s, though the journal h
 
 Current state: an overview on a young copy and `get_current_state` at the same time wait for each other, close to the 3 s
 of the overview line; share one reading if T5 of the hand test shows it (009 review, 2026-12-20)
-
-### Take back with DeleteClip
-
-008: take back with `DeleteClip` instead of, or after, the undo. Now `take_back_clip` goes back in the history to the
-position before the write and refuses after any other change (Undo, a change by the user, a restart of the app);
-the clip then stays, though the user still wants it gone. The clip is ours, so deleting it by `DeleteClip` (one
-undo step, works: device check of 008) would do when the history changed, if the slot still holds the clip that was
-written (record of column, row, number of events). Risk: the user has edited that clip meanwhile. Open is only the
-decision when to delete and when to refuse. User (2026-12-20), not tried now.
 
 ### Split src/source.ts
 
@@ -314,11 +156,6 @@ Security: a launcher runs as root without a prompt, say so in the README before 
 SDK: a clip carries its own `timeSignatureList` (clip version 3); we read only the sequence's time signature.
 Check on the projects whether a clip has its own and whether the bar numbers are then wrong.
 
-### SDK: show MIDI automation
-
-SDK: show MIDI automation (ids 0 to 127 are CC numbers, 128 pitch bend, 129 channel pressure, 130 program change,
-131 poly aftertouch) instead of only counting it; the other ids stay unknown.
-
 ### SDK: hidden backup folder while the MPC saves
 
 SDK: while the MPC saves, the old project is moved to a hidden `.MPC_tmp_backups` next to it; `find` in
@@ -329,60 +166,16 @@ SDK: while the MPC saves, the old project is moved to a hidden `.MPC_tmp_backups
 SDK: `sliceInfo.End` is "exclusive" there, we count the last frame (`End` − `Start` + 1, spec 017, measured on a
 WAV). One frame of difference at most; look when a length is checked to the sample.
 
-### SDK: does project.Load take .mpcpattern or .mid
-
-SDK: the Lua `project.Load` takes a file path; whether it takes a `.mpcpattern`, `.mid` or `.xtk` like the file
-browser does is not documented (see "Write a part as a file"). Device check: Q6 of
-[040](specs/040-lua-api-probe/requirements.md), parked.
-
-### 007: every device error becomes saving failed
-
-007: every device error of the channel becomes `saving failed / ask again`, also lasting ones (`mkdir /nvme/mpc-mate`
-fails, the SSD is full, `stat` fails). Add the `stderr` to the message or a reason of its own. (AI review of 007,
-2026-12-20)
-
-### 007: no check of free room on /nvme
-
-007: no check of free room on `/nvme` before the copy (up to 470 MB there, next to the user's MPC Documents).
-`df` in the shell script, refuse when it is too little; or 033. (AI review of 007, 2026-12-20)
-
 ### 007: connection lost without a FIN
 
 007: a connection lost without a FIN (Wi-Fi gone) lets the shell on the MPC run on for up to 70 s, then `cat`
 blocks until TCP gives up; lock and copy stay meanwhile and other calls wait. Belongs to "lock wait without
 limit"; only read from the code. (AI review of 007, 2026-12-20)
 
-### Write a part as a file instead of note by note
-
-Write a part as a file instead of note by note: `LoadTrack` and `LoadSequence` of the Lua API load `.xtk` and `.sxq`
-files, and the app also knows `.mid` and `.mpcpattern`. Could take one undo step, or change notes that are already
-there. Nothing tried. Look at it when 007 and 008 run, as an improvement. (User, 2026-12-12)
-Update 2026-12-20 (SDK): `.mpcpattern` is documented (JSON, notes with probability, ratchet, modifiers, CC, pitch bend,
-960 pulses per quarter, loading replaces all events of the current clip in one undo step), and 3.11 adds
-`mpc.filesystem.Write`, so the script could write the file itself. Open: does `project.Load` take it.
-
-### Assistant takes the estimate as the song's key
-
-The assistant takes the estimate D# minor as the song's key and calls a scene with an unread tag by the scale
-in its name (024 conversation tests, before and after). Ideas: an overview line for an unread scene tag, and a
-stronger "Chromatic: one of seven scales" wording. (2026-12-11)
-
-### Key tag with a flat root names notes in sharps
-
-A key tag with a flat root names the scale's notes in sharps (024/D7):
-`key Eb Major (sequence name: D# F G G# A# C D)`. Spell the notes as the root is written, or add `= D#`. (AI
-review of 024, 2026-12-11)
-
 ### hoistLegends finds grids by their line text
 
 `hoistLegends` (024/D4) finds grids and note lists by their line text; let `renderEntry` say what it rendered.
 (AI review of 024, 2026-12-11)
-
-### Changed host key hint with an SSH alias or port
-
-Changed host key hint (020/D4) names `ssh-keygen -R <host name>`. With an SSH config alias or a port other than
-22, `known_hosts` holds the real host name or `[host]:port`, so the hint removes nothing. Resolve the target with
-`ssh -G <host>` or mention the cases. (Code review of 020, 2026-12-11)
 
 ### Chop slice with End not after Start
 

@@ -48,3 +48,11 @@ the clips that are started, so a track without a started clip (here `Lead`) does
 tell from it which tracks exist. The track names came only from a refused `write` ("Tracks: …"). To talk over with the
 user: should `state` also list the tracks (name and type, from `normalTracks`; the script knows both), and how long may
 the line get with 8 to 64 tracks. Touches 009/D4 and the state line of 035.
+
+Moved from the follow-ups on 2026-12-29, nothing decided:
+
+### Is project.BPM the tempo of the selected sequence
+
+No: by the SDK `project.BPM` is the tempo of the sequencer, `mpc.currentSequence.GetBPM()` that of the current sequence
+(looked up 2026-12-25, not measured). Left to do: `state` reads the second one as well and names it, instead of only
+"project tempo"; compare both once in a project whose sequences differ in tempo (009, Q1)

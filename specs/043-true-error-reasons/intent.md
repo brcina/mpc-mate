@@ -2,12 +2,12 @@
 
 **Kind:** improvement
 
-- [x] Approved by the user (2026-12-29)
+- [ ] Approved by the user
 
 ## Motivation
 
-When something goes wrong while the assistant writes into my song, it can name the wrong reason, for example that a track does not exist
-although it is there. I then look for the mistake in the wrong place.
+When something goes wrong on the MPC, the assistant can name the wrong reason: that a track does not exist although it is there, or only that
+saving failed and I should ask again, although the drive is full. I then look for the mistake in the wrong place.
 
 ## Result
 
@@ -21,4 +21,4 @@ If something does not work, the assistant tells me the true reason, and I know w
 
 ## Effort
 
-Small: a change in the script on the MPC and a short test there. Best before 045, 048 and 049, which write through the same script.
+Small to medium: changes in the script on the MPC and in the tool, and a short test there. Best before 045, 048 and 049, which write through the same script.

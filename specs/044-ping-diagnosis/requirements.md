@@ -31,3 +31,18 @@ _Open: outcome of the grill phase._
 ## Outcome
 
 _After the build: findings, deviations._
+
+## Input for the grill phase
+
+Moved from the follow-ups on 2026-12-29, nothing decided:
+
+### Script installed but not loaded costs every read 10 s
+
+A script that is installed but not loaded (not yet started, or the enhancement is off) costs every read 10 s; remembering that for a
+while would help (007 review)
+
+### Changed host key hint with an SSH alias or port
+
+Changed host key hint (020/D4) names `ssh-keygen -R <host name>`. With an SSH config alias or a port other than
+22, `known_hosts` holds the real host name or `[host]:port`, so the hint removes nothing. Resolve the target with
+`ssh -G <host>` or mention the cases. (Code review of 020, 2026-12-11)

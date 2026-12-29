@@ -79,3 +79,7 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
 
 - **Decided:** no tidying while the MPC plays or records, or with a dialog open (user, 2026-12-29).
 - **Because:** the safety copy cannot be saved then anyway (007/D6).
+
+## Notes
+
+- Taking back by deleting and the free room on the SSD came from the follow-ups (2026-12-29), see [requirements](requirements.md#input-for-the-grill-phase).

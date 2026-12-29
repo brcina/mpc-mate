@@ -37,3 +37,13 @@ _Open: outcome of the grill phase._
 ## Outcome
 
 _After the build: findings, deviations._
+
+## Input for the grill phase
+
+Moved from the follow-ups on 2026-12-29, nothing decided:
+
+### 007: every device error becomes saving failed
+
+007: every device error of the channel becomes `saving failed / ask again`, also lasting ones (`mkdir /nvme/mpc-mate`
+fails, the SSD is full, `stat` fails). Add the `stderr` to the message or a reason of its own. (AI review of 007,
+2026-12-20)

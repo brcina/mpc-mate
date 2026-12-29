@@ -104,3 +104,21 @@ _Draft, written before the intent was approved: to be checked against it. Become
 ## Outcome
 
 _After the build: findings, deviations._
+
+## Input for the grill phase
+
+Moved from the follow-ups on 2026-12-29, nothing decided:
+
+### Take back with DeleteClip
+
+008: take back with `DeleteClip` instead of, or after, the undo. Now `take_back_clip` goes back in the history to the
+position before the write and refuses after any other change (Undo, a change by the user, a restart of the app);
+the clip then stays, though the user still wants it gone. The clip is ours, so deleting it by `DeleteClip` (one
+undo step, works: device check of 008) would do when the history changed, if the slot still holds the clip that was
+written (record of column, row, number of events). Risk: the user has edited that clip meanwhile. Open is only the
+decision when to delete and when to refuse. User (2026-12-20), not tried now.
+
+### 007: no check of free room on /nvme
+
+007: no check of free room on `/nvme` before the copy (up to 470 MB there, next to the user's MPC Documents).
+`df` in the shell script, refuse when it is too little; or 033. (AI review of 007, 2026-12-20)
