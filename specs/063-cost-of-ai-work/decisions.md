@@ -13,9 +13,29 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
   themselves 18 %, answers to the user 8 %. A tenth of the outputs makes up more than half of their volume.
 - **Another clean way that costs less?** Habits first, the script second: a new conversation per spec or topic, and only the needed part of a
   file or output. Both need no code. Without the count we would not know whether they help.
-- **Shorter answers, shorter files?** (idea of the user) Answers bring little. Files bring something where they are read often and as a whole:
-  `CONTRIBUTING.md`, `ROADMAP.md` and the requirements. Better than cutting text is to split by step, so that only the needed part is read.
+- **Shorter answers, shorter files?** (idea of the user) Both bring little: answers are 8 % of the content, files with rules at most 5 %, our
+  own docs about 2 %. How the assistant reads matters more than how long the files are.
 - **If we do nothing?** The work goes on, but large specs like 035 cost more after the build than the build itself.
 - **Risk:** a shorter memory can make the assistant forget a decision. So what was decided has to be in the files before a conversation ends,
   and the findings that a review missed are counted along with the cost.
 - **Conflicts with something we decided?** None. Takes up the follow-up "Smaller reviews" and builds on `review.md` (046/D17).
+
+## D1 Three habits for reading, at once and without a build
+
+- **Decided:** a new conversation per spec or topic; search first and read only that place; read nothing twice. They stand in `AGENTS.md` (user,
+  2026-12-29).
+- **Instead of:** splitting or shortening `CONTRIBUTING.md` and the docs.
+- **Because:** the habits work on the largest part, and everything may still be read where it is needed.
+- **Consequence:** the count has to show whether they help, and the missed findings whether something is overlooked.
+
+## D2 A language server instead of a map of the code
+
+- **Decided:** the official plugins of Claude Code for TypeScript and Lua (`typescript-lsp`, `lua-lsp`), which find definitions, uses and callers
+  (user, 2026-12-29).
+- **Instead of:** a map made by a script of our own, or a graph of the code in a database (CodeGraph, codebase-memory-mcp).
+- **Because:** it works on the code as it is, so nothing has to be kept up to date, and it grows with the project. In a
+  [study by its author](https://arxiv.org/abs/2603.27277) a graph needed ten times fewer tokens, but its answers were worse (83 % against 92 %). No
+  independent comparison for a project of our size was found.
+- **Consequence:** the rule in `AGENTS.md` is needed, because agents tend not to use such a tool by themselves: in
+  [another study](https://arxiv.org/abs/2602.20048) 58 % of the runs did not. How much it saves here is not measured yet. Looked at
+  again if the project becomes much larger.

@@ -45,6 +45,17 @@ What to do depends on the phase:
 - The spec changes during the build: commit it on `main`, apart from the code (`CONTRIBUTING.md` says when the user
   approves first).
 
+## Reading only what is needed
+
+Everything read stays in the conversation and is read again at every step ([063](specs/063-cost-of-ai-work/decisions.md)).
+
+- **A new conversation per spec or topic.** Propose it when something is finished; before that, everything decided is in the files.
+- **Search first, then read only that place**, and more only if it is not enough; the same for the output of commands. Read as a whole: the
+  spec that is being built, and code that is being rebuilt. Larger questions about the SDK or the manuals go to a research agent.
+- **Read nothing twice** that is already in the conversation and has not changed.
+- **Where something is defined and who uses it:** ask the language server (tool `LSP`, for TypeScript and Lua) if it is installed, not a text
+  search. How the parts fit together: [docs/architecture.md](docs/architecture.md).
+
 ## Working with the user
 
 - Before the user pushes `main` with more than a few unpushed commits, squash them by topic ("Conventions" in
