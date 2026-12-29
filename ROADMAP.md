@@ -85,6 +85,7 @@ Gaps found in daily use:
 - [ ] [Selected clip and track in the overview](FOLLOW-UPS.md#selected-clip-and-track-in-the-overview)
 - [ ] [State id in the source line](FOLLOW-UPS.md#state-id-in-the-source-line)
 - [ ] [Preset categories](FOLLOW-UPS.md#preset-categories)
+- [ ] [Write automation](FOLLOW-UPS.md#write-automation)
 - [ ] [Automation](FOLLOW-UPS.md#automation)
 
 ## Follow-ups
