@@ -56,6 +56,10 @@ in this spec. Order proposed by the assistant:
    worked out. The MPC may also change the notes while they are read, so a read has to be repeated and compared.
 2. **Clip Bridge**, if the first way fails or is too slow, or if changing notes becomes the aim, which reading memory cannot do.
 
+Conflict to settle with the answer: [ADR 0004](../../docs/adr/0004-write-only-to-new-clips.md) allows only the official script API and no
+patching of MPC code or memory, also because an earlier project that read notes by patching crashed the MPC at times. Reading from outside patches
+nothing; the bridge does. Using it in the tool would need a new ADR.
+
 ## Direction (user, 2026-12-20)
 
 A mix of sources: the copy of 007 (with 033), the Lua script for what it can tell, and the Clip Bridge as an optional
