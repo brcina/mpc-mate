@@ -14,3 +14,5 @@
 - **Conflicts with something we decided?** Changes 007/D6, which refuses to read while the MPC plays. Takes up the follow-ups
   "Save a copy only when something changed", "Read notes while the MPC plays" and "State id in the source line". The way without
   any copy stays in [029](../029-read-notes-from-app/requirements.md); if it works, most of this is no longer needed.
+- **029 first** (user, 2026-12-29). If the notes can be read live, the hash per clip can be made without a copy, and only what the
+  live way does not give still needs one.

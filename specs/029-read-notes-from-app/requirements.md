@@ -29,6 +29,22 @@ save first. Asked for in daily use (2026-12-04, see [009](../009-live-state/requ
   User (2026-12-20): asks inMusic for a read function in the official API; draft in `research/akai-feedback-read-events.md`
   (outside the repo).
 
+**Update 2026-12-29** (release 1.5.0 of 2026-12-15, commit `cdcb871`; documentation and the reading part of the source read,
+nothing run):
+
+- There is a profile for 3.11.0.12 on the second generation, which includes the Live III. The author marks it as experimental: checked
+  against the firmware, never run on such a device. So the point above, that the bridge stays inert on 3.11, no longer holds.
+- `READ` only walks through the notes of a clip and changes nothing in the project. It runs in the UI thread of the app, so
+  a bad address there would crash the app.
+- `READ` gives tick, note, velocity, length and probability. Not ratchets, modifiers, mutes, transpose or pad settings: these
+  would still come from the file.
+- The change counter (`rev`) is a hint only: it looks at the first 16 tracks and 9 rows and can miss changes, as its documentation
+  says. A hash per clip made on the laptop from the notes read live would be exact for the fields `READ` gives.
+- It can also delete and replace single notes as one undo step, which the Lua API cannot. Would matter for the follow-up
+  "Change notes in an existing clip". The author asks for tests of exactly this on the second generation.
+- Installing adds the library to `LD_PRELOAD` of the MPC service and restarts the app; an uninstaller and a switch-off file exist.
+  After every firmware update it has to be installed again.
+
 ## Direction (user, 2026-12-20)
 
 A mix of sources: the copy of 007 (with 033), the Lua script for what it can tell, and the Clip Bridge as an optional
@@ -45,6 +61,15 @@ unsaved work if the app falls (assistant's reservation).
 - How does it behave next to the other libraries and scripts on the MPC, and does removing it leave no trace?
 - The notes alone are not the whole picture: mutes, transpose, loops and pad settings come from the project file today.
   Mix live notes with the saved rest, or show notes only?
+
+**To find out on the device** (draft, 2026-12-29; throwaway project, each step after a yes of the user):
+
+1. Does the bridge load on the Live III with 3.11.0.12 (`hello`, `ready=1`), next to the script of `mpc-mate`?
+2. Are the notes from `READ` the same as in a copy saved right after, for a plugin track and a drum kit?
+3. Does it work while the MPC plays, and does the user notice anything (sound, screen)?
+4. Does a hash per clip change with every kind of edit: a note added, moved, longer, louder? Does `rev`?
+5. How long does it take to read all clips of a song?
+6. Is the MPC as before after removing it and a restart?
 
 ## Requirements
 
