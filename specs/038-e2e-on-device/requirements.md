@@ -140,6 +140,13 @@ Auto Load is the way out if `Load` does not work: it changes the startup setting
   after such a copy, and whether AutoSave still runs.
 - **After a restart** `CurrentProject` names the old project, also when a new one was begun and given a track.
 
+**The three unknowns of the design** (2026-12-29, same device and firmware; the first two on the test project only, the third on a safety
+copy of an unsaved project of the user, with their consent). All three turned out as the design assumes.
+
+- **The script of the test answers after `Load`:** yes, `open` came back over MIDI after 6.5 s.
+- **A change after a copy:** the MPC asks again (`MPC Question`). "Cancel" keeps the open project with the change.
+- **A renamed copy** (22.8 MB of samples) shows under Places → Internal and opens with its samples (checked by the user).
+
 ## Requirements
 
 _Grill phase started on 2026-12-29._
