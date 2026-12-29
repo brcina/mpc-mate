@@ -95,8 +95,13 @@ design, manual test and code all follow from this page. The assistant commits th
 The page says two things in everyday words: what we want (motivation) and what we expect (result, about two sentences). The
 result is taken apart in `requirements.md`, into numbered expectations (E1, E2, …) that the user can try; each has at least
 one acceptance criterion and a step in `manual-test.md`.
-A yes in the conversation to single points is not the approval; the user has to have seen the finished page. If the intent
-changes later in something the user would notice, they approve it again.
+A yes in the conversation to single points is not the approval; the user has to have seen the finished page.
+
+**The box.** Every `intent.md` has the line `- [ ] Approved by the user` below its kind. The user ticks it in the editor and saves; that is the
+approval. The assistant ticks it only when the user clearly approves the page in the conversation. It then adds the date, sets
+`challenged` in `ROADMAP.md` and commits. Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
+If the intent changes later in something the user would notice, the assistant removes the tick, says what has changed, and the user
+approves it again. Specs that were done before 2026-12-29 have no box.
 
 Introduced on 2026-12-29: the intent of 045 had been marked as confirmed, and requirements were written from it, before the
 user had read it.
@@ -120,7 +125,7 @@ Apart from the [intent](#approving-the-intent), the user does not have to approv
 A spec is ready when all of this is true. The assistant reports it as a short list (met or not), with the acceptance
 criteria and the non-goals, before the user says "build it":
 
-1. `intent.md` is approved by the user (`challenged`).
+1. `intent.md` is approved by the user (box ticked, `challenged`).
 2. Every open question from the grill phase is decided. "We do not need this" is a decision: it goes into the spec as a
    non-goal or a follow-up and does not hold the spec back.
 3. The requirements review has run and its findings are sorted (real or noise, real ones settled).

@@ -136,14 +136,6 @@ Two processes writing the same local copy at once can leave the `.xpj` of one be
 Waiting for the lock of a copy has no limit: after the Wi-Fi drops while a large copy is being sent, the next read
 can hang until the old connection times out (007 review)
 
-### Selected clip and track in the overview
-
-Done with [009](specs/009-live-state/requirements.md): the current state names the selected clip and track (checked in the code, 2026-12-29).
-
-The overview names the selected clip and track, and they can be asked for directly (daily use, 2026-12-12: "what
-is in the clip I have selected?" could not be answered). The project file has `currentTrackIndex` and
-`currentClipRow`, meaning not checked
-
 ### State id in the source line
 
 Now in [047](specs/047-reading-undisturbed/) (2026-12-29).
@@ -513,6 +505,14 @@ over the MPC's USB MIDI ports instead of SSH and the journal; it could make `sta
 laptop see the ports, does the script receive reliably, and is a second access next to SSH worth keeping up.
 
 Done with 035 (2026-12-25): it is the only way for commands now, SSH carries the files.
+
+### Selected clip and track in the overview
+
+Done with [009](specs/009-live-state/requirements.md): the current state names the selected clip and track (checked in the code, 2026-12-29).
+
+The overview names the selected clip and track, and they can be asked for directly (daily use, 2026-12-12: "what
+is in the clip I have selected?" could not be answered). The project file has `currentTrackIndex` and
+`currentClipRow`, meaning not checked
 
 ## Radar
 

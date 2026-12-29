@@ -2,7 +2,7 @@
 
 **Kind:** improvement
 
-_Approved by the user (2026-12-29)._
+- [x] Approved by the user (2026-12-29)
 
 ## Motivation
 

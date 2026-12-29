@@ -2,7 +2,9 @@
 
 **Kind:** research
 
-_Approved by the user (2026-12-29). To be answered before
+- [x] Approved by the user (2026-12-29)
+
+_To be answered before
 [047](../047-reading-undisturbed/intent.md)._
 
 ## Motivation

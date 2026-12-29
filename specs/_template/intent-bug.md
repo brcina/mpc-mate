@@ -2,6 +2,8 @@
 
 **Kind:** bug
 
+- [ ] Approved by the user
+
 For a bug whose aim is obvious: no challenge, three short parts. Reading order for the user, no technical terms where
 avoidable. Cause and fix go into [requirements.md](requirements.md) and [design.md](design.md).
 

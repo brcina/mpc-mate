@@ -2,6 +2,8 @@
 
 **Kind:** research
 
+- [x] Approved by the user (2026-12-25)
+
 What should be found out, and how the answer is recognised: [requirements.md](requirements.md).
 
 ## Job story

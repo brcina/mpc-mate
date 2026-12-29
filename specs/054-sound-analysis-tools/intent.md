@@ -2,7 +2,9 @@
 
 **Kind:** research
 
-_Approved by the user (2026-12-29). To be answered before the measuring part of
+- [x] Approved by the user (2026-12-29)
+
+_To be answered before the measuring part of
 [053](../053-learn-preset-sounds/intent.md) and before [010](../010-mixdown-analysis/requirements.md)._
 
 ## Motivation

@@ -94,7 +94,7 @@ flowchart TB
   ch --> intent["Write intent.md,<br/>commit, open it"]
   intent --> ok{"User reads intent.md:<br/>approve, change,<br/>park or drop?"}
   ok -- "change" --> intent
-  ok -- "approve" --> req(["Requirements<br/>grill phase"])
+  ok -- "ticks the box" --> req(["Requirements<br/>grill phase"])
   ok -- "park" --> parked(["parked<br/>reason in intent.md"])
   ok -- "drop" --> dropped(["dropped<br/>reason stays"])
   bug --> intent

@@ -2,7 +2,7 @@
 
 **Kind:** improvement
 
-_Draft of the assistant (2026-12-29), waits for the approval of the user._
+- [ ] Approved by the user
 
 ## Motivation
 

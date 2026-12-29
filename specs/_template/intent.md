@@ -2,9 +2,11 @@
 
 **Kind:** feature | improvement | research
 
+- [ ] Approved by the user
+
 One page for the person, no technical terms. The assistant writes it from two or three sentences of the user and
 challenges the idea first (questions in [CONTRIBUTING.md](../../CONTRIBUTING.md#challenging-an-idea)); the user
-confirms it before the grill phase. What is decided and how it is built goes into
+ticks the box above before the grill phase. What is decided and how it is built goes into
 [requirements.md](requirements.md), not here. The state (idea, challenged, parked, dropped) is in `ROADMAP.md`.
 
 ## Motivation

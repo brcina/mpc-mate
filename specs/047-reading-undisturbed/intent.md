@@ -2,7 +2,9 @@
 
 **Kind:** improvement
 
-_Draft of the assistant (2026-12-29). Depends on [029](../029-read-notes-from-app/intent.md), which is looked at first (user,
+- [ ] Approved by the user
+
+_Depends on [029](../029-read-notes-from-app/intent.md), which is looked at first (user,
 2026-12-29); its answer may change this page, so the approval waits for it._
 
 ## Motivation

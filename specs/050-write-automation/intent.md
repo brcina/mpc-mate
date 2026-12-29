@@ -2,7 +2,9 @@
 
 **Kind:** feature
 
-_Approved by the user (2026-12-29). A must for the user; the examples are the assistant's._
+- [x] Approved by the user (2026-12-29)
+
+_A must for the user; the examples are the assistant's._
 
 ## Motivation
 

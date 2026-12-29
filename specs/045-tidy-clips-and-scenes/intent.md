@@ -2,7 +2,9 @@
 
 **Kind:** feature
 
-_Approved by the user (2026-12-29). Comes before 042._
+- [x] Approved by the user (2026-12-29)
+
+_Comes before 042._
 
 ## Motivation
 

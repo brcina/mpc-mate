@@ -2,7 +2,9 @@
 
 **Kind:** improvement
 
-_Draft of the assistant (2026-12-26), not yet challenged with the user._
+- [ ] Approved by the user
+
+_Draft (2026-12-26), not yet talked over with the user._
 
 ## Job story
 

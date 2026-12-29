@@ -18,7 +18,7 @@ What to do depends on the phase:
   or from `ROADMAP.md` or another overview. For an idea that gets a number before its spec exists (e.g. a
   ROADMAP line), `npm run new-spec` without a title prints the next free number and creates nothing.
 - **Idea:** first challenge it with the user ("Challenging an idea" in `CONTRIBUTING.md`: why, gain, cheaper way,
-  doing nothing, worth) and write `intent.md`; commit it, open it and wait: the user reads and approves the file, or parks or drops the idea.
+  doing nothing, worth) and write `intent.md`; commit it, open it and wait: the user reads and approves the file (ticks its box), or parks or drops the idea.
   Nothing is written from it before ("Approving the intent" in `CONTRIBUTING.md`). A bug with an obvious aim gets the
   short `intent-bug.md` and no challenge. Then run the grill phase with the user, including the device checks
   (`CONTRIBUTING.md`); record the outcome in `requirements.md`, on `main`, and decisions of a new spec in
