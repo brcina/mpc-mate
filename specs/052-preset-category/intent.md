@@ -11,8 +11,8 @@ MPC I see the category next to it, the assistant does not and has to ask me.
 
 ## Result
 
-The assistant sees the category of each sound in my song, the same one the MPC shows. If the MPC has none for a sound, the
-assistant says so instead of guessing.
+The assistant sees the category of each sound in my song, the same one the MPC shows. Some sounds have no category on
+the MPC. For those the assistant says "category unknown" and does not guess one from the name.
 
 ## Not included
 
