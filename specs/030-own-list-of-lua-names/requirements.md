@@ -3,6 +3,9 @@
 **Area:** both · **Version:** later, no date · **Depends on:** 028; the dump script of
 [006](../006-probe-exporter-save/requirements.md)
 
+**Dropped (2026-12-29):** the official SDK lists the names of 3.11; replaced by
+[064](../064-lua-reference-3.11/intent.md) (D1, D2 there).
+
 ## Goal
 
 After a firmware update the Lua API reference can be renewed without waiting for anybody. Today `extract.py` (028) starts
