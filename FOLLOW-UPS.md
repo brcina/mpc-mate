@@ -59,6 +59,9 @@ notes that are there, so a script cannot delete one of them directly (see [034](
 
 Drum kits need "Write clips on every track type" first.
 
+Update 2026-12-29: a third way, the Clip Bridge deletes and replaces single notes as one undo step, by its documentation; not tried on
+the Live III, and it runs inside the app ([029](specs/029-read-notes-from-app/requirements.md)).
+
 ### Read notes while the MPC plays
 
 Now in [047](specs/047-reading-undisturbed/) (2026-12-29).
