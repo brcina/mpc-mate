@@ -11,3 +11,5 @@
 - **Conflicts with something we decided?** None. Takes the point "DrumSynth marked as drum machine" out of 042.
 - **Another way to look:** a screenshot of the MPC ([follow-up](../../FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)) could show the knobs of a plugin and the drum chosen. Only if
   file and API do not give it.
+- **Stored on the laptop** (user, 2026-12-29): the collection lies on the laptop, not on the MPC. mpc-mate runs there, a new entry needs no write to the
+  device, and the entries are there without the MPC.
