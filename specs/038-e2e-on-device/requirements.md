@@ -20,14 +20,6 @@ The result of [intent.md](intent.md), taken apart: what the user can try and ans
 - **E6** I am told when the MPC answers clearly slower than usual.
 - **E7** Before I test by hand, the test has already run.
 
-## Open questions
-
-- With the test project open there is no copy (D9). But after a restart of the app `CurrentProject` still names the last project: a new song
-  begun then could be taken for the test project. Proposal: always make a copy; with the test project open it goes to a place of its own,
-  so that it does not push out the copies of songs.
-- **T9**, on the device: does `Load` really load again when the file of the open project was replaced and the path is the same (D3, D8)? What does
-  `CurrentProject` say after a restart, once a new project was begun?
-
 ## Found before the grill phase (2026-12-29)
 
 - The MPC's **Remote Screen** (Preferences → Enhancements, beta, from 3.10.1) has a documented network protocol (TCP 7447) with an MIT-licensed Python example: `features/protocols/screen-sharing/` in the MPC SDK. No viewer needed.
@@ -102,7 +94,8 @@ Auto Load is the way out if `Load` does not work: it changes the startup setting
 - **T2:** yes. One step of tempo was the only difference. Not tried: whether only selecting a track or changing the view counts as a change;
   other kinds of tracks and larger projects.
 - **T3:** opens in 3.9 s, no dialog, no restart. Both scripts kept running, and `CurrentProject` named the project.
-- **T4:** the change is dropped **without a question** (tried twice). So the safety copy (D5) is what protects the song of the user.
+- **T4:** the change is dropped **without a question** (tried twice). Only half true, see T9: before both tries the project had been saved to a
+  copy or had never been saved.
 - **T5:** the MPC shows "Project file not found", and `Load` returns `false` only when the dialog is closed. The open project stays. So the
   test has to check first that the file is there.
 - **Also seen:** a project that was never saved has an empty path in `CurrentProject`. After a restart of the app the file still names the last
@@ -135,6 +128,18 @@ Auto Load is the way out if `Load` does not work: it changes the startup setting
 - **For the test:** the old copy of the test project goes with its `_[AutoSave]` folder before each run, or the dialog can stop the run.
 - Not tried: keygroup, MIDI and audio tracks.
 
+**T9, loading over an open project** (2026-12-29, test project only)
+
+- **The same path again** with another file behind it: `Load` reads the new file (tempo 131 instead of 130).
+- **With an unsaved change** `Load` opens a dialog (`MPC Question`) and waits, for the same path and for another one. When the script closes the
+  dialog, `Load` returns `false` and the project stays as it was. So the MPC does know that something is unsaved.
+- **`mpc.project.Save` to another file takes this mark away:** after it `Load` goes through without a question (two of two tries), and the change is
+  gone from the open project. Without it the dialog came (four of four).
+- **For the test:** the safety copy also keeps the dialog away. Between the groups the test project has to be saved to a file first, too.
+- **For `mpc-mate`:** every copy it makes of the open project probably takes away the warning of the MPC as well. Not tried: opening a song by hand
+  after such a copy, and whether AutoSave still runs.
+- **After a restart** `CurrentProject` names the old project, also when a new one was begun and given a track.
+
 ## Requirements
 
 _Grill phase started on 2026-12-29._
@@ -166,7 +171,7 @@ Start and safety (E1, E4, E5):
 - [ ] D11: the copy is made before anything is installed; if the installed script does not answer or is too old, the test does not start.
 - [ ] D11: the app is still the same process after the run.
 - [ ] D9: after four runs with a song open there are three copies, the oldest is gone, and nothing else in the folder is touched. With the
-      test project open no copy is made and none is deleted.
+      test project open the copy goes to a place of its own, and the three stay.
 - [ ] D1: while the MPC plays, records or shows a dialog, or if it does not answer, the test ends with the reason before anything is written
       (dialog and playing on the MPC, the rest against the made-up MPC).
 - [ ] D3: every run starts from the file in the repo; what an earlier run left of the test project, its AutoSave folder included, is removed before.
@@ -188,6 +193,7 @@ Groups (E1, E3; D4):
 Failures and report (E2, E6):
 
 - [ ] D8: when one group fails, the others still run, each on a freshly loaded test project; the exit code is not 0.
+- [ ] D8: loading between the groups brings no dialog, although the group before has changed the project.
 - [ ] D8, D11: the run ends at once, with the reason, when the install fails, the MPC no longer answers, a dialog is open, it plays or records, or
       another project is open (against the made-up MPC, except for the dialog).
 - [ ] D8: the report has one line per group, for a failure what was expected and what came, the number of failed groups, and the place of a new

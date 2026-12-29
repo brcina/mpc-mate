@@ -26,7 +26,8 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
   replaced by D5 on the same day.
 - **Instead of:** Auto Load, which changes the startup setting of the user, or tapping through Remote Screen.
 - **Because:** it works in 4 seconds without a dialog and without a restart.
-- **Consequence:** the MPC drops unsaved changes without a question, so the safety copy before it (D5) must never be skipped.
+- **Consequence:** with unsaved changes the MPC opens a dialog and waits; after a copy it drops them without a question (T9). So nothing is loaded
+  before the safety copy (D5) is complete.
 
 ## D2 The test does not open the earlier song again
 
@@ -62,7 +63,7 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 - **Decided** (user, 2026-12-29): before the test loads its project, it saves a copy of the open song, with samples, in an extra folder. Only
   the end-to-end test does this. If the copy fails, the test does not start.
 - **Instead of:** comparing the open song with its file and not starting if they differ (first version of D1), or asking the undo list.
-- **Because:** the MPC does not say whether something is unsaved. The comparison takes unchanged songs for changed ones (T8). The undo list
+- **Because:** no function says whether something is unsaved; the MPC knows it, but shows it only as a dialog on loading (T9). The comparison takes unchanged songs for changed ones (T8). The undo list
   tells what can be undone, not what is saved; whether it counts the knobs of a plugin was not tried. The copy is right in every case.
 - **Consequence:** a run takes some seconds more (4.3 s for a song with 169 MB of samples) and the copies need space. The test runs also with
   unsaved changes; the user finds them in the copy, not in the song itself.
@@ -94,14 +95,15 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
   the place of the safety copy. The project file of a failed group is kept on the laptop.
 - **Instead of:** stopping at the first failure.
 - **Because:** one run shows everything that is broken, and a failure does not carry over into the next group.
-- **Consequence:** about 3 s more per group for loading. If all is well, the assistant reports it to the user in one sentence.
+- **Consequence:** about 4 s more per group: the project is saved to a file first, so that the MPC does not ask (T9), and then loaded. If all is well, the assistant reports it to the user in one sentence.
 
 ## D9 The last three safety copies are kept
 
-- **Decided** (user, 2026-12-29): the last three, as in 045/D6. The oldest is deleted only when the new one is complete. If the test project of the
-  test itself is open, no copy is made. The name of a copy holds the name of the song (`unnamed` if it was never saved), date and time, so that
+- **Decided** (user, 2026-12-29): the last three, as in 045/D6. The oldest is deleted only when the new one is complete. A copy is always
+  made; if the MPC names the test project as open, it goes to a place of its own with room for one (user, 2026-12-29, after the review). The name of a copy holds the name of the song (`unnamed` if it was never saved), date and time, so that
   none is overwritten. Their folder is apart from the copies of 045 and from the project folders, so `mpc-mate list` does not show them.
-- **Because:** the test project stays open after a run (D2); three runs in a row would otherwise push out the copies of real songs.
+- **Because:** the test project stays open after a run (D2); three runs in a row would otherwise push out the copies of real songs. No copy at all
+  was the first version, but after a restart the MPC names the old project although a new song was begun (T9).
 - **Consequence:** unsaved work that is missed only after three more runs with a song open is gone. So the report names the place of a new copy.
 
 ## D10 A command of its own, not part of `npm test`
