@@ -189,7 +189,8 @@ one acceptance criterion and a step in `manual-test.md`.
 A yes in the conversation to single points is not the approval; the user has to have seen the finished page.
 
 **The box.** Every `intent.md` has the line `- [ ] Approved by the user` below its kind. The user ticks it in the editor and saves; that is the
-approval. The assistant ticks it only when the user clearly approves the page in the conversation. It then adds the date, commits,
+approval. The assistant ticks it only when the user clearly approves the page in the conversation, or closes the page opened for approval
+without changing it (user, 2026-12-29; closed within a few seconds, the assistant asks). It then adds the date, commits,
 and moves the card to Requirements. Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
 If the intent changes later in something the user would notice, the assistant removes the tick, says what has changed, and the user
 approves it again. Specs that were done before 2026-12-29 have no box.
