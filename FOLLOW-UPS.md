@@ -41,12 +41,16 @@ Moved out of v1.1 by the user (2026-12-11). (Device test of #3, 2026-11-30)
 
 ### Write clips on every track type
 
+Now in [048](specs/048-write-on-every-track-type/) (2026-12-29).
+
 `write_clip` refuses everything but plugin tracks (008/D12), because nothing else was tried on the device. Wanted (daily use,
 2026-12-29): no limit by track type, drum kits first. For drum kits the notes are known (`padNoteMap` in the copy), so the
 assistant could name pads (`A01`) instead of note numbers. Needs a device check per type (drum, keygroup, MIDI); an audio
 track has no notes and stays refused. Also open: the drum plugins, refused as drum machines today. Needs a spec.
 
 ### Change notes in an existing clip
+
+Now in [049](specs/049-change-notes-in-clips/) (2026-12-29).
 
 Wanted (daily use, 2026-12-29): delete or change single notes in a clip of the user after asking, with undo; and hand over a
 part recorded with Note Repeat to have it humanised (velocity, length, timing, notes left out). The API cannot return the

@@ -47,6 +47,14 @@ separate yes of the user:
   `PushButton`, or only positions for `mpc.tui`? Does the new name arrive in `sceneProperties[row].Name`? The first two only
   look and change nothing; tapping a name does.
 
+For [049](../049-change-notes-in-clips/intent.md) (2026-12-29), changes the project, only in a throwaway project and with a separate yes of
+the user:
+
+- **Q10 Editing the copy of a clip.** Does `CopyClip` take automation, ratchets and modifiers along? And can a note the script did not make be
+  deleted or changed: if `CreateNoteEvent` makes the same note at the same place, is the old note replaced, or are there two
+  (`GetSize()`)? Does `DeleteEvent` or `SetNoteVelocity` with the string it returned then act on the old note? Does a string made in
+  another clip work as well? Guess: possible, as the clip bridge removes notes by their content; not tried.
+
 Answered without the device (2026-12-25):
 
 - **Q3** `project.BPM` is the tempo of the sequencer, `currentSequence.GetBPM()` that of the current sequence (SDK, API
