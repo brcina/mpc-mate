@@ -146,8 +146,9 @@ _Grill phase started on 2026-12-29._
 
 **Decisions**
 
-- **D1 to D11** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
-  first version tests, the safety copy, when it runs, the time of the answers, failures and the report, how many safety copies, the command, order and limits of a run.
+- **D1 to D13** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
+  first version tests, the safety copy, when it runs, the time of the answers, failures and the report, how many safety copies, the command, order and limits of a run, what stays in the manual test, copies the user
+  has saved again.
 
 **Non-goals**
 
@@ -172,6 +173,7 @@ Start and safety (E1, E4, E5):
 - [ ] D11: the app is still the same process after the run.
 - [ ] D9: after four runs with a song open there are three copies, the oldest is gone, and nothing else in the folder is touched. With the
       test project open the copy goes to a place of its own, and the three stay.
+- [ ] D13: a safety copy that was opened and saved again is not deleted and does not count as one of the three.
 - [ ] D1: while the MPC plays, records or shows a dialog, or if it does not answer, the test ends with the reason before anything is written
       (dialog and playing on the MPC, the rest against the made-up MPC).
 - [ ] D3: every run starts from the file in the repo; what an earlier run left of the test project, its AutoSave folder included, is removed before.
@@ -204,6 +206,9 @@ Failures and report (E2, E6):
 Workflow (E7):
 
 - [ ] D6: `CONTRIBUTING.md` says when the test runs, who starts it and that the assistant asks first; `docs/workflow.md` shows it.
+- [ ] D12: `CONTRIBUTING.md` says that a spec which changes the script or the writing to the MPC adds its checks to this test, and that its
+      `manual-test.md` keeps only what needs the user: hearing, seeing, judging, pressing something on the MPC, the cable. What the test checks
+      is not tried by hand in addition, also when it is new.
 
 ## Outcome
 

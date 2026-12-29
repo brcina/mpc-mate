@@ -130,6 +130,18 @@ From the requirements review of 2026-12-29 (assistant).
 
 - **Decided** (user, 2026-12-29): the end-to-end test replaces the manual tests, so that only those steps are left for which the user is needed:
   hearing, seeing, judging, pressing something on the MPC, the cable.
-- **Consequence** (proposal of the assistant, not yet confirmed): a later spec that changes the script or the writing adds its checks to the
-  end-to-end test, and its `manual-test.md` leaves them out. The rule goes into `CONTRIBUTING.md` with the build, and needs a criterion in
+- **Consequence** (proposal of the assistant, accepted with the requirements, 2026-12-29): a later spec that changes the script or the writing adds its checks to the
+  end-to-end test, and later manual tests leave them out.
+- **This holds for new things as well** (user, 2026-12-29): what a spec brings new is not tried by hand in addition when the end-to-end test checks it.
+  Replaces the rule of the same day that new things are tried by hand once.
+- **Risk:** when the AI writes code and test, it can misunderstand the spec in both in the same way, and then the test passes.
+- **Where it is written:** the rule goes into `CONTRIBUTING.md` with the build, and needs a criterion in
   `requirements.md`.
+
+## D13 A safety copy the user has saved again belongs to the user
+
+- **Decided** (proposal of the assistant, accepted with the design, 2026-12-29): a safety copy that was opened and saved again is no longer deleted by the test
+  and does not count as one of the three. Adds to D9.
+- **Instead of:** always deleting the oldest.
+- **Because:** who goes on working in a copy would lose that work after three more runs.
+- **Consequence:** such copies stay until the user deletes them.
