@@ -25,7 +25,9 @@ The same as pictures, to get the overview first: [docs/workflow.md](docs/workflo
 It has two halves:
 
 - **Spec phase, on `main`, without a pull request.** The spec is text; the user reads and edits it in a Markdown editor
-  until the spec is [ready](#definition-of-ready).
+  until the spec is [ready](#definition-of-ready). From the intent on, spec files are written and committed only in the main working folder,
+  never on a branch or in a worktree of their own: the board has to find the folder of every card. Conversations that work there at the
+  same time commit only their own files.
 - **Build phase, on a branch, one pull request.** The AI assistant builds on its own; the user comes back in for the
   manual test, the code review if [needed](#is-the-code-review-needed), and the merge.
 

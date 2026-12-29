@@ -35,13 +35,18 @@ const LINKED = [
   { from: "Manual test", files: ["review.md"] },
 ];
 
-/** The file that says where the board lies; in the main working folder, so that all worktrees use the same board. */
-function settingFile(root: string): string {
+/** The main working folder, the same from every worktree. Specs are written there, on `main`. */
+export function mainFolder(root: string): string {
   const git = execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], {
     cwd: root,
     encoding: "utf8",
   });
-  return join(dirname(git.trim()), "board.local.json");
+  return dirname(git.trim());
+}
+
+/** The file that says where the board lies; in the main working folder, so that all worktrees use the same board. */
+function settingFile(root: string): string {
+  return join(mainFolder(root), "board.local.json");
 }
 
 /** The folder of the board, or undefined if this project has none on this computer. */
@@ -66,7 +71,7 @@ function hasBoard(folder: string): boolean {
 
 /** The path of a spec: a worktree may be older than the spec, and a new spec may exist only in the worktree. */
 export function specPath(root: string, number: string): string {
-  const paths = [resolve(root), dirname(settingFile(root))].flatMap((project) =>
+  const paths = [resolve(root), mainFolder(root)].flatMap((project) =>
     readdirSync(join(project, "specs"))
       .filter((name) => name.startsWith(`${number}-`))
       .map((name) => join(project, "specs", name)),
@@ -177,7 +182,7 @@ export function addCard(root: string, board: string, number: string, title: stri
 
 /** The files a card in this column links to, as paths from the board; only those that exist. */
 function cardLinks(root: string, board: string, folder: string, column: string): string[] {
-  const main = dirname(settingFile(root));
+  const main = mainFolder(root);
   return LINKED.filter(({ from }) => COLUMNS.indexOf(from) <= COLUMNS.indexOf(column))
     .flatMap(({ files }) => files)
     .map((name) => join(main, "specs", folder, name))
@@ -187,7 +192,7 @@ function cardLinks(root: string, board: string, folder: string, column: string):
 
 /** Gives a card, or all of them, the links that belong to its column. Links to anything else stay. */
 export function updateLinks(root: string, board: string, id?: string): void {
-  const specs = `${relative(resolve(board), join(dirname(settingFile(root)), "specs"))}/`;
+  const specs = `${relative(resolve(board), join(mainFolder(root), "specs"))}/`;
   for (const card of readCards(root, board, id === undefined ? undefined : specNumber(id))) {
     const { task } = JSON.parse(backlog(board, "task", "view", card.number, "--json")) as { task: Linked };
     const others = task.references.filter((link) => !link.startsWith(`${specs}${card.folder}/`));

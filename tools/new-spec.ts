@@ -1,9 +1,10 @@
 /** Creates the next spec folder from the template and its card; without a title it only prints the next free number. */
 import { fileURLToPath } from "node:url";
-import { addCard, cardNumbers, findBoard } from "./specs/board.ts";
+import { addCard, cardNumbers, findBoard, mainFolder } from "./specs/board.ts";
 import { createSpec, heading, nextNumber, specNames } from "./specs/new-spec.ts";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
+// also from a worktree: a spec is written in the main folder, on `main`
+const root = mainFolder(fileURLToPath(new URL("..", import.meta.url)));
 const [title, kind, ...rest] = process.argv.slice(2);
 
 if (title === undefined) {
