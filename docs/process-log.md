@@ -122,6 +122,34 @@ No spec: 52% of $28.05 since 2026-12-29.
 | 2   | `SetCurrentTrack` showed in its row what a test contradicts         | AI review | AI review | wrong doc | build: hold the row against D4              |
 | 3   | Seven smaller ones: stack traces, wording, docs, names of arguments | AI review | AI review | docs      | build                                       |
 
+## 038 End-to-end tests on the device (2026-12-29)
+
+`npm run e2e` tries writing, copying, refusing and taking back on the real MPC, with a safety copy of the open project first.
+[Requirements](../specs/038-e2e-on-device/requirements.md)
+
+| Step         | Who      | Result                                                                                                           | Cost          |
+| ------------ | -------- | ---------------------------------------------------------------------------------------------------------------- | ------------- |
+| Intent       | user, AI | approved, adjusted once with D12                                                                                 | not measured  |
+| Requirements | user, AI | D1 to D13, nine device tests; requirements review 14 findings, 13 real                                           | not measured  |
+| Design       | AI, user | design and manual test                                                                                           | not measured  |
+| Ready        | AI       | Definition of Ready met                                                                                          | $6.63, 1 run  |
+| Build        | AI       | spec check nothing blocking; code, tests, first runs on the MPC, each group broken once; one gap found and fixed | $2.73, 1 run  |
+| AI review    | Opus     | build: 3 important and 7 small; fixes: 2 important and 3 small                                                   | $5.70, 2 runs |
+| Manual test  | AI, user | passed; only the steps that need the user were tried                                                             | not measured  |
+| Code review  | user     | needed, as the code writes and deletes on the MPC; nothing to change, one follow-up                              | not measured  |
+| Pull request | user     | –                                                                                                                | –             |
+
+No spec: 42% of $57.96 since 2026-12-29.
+
+| #   | Finding                                                                   | Found by     | Step      | Kind            | Could have been found in               |
+| --- | ------------------------------------------------------------------------- | ------------ | --------- | --------------- | -------------------------------------- |
+| 1   | A script that cannot reload itself passed Install                         | AI, on MPC   | Build     | gap in a test   | design: who does the reload?           |
+| 2   | A new safety copy could be deleted when the clock of the MPC was set back | AI review    | AI review | data loss       | design: a clock that cannot be trusted |
+| 3   | Ctrl+C cut off the cleaning up                                            | AI review    | AI review | bug             | build: a test with a terminal signal   |
+| 4   | The project file of a failed group did not show the failure               | AI review    | AI review | misleading      | build: open the file of a broken run   |
+| 5   | A fix kept the wrong copies one run later                                 | short review | AI review | broken by a fix | review fix                             |
+| 6   | A copy the user had saved again could be deleted                          | short review | AI review | data loss       | first AI review                        |
+
 ## What the AI review finds
 
 Important, small, dropped and missed are explained in [CONTRIBUTING.md](../CONTRIBUTING.md#findings-of-the-ai-review). Missed ones are added
@@ -132,6 +160,8 @@ when they come up, also after the merge.
 | 046  | the build              | ?         | ?     | 0       | 2 (12 and 13 in the list above) |
 | 046  | the changes since then | 2         | 4     | 0       | 0                               |
 | 064  | the build              | 2         | 7     | 0       | 0                               |
+| 038  | the build              | 3         | 7     | 0       | 0                               |
+| 038  | the changes since then | 2         | 3     | 0       | 0                               |
 
 `?`: 12 real findings, not sorted by weight at the time.
 

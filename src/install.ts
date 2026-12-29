@@ -274,7 +274,7 @@ const readyOf = (buildId: string) => (text: string) => {
   return m !== null && m[1] === buildId;
 };
 
-const wrongScript = (running: string, copied: string) =>
+export const wrongScript = (running: string, copied: string) =>
   new ScriptError(
     `The script that runs (${running}) is not the one that was copied (${copied}). Look at the journal: journalctl -u acvs`,
   );

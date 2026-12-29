@@ -156,7 +156,8 @@ flowchart TB
   hand -. "spec wrong or incomplete" .-> back
   back -.-> code
   code --> air["Review by a second AI,<br/>fix the findings"]
-  air --> hand["Test by hand<br/>along manual-test.md"]
+  air --> e2e["npm run e2e on the MPC,<br/>if script or writing changed"]
+  e2e --> hand["Test by hand<br/>along manual-test.md"]
   hand -- "something is wrong" --> fix["Fix on the branch"]
   fix --> hand
   hand -- "all fine" --> need["AI decides:<br/>code review needed?"]
@@ -176,9 +177,12 @@ flowchart TB
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   class go,hand,difit,merge user
-  class check,code,air,fix,fix2,need,log,tidy,push,pr,ci,back ai
+  class check,code,air,e2e,fix,fix2,need,log,tidy,push,pr,ci,back ai
   class done result
 ```
+
+The assistant asks whether the MPC is free before each run of the [end-to-end test](../CONTRIBUTING.md#end-to-end-test). It runs
+again before the pull request if the code has changed since.
 
 After every three specs the [process log](process-log.md) is read together: at most one change to the workflow, with its reason.
 

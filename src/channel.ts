@@ -196,6 +196,12 @@ export async function ping(port: Port, config: Config): Promise<PingResult> {
     : { kind: "failed", reason: "script is outdated" };
 }
 
+/** Has the script save its copy and leaves it on the MPC: the words of the answer, undefined if none came. */
+export async function sendSave(port: Port, config: Config): Promise<string | undefined> {
+  const got = await exchange(port, config, "save", {}, config.saveSeconds);
+  return got.kind === "answer" ? got.words : undefined;
+}
+
 export interface Copy {
   /** Clock of the MPC. */
   takenAt: number;
