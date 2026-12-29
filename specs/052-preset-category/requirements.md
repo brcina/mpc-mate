@@ -105,6 +105,9 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 - Does the position also count on for Jura? Expected for the bank "Jura Midnight Moods" (128 presets after 503 factory
   presets): "Behave" is saved as 503, "Stratosphere" as 563.
 
+- How much longer does the overview take when the preset folders of the plugins in the song are listed over SSH? To be measured before Ready
+  (read-only). If it is noticeable, the result is kept as with the samples.
+
 ### Planned device test: same name, different category (idea of the user)
 
 In the project `mpc-mate-test`, when the MPC is free:
