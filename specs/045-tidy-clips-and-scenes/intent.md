@@ -20,6 +20,6 @@ The assistant tidies up my song after I said yes, and I find my parts again by t
 - Changing notes, or the names of tracks.
 - Tidying up without being asked.
 
-## Worth
+## Effort
 
-_Open: to be settled with the user._
+Medium: renaming and deleting is little work, moving clips and the safety copy need care and a test on the MPC.
