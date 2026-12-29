@@ -62,3 +62,14 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
   `main` anyway. Taking the card first is a rule already, and both the command and the change of column are recorded with their time.
 - **Consequence:** needs the board (046). Work before the board cannot be split by spec and step. An idea thrown in while a card is held counts
   for that card. The share of "no spec" is always shown: if it is large, the count is worth little.
+
+## D5 Cost per step in dollars in the process log; the script stays private
+
+- **Decided:** the process log shows for each step of a spec what it cost, in dollars at list prices, and how many runs it took. The script and the
+  measurements per period stay outside this repo (user, 2026-12-29).
+- **Instead of:** keeping everything private; tokens; euros.
+- **Because:** cost says something only next to what the step brought, and that stands in the process log. A token costs a different amount
+  depending on the model and on whether it is read, cached or written; dollars make that one number. Euros would need an exchange rate and look
+  like a bill. The script reads local logs and fits only our folders.
+- **Consequence:** the dollars are a weight for comparing, not what is paid. The prices of 2026-12-29 stay fixed and only new models are added, so
+  that old and new numbers can be compared. No times and no content of conversations are published.
