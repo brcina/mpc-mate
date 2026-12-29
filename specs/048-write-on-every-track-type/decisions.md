@@ -23,7 +23,9 @@
 
 **Open**
 
-- **Q1** D1 and D2 pull against each other: without the copy the tool does not know which pads have a sound.
+- **Q1** D1 and D2 pull against each other: without the copy the tool does not know which pads have a sound. Proposal of the
+  assistant, waiting for the user: look into the last copy that is there and only warn, as it may be older than a sample just loaded.
+  The other way: a fresh copy before each beat, and refuse.
 - **Q2** CV tracks have a type Melodic or Drum (MPC user guide 3.10.1, "CV Tracks"): are notes or pads given there?
 - **Q3** Clip tracks: the SDK names the type, the user guide does not list it as a track type. Can MPC 3 make one at all?
 
