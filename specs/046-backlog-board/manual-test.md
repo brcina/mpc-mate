@@ -20,12 +20,13 @@ You should see:
 
 ## Test 2: Move a card (E4)
 
-1. Drag 062 to "Design" and reload the page.
+1. Drag 062 to "Design" and reload the page. Open the card and click a file under "References".
 2. Drag it back to the top of "Requirements".
 
 You should see:
 
-- the card stays where you put it, also after the reload.
+- the card stays where you put it, also after the reload;
+- in "Design" it links to `intent.md`, `decisions.md` and `requirements.md`, back in "Requirements" no longer to `requirements.md`; a click shows the file.
 
 ## Test 3: Two agents (E2, E3)
 

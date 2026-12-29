@@ -1,6 +1,6 @@
 # 0008 Specs are written on `main`, only the build gets a pull request
 
-**Status:** Accepted · **Date:** 2026-12-12 · **Spec:** – · Amends [0007](0007-spec-driven-workflow.md)
+**Status:** Accepted, amended by [0013](0013-state-on-a-board-outside-the-repo.md) (2026-12-29) · **Date:** 2026-12-12 · **Spec:** – · Amends [0007](0007-spec-driven-workflow.md)
 
 ## Context
 

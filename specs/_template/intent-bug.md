@@ -9,7 +9,7 @@ avoidable. Cause and fix go into [requirements.md](requirements.md) and [design.
 
 ## Now
 
-What happens, and how to make it happen again.
+What happens, and how to make it happen again. The build turns this into a test that fails before the fix.
 
 ## Expected
 

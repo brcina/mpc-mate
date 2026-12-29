@@ -37,7 +37,7 @@ Decisions, with reasons: [decisions.md](decisions.md).
 | Intent       | Write `intent.md`, read it                     | user and assistant            | the user has approved it                          |
 | Requirements | Settle the open questions, requirements review | user and assistant            | no question is open                               |
 | Design       | Write `design.md` and `manual-test.md`         | assistant                     | the Definition of Ready is met                    |
-| Ready        | Nothing, it waits for "build it"               | user                          | the user starts the build                         |
+| Ready        | Free to build: take the top card (D16)         | assistant                     | an agent has taken it                             |
 | Build        | Code and tests                                 | assistant                     | the tasks are ticked off and the tests pass       |
 | AI review    | Review by a separate agent, fix the findings   | assistant                     | the real findings are settled                     |
 | Manual test  | Go through `manual-test.md`                    | user, together with assistant | it has passed; with an error back to Build        |
@@ -46,7 +46,7 @@ Decisions, with reasons: [decisions.md](decisions.md).
 | Done         | Nothing                                        | –                             | the next overview has listed the spec as finished |
 
 - A card holds: number and title of the spec, column, position, kind (feature, improvement, bug, research), who works on it, which specs it waits
-  for, a link to the spec folder. The number of the card is the number of the spec. What the spec is about stays in `specs/`.
+  for, links to `intent.md`, `decisions.md` and the results of the finished steps (D14, D17). The number of the card is the number of the spec. What the spec is about stays in `specs/`.
 - The position in a column is the order of the work, the top card comes first.
 - Titles are in English like the specs, because they appear in the public overview.
 - An idea without `intent.md` has no card (D3). A parked or dropped spec loses its card; the reason stays in `intent.md`, the title
@@ -59,7 +59,7 @@ Decisions, with reasons: [decisions.md](decisions.md).
 - Cards are changed on the one board, never in a copy on a branch or in another folder (D1).
 - Before each new step the agent looks at its card again. If somebody else has moved it, it stops and asks. A
   running agent does not notice a moved card by itself (D5, D10).
-- Moving a card starts nothing and approves nothing (D5): the tick in `intent.md`, "build it" and the merge stay as they are.
+- Moving a card approves nothing (D5): the tick in `intent.md` and the merge are up to the user. A card in Ready may be built without asking again (D16).
 - A card whose agent has stopped stays with it until the user says that another one may take it over (D9).
 - At most two specs are in the build at the same time (D8). Each build has a working folder (git worktree) of its own.
 - There is only one MPC: only one agent at a time uses it, and writing on it still needs the consent of the user.
@@ -130,21 +130,37 @@ A new spec gets its card in "Intent" from `npm run new-spec`; `npm run new-card 
 
 ## Acceptance criteria
 
-- [ ] E1, D2, D6: the board shows the ten columns and the 23 cards, each with its number, in the right column, with a link to its spec folder.
-- [ ] E2, E3: two agents that are started at the same time and told to take a card take different ones; the board shows both names.
-- [ ] E4, D5: a card moved in the browser keeps its place after a reload, and an agent that holds it notices this before its next step.
-- [ ] E5, D4: `npm run roadmap` writes the overview in the order of the board; text outside of the marks does not change; a second run
+- [x] E1, D2, D6, D14: the board shows the ten columns and the 23 cards, each with its number, in the right column, with links to its files.
+- [x] E2, E3: two agents that are started at the same time and told to take a card take different ones; the board shows both names.
+- [x] E4, D5: a card moved in the browser keeps its place after a reload, and an agent that holds it notices this before its next step.
+- [x] E5, D4: `npm run roadmap` writes the overview in the order of the board; text outside of the marks does not change; a second run
       changes nothing (test).
-- [ ] D4: board not found, or a card without a spec folder: a message, exit code 1, `ROADMAP.md` unchanged (test).
-- [ ] E6, D7: a board made from the overview gives the same overview again (test).
-- [ ] D7: a folder that already has a board is not changed, exit code 1 (test).
-- [ ] D7: a test reads the `ROADMAP.md` in the repo; it fails when the part between the marks no longer has the right form. It needs no board, so it
+- [x] D4: board not found, or a card without a spec folder: a message, exit code 1, `ROADMAP.md` unchanged (test).
+- [x] E6, D7: a board made from the overview gives the same overview again (test).
+- [x] D7: a folder that already has a board is not changed, exit code 1 (test).
+- [x] D7: a test reads the `ROADMAP.md` in the repo; it fails when the part between the marks no longer has the right form. It needs no board, so it
       also runs on GitHub.
-- [ ] D11: a worktree uses the same board, and a card that is taken is refused there (test).
-- [ ] D13: a new spec gets a card with its number in "Intent"; a second card for the same number is refused (test).
-- [ ] E7: no document still says that the state is entered in `ROADMAP.md` by hand.
-- [ ] D6: every spec from today's `ROADMAP.md` is afterwards on the board, in the follow-ups or in the list of finished specs.
+- [x] D11: a worktree uses the same board, and a card that is taken is refused there (test).
+- [x] D13: a new spec gets a card with its number in "Intent"; a second card for the same number is refused (test).
+- [x] E7: no document still says that the state is entered in `ROADMAP.md` by hand.
+- [x] D6: every spec from today's `ROADMAP.md` is afterwards on the board, in the follow-ups or in the list of finished specs.
 
 ## Outcome
 
-_After the build: findings, deviations._
+Built on 2026-12-29. Manual test on the same day: all six tests passed.
+
+- Two agents started together both wanted 029: one got it, the other was refused and took 040. When 040 was moved, its agent noticed
+  it, started nothing and asked.
+- The board made in a fresh copy of the project has the same cards in the same order.
+- Changed because of the manual test: links to the files of a spec (D14, D17), how to read the board (D15), files open in the editor of the
+  board (npm sets `EDITOR` to vi, which cannot be opened from the browser).
+- The fields "Priority" and "Decisions" of Backlog.md stay empty and cannot be hidden: the order in a column and `decisions.md` say it already.
+
+- **After the merge:** the board in use still runs `tools/card-links.ts` from the worktree of this spec, because `main` does not have it yet. Set
+  `onStatusChange` in `backlog/config.yml` to the main working folder before the worktree is removed, then run `npm run card-links` once. Otherwise the links
+  of moved cards silently stay as they are. New boards get the right path.
+- Taking a card: with the board made here, 20 out of 20 times exactly one of two commands got it (on a copy of the board).
+- Dropped from the old roadmap on purpose: the marks ⇉ ✅ 🚧 ⏸ (what a spec waits for and its column say the same), and the sentence that the
+  tool is used in daily work first.
+- Backlog.md can hide empty columns (`npm run backlog -- config set hideEmptyColumns true`), which saves scrolling. All ten are shown by default.
+- Backlog.md protects the name on a card, not its column: whoever does not take a card first can still move it.

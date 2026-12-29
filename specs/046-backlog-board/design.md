@@ -11,6 +11,8 @@ How [requirements.md](requirements.md) is built. **Status:** draft, built from o
 | `tools/roadmap.ts`        | `npm run roadmap`: board → `ROADMAP.md`                                                                      |
 | `tools/board.ts`          | `npm run board -- <folder>`: `ROADMAP.md` → new board                                                        |
 | `tools/backlog.ts`        | `npm run backlog -- …`: passes a command to Backlog.md, in the folder of the board                           |
+| `tools/new-card.ts`       | `npm run new-card -- NNN`: a card for a spec folder that exists already                                      |
+| `tools/card-links.ts`     | `npm run card-links`: links the cards to the results of their finished steps; also run by Backlog.md         |
 
 Backlog.md is a development dependency with a fixed version (`backlog.md` 2.1.1), because its files and its JSON output change quickly.
 
@@ -27,8 +29,12 @@ type Card = { number: string; title: string; folder: string; column: string; kin
   written directly, in a temporary folder beside the target; the cards are read back, and only then the board is moved to its place.
 - **Where the board lies:** `board.local.json` in the main working folder, `{ "folder": "/path" }`. The pattern `*.local.json` is ignored by Git already. The
   main working folder is found with `git rev-parse --git-common-dir`, so the commands also work from a worktree.
+- **Links of a card (D14, D17):** `onStatusChange` in `backlog/config.yml` runs `tools/card-links.ts` of the main working folder whenever a card is moved, also
+  in the browser. Backlog.md locks the card until that command has ended, so it starts a second process, which sets the links right after it and
+  tries again for a few seconds. It reads only the moved card.
+- **The folder of a spec** is looked up in the worktree first, then in the main working folder: a worktree may be older than the spec.
 - **The marks:** `<!-- board: … -->` and `<!-- /board -->` around the open specs, `<!-- finished -->` above the list of finished specs. A line is
-  `- [ ] [NNN Title](specs/NNN-title/) · kind · waits for NNN, NNN`.
+  `- [x] [NNN Title](specs/NNN-title/) · kind · waits for NNN, NNN`.
 - **A card in "Done":** a line with the date is put below `<!-- finished -->`, if the spec is not linked there yet. The number of the pull request is
   added by hand. The command names the card, so that it can be archived.
 
@@ -48,8 +54,8 @@ completely before the first file is written.
 
 ## Tasks
 
-- [ ] `overview.ts` with tests
-- [ ] `board.ts` and the three commands with tests
-- [ ] `ROADMAP.md`: marks, the 23 open specs; ideas without an intent into `FOLLOW-UPS.md`
-- [ ] Rules: `AGENTS.md`, `CONTRIBUTING.md`, `docs/workflow.md`, `GLOSSARY.md`, `specs/README.md`, templates, output of `new-spec`, ADR 0013
-- [ ] Make the real board, check it against the old roadmap
+- [x] `overview.ts` with tests
+- [x] `board.ts` and the three commands with tests
+- [x] `ROADMAP.md`: marks, the 23 open specs; ideas without an intent into `FOLLOW-UPS.md`
+- [x] Rules: `AGENTS.md`, `CONTRIBUTING.md`, `docs/workflow.md`, `GLOSSARY.md`, `specs/README.md`, templates, output of `new-spec`, ADR 0013
+- [x] Make the real board, check it against the old roadmap

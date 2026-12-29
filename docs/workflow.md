@@ -14,16 +14,16 @@ First the text, then the code. The spec is written on `main`, only the build get
 flowchart TB
   subgraph spec["SPEC PHASE · on main, no pull request"]
     direction LR
-    idea["Idea:<br/>challenge it,<br/>write intent.md"] --> okidea{{"User approves<br/>intent.md,<br/>parks or drops"}}
+    idea["Intent:<br/>challenge the idea,<br/>write intent.md"] --> okidea{{"User approves<br/>intent.md,<br/>parks or drops"}}
     okidea --> req["Requirements<br/>what and why"]
     req --> design["Design and<br/>manual test"]
     design --> ready(["Ready:<br/>Definition of Ready met"])
   end
   subgraph build["BUILD PHASE · on a branch, one pull request"]
     direction LR
-    go{{"User says<br/>build it"}} --> code["Code, tests,<br/>AI review"]
+    go["Agent takes the<br/>top card in Ready"] --> code["Code, tests,<br/>AI review"]
     code --> test{{"User tests<br/>by hand"}}
-    test --> review{{"User reviews<br/>the code"}}
+    test --> review{{"User reviews<br/>the code, if needed"}}
     review --> merge{{"User<br/>merges"}}
     merge --> done(["Done"])
   end
@@ -32,12 +32,12 @@ flowchart TB
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
-  class okidea,go,test,review,merge user
-  class idea,req,design,code ai
+  class okidea,test,review,merge user
+  class idea,req,design,go,code ai
   class ready,done result
 ```
 
-Between "Ready" and "build it" any amount of time can pass. Several specs can be ready and wait.
+A spec in "Ready" is free to build. The user says once that work goes on, and agents take the cards from the top; no "build it" for each spec.
 
 ### Three levels
 
@@ -58,7 +58,7 @@ flowchart TB
 
 ## 2. Spec phase: reading and editing a text
 
-The same round for `requirements.md` and then for `design.md` with `manual-test.md`, as often as the user wants to read them. Neither needs an approval: the spec is ready when the [Definition of Ready](../CONTRIBUTING.md#definition-of-ready) is met, and "build it" is the approval. `intent.md` is different: the user reads and approves it before anything else is written from it, after the [idea is challenged](#2a-the-idea-phase).
+The same round for `requirements.md` and then for `design.md` with `manual-test.md`, as often as the user wants to read them. Neither needs an approval: the spec is ready when the [Definition of Ready](../CONTRIBUTING.md#definition-of-ready) is met, and may then be built without asking again. The user has to read only "Chosen way" in `design.md`, and only if there are new parts, a new dependency, a new data format, another way of talking to the MPC or an ADR. `intent.md` is different: the user reads and approves it before anything else is written from it, after the [idea is challenged](#2a-intent-from-the-idea-to-the-approved-page).
 
 ```mermaid
 flowchart TB
@@ -66,7 +66,7 @@ flowchart TB
   read --> ok{"More to change?"}
   ok -- "yes" --> work["Read the changes,<br/>answer every > ? line,<br/>commit"]
   work --> read
-  ok -- "no" --> next(["Next phase<br/>in ROADMAP.md"])
+  ok -- "no" --> next(["Next column<br/>on the board"])
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
@@ -79,7 +79,7 @@ flowchart TB
 Before the user reads the requirements, both go through the open questions together (grill phase), and a second AI
 looks for contradictions and gaps.
 
-## 2a. The idea phase
+## 2a. Intent: from the idea to the approved page
 
 Every idea is challenged first, with five questions ([CONTRIBUTING.md](../CONTRIBUTING.md#challenging-an-idea)). A bug whose
 aim is obvious skips that: three short parts are enough. In both cases the user approves the page, as everything else is written
@@ -90,7 +90,7 @@ flowchart TB
   find["Finding or idea"] --> kind{"What is it?"}
   kind -- "small, not urgent" --> park["Line in FOLLOW-UPS.md,<br/>title in the roadmap"]
   kind -- "bug, aim obvious" --> bug["intent.md short:<br/>now, expected, must stay"]
-  kind -- "feature, improvement,<br/>research" --> ch["Challenge:<br/>why, gain, cheaper way,<br/>doing nothing, worth"]
+  kind -- "feature, improvement,<br/>research" --> ch["Challenge:<br/>why, gain,<br/>another clean way that costs less,<br/>doing nothing, worth"]
   ch --> intent["Write intent.md,<br/>commit, open it"]
   intent --> ok{"User reads intent.md:<br/>approve, change,<br/>park or drop?"}
   ok -- "change" --> intent
@@ -140,9 +140,9 @@ flowchart TB
 "It does not work" is an answer too. Research ends with the answer, without a pull request; the list of what belongs to
 that is in [CONTRIBUTING.md](../CONTRIBUTING.md#research). If several specs wait for it, the research gets a spec of its own, which ends here.
 
-## 4. Build phase: from "build it" to the merge
+## 4. Build phase: from "Ready" to the merge
 
-The pull request is not a place for review: that has happened in difit. It is the gate (check `test`) and the written
+The pull request is not a place for review: that has happened before. It is the gate (check `test`) and the written
 summary with a number to point to.
 
 The assistant works alone until the manual test. It asks only if something would be written on the MPC, or if the spec
@@ -150,7 +150,7 @@ has to change in something the user would notice: spec changes are committed on 
 
 ```mermaid
 flowchart TB
-  go["Build it"] --> check["Spec check by a small AI model:<br/>what is unclear?"]
+  go["Take the top card in Ready"] --> check["Spec check by a small AI model:<br/>what is unclear?"]
   check --> code["Code and tests"]
   check -. "spec wrong or incomplete" .-> back["Spec changed on main,<br/>user approves what they would notice"]
   hand -. "spec wrong or incomplete" .-> back
@@ -159,13 +159,15 @@ flowchart TB
   air --> hand["Test by hand<br/>along manual-test.md"]
   hand -- "something is wrong" --> fix["Fix on the branch"]
   fix --> hand
-  hand -- "all fine" --> difit["Code review in difit"]
+  hand -- "all fine" --> need["AI decides:<br/>code review needed?"]
+  need -- "yes" --> difit["Code review in difit"]
+  need -- "no, reason<br/>written down" --> log
   difit -- "comments" --> fix2["Work in the comments"]
   fix2 --> difit
   difit -- "all fine" --> log["Entry in the process log:<br/>what did each step bring?"]
   log --> tidy["Rebase and squash<br/>to a few commits"]
-  tidy --> push["Push"]
-  push --> pr["Open the pull request,<br/>after asking: summary<br/>from the template"]
+  tidy --> push["Push the branch"]
+  push --> pr["Open the pull request<br/>(asks first only after<br/>a code review)"]
   pr --> ci["Gate: check test on GitHub<br/>(the review is already done)"]
   ci --> merge["Rebase and merge"]
   merge --> done(["Done, on main"])
@@ -173,8 +175,8 @@ flowchart TB
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
-  class go,hand,difit,push,merge user
-  class check,code,air,fix,fix2,log,tidy,pr,ci,back ai
+  class go,hand,difit,merge user
+  class check,code,air,fix,fix2,need,log,tidy,push,pr,ci,back ai
   class done result
 ```
 
@@ -200,14 +202,56 @@ gitGraph
   merge "spec/NNN" id: "Pull request"
 ```
 
+## 6. The board
+
+One card per open spec, in the column of the step that comes next. Orange columns wait for the user.
+
+```mermaid
+flowchart LR
+  subgraph s["SPEC PHASE"]
+    direction LR
+    i["Intent"] --> r["Requirements"] --> d["Design"] --> y["Ready"]
+  end
+  subgraph b["BUILD PHASE"]
+    direction LR
+    c["Build"] --> a["AI review"] --> m["Manual test"] --> v["Code review"] --> p["Pull request"] --> x(["Done"])
+    m -. "error" .-> c
+  end
+  s -- "an agent takes<br/>the top card" --> b
+
+  classDef user fill:#f59e0b,stroke:#92400e,color:#000
+  classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
+  classDef result fill:#22c55e,stroke:#14532d,color:#000
+  class i,r,m,v,p user
+  class d,y,c,a ai
+  class x result
+```
+
+The board lies outside the repo, so there is one state for everybody and not one per branch.
+
+```mermaid
+flowchart LR
+  user(["You"]) -- "move cards<br/>in the browser" --> board[("Board<br/>one card per spec")]
+  agents["Agents, each in<br/>its own worktree"] -- "npm run backlog:<br/>take and move a card" --> board
+  board -- "npm run roadmap" --> road["ROADMAP.md<br/>public"]
+  road -- "npm run board,<br/>once" --> other[("Board of<br/>somebody else")]
+
+  classDef user fill:#f59e0b,stroke:#92400e,color:#000
+  classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
+  classDef result fill:#22c55e,stroke:#14532d,color:#000
+  class user user
+  class agents ai
+  class board,road,other result
+```
+
 ## Where do I look?
 
-| Question                                   | File                                                                                            |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| Which phase is a spec in? What comes next? | [ROADMAP.md](../ROADMAP.md)                                                                     |
-| What is this about, in plain words?        | `specs/NNN-title/intent.md`                                                                     |
-| What do we build, and why?                 | `specs/NNN-title/requirements.md`                                                               |
-| How is it built?                           | `specs/NNN-title/design.md`                                                                     |
-| What do I have to try out?                 | `specs/NNN-title/manual-test.md`                                                                |
-| What are the exact rules?                  | [CONTRIBUTING.md](../CONTRIBUTING.md#workflow)                                                  |
-| Why do we work like this?                  | [ADR 0007](adr/0007-spec-driven-workflow.md), [ADR 0008](adr/0008-spec-on-main-pr-for-build.md) |
+| Question                            | File                                                                                            |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Which step comes next for a spec?   | the board (`npm run backlog -- browser`), as an overview [ROADMAP.md](../ROADMAP.md)            |
+| What is this about, in plain words? | `specs/NNN-title/intent.md`                                                                     |
+| What do we build, and why?          | `specs/NNN-title/requirements.md`                                                               |
+| How is it built?                    | `specs/NNN-title/design.md`                                                                     |
+| What do I have to try out?          | `specs/NNN-title/manual-test.md`                                                                |
+| What are the exact rules?           | [CONTRIBUTING.md](../CONTRIBUTING.md#workflow)                                                  |
+| Why do we work like this?           | [ADR 0007](adr/0007-spec-driven-workflow.md), [ADR 0008](adr/0008-spec-on-main-pr-for-build.md) |

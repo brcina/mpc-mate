@@ -8,16 +8,17 @@ reading it are in [CONTRIBUTING.md](../CONTRIBUTING.md#process-log).
 
 ## Changes to the workflow so far
 
-| Date       | Change                                                                                           | Reason                                                          |
-| ---------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| 2026-11-29 | Spec check and AI review, first as a trial over three pull requests, kept                        | found real bugs that the tests had missed                       |
-| 2026-12-05 | Requirements review after the grill phase                                                        | 17 real findings in a spec that had just been grilled (015)     |
-| 2026-12-11 | Requirements review with Sonnet instead of Opus                                                  | thorough enough, fewer tokens                                   |
-| 2026-12-11 | No second full AI review after the review fixes                                                  | fixes that only tidy up need none                               |
-| 2026-12-12 | Specs on `main`, a pull request only for the build                                               | two rounds per spec were too much for one person                |
-| 2026-12-20 | A fix is reviewed again only where a mistake is costly                                           | for the rest the tests are enough                               |
-| 2026-12-20 | Ideas are challenged first, Definition of Ready                                                  | settle whether something is worth it before it is specified     |
-| 2026-12-26 | Process log; rules for the repo stand in the repo; branches are squashed before the pull request | decide with facts; many small commits made history hard to read |
+| Date       | Change                                                                                                                                  | Reason                                                             |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 2026-11-29 | Spec check and AI review, first as a trial over three pull requests, kept                                                               | found real bugs that the tests had missed                          |
+| 2026-12-05 | Requirements review after the grill phase                                                                                               | 17 real findings in a spec that had just been grilled (015)        |
+| 2026-12-11 | Requirements review with Sonnet instead of Opus                                                                                         | thorough enough, fewer tokens                                      |
+| 2026-12-11 | No second full AI review after the review fixes                                                                                         | fixes that only tidy up need none                                  |
+| 2026-12-12 | Specs on `main`, a pull request only for the build                                                                                      | two rounds per spec were too much for one person                   |
+| 2026-12-20 | A fix is reviewed again only where a mistake is costly                                                                                  | for the rest the tests are enough                                  |
+| 2026-12-20 | Ideas are challenged first, Definition of Ready                                                                                         | settle whether something is worth it before it is specified        |
+| 2026-12-26 | Process log; rules for the repo stand in the repo; branches are squashed before the pull request                                        | decide with facts; many small commits made history hard to read    |
+| 2026-12-29 | State of the specs on a board; a spec in Ready is built without a "build it" of its own; the AI decides whether a code review is needed | two agents could take the same spec; ready specs waited for a word |
 
 The first look at the log is due after three specs, counted from 041.
 
@@ -49,6 +50,59 @@ A small spec, built in one part. [Requirements](../specs/041-script-install/requ
 
 One spec proves nothing. First impression: the user was needed for the idea, which no code review would have corrected;
 all findings in the code came from the AI review and the tests.
+
+## 046 Backlog board (2026-12-29)
+
+Workflow only, no change to the tool. Built in one go at the wish of the user, who looks at the result. [Requirements](../specs/046-backlog-board/requirements.md)
+
+| Step                                     | Who      | Result                                                 | Cost                      |
+| ---------------------------------------- | -------- | ------------------------------------------------------ | ------------------------- |
+| Idea, with a trial in a throwaway folder | user, AI | 4 findings of the user, place of the board turned over | many short rounds         |
+| Requirements review, spec check          | –        | left out                                               | –                         |
+| Build                                    | AI       | done, tests green                                      | not measured              |
+| AI review                                | Opus     | 12 findings, 12 real                                   | 124,000 tokens, 3 minutes |
+| Manual test                              | user, AI | 4 findings, all 6 tests passed                         | not measured              |
+| AI review of the changes since then      | Opus     | 6 findings, 6 real (2 important)                       | 112,000 tokens, 3 minutes |
+| Code review                              | user     | left out, see below                                    | –                         |
+
+| #   | Finding                                                                      | Found by      | Step          | Kind          | Could have been found in                                       |
+| --- | ---------------------------------------------------------------------------- | ------------- | ------------- | ------------- | -------------------------------------------------------------- |
+| 1   | A board in the repo has one state per branch                                 | user          | idea          | wrong concept | the trial: the AI saw the conflict and only made a rule for it |
+| 2   | Mere ideas do not belong on the board                                        | user          | idea          | scope         | idea                                                           |
+| 3   | Others must be able to read the state                                        | user          | idea          | gap           | the change of the place                                        |
+| 4   | Others must be able to make a board from the overview                        | user          | idea          | gap           | like 3                                                         |
+| 5   | A lost board could not be made again, though promised                        | AI review     | review        | bug           | requirements review                                            |
+| 6   | Giving back a card needed an option the rules forbid                         | AI review, AI | review        | contradiction | trying every documented command                                |
+| 7   | The same number twice from two worktrees                                     | AI review     | review        | bug           | requirements review                                            |
+| 8   | An error left half a board                                                   | AI review     | review        | bug           | build                                                          |
+| 9   | A board inside the public repo was possible                                  | AI review     | review        | gap           | requirements review                                            |
+| 10  | Seven smaller ones: way back from parked, kind and title of a card, wording  | AI review     | review        | gaps, docs    | build                                                          |
+| 11  | Not clear which card is next: only the order in a column was settled         | user          | manual test   | gap           | requirements                                                   |
+| 12  | The card links to a folder that cannot be opened                             | user, AI      | manual test   | bug           | build: click the link once                                     |
+| 13  | Files open in vi, which the browser cannot start                             | user          | manual test   | bug           | build, like 12                                                 |
+| 14  | The rules do not say how to see waiting cards as text                        | two agents    | manual test   | gap           | the trial with two agents                                      |
+| 15  | The documented command for a moved card is refused, even for its holder      | AI review     | second review | contradiction | trying every documented command, like 6                        |
+| 16  | The board in use runs a script from the worktree, which goes after the merge | AI review     | second review | gap           | build                                                          |
+| 17  | Four smaller ones: a faulty card stops the links of all, wrong message, docs | AI review     | second review | bug, docs     | build                                                          |
+
+The code review was left out for this spec, on the recommendation of the AI and by decision of the user: the code is only tooling for the workflow and
+never touches the MPC, both important findings of the second review were in rules and setup, and what the first review missed came up in use,
+not by reading. From now on the assistant decides this itself (D18).
+
+During the second review the reviewer wrote three cards into the real board and made a worktree by mistake: its trial folder had not been created, and the
+commands ran in the project instead. Everything was removed again.
+
+## What the AI review finds
+
+Important, small, dropped and missed are explained in [CONTRIBUTING.md](../CONTRIBUTING.md#findings-of-the-ai-review). Missed ones are added
+when they come up, also after the merge.
+
+| Spec | Review of              | Important | Small | Dropped | Missed                          |
+| ---- | ---------------------- | --------- | ----- | ------- | ------------------------------- |
+| 046  | the build              | ?         | ?     | 0       | 2 (12 and 13 in the list above) |
+| 046  | the changes since then | 2         | 4     | 0       | 0                               |
+
+`?`: 12 real findings, not sorted by weight at the time.
 
 ## Reviews before 041
 

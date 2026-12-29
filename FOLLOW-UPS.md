@@ -33,6 +33,59 @@ assistant. No spec yet; removed from 003 as out of scope for v1 (003/D8, D10, 20
 Claude Desktop with the README config (absolute node path): connection and one question not tested yet.
 Moved out of v1.1 by the user (2026-12-11). (Device test of #3, 2026-11-30)
 
+## Ideas with a spec folder
+
+From the time before ideas had to be approved first. When one is taken up: `npm run new-card -- <number>`, write `intent.md`, and take
+the entry out of here and out of the roadmap.
+
+### 001 Secure SSH access
+
+Developer mode of the MPC opens SSH without a password; fine at home, not on foreign networks. Before the next trip. [Spec](specs/001-secure-ssh/)
+
+### 010 Mixdown analysis (v4)
+
+Assess a mixdown: levels, frequency balance, stereo, loudness. [Spec](specs/010-mixdown-analysis/)
+
+### 011 Performance on the device
+
+Touch the MPC as little as possible while it runs: faster answers, no load on the device. [Spec](specs/011-performance/)
+
+### 013 Content-based naming of clips and scenes
+
+The assistant names clips and scenes after what is in them. [Spec](specs/013-content-based-naming/)
+
+### 014 Shared notation for ideas
+
+A compact, shared way to write down musical ideas, if practice shows that it helps. [Spec](specs/014-shared-notation/)
+
+### 018 Song notes for the assistant
+
+The assistant keeps facts about a song that are not in the project file, across conversations. [Spec](specs/018-song-notes/)
+
+### 030 Own list of Lua names, as an exchangeable input of the extraction
+
+A list of the Lua names in a format of our own, so that the reference can be renewed after an update. Probably obsolete (2026-12-20). [Spec](specs/030-own-list-of-lua-names/)
+
+### 031 Load test: our changes do not disturb the MPC
+
+A test that can be repeated shows whether our changes disturb the MPC. On hold until the setup of the user suits it (2026-12-26). [Spec](specs/031-load-test/)
+
+### 033 Copy without samples
+
+A copy of the open project without its samples, so that saving is quicker. 031 shows first whether that is needed. [Spec](specs/033-copy-without-samples/)
+
+### 034 Write sequences
+
+The assistant writes into sequences, not only into clips (idea of the user, 2026-12-20). [Spec](specs/034-write-sequences/)
+
+### 036 Release versions
+
+One release version and a changelog. Parked until someone else wants to use the tool (2026-12-26). [Spec](specs/036-release-versions/)
+
+### 038 End-to-end tests on the device
+
+The AI runs tests itself against the real MPC (idea of the user, 2026-12-20). [Spec](specs/038-e2e-on-device/)
+
 ## Gaps found in daily use
 
 ### Operate the screen of the MPC over the network
@@ -92,6 +145,34 @@ looks like a limit of the MPC, not a random fault. Not said for the project's Pa
 
 ## Unsorted
 
+### When the user reads the code, and when not
+
+Idea of the user (2026-12-29, 046): not every build needs a code review by the user; which rules decide it, and how does the decision stay
+traceable? Looked at first: all 47 comments of the user in 13 specs, 2026-11-30 to 2026-12-25 (sorted by the assistant).
+
+| What became of the comment                                      | Number |
+| --------------------------------------------------------------- | ------ |
+| Structure or behaviour changed, or a spec of its own (047, 056) | 9      |
+| Follow-up                                                       | 7      |
+| Better names, easier to read                                    | 14     |
+| Leftovers removed                                               | 3      |
+| Explained or corrected in the docs or a comment                 | 10     |
+| Nothing                                                         | 4      |
+
+- The 9 are in 5 of the 13 specs (025, 026, 028, 008, 035). About 6 of them could have come up in the requirements or the design: a
+  home-made parser, a generator in the wrong place, a limit without a reason.
+- No comment was about a plain programming error; those came from the AI review, the tests and the device.
+- In 041 and 046 the user turned the concept over in the idea, which no code review would have done.
+
+Decided on 2026-12-29: the user reads "Chosen way" of the design when the architecture changes ("Definition of Ready" in `CONTRIBUTING.md`), and
+the assistant decides whether the code review is needed ("Is the code review needed?" there).
+
+Still open:
+
+- Should the AI review also look at names and readability, the largest group above?
+- Should about every fifth review that is left out be done anyway, to see whether something is missed? The process log says read or left out, and
+  whether an error came up later.
+
 ### Smaller reviews: split a spec into parts that are reviewed one by one
 
 Wanted (user, 2026-12-25, in the review of 035): no more reviews of this size, they are hard to follow. 035 came as one
@@ -99,7 +180,7 @@ branch of 43 files, about 3400 lines added and 1500 removed, although parts of i
 connection, time limits: `ssh.ts`, `config.ts`) was even a commit of its own, 5 files and under 200 lines, and needed
 nothing of the rest. Settled with the user (2026-12-25), to be tried on the next spec:
 
-1. After "build it" the assistant shows the **parts**: a few lines with files and order. A small spec is one part, and all
+1. Before the build the assistant shows the **parts**: a few lines with files and order. A small spec is one part, and all
    stays as it is today. More than about 5 parts mean that the spec is too big.
 2. Per part: build, tests green, AI review of this part only, then difit for the user. The comments are worked in before the
    next part starts.
