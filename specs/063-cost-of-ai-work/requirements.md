@@ -1,6 +1,6 @@
 # 063 Cost of AI work
 
-**Area:** workflow, no change to the tool or the device · **Depends on:** 046 (the board) · **Design:** –
+**Area:** workflow, no change to the tool or the device · **Depends on:** 046 (the board) · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -33,6 +33,8 @@ Decisions, with reasons: [decisions.md](decisions.md).
 The habits for reading (D1) and the list of models (D3) are in `AGENTS.md` and `CONTRIBUTING.md`. The language server (D2) is in use
 since 2026-12-29, tried with one TypeScript and one Lua file. Its first answer for TypeScript lacked the uses in the tests, a later one was
 complete: right after the start an answer may have gaps.
+Uses are only found from inside this repo: from the folder above, whose Git ignores this one, all 29 uses of a function were hidden. `AGENTS.md`
+says so.
 
 ### Counting a step
 
