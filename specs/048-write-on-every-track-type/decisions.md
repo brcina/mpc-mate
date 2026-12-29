@@ -23,12 +23,33 @@
 - **D6 No type of track that holds notes is left out:** drum, keygroup, plugin, MIDI, CV and clip tracks. Only audio stays refused
   (intent). One that turns out not to work on the device stays refused, with the reason.
 
-**Open**
+**Answered by the device test (2026-12-29)**
 
-- **Q1** Which pads have a sound, without a copy: answered, D2.
-- **Q2** CV tracks have a type Melodic or Drum (MPC user guide 3.10.1, "CV Tracks"): are notes or pads given there?
-- **Q3** Clip tracks: the SDK names the type, the user guide does not list it as a track type. Can MPC 3 make one at all?
+- **Q1** Which pads have a sound, without a copy: D2.
+- **Q2** CV tracks: a new one is Melodic (`cv.isDrumProgram` false in the file) and takes notes like any other track. Its
+  pad note map is 0, 1, 2, … and not 36, 37, …. **Open:** what a CV track of type Drum does with notes (the type has to be
+  switched by hand on the MPC).
+- **Q3** There is no clip track. `CreateTrack("Clip")` ends without error and makes no track; the SDK says "Clip"
+  programs are an MPC 2 kind that no longer exists (`refs/mpc-sdk/features/formats/programs/README.md`). D6 therefore
+  means drum, keygroup, plugin, MIDI and CV.
 
-**Device test, to do** (in `mpc-mate-test`, only when the MPC is free): does a clip written by the script arrive with the right notes,
-length and sound on a drum, keygroup, MIDI and CV track; does a copy between two types work, and what does it hold? Compare with the
-saved file.
+**Device test** (MPC Live III, firmware 3.11.0.12, `mpc-mate-test`, 2026-12-29). The script of `main` with the two checks for
+the track type removed, tracks made with `CreateTrack`, kit `DKV 008` and keygroup `UC Timeless Keys` loaded from disk;
+compared with a saved copy. Trial code: tag `archive/048-write-on-every-track-type`.
+
+- **Written clips** on drum, keygroup, MIDI and CV: every note arrived with its number, start, length and velocity, and
+  the clips are 4 or 8 beats long as asked.
+- **Copies between types** (drum → keygroup, plugin, MIDI; keygroup → drum; plugin → drum, MIDI; MIDI → CV): all work. The
+  copy holds the notes of the source unchanged, plus the added note, and the length of the source. Note numbers are not
+  translated: a melody copied to a drum kit plays whatever pads have those numbers, also pads without a sound, and
+  nothing is said (relevant for D2, D3 and D5).
+- **A note on a pad without a sound** is stored (seen through a copy onto pad B09, note 60).
+- **Take back** works on drum, keygroup, MIDI and CV.
+- **Automation:** a note the script writes on a drum track comes with two automation points (parameters 132 and 133,
+  value 0.5), and a copy takes them along. Notes written on keygroup, MIDI and CV tracks, and the note added to a copy
+  there, came without.
+- **Pad A01 is note 36**, so D1 holds: the pad note map of the template the MPC starts with (`trap-template.xpj`), of two
+  other saved projects, of a new drum track and of the loaded kit all say 36. The "pad A01 (note 37)" noted in 040 (also in
+  `docs/xpj-format.md` and the Lua reference) does not fit these files; where it comes from is not known.
+- **Not checked:** how the clips sound and look on the MPC (needs the user), CV type Drum, sound on MIDI and CV (needs
+  external gear).
