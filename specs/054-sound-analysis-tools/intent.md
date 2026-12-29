@@ -2,7 +2,7 @@
 
 **Kind:** research
 
-_Draft of the assistant (2026-12-29), waits for the approval of the user. To be answered before the measuring part of
+_Approved by the user (2026-12-29). To be answered before the measuring part of
 [053](../053-learn-preset-sounds/intent.md) and before [010](../010-mixdown-analysis/requirements.md)._
 
 ## Motivation

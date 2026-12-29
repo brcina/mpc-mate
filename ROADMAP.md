@@ -26,10 +26,10 @@ First the tool is used in daily work for a while, new findings may change the or
 - [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · Idea, challenged (2026-12-29, user)
 - [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · Idea, challenged (2026-12-29, user); needs Q10 of 040, on drum kits 048
 - [ ] [050 Write automation](specs/050-write-automation/) · Idea, challenged (2026-12-29, user), a must for the user; needs Q11 of 040
-- [ ] [051 Clips by name](specs/051-clips-by-name/) · Idea (2026-12-29), intent waits for the approval of the user
-- [ ] [052 Preset category](specs/052-preset-category/) · Idea (2026-12-29), intent waits for the approval of the user
-- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea (2026-12-29), intent waits for the approval of the user; research first
-- [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea (research, 2026-12-29), intent waits for the approval of the user; for 053 and 010
+- [ ] [051 Clips by name](specs/051-clips-by-name/) · Idea, challenged (2026-12-29, user)
+- [ ] [052 Preset category](specs/052-preset-category/) · Idea, challenged (2026-12-29, user)
+- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea, challenged (2026-12-29, user); research first
+- [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).
