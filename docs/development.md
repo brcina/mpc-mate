@@ -4,7 +4,8 @@
 npm test            # tests
 npm run typecheck   # type check
 npm run docs        # regenerate docs/assistant-interface.md after changing texts in src/mcp.ts
-npm run lua-api     # regenerate docs/lua-api/reference.md after changing notes.json or api.json
+npm run lua-api     # regenerate docs/lua-api/reference.md after changing notes.json, api.json or sdk.json
+npm run lua-sdk     # read a new copy of the official SDK into docs/lua-api/sdk.json
 npm run new-spec    # next free spec number; with "-- short-title" it creates the spec folder
 ```
 
@@ -46,7 +47,7 @@ mpc-mate/
 ├─ src/mpc/        the Lua script that runs on the MPC, and its .ini template
 ├─ tools/          generated documents (npm run docs, npm run lua-api), new specs (npm run new-spec), the build of the Lua script (npm run build-script)
 │  ├─ docs/        docs/assistant-interface.md from the tool texts
-│  ├─ lua-api/     the Lua API reference: *.py read it from the MPC program, reference.ts builds the document
+│  ├─ lua-api/     the Lua API reference: *.py read it from the MPC program, sdk.ts from the SDK, join.ts joins both, reference.ts builds the document
 │  ├─ script/      builds the Lua script
 │  └─ specs/       next spec number and folder from the template
 ├─ test/           node:test, fixtures/ with real projects

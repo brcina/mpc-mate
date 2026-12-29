@@ -87,9 +87,9 @@ are compared with the SDK in the build.
 
 ## Tasks
 
-- [ ] **1** `readSdk` and its tests (R1, R3; A6, A8)
-- [ ] **2** Command, report, `sdk.json` (R1, R2; A5)
-- [ ] **3** `join` and its tests (R6, R7, R8; A9)
-- [ ] **4** Reference: marks, properties, differences, introduction (R4, R5, R6, R8; A2, A3, A7)
-- [ ] **5** `notes.json`: new descriptions, file functions, `sdk` at tests (R7, R9, R10; A1, A4, A10)
-- [ ] **6** README and `docs/development.md` (R11; A11)
+- [x] **1** `readSdk` and its tests (R1, R3; A6, A8)
+- [x] **2** Command, report, `sdk.json` (R1, R2; A5)
+- [x] **3** `join` and its tests (R6, R7, R8; A9)
+- [x] **4** Reference: marks, properties, differences, introduction (R4, R5, R6, R8; A2, A3, A7)
+- [x] **5** `notes.json`: new descriptions, file functions, `sdk` at tests (R7, R9, R10; A1, A4, A10)
+- [x] **6** README and `docs/development.md` (R11; A11)

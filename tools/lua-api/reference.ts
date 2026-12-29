@@ -1,24 +1,28 @@
 /**
- * Step 2 of the Lua API reference (028): builds the document docs/lua-api/reference.md from two files.
+ * Step 2 of the Lua API reference (028): builds the document docs/lua-api/reference.md from three files.
  *
- *   api.json     names, arguments, types. Step 1 made it: `extract.py`, once per firmware
+ *   api.json     names, arguments, types, read from the program: `extract.py`
+ *   sdk.json     the same by the official SDK: `npm run lua-sdk`
  *   notes.json   descriptions and test results, by hand
  *
- * It only reads these files and does not start Python. `npm run lua-api` runs it after a change of `notes.json`; the
- * tests run it to check that the saved document is up to date.
+ * It only reads these files and needs neither Python nor the SDK. `npm run lua-api` runs it after a change of one of
+ * them; the tests run it to check that the saved document is up to date.
  *
- * Both have the same shape, table name → function name. For `mpc.project` and `Save`:
+ * All have the same shape, table name → function name. For `mpc.project` and `Save`:
  *   api.json    {"params": [{"name": "filepath", "type": "string"}], "returns": "boolean"}
+ *   sdk.json    the same
  *   notes.json  "Saves the project ..."
- *   together    | `Save(filepath: string) → boolean` | Saves the project ... | seen, program, tested |
+ *   together    | `Save(filepath: string) → boolean` | Saves the project ... | seen, program, SDK, tested |
  */
 import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { format, resolveConfig } from "prettier";
+import { isAbove, join, type Joined, type JoinedFunc, type JoinedTable } from "./join.ts";
+import type { Sdk } from "./sdk.ts";
 
 export const REFERENCE_PATH = new URL("../../docs/lua-api/reference.md", import.meta.url);
 
-interface Func {
+export interface Func {
   /** Missing if the program gave no arguments for a function that scripts see. */
   params?: { name: string | null; type?: string }[];
   returns?: string;
@@ -28,7 +32,7 @@ interface Func {
   program?: boolean;
 }
 
-interface Table {
+export interface Table {
   functions: Record<string, Func>;
   properties: Record<string, { program: boolean }>;
   /** Names that `<button>` in the table name stands for. */
@@ -54,6 +58,8 @@ export interface TestNote {
   firmware: string;
   date?: string;
   spec?: string;
+  /** What the SDK says instead. */
+  sdk?: string;
 }
 
 export type Notes = Record<
@@ -68,9 +74,14 @@ export type Notes = Record<
 
 const load = (name: string) => JSON.parse(readFileSync(new URL(`../../docs/lua-api/${name}`, import.meta.url), "utf8"));
 export const loadApi = () => load("api.json") as Api;
+export const loadSdk = () => load("sdk.json") as Sdk;
 export const loadNotes = () => load("notes.json") as Notes;
+/** Both sources as one, what the document is built from. */
+export const loadJoined = () => join(loadApi(), loadSdk());
 
 const COMMUNITY = "https://github.com/open-mpc/mpc-controllers";
+const SDK =
+  "https://github.com/inmusic-software/mpc-sdk/blob/main/features/code/midi-controller-scripts/docs/api-reference.md";
 const STATUS = { ok: "", contradicts: "⚠️ **Differs:** ", crash: "💥 **Crash:** " };
 
 /**
@@ -96,9 +107,6 @@ const CHAPTERS: { title: string; about: string; tables: string[] }[] = [
 ];
 const UNSEEN = "In the program, not seen by a script";
 
-/** `mpc.tracks` is above `mpc.tracks.normalTracks`, and that above `mpc.tracks.normalTracks[i]`. */
-const isAbove = (table: string, other: string) => other.startsWith(`${table}.`) || other.startsWith(`${table}[`);
-
 function chapterOf(table: string) {
   return CHAPTERS.find((c) => c.tables.some((t) => t === table || isAbove(t, table))) ?? CHAPTERS.at(-1)!;
 }
@@ -113,7 +121,7 @@ const anchor = (heading: string) =>
 const unseenTitle = (owner: string) => (owner === "unknown" ? "Others" : `\`${owner}\``);
 
 /** The table of contents: chapters, and below them the tables as a tree. */
-function contents(api: Api, notes: Notes): string[] {
+function contents(api: Joined, notes: Notes): string[] {
   const entry = (depth: number, label: string, heading: string, short?: string) =>
     `${"  ".repeat(depth)}- [${label}](#${anchor(heading)})${short ? `: ${short}` : ""}`;
   const out: string[] = [];
@@ -128,7 +136,7 @@ function contents(api: Api, notes: Notes): string[] {
       out.push(entry(1 + above.length, label, table, notes[table]?.short));
     }
   }
-  out.push(entry(0, `**${UNSEEN}**`, UNSEEN, "probably out of reach"));
+  out.push(entry(0, `**${UNSEEN}**`, UNSEEN, "registered, but in no list of scripts"));
   for (const owner of Object.keys(api.unseen))
     out.push(entry(1, unseenTitle(owner), unseenTitle(owner), notes[owner]?.short));
   return out;
@@ -145,7 +153,7 @@ function signature(name: string, f: Func): string {
 }
 
 /** Notes that fit nothing in the API: a renamed or removed function must not keep its old description (D3). */
-export function staleNotes(api: Api, notes: Notes): string[] {
+export function staleNotes(api: Joined, notes: Notes): string[] {
   const stale: string[] = [];
   for (const [table, note] of Object.entries(notes)) {
     const t = api.tables[table];
@@ -159,24 +167,38 @@ export function staleNotes(api: Api, notes: Notes): string[] {
 }
 
 /** One line per test result, e.g. "💥 Crash: `ExportSequence()`: App crashes ... (who, device, firmware, date)". */
-function tests(note: Notes[string] | undefined, t: Table): string[] {
+function tests(note: Notes[string] | undefined, t: JoinedTable): string[] {
   const known = Object.entries(note?.tests ?? {}).filter(([name]) => name in t.functions || name in t.properties);
   return known.flatMap(([name, list]) =>
     list.map((t) => {
       const where = [t.by + (t.spec ? ` ${t.spec}` : ""), t.device, t.firmware, t.date].filter(Boolean).join(", ");
-      return `- ${STATUS[t.status]}\`${t.call ?? name}\`: ${t.result} _(${where})_`;
+      const sdk = t.sdk ? ` The SDK says: ${t.sdk}` : "";
+      return `- ${STATUS[t.status]}\`${t.call ?? name}\`: ${t.result} _(${where})_${sdk}`;
     }),
   );
 }
 
+/** `: number` and whether it can be written, for what the SDK says it of. */
+const typed = (p: { type?: string }) => (p.type ? `: ${p.type}` : "");
+const access = (p: { access?: string }) =>
+  !p.access ? "" : p.access === "unclear" ? ", access unclear" : `, ${p.access}`;
+
+/** Where the sources differ, one line per function. */
+function differences(t: JoinedTable): string[] {
+  return Object.entries(t.functions).flatMap(([name, f]: [string, JoinedFunc]) =>
+    f.differs ? [`- \`${name}\`: the program says \`${f.differs.program}\`, the SDK \`${f.differs.sdk}\`.`] : [],
+  );
+}
+
 /** Rows of a table: properties with their accessors first, then the functions. */
-function rows(t: Table, note: Notes[string] | undefined): string[] {
+function rows(t: JoinedTable, note: Notes[string] | undefined): string[] {
   const out: string[] = [];
-  const row = (what: string, name: string, marks: (string | false)[], fallback = "_Not described yet._") => {
-    const tested = note?.tests?.[name] && "tested";
-    out.push(
-      `| ${cell(what)} | ${cell(note?.text?.[name] ?? fallback)} | ${[...marks, tested].filter(Boolean).join(", ")} |`,
-    );
+  const row = (what: string, name: string, marks: string[]) => {
+    const unread = t.functions[name] && !t.functions[name].params && !t.functions[name].property;
+    const text =
+      (unread ? "_Arguments not found in the program._ " : "") + (note?.text?.[name] ?? "_Not described yet._");
+    const tested = note?.tests?.[name] ? ["tested"] : [];
+    out.push(`| ${cell(what)} | ${cell(text)} | ${[...marks, ...tested].join(", ")} |`);
   };
   // Property → its functions: BPM → GetBPM, SetBPM
   const accessors = new Map<string, string[]>();
@@ -184,10 +206,8 @@ function rows(t: Table, note: Notes[string] | undefined): string[] {
     if (f.property) accessors.set(f.property, [...(accessors.get(f.property) ?? []), name]);
   for (const [name, p] of Object.entries(t.properties)) {
     const via = accessors.get(name);
-    row(`\`${name}\` property${via ? `, also ${via.map((n) => `\`${n}\``).join(", ")}` : ""}`, name, [
-      "seen",
-      p.program && "program",
-    ]);
+    const also = via ? `, also ${via.map((n) => `\`${n}\``).join(", ")}` : "";
+    row(`\`${name}${typed(p)}\` property${access(p)}${also}`, name, p.sources);
   }
   for (const [name, f] of Object.entries(t.functions)) {
     if (f.property && f.property in t.properties) continue;
@@ -196,15 +216,9 @@ function rows(t: Table, note: Notes[string] | undefined): string[] {
       const getter = `Get${f.property}`;
       if (name !== getter && getter in t.functions) continue;
       const names = accessors.get(f.property)!.map((n) => `\`${n}\``);
-      row(names.join(", "), name, ["seen", "program"]);
-    } else {
-      const unread = f.params ? "" : "_Arguments not found in the program._ ";
-      const text = unread + (note?.text?.[name] ?? "_Not described yet._");
-      out.push(
-        `| ${cell(signature(name, f))} | ${cell(text)} | ` +
-          `${["seen", f.params && "program", note?.tests?.[name] && "tested"].filter(Boolean).join(", ")} |`,
-      );
-    }
+      const kind = f.type ? ` (${f.type}${access(f)})` : "";
+      row(names.join(", ") + kind, name, f.sources);
+    } else row(signature(name, f), name, f.sources);
   }
   return out;
 }
@@ -212,24 +226,34 @@ function rows(t: Table, note: Notes[string] | undefined): string[] {
 const HEAD = ["| Name | What it does | Known from |", "| --- | --- | --- |"];
 
 /** The Markdown, formatted with the repo's Prettier config. */
-export async function luaReference(api: Api, notes: Notes): Promise<string> {
+export async function luaReference(api: Joined, notes: Notes): Promise<string> {
   const out = [
-    `# Lua API of the MPC, firmware ${api.firmware}`,
+    `# Lua API of the MPC, firmware ${api.firmware.sdk}`,
     "",
-    "Generated by `npm run lua-api` from `api.json` (read from the program) and `notes.json` (by hand); do not edit. " +
-      "How scripts are loaded, what `.value` means and the known traps: [README.md](README.md).",
+    "Generated by `npm run lua-api` from `api.json` (read from the program), `sdk.json` (from the SDK) and `notes.json` " +
+      "(by hand); do not edit. How scripts are loaded, what `.value` means and the known traps: [README.md](README.md).",
     "",
     "**Everything that is not marked _tested_ is unverified.** The marks say where an entry comes from:",
     "",
-    `- _seen_: a script found the name on firmware ${api.seen}. List by [open-mpc/mpc-controllers](${COMMUNITY}) ` +
-      "(CC BY 4.0), from a dump by `fuzboxz`.",
-    `- _program_: arguments and types were read from the program of firmware ${api.firmware}. A name may be misleading ` +
-      "there as well.",
-    "- _tested_: somebody called it on a device; the results are below the table. ⚠️ it behaves differently from what " +
-      "its name or the program says, 💥 the app crashed.",
+    `- _seen_: a script found the name on firmware ${api.firmware.seen}. List by ` +
+      `[open-mpc/mpc-controllers](${COMMUNITY}) (CC BY 4.0), from a dump by \`fuzboxz\`.`,
+    `- _program_: arguments and types were read from the program of firmware ${api.firmware.program}. A name may be ` +
+      "misleading there as well. Where the program gives no type, the one shown is the SDK's.",
+    `- _SDK_: Akai documents it for firmware ${api.firmware.sdk} in the [official SDK](${SDK}). Akai says itself that ` +
+      "not every type has been tried from a script, and that other firmware versions may differ.",
+    "- _tested_: somebody called it on a device; the results are below the table, each with its firmware. ⚠️ it " +
+      "behaves differently from what its name or a source says, 💥 the app crashed.",
+    "",
+    "An entry without _SDK_ is only known from firmware 3.10; it is not known to be removed. The functions that a " +
+      "script writes itself and the MPC calls, such as `OnLoad` and `HandleMIDICC` in `dev`, are of that kind: the SDK " +
+      "describes them on a page of their own.",
+    "",
+    "Every property also has `GetName()` and, if it can be written, `SetName(value)`, with its own name for `Name`; " +
+      "the marks of the property cover them.",
     "",
     "`?` is an argument without a name in the program, `(…)` means the arguments are not known. `integer` is a whole " +
-      "number. A function without `→` returns nothing, or its type is not known.",
+      "number. A function without `→` returns nothing, or its type is not known. `mpc.tui` exists only with a touch " +
+      "screen, and its `Open` only on the desktop.",
     "",
     "## Contents",
     "",
@@ -238,7 +262,7 @@ export async function luaReference(api: Api, notes: Notes): Promise<string> {
     ...contents(api, notes),
   ];
   // Some tables are the same under two names (`clipMatrix`, `masterClipMatrix`): list them once, then refer to it
-  const done: [string, Table][] = [];
+  const done: [string, JoinedTable][] = [];
   let chapter: (typeof CHAPTERS)[number] | undefined;
   const order = (name: string) => CHAPTERS.indexOf(chapterOf(name));
   for (const [name, t] of Object.entries(api.tables).sort(([a], [b]) => order(a) - order(b))) {
@@ -253,6 +277,8 @@ export async function luaReference(api: Api, notes: Notes): Promise<string> {
     const same = done.find(([, d]) => isDeepStrictEqual([d.functions, d.properties], [t.functions, t.properties]));
     if (same && !note?.text) out.push(`The same functions as \`${same[0]}\`.`);
     else out.push(...HEAD, ...rows(t, note));
+    const differing = differences(t);
+    if (differing.length > 0) out.push("", "The sources differ:", "", ...differing);
     const tested = tests(note, t);
     if (tested.length > 0) out.push("", "Tested:", "", ...tested);
     done.push([name, t]);

@@ -98,6 +98,30 @@ not by reading. From now on the assistant decides this itself (D18).
 During the second review the reviewer wrote three cards into the real board and made a worktree by mistake: its trial folder had not been created, and the
 commands ran in the project instead. Everything was removed again.
 
+## 064 Lua reference for firmware 3.11 (2026-12-29)
+
+Docs and tools only, nothing runs on the MPC. [Requirements](../specs/064-lua-reference-3.11/requirements.md)
+
+| Step         | Who      | Result                                                                    | Cost         |
+| ------------ | -------- | ------------------------------------------------------------------------- | ------------ |
+| Intent       | user, AI | approved; 030 dropped, as the SDK gives its list                          | not measured |
+| Requirements | user, AI | D3 to D6                                                                  | not measured |
+| Design       | AI       | design and manual test                                                    | $0.44        |
+| Ready        | AI       | Definition of Ready met                                                   | $0.05        |
+| Build        | AI       | done, tests green                                                         | $1.03, 1 run |
+| AI review    | Opus     | 2 important and 7 small findings, all fixed                               | $1.84, 1 run |
+| Manual test  | user, AI | all 4 tests passed                                                        | $0.30        |
+| Code review  | AI       | left out: docs and laptop tools only, easy to take back, covered by tests | –            |
+| Pull request | user     | –                                                                         | –            |
+
+No spec: 51% of $27.15 since 2026-12-29.
+
+| #   | Finding                                                             | Found by  | Step      | Kind      | Could have been found in                    |
+| --- | ------------------------------------------------------------------- | --------- | --------- | --------- | ------------------------------------------- |
+| 1   | A changed page of the SDK was read halfway                          | AI review | AI review | bug       | build: change each special case of the page |
+| 2   | `SetCurrentTrack` showed in its row what a test contradicts         | AI review | AI review | wrong doc | build: hold the row against D4              |
+| 3   | Seven smaller ones: stack traces, wording, docs, names of arguments | AI review | AI review | docs      | build                                       |
+
 ## What the AI review finds
 
 Important, small, dropped and missed are explained in [CONTRIBUTING.md](../CONTRIBUTING.md#findings-of-the-ai-review). Missed ones are added
@@ -107,6 +131,7 @@ when they come up, also after the merge.
 | ---- | ---------------------- | --------- | ----- | ------- | ------------------------------- |
 | 046  | the build              | ?         | ?     | 0       | 2 (12 and 13 in the list above) |
 | 046  | the changes since then | 2         | 4     | 0       | 0                               |
+| 064  | the build              | 2         | 7     | 0       | 0                               |
 
 `?`: 12 real findings, not sorted by weight at the time.
 
