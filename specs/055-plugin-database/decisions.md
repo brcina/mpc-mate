@@ -6,7 +6,8 @@
 - **Cheaper way?** Only a table for the drum synth. It would be built again for 052 and 053.
 - **If we do nothing?** The assistant misses the hi-hat of the drum synth, as in daily use (2026-12-29).
 - **Weak point: upkeep.** It only grows if telling it is easy: in the conversation, and only for what is really used.
-- **Weak point: source.** Each entry says where it comes from (user, MPC, measured). Proposal: the user's entry counts first.
+- **Weak point: source.** Each entry says where it comes from (user, MPC, measured). Proposal: the user's entry counts first. For the category of a
+  preset it is the other way round, the MPC counts first (user, 2026-12-29, [052](../052-preset-category/decisions.md)).
 - **Conflicts with something we decided?** None. Takes the point "DrumSynth marked as drum machine" out of 042.
 - **Another way to look:** a screenshot of the MPC ([follow-up](../../FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)) could show the knobs of a plugin and the drum chosen. Only if
   file and API do not give it.

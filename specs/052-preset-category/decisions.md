@@ -12,3 +12,5 @@
   counts. So 055 comes first.
 - **Another way to look:** a screenshot of the MPC ([follow-up](../../FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)) could show the category of a preset in the browser. Only if
   file and API do not give it.
+- **What is read from the MPC wins** (user, 2026-12-29): if the MPC has a category for a preset, it counts, also when the user has an entry of
+  their own in 055. The entry of the user only fills the gap.
