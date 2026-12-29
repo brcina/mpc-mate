@@ -55,6 +55,12 @@ the user:
   (`GetSize()`)? Does `DeleteEvent` or `SetNoteVelocity` with the string it returned then act on the old note? Does a string made in
   another clip work as well? Guess: possible, as the clip bridge removes notes by their content; not tried.
 
+For [050](../050-write-automation/intent.md) (2026-12-29), under the same conditions:
+
+- **Q11 Automation.** Do `CreateTrackAutomationEvent`, `CreateProgramAutomationEvent` and `CreateInstrumentAutomationEvent` insert the point
+  into the selected clip, or only return it? Which `paramIndex` and `paramName` belong to volume, filter and a knob of a plugin: does a movement
+  recorded by hand show them in the saved file? Is it heard, shown on the screen, and one undo step?
+
 Answered without the device (2026-12-25):
 
 - **Q3** `project.BPM` is the tempo of the sequencer, `currentSequence.GetBPM()` that of the current sequence (SDK, API

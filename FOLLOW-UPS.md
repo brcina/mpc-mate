@@ -158,17 +158,11 @@ folders under `/usr/share/Akai/Content/Synths/<Maker - MPC - Plugin>/Presets/`, 
 Instruments) have none: category unknown there.
 Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, so exactly where no category is known.
 
-### Write automation
-
-Idea (user, 2026-12-29): the assistant writes automation, e.g. a filter that opens over eight bars. A spec of its own, after
-[049](specs/049-change-notes-in-clips/). The Lua API has functions for it (`CreateTrackAutomationEvent`,
-`CreateProgramAutomationEvent`, `CreateInstrumentAutomationEvent`, `SetAutomationValue`); none was tried, and whether they
-insert the point or only return it is open. Reading it back is "Automation" below.
-
 ### Automation
 
 Automation, moved from the Follow-ups (2026-12-11): the overview only counts automation events (`parameter`
 numbers unknown). Which parameters are automated, and does it change how a pad sounds? (Spec 017, 2026-12-06)
+Writing it is [050](specs/050-write-automation/) (2026-12-29).
 
 ## B · Assistant interface
 
