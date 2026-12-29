@@ -49,6 +49,14 @@ Collected on 2026-12-29, nothing decided.
   tried. Or by comparison: turn one knob, save, see which number changed.
 - Presets: `PluginPresetIndex` (writable), `NextPluginPreset()` and `GetPluginPresetNamePreview(index)` of the selected track, not tried.
 
+### Idea: a database of all presets, to search in (user, 2026-12-29)
+
+Something like "init preset db": read all presets of the MPC once, so that the assistant can also propose one ("a warm
+bass I have not used yet"), not only name those of the song. Not decided. It would be a new expectation, and the intent
+leaves out automatic filling at first. To settle: part of 055 or a spec of its own; how it stays current (a new
+expansion moves positions); what is read stays apart from what the user told. Where the files are: findings of
+[052](../052-preset-category/requirements.md) (about 10,400 factory presets).
+
 ### Open questions
 
 - Is the kind of drum among the 403 values, and can a drum of the DrumSynth be exchanged at all (the user thinks not)?
