@@ -4,32 +4,20 @@
 
 - [ ] Approved by the user
 
-_Draft (2026-12-26), not yet talked over with the user._
+## Motivation
 
-## Job story
+When the MPC does not answer, I only learn that it cannot be reached. Whether it is the cable, the Wi-Fi or something on the MPC I have to
+find out myself, and that takes me out of the music.
 
-When the MPC does not answer, I want one command that tells me what is missing, so I can go on making music instead of
-searching for the cause.
+## Result
 
-## Why
-
-Today `ping` only says that the MPC is not reachable. Whether it is the cable, the network or the script has to be found out by
-hand.
-
-## Afterwards
-
-`mpc-mate ping` names the first thing that is missing and what to do about it.
+If the MPC does not answer, the assistant tells me what is missing and what I should do. I do not have to search myself.
 
 ## Not included
 
-Repairing the connection or changing the config by itself.
+- Repairing the connection or changing settings by itself.
+- Looking for the MPC when it has a new address: that is [059](../059-find-mpc-address/intent.md).
 
-## Challenge
+## Effort
 
-- **Cheaper way?** A local shell script does part of it today, but only on one computer.
-- **If we do nothing?** Every broken connection costs several commands by hand.
-- **Conflicts with another spec?** None known.
-
-## Worth
-
-_Open: to be settled with the user._
+Small to medium: the single checks exist already in a script on one laptop, they become part of the tool and reach the assistant.

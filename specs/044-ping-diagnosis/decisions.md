@@ -1,12 +1,10 @@
 # 044 Ping diagnosis: decisions
 
-One entry per decision, numbered D1, D2, … and never renumbered: other files refer to them (`NNN/D1`). Short: what was
-decided, what else was possible, why this one. Newest at the bottom. Older specs keep their decisions in
-[requirements.md](requirements.md).
+## Challenge
 
-## D1 …
-
-- **Decided:** …
-- **Instead of:** … (or "nothing else considered")
-- **Because:** …
-- **Consequence:** … (optional)
+- **The assistant tells it, not only the command `ping`** (user, 2026-12-29): while making music the user talks to the assistant, not to the
+  terminal.
+- **Cheaper way?** The local shell script does part of it today, but only on one computer, and the assistant does not know it.
+- **If we do nothing?** Every broken connection costs several commands by hand, as on 2026-12-25: the cable was in, only the network was wrong.
+- **Weak point:** when the MPC works, the checks must not make anything slower; they are only needed when it does not answer.
+- **Conflicts with something we decided?** None known.
