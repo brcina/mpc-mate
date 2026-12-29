@@ -35,7 +35,7 @@ the device one after the other.
 - [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea, challenged (2026-12-29, user); after 055; research first
 - [ ] ⇉ [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
 - [ ] [055 Plugin database](specs/055-plugin-database/) · Idea, challenged (2026-12-29, user); before 052 and 053; needs Q12 of 040
-- [ ] ⇉ [056 Longer clips](specs/056-longer-clips/) · Idea (2026-12-29), intent waits for the approval of the user
+- [ ] ⇉ [056 Longer clips](specs/056-longer-clips/) · Idea, challenged (2026-12-29, user)
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).
