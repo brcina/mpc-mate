@@ -326,6 +326,7 @@ Local branches without a pull request are rebased and merged with `--ff-only`, w
 | Workflow     | [docs/workflow.md](docs/workflow.md)       | This workflow as diagrams. The rules are here, not there.                                                                                                    |
 | Process log  | [docs/process-log.md](docs/process-log.md) | What each step of the workflow brought, per spec, and what was changed because of it.                                                                        |
 | Research     | [docs/research.md](docs/research.md)       | Research, rejected paths, device findings.                                                                                                                   |
+| API gaps     | [docs/api-gaps.md](docs/api-gaps.md)       | What we cannot build because the Lua API lacks it, and what we do instead.                                                                                   |
 | Format       | [docs/xpj-format.md](docs/xpj-format.md)   | The `.xpj` file format, verified on the device.                                                                                                              |
 
 **Requirements or design?** Whatever a user sees or decides (commands, output, messages, configuration) is a
