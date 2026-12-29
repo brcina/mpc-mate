@@ -41,6 +41,7 @@ the device one after the other.
 - [ ] ⇉ [060 Read the mix](specs/060-read-mix/) · Idea, challenged (2026-12-29, user); the settings first, the real level needs research (053, 054)
 - [ ] [061 Change settings](specs/061-change-settings/) · Idea, challenged (2026-12-29, user); after 060
 - [ ] ⇉ [062 Permissions](specs/062-permissions/) · Idea, challenged (2026-12-29, user); before 045, 049, 050 and 061
+- [ ] ⇉ [063 Cost of AI work](specs/063-cost-of-ai-work/) · Idea, challenged (improvement, 2026-12-29, user)
 
 ## Then (v2: Lua script on the MPC)
 
