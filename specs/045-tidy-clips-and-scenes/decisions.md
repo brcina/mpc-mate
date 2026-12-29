@@ -10,8 +10,8 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
   (user, 2026-12-29).
 - **Instead of:** tapping the name in the Row Settings window by script or over the network.
 - **Because:** the Lua API cannot set the name of a scene ([API gaps](../../docs/api-gaps.md)), the rest is a hack.
-- **Consequence:** the scene itself keeps its name until the user types it on the MPC. The pattern "part, then scene" is a
-  proposal of the assistant, open for the grill phase.
+- **Consequence:** the scene itself keeps its name until the user types it on the MPC. The pattern is
+  "part, then scene" (user, 2026-12-29).
 
 ## D2 Moving clips belongs to this spec
 
@@ -51,3 +51,24 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
 - **Instead of:** one per step, or keeping all.
 - **Because:** saving blocks the MPC for a moment, and a copy with samples can take 100 to 470 MB.
 - **Consequence:** the oldest is deleted when a fourth is made; only copies the tool made itself are ever deleted.
+
+## D7 Two scenes with the same name are told apart by their clips
+
+- **Decided:** a copied scene keeps the name of its source; its clips get a number, e.g. `Drums Verse 2`, and the assistant names the
+  number of the scene as well (user, 2026-12-29).
+- **Instead of:** asking the user to rename the copy on the MPC each time.
+- **Because:** a script cannot set the name (D1).
+
+## D8 One yes for the whole list
+
+- **Decided:** the assistant shows everything it will rename, copy, move and delete as one list; after one yes, safety copy and all
+  steps run (user, 2026-12-29).
+- **Instead of:** a yes for each step.
+- **Because:** tidying one song took about 15 steps in the first real case.
+- **Consequence:** one list is one tidying in the sense of D6. If a step fails, the tool stops, says what was done and what
+  not, and leaves the rest.
+
+## D9 Only while the MPC stands still
+
+- **Decided:** no tidying while the MPC plays or records, or with a dialog open (user, 2026-12-29).
+- **Because:** the safety copy cannot be saved then anyway (007/D6).
