@@ -276,6 +276,51 @@ sequenceDiagram
 If the script does not answer the `ping`, the files are copied and nothing is reloaded. With `--restart` the app is
 started again over SSH instead, which closes the open project.
 
+## The end-to-end test
+
+`npm run e2e` runs on the computer and calls the same functions as the CLI and the MCP server. What only the test needs
+(load the test project, save it, change something as someone else) is a second Lua script, `mpce2e.lua`, which is on the
+MPC only during a run. Its messages start differently, so each script ignores those of the other.
+
+```mermaid
+flowchart LR
+  e2e["npm run e2e"] -- "write, take back, …" --> script["mpcmate.lua"]
+  e2e -- "open, save, change" --> test["mpce2e.lua,<br/>only during the run"]
+  e2e -- "SSH: place the test project,<br/>read what was saved" --> file[("Test project<br/>.xpj")]
+  script -- "Lua API" --> app["MPC app"]
+  test -- "Lua API" --> app
+  app -- "saves" --> file
+
+  classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
+  classDef device fill:#22c55e,stroke:#14532d,color:#000
+  class e2e ai
+  class script,test,file,app device
+```
+
+One run, in order. A failed group does not stop the run; blue is decided or reported by the computer.
+
+```mermaid
+flowchart TB
+  look{"MPC free?<br/>not playing or recording,<br/>no dialog"}
+  look -- yes --> copy["safety copy of<br/>the open song"]
+  copy --> inst["install the new script<br/>and mpce2e.lua"]
+  inst --> load["load the test project,<br/>fresh from the repo"]
+  load --> group["one group: call mpc-mate,<br/>save, compare the file"]
+  group -- "next: Install, Write, Copy,<br/>Refuse, Take back" --> load
+  group --> clean["take mpce2e.lua off"]
+  clean --> report["report"]
+  look -- no --> stop(["end with the reason"])
+  copy -- failed --> stop
+  inst -- failed --> clean
+
+  classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
+  classDef device fill:#22c55e,stroke:#14532d,color:#000
+  classDef side fill:#9ca3af,stroke:#374151,color:#000
+  class look,report ai
+  class copy,inst,load,group,clean device
+  class stop side
+```
+
 ## Where to read the code
 
 One question at a time, in this order:

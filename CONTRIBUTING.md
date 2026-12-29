@@ -356,7 +356,8 @@ artificially small).
    design. A finding that claims a bug comes with proof: a failing test or the steps that show it. Without proof it is a guess,
    which is checked first and not fixed on suspicion. Findings are fixed on the branch or answered, and each is
    written down in `review.md` ([below](#findings-of-the-ai-review)); deferred ones go into [FOLLOW-UPS.md](FOLLOW-UPS.md), with a title line under "Follow-ups" in `ROADMAP.md`.
-3. Manual test along `specs/NNN-title/manual-test.md` (see [below](#manual-test)).
+3. If the build changes the script or the writing to the MPC, the [end-to-end test](#end-to-end-test) on the device, right before the
+   manual test. Then the manual test along `specs/NNN-title/manual-test.md` (see [below](#manual-test)).
 4. No second AI review after the review fixes, as a rule: the tests and step 1 are enough. One short review of a fix
    commit alone, by a separate agent as in step 2, only when the fix touches something that is costly to get wrong:
    security, a lock or an open port, data loss, or a write to the device. Not for every fix that changes logic, and
@@ -383,7 +384,8 @@ artificially small).
    [process log](#process-log) by then.
 
    Pull request, after asking the user; if the code review was left out, the assistant pushes the branch and opens it without asking. Only when every step of `manual-test.md` has passed and every acceptance
-   criterion is ticked; what does not apply is named with the reason. The same commit round fills in "Outcome"
+   criterion is ticked; what does not apply is named with the reason. If the code has changed since the
+   [end-to-end test](#end-to-end-test), it runs again first. The same commit round fills in "Outcome"
    and the entry in the [process log](#process-log).
    Description: what it delivers in one sentence and the link to the spec; no checklist, no review findings. The
    template `.github/pull_request_template.md` gives the sections (what changes, side effects, tested, left out).
@@ -428,6 +430,21 @@ Manual test, so that the card can link to it. The numbers and the important find
 sentence each, go onto the card as a comment (`npm run backlog -- task edit 62 --comment "…" --author claude`), not into the conversation; the
 file is not opened for the user. The assistant asks in the conversation only if a fix changes behaviour or architecture. The user can ask to see a
 finding: the assistant then runs its test without and with the fix. The file is public: neutral summaries only, like the process log.
+
+#### End-to-end test
+
+`npm run e2e` tries writing, refusing and taking back on the real MPC, without AI and without anything being pressed on it
+([038](specs/038-e2e-on-device/)). `npm test` does not start it.
+
+- **When:** in every build that changes the script or the writing to the MPC, right before the manual test, and again before
+  the pull request only if the code has changed since.
+- **Who:** the assistant, which asks each time whether the MPC is free. The user can start it by hand at any time.
+- **What it does on the MPC:** it first saves a safety copy of the open project to `Internal > mpc-mate-safety`, then loads
+  its own test project, which stays open at the end. The tested script stays installed; the report names it.
+- **Report:** if every group is `ok`, the assistant says so in one sentence.
+- **New behaviour:** a spec that changes the script or the writing to the MPC adds its checks to this test. Its `manual-test.md`
+  keeps only what needs the user: hearing, seeing, judging, pressing something on the MPC, the cable. What the test checks is
+  not tried by hand in addition, also when it is new.
 
 #### Manual test
 

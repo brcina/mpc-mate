@@ -3,6 +3,7 @@
 ```sh
 npm test            # tests
 npm run typecheck   # type check
+npm run e2e         # end-to-end test on the real MPC, it writes to it (CONTRIBUTING.md)
 npm run docs        # regenerate docs/assistant-interface.md after changing texts in src/mcp.ts
 npm run lua-api     # regenerate docs/lua-api/reference.md after changing notes.json, api.json or sdk.json
 npm run lua-sdk     # read a new copy of the official SDK into docs/lua-api/sdk.json
@@ -49,6 +50,7 @@ mpc-mate/
 │  ├─ docs/        docs/assistant-interface.md from the tool texts
 │  ├─ lua-api/     the Lua API reference: *.py read it from the MPC program, sdk.ts from the SDK, join.ts joins both, reference.ts builds the document
 │  ├─ script/      builds the Lua script
+│  ├─ e2e/         the end-to-end test on the MPC and its Lua script (npm run e2e, tools/e2e.ts)
 │  └─ specs/       next spec number and folder from the template
 ├─ test/           node:test, fixtures/ with real projects
 ├─ specs/          one folder per piece of work: requirements, design

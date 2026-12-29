@@ -195,12 +195,12 @@ result goes into "Outcome".
 
 ## Tasks
 
-- [ ] **1** `src/midi.ts`: kind of message; `mpce2e.lua` with its test
-- [ ] **2** The three unknowns on the MPC, results into `requirements.md`
-- [ ] **3** `device.ts`: look, safety copy, rotation, place and remove files (D3, D5, D9)
-- [ ] **4** `run.ts`: order, early ends, cleaning up, settings (D1, D8, D11)
-- [ ] **5** `compare.ts` and the five groups (D4)
-- [ ] **6** Report, times, exit code (D7, D8)
-- [ ] **7** First whole run on the MPC, then each group broken on purpose
-- [ ] **8** `CONTRIBUTING.md` and `docs/workflow.md`: when it runs, who asks, what stays in `manual-test.md` (D6, D12); `docs/development.md`: the command;
+- [x] **1** `src/midi.ts`: kind of message; `mpce2e.lua` with its test
+- [x] **2** The three unknowns on the MPC, results into `requirements.md`
+- [x] **3** `device.ts`: look, safety copy, rotation, place and remove files (D3, D5, D9)
+- [x] **4** `run.ts`: order, early ends, cleaning up, settings (D1, D8, D11)
+- [x] **5** `compare.ts` and the five groups (D4)
+- [x] **6** Report, times, exit code (D7, D8)
+- [x] **7** First whole run on the MPC, then each group broken on purpose
+- [x] **8** `CONTRIBUTING.md` and `docs/workflow.md`: when it runs, who asks, what stays in `manual-test.md` (D6, D12); `docs/development.md`: the command;
       `docs/architecture.md`: the script of the test

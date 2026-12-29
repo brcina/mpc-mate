@@ -170,53 +170,80 @@ _Grill phase started on 2026-12-29._
 
 Start and safety (E1, E4, E5):
 
-- [ ] D10: one command runs all groups without anything being pressed on the MPC; `npm test` does not start it and needs no MPC.
-- [ ] D5: with a song open that has an unsaved change, there is a new copy in the folder for it before the test project is loaded. The copy opens
+- [x] D10: one command runs all groups without anything being pressed on the MPC; `npm test` does not start it and needs no MPC.
+- [x] D5: with a song open that has an unsaved change, there is a new copy in the folder for it before the test project is loaded. The copy opens
       on the MPC and holds the change; the file of the song has the same checksum as before.
-- [ ] D5: a song that was never saved is copied as well.
-- [ ] D5: if the copy fails, the test ends with the reason, and the song is still open (against the made-up MPC). A copy counts as made
+- [x] D5: a song that was never saved is copied as well.
+- [x] D5: if the copy fails, the test ends with the reason, and the song is still open (against the made-up MPC). A copy counts as made
       only when the project file and all its samples are there.
-- [ ] D11: the copy is made before anything is installed; if the installed script does not answer or is too old, the test does not start.
-- [ ] D11: the app is still the same process after the run.
-- [ ] D9: after four runs with a song open there are three copies, the oldest is gone, and nothing else in the folder is touched. With the
+- [x] D11: the copy is made before anything is installed; if the installed script does not answer or is too old, the test does not start.
+- [x] D11: the app is still the same process after the run.
+- [x] D9: after four runs with a song open there are three copies, the oldest is gone, and nothing else in the folder is touched. With the
       test project open the copy goes to a place of its own, and the three stay.
-- [ ] D13: a safety copy that was opened and saved again is not deleted and does not count as one of the three.
-- [ ] D1: while the MPC plays, records or shows a dialog, or if it does not answer, the test ends with the reason before anything is written
+- [x] D13: a safety copy that was opened and saved again is not deleted and does not count as one of the three.
+- [x] D1: while the MPC plays, records or shows a dialog, or if it does not answer, the test ends with the reason before anything is written
       (dialog and playing on the MPC, the rest against the made-up MPC).
-- [ ] D3: every run starts from the file in the repo; what an earlier run left of the test project, its AutoSave folder included, is removed before.
-- [ ] D11: nothing is written before the MPC names the test project as the open one, and after loading its slots are empty.
-- [ ] D11: outside its own folders the test changes no file of a project; the script of the test is removed at the end, also after a failure.
-- [ ] D11: with `readOnly` set in the settings of the user the groups run all the same.
+- [x] D3: every run starts from the file in the repo; what an earlier run left of the test project, its AutoSave folder included, is removed before.
+- [x] D11: nothing is written before the MPC names the test project as the open one, and after loading its slots are empty.
+- [x] D11: outside its own folders the test changes no file of a project; the script of the test is removed at the end, also after a failure.
+- [x] D11: with `readOnly` set in the settings of the user the groups run all the same.
 
 Groups (E1, E3; D4):
 
-- [ ] Install: after the install the script answers with the identifier of the build just made.
-- [ ] Write: a clip of 8 notes and one of 256 on a plugin track, and one on the drum machine, are in the project file with the pitch, start, length and
+- [x] Install: after the install the script answers with the identifier of the build just made.
+- [x] Write: a clip of 8 notes and one of 256 on a plugin track, and one on the drum machine, are in the project file with the pitch, start, length and
       velocity that were sent.
-- [ ] Copy: the copy has the notes of the original and two more; the original is unchanged.
-- [ ] Refuse: occupied slot, unknown track, scene 99, drum kit, invalid notes and read-only mode are each refused with their reason; afterwards
+- [x] Copy: the copy has the notes of the original and two more; the original is unchanged.
+- [x] Refuse: occupied slot, unknown track, scene 99, drum kit, invalid notes and read-only mode are each refused with their reason; afterwards
       the clips are the same as before.
-- [ ] Take back: the clip is gone; after a change by someone else it is refused and the clip is still there.
-- [ ] Each group has failed at least once against code broken on purpose for it. What was broken is noted in "Outcome".
+- [x] Take back: the clip is gone; after a change by someone else it is refused and the clip is still there.
+- [x] Each group has failed at least once against code broken on purpose for it. What was broken is noted in "Outcome".
 
 Failures and report (E2, E6):
 
-- [ ] D8: when one group fails, the others still run, each on a freshly loaded test project; the exit code is not 0.
-- [ ] D8: loading between the groups brings no dialog, although the group before has changed the project.
-- [ ] D8, D11: the run ends at once, with the reason, when the install fails, the MPC no longer answers, a dialog is open, it plays or records, or
+- [x] D8: when one group fails, the others still run, each on a freshly loaded test project; the exit code is not 0.
+- [x] D8: loading between the groups brings no dialog, although the group before has changed the project.
+- [x] D8, D11: the run ends at once, with the reason, when the install fails, the MPC no longer answers, a dialog is open, it plays or records, or
       another project is open (against the made-up MPC, except for the dialog).
-- [ ] D8: the report has one line per group, for a failure what was expected and what came, the number of failed groups, and the place of a new
+- [x] D8: the report has one line per group, for a failure what was expected and what came, the number of failed groups, and the place of a new
       safety copy. The project file of a failed group is on the laptop.
-- [ ] D7: the median of 20 calls each of `ping` and `state` is shown; from 100 ms there is a warning, and the exit code does not change. The
+- [x] D7: the median of 20 calls each of `ping` and `state` is shown; from 100 ms there is a warning, and the exit code does not change. The
       times for 8 and 256 notes are shown.
 
 Workflow (E7):
 
-- [ ] D6: `CONTRIBUTING.md` says when the test runs, who starts it and that the assistant asks first; `docs/workflow.md` shows it.
-- [ ] D12: `CONTRIBUTING.md` says that a spec which changes the script or the writing to the MPC adds its checks to this test, and that its
+- [x] D6: `CONTRIBUTING.md` says when the test runs, who starts it and that the assistant asks first; `docs/workflow.md` shows it.
+- [x] D12: `CONTRIBUTING.md` says that a spec which changes the script or the writing to the MPC adds its checks to this test, and that its
       `manual-test.md` keeps only what needs the user: hearing, seeing, judging, pressing something on the MPC, the cable. What the test checks
       is not tried by hand in addition, also when it is new.
 
 ## Outcome
 
-_After the build: findings, deviations._
+**First runs on the MPC** (2026-12-29, MPC Live III, firmware 3.11.0.12). The unchanged build passed all five groups. Then `mpcmate.lua` was
+broken on purpose, one place at a time; each time the group meant for it failed:
+
+| Group     | Broken                                           | Reported                                                                   |
+| --------- | ------------------------------------------------ | -------------------------------------------------------------------------- |
+| Write     | each note starts one pulse later                 | Write (and Copy, Refuse, Take back, which write too): start 1 instead of 0 |
+| Copy      | the added notes are left out                     | Copy: 8 notes instead of 10                                                |
+| Refuse    | the check of the type of the track               | Refuse: a drum kit was written                                             |
+| Take back | the comparison with the undo list                | Take back: taken back after a change by someone else                       |
+| Install   | `reload` answers but does not switch the setting | Install, but only in the second run                                        |
+
+The last one showed a gap: the script installed before does the reload, so a new script that cannot reload itself passed. Install now reloads a
+second time. That case was not repeated on the MPC (`npm test` covers it). After the fix, a whole run with the unchanged build passed.
+
+**Run after the fixes of the AI review** (2026-12-29, script 55287b46). The rotation of the safety copies had changed, so the whole run was repeated:
+all five groups passed; ping 50 ms, state 49 ms, writing 8 notes 119 ms, 256 notes 560 ms. A first attempt did not start because a dialog or menu was
+open on the MPC, and wrote nothing.
+
+**Manual test** (2026-12-29): passed. With the user's agreement only the steps that need the user were tried; the others rest on what is named.
+
+| Test                      | Result and source                                                                                                                                                                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1: run with a song open   | Passed: all groups ok; the safety copy opened on the MPC with the changed tempo and sounded like the song; the song had the old tempo and the same checksum; same app process; the script of the test was removed; `list` did not show the copy |
+| 2: song never saved       | Not repeated: `npm test`, and the copy of an unsaved project with samples that was opened on the MPC during the build                                                                                                                           |
+| 3: the MPC is not free    | Playing: not started, nothing new in the folder of the copies, the song kept playing. Dialog: refused on the MPC by the first attempt of the day. Cable: `npm test`                                                                             |
+| 4: something is broken    | Not repeated: every group failed once on the MPC during the build (above)                                                                                                                                                                       |
+| 5: slow answers, rotation | Warning: `npm test`. Rotation on the MPC: after the fourth marked copy the oldest one was gone. A copy made before the review fixes has an empty mark, counts as foreign and stays                                                              |
+| 6: the workflow           | Left out by the user: documentation only                                                                                                                                                                                                        |

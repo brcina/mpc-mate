@@ -6,7 +6,7 @@ import { FetchFailure } from "./errors.ts";
 export const MAX_REQUEST_BYTES = 16384;
 
 /** The two letters after the manufacturer id: a request to the script, an answer from it. */
-const REQUEST = 0x71;
+export const REQUEST = 0x71;
 const ANSWER = 0x61;
 /** Manufacturer id for non-commercial use. */
 const MANUFACTURER = 0x7d;
@@ -66,8 +66,11 @@ export const REAL_MIDI_ENV: MidiEnv = {
 export type Reply = { kind: "answer"; text: string } | { kind: "none" } | { kind: "cut" };
 
 export interface Port {
-  /** Sends the request and waits for the message that carries `answer <id> …`; other answers are dropped. */
-  request(id: string, text: string, timeoutMs: number): Promise<Reply>;
+  /**
+   * Sends the request and waits for the message that carries `answer <id> …`; other answers are dropped. `kind` is the
+   * letter of the message: another script listens for its own.
+   */
+  request(id: string, text: string, timeoutMs: number, kind?: number): Promise<Reply>;
   /** Waits for a message that was not asked for (`ready`) and that `match` accepts. */
   waitFor(match: (text: string) => boolean, timeoutMs: number): Promise<string | undefined>;
   /** Throws away what lies in the port: a message from before is not an answer to what comes next. */
@@ -91,11 +94,11 @@ export function encodeRequest(text: string): string {
 }
 
 /** The whole message for a request, or a refusal that names the size. Nothing is written here. */
-export function requestMessage(text: string): Buffer {
+export function requestMessage(text: string, kind: number = REQUEST): Buffer {
   const body = encodeRequest(text);
   if (body.length > MAX_REQUEST_BYTES)
     throw new FetchFailure({ kind: "requestTooLarge", bytes: body.length, limit: MAX_REQUEST_BYTES });
-  return Buffer.concat([Buffer.from([0xf0, MANUFACTURER, REQUEST]), Buffer.from(body, "latin1"), Buffer.from([0xf7])]);
+  return Buffer.concat([Buffer.from([0xf0, MANUFACTURER, kind]), Buffer.from(body, "latin1"), Buffer.from([0xf7])]);
 }
 
 /** Cuts the SysEx messages (without `F0` and `F7`) out of the bytes of a port; real-time bytes are dropped. */
@@ -235,8 +238,8 @@ class MidiPort implements Port {
     return true;
   }
 
-  async request(id: string, text: string, timeoutMs: number): Promise<Reply> {
-    const message = requestMessage(text);
+  async request(id: string, text: string, timeoutMs: number, kind?: number): Promise<Reply> {
+    const message = requestMessage(text, kind);
     // what is lying there is from before: another program's answer, or one that came too late
     this.drain();
     const deadline = Date.now() + timeoutMs;
