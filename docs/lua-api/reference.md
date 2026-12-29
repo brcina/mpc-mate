@@ -187,13 +187,17 @@ One entry per window column.
 
 One entry per window row.
 
-| Name                                              | What it does                                                                                                                                                                                          | Known from    |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| `Colour` property, also `GetColour`               | Row colour.                                                                                                                                                                                           | seen, program |
-| `IsArrangement` property, also `GetIsArrangement` | Whether the row stands for the arrangement.                                                                                                                                                           | seen, program |
-| `Name` property, also `GetName`                   | Row name.                                                                                                                                                                                             | seen, program |
-| `Selected` property, also `GetSelected`           | Whether the row is selected.                                                                                                                                                                          | seen, program |
-| `State` property, also `GetState`                 | Play state of the row: 0 no slot, 1 empty, 2 ready, 3 will play, 4 playing, 5 will stop, 6 will record, 7 recording, 8 will stop recording, 9 will overdub, 10 overdubbing, 11 will stop overdubbing. | seen, program |
+| Name                                              | What it does                                                                                                                                                                                          | Known from            |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `Colour` property, also `GetColour`               | Row colour.                                                                                                                                                                                           | seen, program         |
+| `IsArrangement` property, also `GetIsArrangement` | Whether the row stands for the arrangement.                                                                                                                                                           | seen, program         |
+| `Name` property, also `GetName`                   | Row name.                                                                                                                                                                                             | seen, program, tested |
+| `Selected` property, also `GetSelected`           | Whether the row is selected.                                                                                                                                                                          | seen, program         |
+| `State` property, also `GetState`                 | Play state of the row: 0 no slot, 1 empty, 2 ready, 3 will play, 4 playing, 5 will stop, 6 will record, 7 recording, 8 will stop recording, 9 will overdub, 10 overdubbing, 11 will stop overdubbing. | seen, program         |
+
+Tested:
+
+- `Name`: Row 0 is the arrangement, `0`; a row without a name of its own gives its number. Writing `Name.value` fails: `cannot write to a readonly property`. There is no `SetName`. `Name = "…"` only replaces the field in the table of the script. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `dev.timer`
 
@@ -503,7 +507,7 @@ Clips by column (track) and row. Row 0 is the sequence (arrangement) of the trac
 | `CreateMidiTrack()`                                                                  | New MIDI track.                                       | seen, program         |
 | `CreatePluginTrack()`                                                                | New plugin track.                                     | seen, program         |
 | `DeleteClip(column: integer, row: integer)`                                          | Deletes a clip.                                       | seen, program, tested |
-| `DeleteRow(rowIndex: integer)`                                                       | Deletes a row.                                        | seen, program         |
+| `DeleteRow(rowIndex: integer)`                                                       | Deletes a row.                                        | seen, program, tested |
 | `DeleteTrack(trackIndex: integer)`                                                   | Deletes a track.                                      | seen, program         |
 | `EditClip(column: integer, row: integer)`                                            | Opens the dialog of a clip on the screen.             | seen, program         |
 | `EditTrack(trackIndex: integer)`                                                     | Opens the dialog of a track on the screen.            | seen, program         |
@@ -526,7 +530,7 @@ Clips by column (track) and row. Row 0 is the sequence (arrangement) of the trac
 | `SetClipEnd(column: integer, row: integer, endPosition: integer)`                    | End of the clip, in pulses.                           | seen, program         |
 | `SetClipLoopEnd(column: integer, row: integer, loopEndPosition: integer)`            | End of the loop, in pulses.                           | seen, program         |
 | `SetClipLoopStart(column: integer, row: integer, loopStartPosition: integer)`        | Start of the loop, in pulses.                         | seen, program         |
-| `SetClipName(column: integer, row: integer, name: string)`                           | Renames a clip.                                       | seen, program         |
+| `SetClipName(column: integer, row: integer, name: string)`                           | Renames a clip.                                       | seen, program, tested |
 | `SetClipStart(column: integer, row: integer, startPosition: integer)`                | Start of the clip, in pulses.                         | seen, program         |
 | `SetRowColour(rowIndex: integer, colour: integer)`                                   | Row colour as ARGB number.                            | seen, program         |
 | `SetRowTempoTrigger(rowIndex: integer, tempo: number)`                               | Launching the row also sets this tempo.               | seen, program         |
@@ -545,10 +549,14 @@ Tested:
 - `CopyClip`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
 - `DeleteClip`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
 - `InsertRows`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
+- `InsertRows`: `InsertRows(2, 1)`: one empty row, named by its number. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 - `CopyRow`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
+- `CopyRow`: Copies the clips and the name of the row, unchanged, so two rows then have the same name. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 - ⚠️ **Differs:** `TriggerClip(1, 0)`: Returned `true` and switched the track to its arrangement: row 0 is not a clip. _(open-mpc FINDINGS 40, MPC Live III, 3.10.1.12)_
 - ⚠️ **Differs:** `GetColumns`: Missed an added track once; not a reliable number of tracks. _(open-mpc FINDINGS 38, MPC Live III, 3.10.1.12)_
 - `CreateClip(3, 3)`: Clip of four bars in the empty, selected slot. _(mpc-mate 007, MPC Live III, 3.10.1.12, 2026-12-12)_
+- `DeleteRow`: The rows below move up. One undo step. Undo brings row and clip back; if another row has the same name, the name comes back with `-1`. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `SetClipName`: Renames the clip. One undo step, undo brings the old name back. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.clipMatrix.selectedClip.events`
 
@@ -1002,6 +1010,7 @@ Tested:
 
 - `CurrentPopup.value`: `No Popup` without a dialog, also `New Project` (no project open), `Progress`, `Mode Select` (the menu), `Save`, `Track Settings`, `MPC Question` (after a crash). _(mpc-mate 006, MPC Live III, 3.10.1.12, 2026-12-12)_
 - `RequestModeChange`: Takes names like `Clip Editor`, `List Edit`; they differ by firmware. _(open-mpc C11, Akai Force, 3.10.1.12)_
+- `RequestModeChange`: `Row Settings` after `SelectRow(1)`: the window opens, `CurrentPopup` says `Row Settings`. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.ui`
 
@@ -1017,12 +1026,16 @@ Tested:
 
 The dialogs of the MPC screen.
 
-| Name                                                         | What it does                                                | Known from    |
-| ------------------------------------------------------------ | ----------------------------------------------------------- | ------------- |
-| `CloseCurrentPopup()`                                        | Closes the open dialog.                                     | seen, program |
-| `GetButtons() → list of string`                              | Names of the buttons in the open dialog.                    | seen, program |
-| `PushButton(buttonName: string) → boolean`                   | Presses a button of the open dialog; `true` if that worked. | seen, program |
-| `ShowInfoPopup(title: string, content: string, url: string)` | Opens a dialog with title, text, a link and an OK button.   | seen, program |
+| Name                                                         | What it does                                                | Known from            |
+| ------------------------------------------------------------ | ----------------------------------------------------------- | --------------------- |
+| `CloseCurrentPopup()`                                        | Closes the open dialog.                                     | seen, program         |
+| `GetButtons() → list of string`                              | Names of the buttons in the open dialog.                    | seen, program, tested |
+| `PushButton(buttonName: string) → boolean`                   | Presses a button of the open dialog; `true` if that worked. | seen, program         |
+| `ShowInfoPopup(title: string, content: string, url: string)` | Opens a dialog with title, text, a link and an OK button.   | seen, program         |
+
+Tested:
+
+- `GetButtons`: Returns a list object, not a Lua table; empty with `Row Settings` open. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc`
 

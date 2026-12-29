@@ -63,3 +63,15 @@ Answered without the device (2026-12-25):
 ## Outcome
 
 _After the session: answers with date and firmware. They also go into `docs/lua-api/notes.json` and the follow-ups._
+
+**Q7, Q7b, Q8, Q9 on 2026-12-29**, MPC Live III, firmware 3.11.0.12, a new, unsaved project, a script of its own next to
+`mpcmate.lua`, removed afterwards. Q1, Q2 and Q4 are still open.
+
+- **Q7:** yes, `CopyRow` takes the name along, unchanged (`Test` twice). `InsertRows` gives a row without a name, shown as its
+  number. `InsertRowAndCapture` not tried. No way to a new name was found.
+- **Q7b:** no. `Name.value = "…"` fails with `cannot write to a readonly property`, there is no `SetName`, and `Name = "…"` changes only the
+  table of the script.
+- **Q8:** `SetClipName`, `CopyRow`, `InsertRows` and `DeleteRow` are one undo step each. Undo of `DeleteRow` brings the clip and the name
+  back; if another scene has the same name, the scene comes back as `Test-1`. Tried with one empty clip; notes and row settings not.
+- **Q9:** `RequestModeChange("Row Settings")` opens the window. `GetButtons()` is empty there, so only taps at fixed positions would be
+  left. Not looked at: the virtual keyboard, and whether the window belongs to the selected row. Not pursued (045/D1).

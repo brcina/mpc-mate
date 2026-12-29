@@ -16,21 +16,17 @@ From the SDK (MPC 3.11) and the program of 3.10.1.12, read 2026-12-29:
 - **The name of a scene cannot be set by a script.** For a row there are only `SetRowColour` and `SetRowTempoTrigger`;
   `sceneProperties[row].Name` is read-only. `CopyRow(fromIndex, toIndex)` and `InsertRows(rowIndex, numRows)` take no name. The list is
   the same in both versions, so nothing was removed. The app has the command (`SetClipRowNameCommand`), but does not offer it.
-- **A script can reach the window, not the field.** `RequestModeChange("Row Settings")` should open the window (popup name in the SDK),
-  `mpc.ui.popups.GetButtons()` names its buttons and `PushButton(name)` presses one, `mpc.tui.MouseDown/MouseUp(x, y)` tap the
-  screen. No function puts text into a field, so a name has to be tapped letter by letter on the virtual keyboard. The
-  result can be checked: `sceneProperties[row].Name` reads the name. Nothing of it tried.
+- **A script can open the window, not fill the field** (040/Q9, tried on the device): `RequestModeChange("Row Settings")` opens it, but it
+  names no buttons to press. Setting the name directly fails as read-only (040/Q7b).
 - On the device: hold the Row Launch button, Settings, field Name (p. 173 and 174).
 
 ## Open questions
 
-- **Names of scenes by the window.** Does it work by script alone (Q9 of 040), without the network screen? Then decide whether
-  tapping is reliable enough: the positions of the keys depend on the firmware, the screen is busy meanwhile.
-- **Names of scenes by copying.** Does `CopyRow` take the name of the row along (Q7 of [040](../040-lua-api-probe/requirements.md))? Even then
-  only names that exist can be copied. Other ways: a request to inMusic, or the
-  [screen over the network](../../FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network), which the user sees as a hack.
-- **Undo.** Is a rename one undo step, and `DeleteRow` as well (Q8 of 040)? Many renames are many steps: does the tool take
-  them back together, as `take_back_clip` does?
+- **Names of scenes from a stock?** `CopyRow` takes the name of a scene along (040/Q7). A scene could get a name that exists somewhere
+  already: copy an empty scene with that name, move the clips into it, delete the old one. Whether an empty scene can be
+  copied was not tried. Idea of the assistant; today D1 holds.
+- **Undo.** Each rename and each deleted scene is one undo step (040/Q8). Does the tool take them back together, as
+  `take_back_clip` does? A deleted scene whose name exists twice comes back as `Name-1`.
 - **Deleting.** May the assistant delete only scenes whose clips all lie in another scene with the same notes, or any scene
   after a yes? Proposal: only such duplicates at first.
 - **The right clip.** Clips move while the user works. The command names track, scene **and** the old name, and the script
