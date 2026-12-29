@@ -16,6 +16,10 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 
 ### Requirements
 
+- [ ] [052 Preset category](specs/052-preset-category/) · improvement · waits for 055
+- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
+- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 040, 062
+- [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
 - [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
 - [ ] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) · research
 - [ ] [062 Permissions](specs/062-permissions/) · feature
@@ -23,11 +27,7 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 - [ ] [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · improvement
 - [ ] [043 True error reasons](specs/043-true-error-reasons/) · improvement
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · improvement
-- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
-- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 040, 062
 - [ ] [050 Write automation](specs/050-write-automation/) · feature · waits for 040, 062
-- [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
-- [ ] [052 Preset category](specs/052-preset-category/) · improvement · waits for 055
 - [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · feature · waits for 055
 - [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · research
 - [ ] [055 Plugin database](specs/055-plugin-database/) · feature · waits for 040
@@ -38,13 +38,13 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
 
-### Ready
+### Design
 
-- [ ] [063 Cost of AI work](specs/063-cost-of-ai-work/) · improvement · waits for 046
+- [ ] [038 End-to-end tests on the device](specs/038-e2e-on-device/) · feature
 
 ### Pull request
 
-- [ ] [046 Backlog board](specs/046-backlog-board/) · improvement
+- [ ] [063 Cost of AI work](specs/063-cost-of-ai-work/) · improvement
 
 <!-- /board -->
 
@@ -55,6 +55,8 @@ tried on the device one after the other.
 
 <!-- finished -->
 
+- [x] [064 Lua reference 3.11](specs/064-lua-reference-3.11/) (2026-12-29)
+- [x] [046 Backlog board](specs/046-backlog-board/) (2026-12-29)
 - [x] [005 Hello World: a signed Lua script runs on the MPC](specs/005-script-signing/) · Done (2026-12-11, PR #18)
 - [x] [025 Build and sign a Lua script](specs/025-script-build/) · Done (2026-12-11, PR #17)
 - [x] [028 Lua API reference](specs/028-lua-api-reference/) · Done (2026-12-12, PR #19)
@@ -105,7 +107,6 @@ With a spec folder from earlier:
 - [ ] [013 Content-based naming of clips and scenes](FOLLOW-UPS.md#013-content-based-naming-of-clips-and-scenes)
 - [ ] [014 Shared notation for ideas](FOLLOW-UPS.md#014-shared-notation-for-ideas)
 - [ ] [018 Song notes for the assistant](FOLLOW-UPS.md#018-song-notes-for-the-assistant)
-- [ ] [030 Own list of Lua names, as an exchangeable input of the extraction](FOLLOW-UPS.md#030-own-list-of-lua-names-as-an-exchangeable-input-of-the-extraction) · probably obsolete (2026-12-20)
 - [ ] [031 Load test: our changes do not disturb the MPC](FOLLOW-UPS.md#031-load-test-our-changes-do-not-disturb-the-mpc) · on hold until the setup of the user suits it (2026-12-26)
 - [ ] [033 Copy without samples](FOLLOW-UPS.md#033-copy-without-samples)
 - [ ] [034 Write sequences](FOLLOW-UPS.md#034-write-sequences)
@@ -122,7 +123,6 @@ Without a spec:
 Gaps found in daily use:
 
 - [ ] [Operate the screen of the MPC over the network](FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)
-- [ ] [Lua reference still lists the names of 3.10](FOLLOW-UPS.md#lua-reference-still-lists-the-names-of-310)
 - [ ] [Two processes writing the same copy](FOLLOW-UPS.md#two-processes-writing-the-same-copy)
 - [ ] [Lock wait for a copy has no limit](FOLLOW-UPS.md#lock-wait-for-a-copy-has-no-limit)
 
@@ -197,3 +197,5 @@ Things for some day, without a task: [Radar](FOLLOW-UPS.md#radar) in the follow-
 - [x] [Second way to the script over MIDI (now 039)](FOLLOW-UPS.md#second-way-to-the-script-over-midi-now-039) · Done with 035: it is the only way now
 - [x] [Two tracks with the same name](FOLLOW-UPS.md#two-tracks-with-the-same-name)
 - [x] [After the update to 3.11](FOLLOW-UPS.md#after-the-update-to-311)
+- [x] [030 Own list of Lua names](FOLLOW-UPS.md#030-own-list-of-lua-names) · dropped, D2 of 064
+- [x] [Lua reference still lists the names of 3.10](FOLLOW-UPS.md#lua-reference-still-lists-the-names-of-310) · Done with 064

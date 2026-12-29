@@ -62,10 +62,6 @@ A compact, shared way to write down musical ideas, if practice shows that it hel
 
 The assistant keeps facts about a song that are not in the project file, across conversations. [Spec](specs/018-song-notes/)
 
-### 030 Own list of Lua names, as an exchangeable input of the extraction
-
-A list of the Lua names in a format of our own, so that the reference can be renewed after an update. Probably obsolete (2026-12-20). [Spec](specs/030-own-list-of-lua-names/)
-
 ### 031 Load test: our changes do not disturb the MPC
 
 A test that can be repeated shows whether our changes disturb the MPC. On hold until the setup of the user suits it (2026-12-26). [Spec](specs/031-load-test/)
@@ -109,11 +105,6 @@ For operating: Lua stays the first choice; the screen only for fixed, small proc
 step, no free clicking. Risks: a firmware update moves buttons, a wrong tap changes the project, the user touches the screen at the
 same time. Less tapping: `SelectRow` and `mpc.engineMode.RequestModeChange("Row Settings")` should open the window with the name field
 by Lua (popup name from the SDK, not tried). First a trial: screenshot, then rename one scene in a throwaway project.
-
-### Lua reference still lists the names of 3.10
-
-`docs/lua-api/reference.md` still lists the names of 3.10 (`api.json` from the 3.10 binary): regenerate with the names of 3.11
-(`mpc.filesystem` is new; the official SDK lists them; spec 030 is related). Left out of 037.
 
 ### Two processes writing the same copy
 
@@ -397,6 +388,14 @@ Done with [009](specs/009-live-state/requirements.md): the current state names t
 The overview names the selected clip and track, and they can be asked for directly (daily use, 2026-12-12: "what
 is in the clip I have selected?" could not be answered). The project file has `currentTrackIndex` and
 `currentClipRow`, meaning not checked
+
+### 030 Own list of Lua names
+
+Dropped: the official SDK lists the names of 3.11 (D2 of [064](specs/064-lua-reference-3.11/decisions.md)).
+
+### Lua reference still lists the names of 3.10
+
+Done with [064](specs/064-lua-reference-3.11/requirements.md): the reference describes 3.11.
 
 ## Radar
 

@@ -47,7 +47,7 @@ the page names (`3.11`), and a property has `type` and `access` (`read-only`, `r
 - A heading with two names (`mpc.controlSurface.qlinks` / `mpc.force.qlinks`) fills both tables.
 - `normalTracks` / `masterTracks`: the second member table of the section belongs to `[i]`; the line before it says so ("each have").
 - `mpc.masterClipMatrix.selectedClip.events` has no heading of its own. The page says that both clip matrices have the same members and the
-  same child, so it is a copy of the one of `mpc.clipMatrix`. `mpc.force.qlinks[i]` is not mentioned anywhere and gets no mark.
+  same child, so it is a copy of the one of `mpc.clipMatrix`. The shared section names `qlinks[index]` as a child of `mpc.force.qlinks` too, but the members are described under `mpc.controlSurface.qlinks[index]` only, so `mpc.force.qlinks[i]` is not copied and gets no mark.
 - Rows with several names (`Send1` to `Send4`, `GetSwing()`, `SetSwing(value)`) become one entry each; `GetX`/`SetX` get `property: "X"` as in
   `api.json`. An accessor whose access points to another function (`GetBPM`) is `read-only`.
 - `GetName()` and `SetName(value)` of a property are only described in the introduction of the page. So the mark of the property also covers its

@@ -98,7 +98,7 @@ not by reading. From now on the assistant decides this itself (D18).
 During the second review the reviewer wrote three cards into the real board and made a worktree by mistake: its trial folder had not been created, and the
 commands ran in the project instead. Everything was removed again.
 
-## 064 Lua reference for firmware 3.11 (2026-12-29)
+## 064 Lua reference for firmware 3.11 (2026-12-29, PR #29)
 
 Docs and tools only, nothing runs on the MPC. [Requirements](../specs/064-lua-reference-3.11/requirements.md)
 
@@ -110,11 +110,11 @@ Docs and tools only, nothing runs on the MPC. [Requirements](../specs/064-lua-re
 | Ready        | AI       | Definition of Ready met                                                   | $0.05        |
 | Build        | AI       | done, tests green                                                         | $1.03, 1 run |
 | AI review    | Opus     | 2 important and 7 small findings, all fixed                               | $1.84, 1 run |
-| Manual test  | user, AI | all 4 tests passed                                                        | $0.30        |
+| Manual test  | user, AI | all 4 tests passed                                                        | $0.41        |
 | Code review  | AI       | left out: docs and laptop tools only, easy to take back, covered by tests | –            |
-| Pull request | user     | –                                                                         | –            |
+| Pull request | user     | merged, PR #29                                                            | $0.02        |
 
-No spec: 51% of $27.15 since 2026-12-29.
+No spec: 52% of $28.05 since 2026-12-29.
 
 | #   | Finding                                                             | Found by  | Step      | Kind      | Could have been found in                    |
 | --- | ------------------------------------------------------------------- | --------- | --------- | --------- | ------------------------------------------- |
