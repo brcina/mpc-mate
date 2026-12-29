@@ -12,8 +12,9 @@ spend less, without the work getting worse.
 
 ## Result
 
-The same work costs clearly less, and I still get the same quality: no more mistakes slip through than before. For each finished spec I can see
-what each step cost and what it brought, and I am told when something costs more than it is worth.
+The same work costs clearly less: at each step the assistant reads less than 130,000 tokens (word pieces) on average, instead of 198,000 today. I
+still get the same quality: no more mistakes slip through than before. For each finished spec I can see what each step cost and what it brought. I
+am told when a step costs more than twice its average, and I decide whether it was worth it.
 
 ## Not included
 
