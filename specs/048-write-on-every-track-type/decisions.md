@@ -26,9 +26,11 @@
 **Answered by the device test (2026-12-29)**
 
 - **Q1** Which pads have a sound, without a copy: D2.
-- **Q2** CV tracks: a new one is Melodic (`cv.isDrumProgram` false in the file) and takes notes like any other track. Its
-  pad note map is 0, 1, 2, … and not 36, 37, …. **Open:** what a CV track of type Drum does with notes (the type has to be
-  switched by hand on the MPC).
+- **Q2** CV tracks: a new one is Melodic (`cv.isDrumProgram` false in the file) and takes notes like any other track.
+  Switched to Drum (on the MPC, 2026-12-30), the program's pad note map says pad A01 = note 0, A02 = 1, …, B01 = 16, and not
+  36, 37, …: D1 does not hold for CV. A clip written to it arrives as written, and the grid still shows a keyboard, not
+  pads. The script only sees the type `CV`; Melodic or Drum is in the saved copy only. **To decide:** what D3 means for a
+  Drum CV track (pads or note numbers).
 - **Q3** There is no clip track. `CreateTrack("Clip")` ends without error and makes no track; the SDK says "Clip"
   programs are an MPC 2 kind that no longer exists (`refs/mpc-sdk/features/formats/programs/README.md`). D6 therefore
   means drum, keygroup, plugin, MIDI and CV.
@@ -51,5 +53,5 @@ compared with a saved copy. Trial code: tag `archive/048-write-on-every-track-ty
 - **Pad A01 is note 36**, so D1 holds: the pad note map of the template the MPC starts with (`trap-template.xpj`), of two
   other saved projects, of a new drum track and of the loaded kit all say 36. The "pad A01 (note 37)" noted in 040 (also in
   `docs/xpj-format.md` and the Lua reference) does not fit these files; where it comes from is not known.
-- **Not checked:** how the clips sound and look on the MPC (needs the user), CV type Drum, sound on MIDI and CV (needs
-  external gear).
+- **Not checked:** how the clips sound (not needed for the requirements, belongs to the manual test; Remote Screen can
+  also carry audio if "Share Audio" is on, not tried), and what comes out of MIDI and CV (needs external gear).
