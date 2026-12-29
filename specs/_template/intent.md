@@ -17,10 +17,11 @@ Why do we want this? What bothers us today, or what do we want to have? One para
 
 ## Result
 
-Bird's-eye view: what is there when this is done? Three to six points the user can look at and accept with yes or no. Only
-what they see or can do, not how it is built; the acceptance criteria in `requirements.md` follow from these points.
+What do we expect when this is done? A bird's-eye view: three to seven points, not how it is built. Each one can be tried by the user
+and answered with yes or no; "better" or "easier" cannot. They are numbered, as the acceptance criteria and the manual test
+refer to them.
 
-- [ ] …
+- **E1** …
 
 ## Not included
 

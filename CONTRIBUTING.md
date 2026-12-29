@@ -78,7 +78,8 @@ anything else parked on the side; several of them may later be collected in one 
 
 The user reads and approves every `intent.md`, also the short one of a bug, before anything else is written from it: requirements,
 design, manual test and code all follow from this page. The assistant commits the file, opens it for the user and waits.
-The page stays on this level: the motivation, and a result the user can accept point by point, no details of the solution.
+The page says two things without technical terms: what we want (motivation) and what we expect (result: E1, E2, …). Every
+expectation can be tried by the user: each has at least one acceptance criterion and a step in `manual-test.md`.
 A yes in the conversation to single points is not the approval; the user has to have seen the finished page. If the intent
 changes later in something the user would notice, they approve it again.
 
@@ -109,7 +110,7 @@ criteria and the non-goals, before the user says "build it":
    non-goal or a follow-up and does not hold the spec back.
 3. The requirements review has run and its findings are sorted (real or noise, real ones settled).
 4. Every acceptance criterion can be tested and traces to a decision.
-5. `design.md` covers every criterion, `manual-test.md` as well.
+5. `design.md` covers every criterion, `manual-test.md` as well, and every expectation of `intent.md` (E1, E2, …) is tried there.
 6. Questions about the device are checked on the device, or marked `unknown`.
 7. No conflict with other specs.
 
