@@ -68,7 +68,8 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 ### Findings: preset files on the MPC (2026-12-29, az0x 5.0.18, read-only over SSH: `ls` and `find` on the preset folders)
 
 - **Homage has categories.** "Dim Dog" is `005-Bass-Dim Dog.xpl`, "Mitch Bass" `001-Bass-Mitch Bass.xpl`: both "Bass".
-  This replaces the older statement that Homage and Feel It have none. Not checked: what the screen of the MPC shows.
+  This replaces the older statement that Homage and Feel It have none. The screen of the MPC shows the same for "Dim Dog" (user,
+  2026-12-29).
 - **Where the presets are** (`<plugin folder>/Presets/`):
   - `/usr/share/Akai/Content/Synths/`: among others Bassline and the DrumSynth plugins (`DrumSynth:Multi` in the
     project is the folder `DrumSynthMulti`);
@@ -95,7 +96,8 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 
 ### Still open
 
-- Does the screen of the MPC show the category "Bass" for "Dim Dog"? (user)
+- Does the position also count on for Jura? Expected for the bank "Jura Midnight Moods" (128 presets after 503 factory
+  presets): "Behave" is saved as 503, "Stratosphere" as 563.
 - Should 052 wait for 055? Only the entry of the user needs it: where entries are kept, how a preset is recognised, how the user tells it.
   Proposal: if Homage has a category on the MPC, 052 goes first and that fallback moves to 055 (changes the intent); if not, 055 goes first.
 
