@@ -105,3 +105,14 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
   restarts in a month. A rough figure: it assumes that a new conversation goes on with 50,000 tokens. A single long grill phase may lie above.
 - **Consequence:** the average can also fall because there are more and smaller calls, so it counts only together with the cost per step (D5). If the
   goal is missed, we look for the reason and change a rule.
+
+## D9 Quality is measured by the findings the review missed, with their cause
+
+- **Decided:** the findings under "Missed" in `review.md` (046/D17) are the measure. For each one the assistant writes down whether saving could be
+  the cause: a decision lost with a new conversation, a place that was not read, a weaker model. An important one with such a cause changes or
+  takes back the rule at once. After three finished specs, more than two missed findings per spec on average count as lower quality (user,
+  2026-12-29).
+- **Instead of:** a new count; the number of findings of a review; a second review as a check.
+- **Because:** the numbers exist already. Fewer findings can mean better code or a worse review. A second review would cost what was saved.
+- **Consequence:** the starting value is thin, only 046 with two missed findings, so the cause counts more than the number. The assistant judges the
+  cause itself; the user can object. Mistakes that nobody notices are not counted.
