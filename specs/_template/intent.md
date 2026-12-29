@@ -7,10 +7,6 @@ challenges the idea first (questions in [CONTRIBUTING.md](../../CONTRIBUTING.md#
 confirms it before the grill phase. What is decided and how it is built goes into
 [requirements.md](requirements.md), not here. The state (idea, challenged, parked, dropped) is in `ROADMAP.md`.
 
-## Job story
-
-When ⟨situation⟩, I want ⟨what⟩, so I can ⟨result⟩.
-
 ## Motivation
 
 Why do we want this? What bothers us today, or what do we want to have? One paragraph, in everyday words.
@@ -22,14 +18,8 @@ What do we expect when this is done? Two sentences in everyday words, no list an
 
 ## Not included
 
-What stays out on purpose.
-
-## Challenge
-
-- **Cheaper way?** …
-- **If we do nothing?** …
-- **Conflicts with something we decided?** …
+What the user might expect but does not get. Two or three short points.
 
 ## Worth
 
-How much effort is this worth: an evening, a weekend, as long as it takes?
+One line: an evening, a weekend, as long as it takes?

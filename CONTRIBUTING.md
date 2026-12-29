@@ -47,9 +47,9 @@ Shortcuts are fine: small pieces of work may skip the design, pure probes need n
 ### Challenging an idea
 
 The Idea phase is not a form to fill in: the assistant argues with the user before anything is written down. Questions,
-answered briefly in the `intent.md` ("Challenge"):
+the answers in short go into `decisions.md` ("Challenge"), what the user wants and expects into `intent.md`:
 
-1. **Why?** What is missing or wanted, in everyday words (the job story: _when …, I want …, so I can …_)?
+1. **Why?** What is missing or wanted, in everyday words?
 2. **What do we gain?** What is different afterwards for the user?
 3. **Is there a cheaper way?** Something that exists already, a smaller step, a setting?
 4. **What if we do nothing?** What does it cost, and how soon?
