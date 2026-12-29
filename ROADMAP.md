@@ -40,6 +40,7 @@ the device one after the other.
 - [ ] ⇉ [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · Idea, challenged (2026-12-29, user)
 - [ ] ⇉ [060 Read the mix](specs/060-read-mix/) · Idea, challenged (2026-12-29, user); the settings first, the real level needs research (053, 054)
 - [ ] [061 Change settings](specs/061-change-settings/) · Idea, challenged (2026-12-29, user); after 060
+- [ ] ⇉ [062 Permissions](specs/062-permissions/) · Idea (2026-12-29, user), intent waits for the approval of the user; before 045, 049, 050 and 061
 
 ## Then (v2: Lua script on the MPC)
 
