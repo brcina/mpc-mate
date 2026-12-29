@@ -125,3 +125,11 @@ From the requirements review of 2026-12-29 (assistant).
   for projects of the user: they are never changed over SSH (ADR 0001).
 - **Read-only mode** is set by the test itself: on for its case in the group Refuse, off for the rest, whatever the settings of the user say.
 - **The script that was tested stays on the MPC.** The report names it, and after a failure how to get back to the one of `main`.
+
+## D12 The manual test keeps only what needs the user
+
+- **Decided** (user, 2026-12-29): the end-to-end test replaces the manual tests, so that only those steps are left for which the user is needed:
+  hearing, seeing, judging, pressing something on the MPC, the cable.
+- **Consequence** (proposal of the assistant, not yet confirmed): a later spec that changes the script or the writing adds its checks to the
+  end-to-end test, and its `manual-test.md` leaves them out. The rule goes into `CONTRIBUTING.md` with the build, and needs a criterion in
+  `requirements.md`.
