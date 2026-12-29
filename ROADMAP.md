@@ -16,7 +16,6 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 
 ### Requirements
 
-- [ ] [052 Preset category](specs/052-preset-category/) · improvement · waits for 055
 - [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
 - [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 062
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
@@ -37,9 +36,9 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
 
-### Build
+### Design
 
-- [ ] [038 End-to-end tests on the device](specs/038-e2e-on-device/) · feature
+- [ ] [052 Preset category](specs/052-preset-category/) · improvement
 
 <!-- /board -->
 
@@ -50,6 +49,7 @@ tried on the device one after the other.
 
 <!-- finished -->
 
+- [x] [038 End-to-end tests on the device](specs/038-e2e-on-device/) (2026-12-29)
 - [x] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) (2026-12-29)
 - [x] [063 Cost of AI work](specs/063-cost-of-ai-work/) (2026-12-29)
 - [x] [064 Lua reference 3.11](specs/064-lua-reference-3.11/) (2026-12-29)
