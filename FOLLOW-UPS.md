@@ -290,6 +290,12 @@ itself, so the old one has nothing to react to. On OK it ticks the box and hands
 - Which files: only `intent.md` has to be approved today. Proposal of the assistant: bind the rule to "a file goes to the user
   for approval", not to a file name; not for "show me". Not decided.
 
+### script install with source and target
+
+`script install` takes the script file but no target: it always replaces the folder of `mpc-mate` in `Devices`. Wanted
+(user, 2026-12-29): arguments for source and target, so that a second script, such as the trial script of a research,
+is installed and removed by the CLI instead of copied by hand (seen in the device session of 040).
+
 ## Under observation
 
 ### Touchscreen lag

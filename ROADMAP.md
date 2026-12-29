@@ -165,6 +165,7 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 - [ ] [Formatter for the Lua code](FOLLOW-UPS.md#formatter-for-the-lua-code)
 - [ ] [A card taken again without a note can be released by the hook](FOLLOW-UPS.md#a-card-taken-again-without-a-note-can-be-released-by-the-hook)
 - [ ] [A fresh session for every approval](FOLLOW-UPS.md#a-fresh-session-for-every-approval)
+- [ ] [script install with source and target](FOLLOW-UPS.md#script-install-with-source-and-target)
 
 ## Under observation
 
