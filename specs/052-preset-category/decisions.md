@@ -16,4 +16,4 @@
   their own in 055. The entry of the user only fills the gap.
 - **052 before 055** (user, 2026-12-29): the MPC has a category for nearly every instrument preset (at most 2 without one per plugin, except
   Fabric Piano, Fabric Electric Piano and Flex Beat Player), so there is little for an entry of the user to fill. That fallback moves to
-  055; until then such a sound is shown with an unknown category. The intent has changed and has to be approved again.
+  055; until then such a sound is shown with an unknown category. The intent was changed for this and approved again.
