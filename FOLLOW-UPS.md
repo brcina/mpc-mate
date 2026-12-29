@@ -25,7 +25,8 @@ which model of the Pi is enough. Try with the laptop and a USB cable before buyi
 
 ### Write settings from the assistant
 
-Write settings from the assistant (track transposition `SetTrackTransposition`, audio tuning); split off from 008 (user, 2026-12-20), not tried on the device. Needs a spec of its own
+Write settings from the assistant (track transposition `SetTrackTransposition`, audio tuning); split off from 008 (user, 2026-12-20), not tried on the device. Needs a spec of its own.
+Knobs of plugins: their values can be read from the project file ([055](specs/055-plugin-database/), 2026-12-29).
 
 ### History of project states
 
@@ -168,7 +169,8 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 
 Automation, moved from the Follow-ups (2026-12-11): the overview only counts automation events (`parameter`
 numbers unknown). Which parameters are automated, and does it change how a pad sounds? (Spec 017, 2026-12-06)
-Writing it is [050](specs/050-write-automation/) (2026-12-29).
+Writing it is [050](specs/050-write-automation/) (2026-12-29); the names of the knobs would come from
+[055](specs/055-plugin-database/).
 
 ## B · Assistant interface
 

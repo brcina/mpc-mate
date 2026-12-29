@@ -17,3 +17,7 @@
 - **Open:** only the preset loaded on the track can be played. Going through many presets needs a way to switch them from outside.
 - **Weak point:** a preset the user has changed no longer sounds as it was learned.
 - **Conflicts with something we decided?** None. [018](../018-song-notes/requirements.md) keeps notes per song, this per preset.
+- **Fills the plugin database** ([055](../055-plugin-database/intent.md)) automatically instead of a collection of its own (user, 2026-12-29).
+- **Found by reading, not tried** (2026-12-29): the SDK names USB audio to a computer for the MPC Live III, which makes the first way to record
+  likely. The API can load the next preset and give the names of presets without loading them, which would answer the open point about
+  switching. The values in the plugin state could show whether a preset was changed.

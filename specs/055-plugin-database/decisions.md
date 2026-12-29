@@ -1,0 +1,10 @@
+# 055 Plugin database: decisions
+
+## Challenge
+
+- **One database, filled by hand first, automatically later** (user, 2026-12-29). 052 (category) and 053 (sound) use the same one.
+- **Cheaper way?** Only a table for the drum synth. It would be built again for 052 and 053.
+- **If we do nothing?** The assistant misses the hi-hat of the drum synth, as in daily use (2026-12-29).
+- **Weak point: upkeep.** It only grows if telling it is easy: in the conversation, and only for what is really used.
+- **Weak point: source.** Each entry says where it comes from (user, MPC, measured). Proposal: the user's entry counts first.
+- **Conflicts with something we decided?** None. Takes the point "DrumSynth marked as drum machine" out of 042.

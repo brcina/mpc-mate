@@ -121,7 +121,11 @@ Plugin name and manufacturer are in `program.plugin.plugin.description`:
 ```
 
 Seen: Hype, Bassline, OPx-4, DrumSynth:Multi (AIR), Utopia, Homage, Feel It (Native Instruments).
-The plugin state (`state`) is an opaque blob, so the sound itself is not readable. The name of the loaded preset is, in
+The plugin state (`state`) is packed, not unreadable (2026-12-29, one project, not checked on the device): `<bytes>.<text>` in the base64
+variant of JUCE (alphabet `.A–Za–z0–9+`, lowest bit first). For the AIR plugins looked at, the bytes start with `ACVS`, mostly followed by the plugin's
+name; `DrumSynth:Multi` has a count (403) at byte 76 and then as many 32-bit floats (little endian), 402 of them between 0 and 1, presumably
+the parameters. Names of the parameters are not in it, except short ones in Odyssey. The tool does not read the state yet. The name of the
+loaded preset is in
 `program.plugin.plugin.presetName` (all plugin tracks of the 5 sample projects have it). `presetEdited` is next to it;
 its meaning is not verified. `category` there is only "Synth" or empty, not the preset's category.
 
@@ -132,7 +136,7 @@ sequence's `sequences[].value.transposition` (it also acts on the clips of the c
 `program.keygroup.transpose` (Track Edit › Global; after loading an instrument "3" on the track and "12" in Global
 sounded +15). Drum kits have no track transpose; sequence transpose does not act on drum kits or on the drum plugin
 (`DrumSynth:Multi`). Top-level `program.transpose` stayed 0 and is not read. `velocityScale` is a factor: Track
-Velocity 70 % is `0.7`. Plugins keep their own pitch parameters inside the opaque state; these are not read.
+Velocity 70 % is `0.7`. Plugins keep their own pitch parameters inside their state; these are not read.
 
 ### 4.2 Drum programs (type 0): pads, notes, samples ✅
 

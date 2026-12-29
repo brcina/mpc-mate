@@ -27,9 +27,10 @@ First the tool is used in daily work for a while, new findings may change the or
 - [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · Idea, challenged (2026-12-29, user); needs Q10 of 040, on drum kits 048
 - [ ] [050 Write automation](specs/050-write-automation/) · Idea, challenged (2026-12-29, user), a must for the user; needs Q11 of 040
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · Idea, challenged (2026-12-29, user)
-- [ ] [052 Preset category](specs/052-preset-category/) · Idea, challenged (2026-12-29, user)
-- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea, challenged (2026-12-29, user); research first
+- [ ] [052 Preset category](specs/052-preset-category/) · Idea (2026-12-29), intent changed because of 055, waits for a new approval of the user; after 055
+- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea (2026-12-29), intent changed because of 055, waits for a new approval of the user; after 055; research first
 - [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
+- [ ] [055 Plugin database](specs/055-plugin-database/) · Idea (2026-12-29), intent waits for the approval of the user; before 052 and 053; needs Q12 of 040
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).
@@ -49,7 +50,7 @@ error from it in the conversation tests of 024); v2 comes first (2026-12-11).
 - [ ] ⏸ [031 Load test: our changes do not disturb the MPC](specs/031-load-test/) · Idea, on hold until the setup of the user suits it (2026-12-26)
 - [x] [032 Read the signing salt from the MPC with a command](specs/032-read-salt/) · Closed, replaced by 037 (2026-12-20)
 - [x] [037 Scripts without signing, with a reload command](specs/037-scripts-without-signing/) · Done (2026-12-20, PR #23)
-- [ ] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) · Idea, challenged (research, 2026-12-25, user): Q7 to Q9 answered (2026-12-29); Q1, Q2, Q4, Q10, Q11 in the next device session, Q6 parked
+- [ ] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) · Idea, challenged (research, 2026-12-25, user): Q7 to Q9 answered (2026-12-29); Q1, Q2, Q4, Q10 to Q12 in the next device session, Q6 parked
 - [ ] [033 Copy without samples](specs/033-copy-without-samples/) · Idea (2026-12-20)
 
 ## Later

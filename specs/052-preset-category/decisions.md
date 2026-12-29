@@ -8,3 +8,5 @@
   source is known yet; that is a question for the requirements.
 - **If we do nothing?** The assistant asks or guesses (daily use, 2026-12-29).
 - **Conflicts with something we decided?** None.
+- **Plugin database** (user, 2026-12-29): where the MPC has no category, the entry of the user from [055](../055-plugin-database/intent.md)
+  counts. So 055 comes first.

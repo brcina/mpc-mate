@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-_Approved by the user (2026-12-29)._
+_Approved by the user (2026-12-29); changed afterwards because of the plugin database (055), waits for a new approval._
 
 ## Motivation
 
@@ -11,7 +11,8 @@ to listen and tell it, again and again, and its advice on which sound fits or wh
 
 ## Result
 
-The tool plays a preset, measures how it sounds and keeps that in a collection of its own. The assistant then knows the sound in every song
+The tool plays a preset, measures how it sounds and keeps that in the plugin database
+([055](../055-plugin-database/intent.md)). The assistant then knows the sound in every song
 and uses it in its advice.
 
 ## Not included

@@ -60,6 +60,9 @@ For [050](../050-write-automation/intent.md) (2026-12-29), under the same condit
 - **Q11 Automation.** Do `CreateTrackAutomationEvent`, `CreateProgramAutomationEvent` and `CreateInstrumentAutomationEvent` insert the point
   into the selected clip, or only return it? Which `paramIndex` and `paramName` belong to volume, filter and a knob of a plugin: does a movement
   recorded by hand show them in the saved file? Is it heard, shown on the screen, and one undo step?
+- **Q12 Knobs and presets** (for [055](../055-plugin-database/requirements.md) and 053). Do `TargetName` and `ValueString` of the Q-Links name the
+  knobs of a plugin? Which number in the plugin state changes when one knob is turned? Do `GetPluginPresetNamePreview` and
+  `NextPluginPreset` work?
 
 Answered without the device (2026-12-25):
 

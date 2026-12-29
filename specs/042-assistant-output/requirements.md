@@ -4,12 +4,13 @@
 
 ## Goal
 
-The assistant knows in which key a pad with a sample sounds, no longer takes a chord name for a note, treats the DrumSynth as
-what it is, and sees whether a track or the whole sequence is transposed.
+The assistant knows in which key a pad with a sample sounds, no longer takes a chord name for a note,
+and sees whether a track or the whole sequence is transposed.
 
 ## Open questions
 
-Taken over from the follow-ups (2026-12-26), nothing decided.
+Taken over from the follow-ups (2026-12-26), nothing decided. The point about the DrumSynth moved to
+[055](../055-plugin-database/requirements.md) (user, 2026-12-29).
 
 ### Pad tune with Warp on is not shown
 
@@ -33,17 +34,6 @@ only index, pan and volume). Whether it gives the key of a sample is Q1 of [040]
 The chord name after a chord looks like a note: `[C#2 G#2] C#5` means a power chord on C#, but C#5 is also a
 note name, so an assistant can read it as a third note. Mark it, e.g. `[C#2 G#2] (chord C#5)`. Changes the note
 format of 012. (Device test of #3, 2026-11-30)
-
-### DrumSynth marked as drum machine
-
-The overview adds `· drum machine` to a track with the plugin `DrumSynth`. The user does not see it as a drum machine, it
-is a plugin; but the assistant should treat it differently from other synths (user, 2026-12-20, during 035). Rename the
-mark to `drum synth` and say in the tool description what it means for the assistant: drum sounds, not a part for a
-melody or bassline. Look up in the user guide (DrumSynth, p. 441) whether a note picks a sound (`Multi`) or the pitch of
-one (`Kick`, `Snare`, …), and word it after that. Daily use (2026-12-29): the grid showed only `D-2` for a DrumSynth track, and the
-assistant missed that it was a hi-hat. By the MPC Bible 3 (rev. 7, p. 1613) `DrumSynth:Multi` uses the pad layout "Chromatic
-C-2", so D-2 would be pad A03; that this is its sound 3 is assumed. Which drum is loaded there is in the opaque plugin state:
-show at least `sound 3`, the kind of drum stays unknown. Keep that its notes are not shifted (015/D6).
 
 ### Transpose split in the track header
 
