@@ -1,6 +1,6 @@
 # 063 Design
 
-How [requirements.md](requirements.md) is built. **Status:** draft
+How [requirements.md](requirements.md) is built. **Status:** approved 2026-12-29
 
 ## Chosen way
 
@@ -133,7 +133,7 @@ take it away. The code of Backlog.md does not protect against this.
   counting and on the alert, with its limits: two and three values, exactly twice, below 2 dollars, eleven values.
 - **Parts and total:** specs, steps and "no spec" add up to the total, in the tests and with the real logs.
 - **`usage.py`** prints the same for 2026-11-28 to 2026-12-28 before and after the change.
-- **By hand:** `/clear`, leaving, closing the terminal, the browser. See [manual-test.md](manual-test.md).
+- **By hand:** `/clear`, leaving, closing the terminal, the browser. The assistant does most of it alone, see [manual-test.md](manual-test.md).
 
 ## Tasks
 
