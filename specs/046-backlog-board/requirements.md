@@ -1,6 +1,6 @@
 # 046 Backlog board
 
-**Area:** workflow, no change to the tool or the device · **Depends on:** – · **Design:** –
+**Area:** workflow, no change to the tool or the device · **Depends on:** – · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -21,14 +21,11 @@ The result of [intent.md](intent.md), taken apart: what the user can try and ans
 
 ## Open questions
 
-- **Q1** How many specs may be in the build at the same time? Proposal: two. Each one ends with a manual test and a code review by
-  the user, more would only pile up there.
-- **Q2** What happens to a card whose agent has stopped in the middle? Proposal: it stays with that agent until the user
-  says that another one may take it over. No agent decides this alone.
+None. Settled in D8 to D12.
 
 ## Requirements
 
-Decisions, with reasons: [decisions.md](decisions.md). Points marked _proposed_ are not decided by the user yet.
+Decisions, with reasons: [decisions.md](decisions.md).
 
 ### The board
 
@@ -60,10 +57,11 @@ Decisions, with reasons: [decisions.md](decisions.md). Points marked _proposed_ 
 - An agent takes a card before it does anything for the spec, and only one that belongs to nobody. If it is refused, it takes the next one.
 - One agent, one card. It gives the card back when its step is finished and the next step is not its own.
 - Cards are changed on the one board, never in a copy on a branch or in another folder (D1).
-- _Proposed:_ before each new step the agent looks at its card again. If somebody else has moved it, it stops and asks. A
-  running agent does not notice a moved card by itself (D5).
+- Before each new step the agent looks at its card again. If somebody else has moved it, it stops and asks. A
+  running agent does not notice a moved card by itself (D5, D10).
 - Moving a card starts nothing and approves nothing (D5): the tick in `intent.md`, "build it" and the merge stay as they are.
-- Each build has a working folder (git worktree) of its own.
+- A card whose agent has stopped stays with it until the user says that another one may take it over (D9).
+- At most two specs are in the build at the same time (D8). Each build has a working folder (git worktree) of its own.
 - There is only one MPC: only one agent at a time uses it, and writing on it still needs the consent of the user.
 
 ### The overview: board → `ROADMAP.md`
@@ -95,7 +93,18 @@ Decisions, with reasons: [decisions.md](decisions.md). Points marked _proposed_ 
 - If the folder already has a board, the command says so, changes nothing and ends with exit code 1.
 - At the end it prints how to open the board.
 - Who works on a card is not in the overview, so nobody holds a card on a new board.
-- _Proposed:_ the folder is remembered in a local file that is not committed, so `npm run roadmap` finds the board without being told.
+- The folder is remembered in a local file that is not committed, so the other commands find the board without being told (D11).
+
+### Commands for the board
+
+`npm run backlog -- <command>` passes a command to Backlog.md in the folder of the board (D11), from every working folder of the project:
+
+```sh
+npm run backlog -- browser                      # the board in the browser
+npm run backlog -- task edit 62 -a @agent1      # take a card
+npm run backlog -- task edit 62 -s Design       # move a card
+npm run backlog -- task edit 62 --clear-assignees   # give it back
+```
 
 ### The move
 
