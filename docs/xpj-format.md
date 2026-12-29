@@ -121,10 +121,10 @@ Plugin name and manufacturer are in `program.plugin.plugin.description`:
 ```
 
 Seen: Hype, Bassline, OPx-4, DrumSynth:Multi (AIR), Utopia, Homage, Feel It (Native Instruments).
-The plugin state (`state`) is packed, not unreadable (2026-12-29, one project, not checked on the device): `<bytes>.<text>` in the base64
+The plugin state (`state`) is packed, not unreadable (2026-12-29, one project; one knob checked on the device): `<bytes>.<text>` in the base64
 variant of JUCE (alphabet `.A–Za–z0–9+`, lowest bit first). For the AIR plugins looked at, the bytes start with `ACVS`, mostly followed by the plugin's
 name; `DrumSynth:Multi` has a count (403) at byte 76 and then as many 32-bit floats (little endian), 402 of them between 0 and 1, presumably
-the parameters. Names of the parameters are not in it, except short ones in Odyssey. The tool does not read the state yet. The name of the
+the parameters: one turned knob changed one float, equal to the raw Q-Link value (040/Q12, firmware 3.11.0.12). Names of the parameters are not in it, except short ones in Odyssey. The tool does not read the state yet. The name of the
 loaded preset is in
 `program.plugin.plugin.presetName` (all plugin tracks of the 5 sample projects have it). `presetEdited` is next to it;
 its meaning is not verified. `category` there is only "Synth" or empty, not the preset's category.
@@ -319,7 +319,9 @@ velocity 0 does not sound; both count as muted.
 What `parameter` means is only partly known. 📘 On a track-automation event (`type` 1), the SDK says: `0`–`127` is a MIDI
 controller with that CC number (value ÷ 127), `128` pitch bend, `129` channel pressure, `130` program change, `131`
 polyphonic aftertouch (the note in `note`); other ids are MPC's own track, program and sequence parameters and are not
-described. `mpc-mate` only counts automation events. Per-note modifiers (`modifierValue0` … `15`) are, by index:
+described. Measured on the device (040/Q11, firmware 3.11.0.12): 7 track volume (program automation), 513 pad tune, 514
+presumably pad filter cutoff, 4207 one DrumSynth knob; the instrument index of pad A01 (note 37) is 36. A note made by a
+script comes with track automation 132 and 133, value 0.5. `mpc-mate` only counts automation events. Per-note modifiers (`modifierValue0` … `15`) are, by index:
 0 Tuning (coarse), 1 Tuning (fine), 2 Cutoff, 3 Resonance, 4 Filter Env Amount, 5 Pan, 6 Level, 7 Env Attack, 8 Env
 Decay, 9 Env Release, 14 Sample Layer, 15 Sample Slice (10–13 unused) 📘.
 

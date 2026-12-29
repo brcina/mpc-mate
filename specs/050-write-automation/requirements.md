@@ -52,3 +52,10 @@ Writing it is [050](../050-write-automation/) (2026-12-29); the names of the kno
 
 SDK: show MIDI automation (ids 0 to 127 are CC numbers, 128 pitch bend, 129 channel pressure, 130 program change,
 131 poly aftertouch) instead of only counting it; the other ids stay unknown.
+
+**Answers from [040](../040-lua-api-probe/requirements.md#outcome)** (2026-12-29, firmware 3.11.0.12), a recommendation, nothing decided:
+
+- Writing works (Q11): the `Create…AutomationEvent` functions insert into the selected clip, heard and shown. Known numbers: track
+  volume 7 (program), pad tune 513, pad filter cutoff presumably 514, one DrumSynth knob 4207. Start with volume.
+- **Undo of a replaced value removes the point.** Writing over automation of the user cannot be taken back by undo: write only into a
+  copy of the clip, or only parameters that have no point there.

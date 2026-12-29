@@ -66,3 +66,11 @@ one (`Kick`, `Snare`, …), and word it after that. Daily use (2026-12-29): the 
 assistant missed that it was a hi-hat. By the MPC Bible 3 (rev. 7, p. 1613) `DrumSynth:Multi` uses the pad layout "Chromatic
 C-2", so D-2 would be pad A03; that this is its sound 3 is assumed.
 Keep that its notes are not shifted (015/D6).
+
+**Answers from [040](../040-lua-api-probe/requirements.md#outcome)** (Q12, 2026-12-29, firmware 3.11.0.12):
+
+- `TargetName` and `ValueString` of the Q-Links name the knobs of the plugin page shown, so the script can read the names; only the
+  page shown.
+- One turned knob changes one 4-byte float in the decoded plugin state, equal to the raw Q-Link value: which number is which knob can be
+  found by turning and comparing.
+- `GetPluginPresetNamePreview(index)` gives preset names without loading them, without a category.

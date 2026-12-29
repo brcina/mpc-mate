@@ -18,19 +18,18 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 
 - [ ] [052 Preset category](specs/052-preset-category/) · improvement · waits for 055
 - [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
-- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 040, 062
+- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 062
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
 - [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
-- [ ] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) · research
 - [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
 - [ ] [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · improvement
 - [ ] [043 True error reasons](specs/043-true-error-reasons/) · improvement
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · improvement
-- [ ] [050 Write automation](specs/050-write-automation/) · feature · waits for 040, 062
+- [ ] [050 Write automation](specs/050-write-automation/) · feature · waits for 062
 - [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · feature · waits for 055
 - [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · research
-- [ ] [055 Plugin database](specs/055-plugin-database/) · feature · waits for 040
+- [ ] [055 Plugin database](specs/055-plugin-database/) · feature
 - [ ] [056 Longer clips](specs/056-longer-clips/) · improvement
 - [ ] [057 Misleading output](specs/057-misleading-output/) · improvement
 - [ ] [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · improvement
@@ -51,6 +50,7 @@ tried on the device one after the other.
 
 <!-- finished -->
 
+- [x] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) (2026-12-29)
 - [x] [063 Cost of AI work](specs/063-cost-of-ai-work/) (2026-12-29)
 - [x] [064 Lua reference 3.11](specs/064-lua-reference-3.11/) (2026-12-29)
 - [x] [046 Backlog board](specs/046-backlog-board/) (2026-12-29)

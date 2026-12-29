@@ -475,21 +475,26 @@ Tested:
 
 The selected track.
 
-| Name                                                                                                   | What it does                                                                     | Known from         |
-| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------ |
-| `Colour: integer` property, read-only, also `GetColour`                                                | Colour, read-only.                                                               | seen, program, SDK |
-| `Index: integer` property, read-only, also `GetIndex`                                                  | Position among all tracks: normal tracks first, master tracks after them.        | seen, program, SDK |
-| `Name: string` property, read/write, also `GetName`, `SetName`                                         | Name, writable.                                                                  | seen, program, SDK |
-| `PluginPresetIndex: integer` property, read/write, also `GetPluginPresetIndex`, `SetPluginPresetIndex` | Number of the plugin preset, writable; 0 without a plugin.                       | seen, program, SDK |
-| `PluginPresetName: string` property, read-only, also `GetPluginPresetName`                             | Name of the plugin preset, read-only; empty without a plugin.                    | seen, program, SDK |
-| `Type: string` property, read-only, also `GetType`                                                     | Track type, read-only.                                                           | seen, program, SDK |
-| `Volume: number` property, read/write, also `GetVolume`, `SetVolume`                                   | Fader position, 0 to 1.                                                          | seen, program, SDK |
-| `VolumeDB: number` property, read-only, also `GetVolumeDB`                                             | Fader in decibels, read-only; -100 for silence, always 0 for MIDI and CV tracks. | seen, program, SDK |
-| `GetPluginPresetNamePreview(presetIndex: integer) → string`                                            | Name of a plugin preset without loading it; empty if the track has no plugin.    | seen, program, SDK |
-| `Next()`                                                                                               | Selects the following track.                                                     | seen, program, SDK |
-| `NextPluginPreset()`                                                                                   | Loads the following preset of the plugin.                                        | seen, program, SDK |
-| `PrevPluginPreset()`                                                                                   | Loads the preceding preset of the plugin.                                        | seen, program, SDK |
-| `Previous()`                                                                                           | Selects the preceding track.                                                     | seen, program, SDK |
+| Name                                                                                                   | What it does                                                                     | Known from                 |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | -------------------------- |
+| `Colour: integer` property, read-only, also `GetColour`                                                | Colour, read-only.                                                               | seen, program, SDK         |
+| `Index: integer` property, read-only, also `GetIndex`                                                  | Position among all tracks: normal tracks first, master tracks after them.        | seen, program, SDK         |
+| `Name: string` property, read/write, also `GetName`, `SetName`                                         | Name, writable.                                                                  | seen, program, SDK         |
+| `PluginPresetIndex: integer` property, read/write, also `GetPluginPresetIndex`, `SetPluginPresetIndex` | Number of the plugin preset, writable; 0 without a plugin.                       | seen, program, SDK         |
+| `PluginPresetName: string` property, read-only, also `GetPluginPresetName`                             | Name of the plugin preset, read-only; empty without a plugin.                    | seen, program, SDK         |
+| `Type: string` property, read-only, also `GetType`                                                     | Track type, read-only.                                                           | seen, program, SDK         |
+| `Volume: number` property, read/write, also `GetVolume`, `SetVolume`                                   | Fader position, 0 to 1.                                                          | seen, program, SDK         |
+| `VolumeDB: number` property, read-only, also `GetVolumeDB`                                             | Fader in decibels, read-only; -100 for silence, always 0 for MIDI and CV tracks. | seen, program, SDK         |
+| `GetPluginPresetNamePreview(presetIndex: integer) → string`                                            | Name of a plugin preset without loading it; empty if the track has no plugin.    | seen, program, SDK, tested |
+| `Next()`                                                                                               | Selects the following track.                                                     | seen, program, SDK         |
+| `NextPluginPreset()`                                                                                   | Loads the following preset of the plugin.                                        | seen, program, SDK, tested |
+| `PrevPluginPreset()`                                                                                   | Loads the preceding preset of the plugin.                                        | seen, program, SDK         |
+| `Previous()`                                                                                           | Selects the preceding track.                                                     | seen, program, SDK         |
+
+Tested:
+
+- `GetPluginPresetNamePreview`: Returns names of presets by index without loading them; no category. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `NextPluginPreset`: Loads the next preset; undo brings the old one back. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.tracks.currentTrack.currentInstrument`
 
@@ -566,6 +571,7 @@ Clips by column (track) and row. Row 0 is the sequence (arrangement) of the trac
 Tested:
 
 - `CopyClip`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
+- `CopyClip`: Takes notes, ratchets and automation along; modifiers not tried. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 - `DeleteClip`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
 - `InsertRows`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
 - `InsertRows`: `InsertRows(2, 1)`: one empty row, named by its number. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
@@ -579,16 +585,16 @@ Tested:
 
 ### `mpc.clipMatrix.selectedClip.events`
 
-Events of the selected clip. Positions and lengths are in pulses, 960 per quarter note, counted from the start of the clip. An event is a long string that only the MPC can make: the `Create…` functions return it, the others take it and return the changed one. The program text says that `Create…` only makes the string; for `CreateNoteEvent` the community found that it also **inserts** the note. Whether the other `Create…` functions insert is open. `mpc.currentSequence.events` and `mpc.masterClipMatrix.selectedClip.events` have the same functions. No function here returns the notes that are already in a clip.
+Events of the selected clip. Positions and lengths are in pulses, 960 per quarter note, counted from the start of the clip. An event is a long string that only the MPC can make: the `Create…` functions return it, the others take it and return the changed one. The program text says that `Create…` only makes the string; for `CreateNoteEvent` the community found that it also **inserts** the note. On 3.11.0.12 the three `Create…AutomationEvent` functions insert too. `mpc.currentSequence.events` and `mpc.masterClipMatrix.selectedClip.events` have the same functions. No function here returns the notes that are already in a clip.
 
 | Name                                                                                                                                           | What it does                                                                                                | Known from                 |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
 | `CreateAudioEvent(samplePath: string, timeCode: integer) → string`                                                                             | Makes an audio event from a sample file and returns it.                                                     | seen, program, SDK         |
-| `CreateInstrumentAutomationEvent(instrumentIndex: integer, paramIndex: integer, paramName: string, timeCode: integer, value: number) → string` | Makes an automation point for a pad or keygroup and returns it.                                             | seen, program, SDK         |
+| `CreateInstrumentAutomationEvent(instrumentIndex: integer, paramIndex: integer, paramName: string, timeCode: integer, value: number) → string` | Makes an automation point for a pad or keygroup and returns it.                                             | seen, program, SDK, tested |
 | `CreateNoteEvent(note: integer, timeCode: integer, velocity: number, length: integer, probability: integer) → string`                          | Adds a note to the selected clip and returns it. Velocity from 0 to 1, `probability` presumably in percent. | seen, program, SDK, tested |
-| `CreateProgramAutomationEvent(paramIndex: integer, paramName: string, timeCode: integer, value: number) → string`                              | Makes an automation point for the program and returns it.                                                   | seen, program, SDK         |
+| `CreateProgramAutomationEvent(paramIndex: integer, paramName: string, timeCode: integer, value: number) → string`                              | Makes an automation point for the program and returns it.                                                   | seen, program, SDK, tested |
 | `CreateSequenceTempoChangeEvent(timeCode: integer, bpm: number) → string`                                                                      | Makes a tempo change and returns it.                                                                        | seen, program, SDK         |
-| `CreateTrackAutomationEvent(paramIndex: integer, paramName: string, timeCode: integer, value: number) → string`                                | Makes an automation point for the track and returns it.                                                     | seen, program, SDK         |
+| `CreateTrackAutomationEvent(paramIndex: integer, paramName: string, timeCode: integer, value: number) → string`                                | Makes an automation point for the track and returns it.                                                     | seen, program, SDK, tested |
 | `DeleteEvent(encodedEvent: string)`                                                                                                            | Deletes the event that the string stands for.                                                               | seen, program, SDK, tested |
 | `GetAudioEventAtTime(time: integer) → string`                                                                                                  | The audio event at a position as a string, empty if there is none. Notes are not returned.                  | seen, program, SDK, tested |
 | `GetSize() → integer`                                                                                                                          | Number of events.                                                                                           | seen, program, SDK, tested |
@@ -608,7 +614,7 @@ Events of the selected clip. Positions and lengths are in pulses, 960 per quarte
 | `SetNote(encodedEvent: string, note: integer) → string`                                                                                        | Note number.                                                                                                | seen, program, SDK         |
 | `SetNoteOnModifier(encodedEvent: string, modifier: string, value: number) → string`                                                            | Sets a per-note modifier by name, 0 to 1.                                                                   | seen, program, SDK         |
 | `SetNoteRatchet(encodedEvent: string, ratchet: integer) → string`                                                                              | Ratchet, 1 to 8.                                                                                            | seen, program, SDK         |
-| `SetNoteVelocity(encodedEvent: string, velocity: number) → string`                                                                             | Velocity from 0 to 1, not 0 to 127.                                                                         | seen, program, SDK         |
+| `SetNoteVelocity(encodedEvent: string, velocity: number) → string`                                                                             | Velocity from 0 to 1, not 0 to 127.                                                                         | seen, program, SDK, tested |
 | `SplitEvents(into: integer, onlySelectedEvents: boolean)`                                                                                      | Cuts events into `into` parts, all or only the selected ones.                                               | seen, program, SDK         |
 
 Tested:
@@ -617,7 +623,13 @@ Tested:
 - `GetAudioEventAtTime(0)`: Empty text in a clip with notes. _(mpc-mate 006, MPC Live III, 3.10.1.12, 2026-12-11)_
 - `CreateNoteEvent(note, pulse, velocity / 127, 120, 100)`: Adds the note to the selected clip. According to a comment in the script a number comes back when there is no clip. _(open-mpc force-link, MPC Live III, 3.10.1.8)_
 - `CreateNoteEvent(60, 0, 0.25, 240, 100)`: Adds the note; velocity is 0 to 1 and probability 100 is stored as 100. Every note is an undo step of its own. _(mpc-mate 007, MPC Live III, 3.10.1.12, 2026-12-12)_
+- `CreateNoteEvent`: For a note that is there already it adds a second one. The note comes with two track automation points (parameters 132 and 133, value 0.5). In one case a new note removed those of a note at the same place, and undo did not bring them back. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 - `DeleteEvent`: In use with the string that `CreateNoteEvent` returned. _(open-mpc force-link, MPC Live III, 3.10.1.8)_
+- `DeleteEvent`: Also deletes a note made by hand, if the string was made with the same note, time, velocity, length and ratchet, also in another clip; of two equal notes one per call. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `SetNoteVelocity`: Also changes a note made by hand, found the same way as by `DeleteEvent`. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `CreateTrackAutomationEvent`: Inserts the point into the selected clip; the first point of a parameter adds a second one at the start. The same parameter at the same time replaces the value. Heard and shown in the grid. A new point is one undo step; undo of a replaced value removes the point instead of bringing the old value back. `paramName` is not saved. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `CreateProgramAutomationEvent`: Inserts the point into the selected clip; the first point of a parameter adds a second one at the start. The same parameter at the same time replaces the value. Heard and shown in the grid. A new point is one undo step; undo of a replaced value removes the point instead of bringing the old value back. `paramName` is not saved. Parameter 7 is the track volume. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `CreateInstrumentAutomationEvent`: Inserts the point into the selected clip; the first point of a parameter adds a second one at the start. The same parameter at the same time replaces the value. Heard and shown in the grid. A new point is one undo step; undo of a replaced value removes the point instead of bringing the old value back. `paramName` is not saved. Parameter 513 is the pad tune, 514 presumably the filter cutoff, 4207 one DrumSynth knob. Pad A01 (note 37) has instrument index 36 in the file. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.masterClipMatrix`
 
@@ -815,8 +827,8 @@ The steps of the current song.
 
 | Name                                                             | What it does                            | Known from                 |
 | ---------------------------------------------------------------- | --------------------------------------- | -------------------------- |
-| `TargetName: string` property, read-only, also `GetTargetName`   | What the knob controls. Read-only.      | seen, program, SDK         |
-| `ValueString: string` property, read-only, also `GetValueString` | Value as on the screen. Read-only.      | seen, program, SDK         |
+| `TargetName: string` property, read-only, also `GetTargetName`   | What the knob controls. Read-only.      | seen, program, SDK, tested |
+| `ValueString: string` property, read-only, also `GetValueString` | Value as on the screen. Read-only.      | seen, program, SDK, tested |
 | `GetPosition() → integer`                                        | Knob position, 0 to 127.                | seen, program, SDK         |
 | `GetValue() → number`                                            | Value of the target in its own unit.    | seen, program, SDK         |
 | `SetPosition(position: integer)`                                 | Sets the knob position, 0 to 127.       | seen, program, SDK, tested |
@@ -827,6 +839,8 @@ The steps of the current song.
 Tested:
 
 - ⚠️ **Differs:** `SetPosition`: Changes only the displayed value, not the parameter. `Touch()` and `Twist(delta)` do. _(open-mpc C3, MPC Live III, 3.10.1.8)_ The SDK says: it sets the Q-Link to the given position.
+- `TargetName`: Names the knobs of the plugin page shown (`.value`). _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `ValueString`: The value shown for the knobs of the plugin page (`.value`). _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.controlSurface.dataDial`
 
@@ -1015,6 +1029,8 @@ Tested:
 - `BPM.value`: The tempo of the sequence as long as the master tempo is off. _(mpc-mate 006, MPC Live III, 3.10.1.12, 2026-12-12)_
 - `Load("/nvme/x/a.xpj")`: `true` after 3.9 s (7 tracks). Opens the project without a dialog and without a restart of the app; scripts go on running and `CurrentProject` names it. Unsaved changes of the project open before are dropped without a question. _(mpc-mate 038, MPC Live III, 3.11.0.12, 2026-12-29)_
 - `Load("/nvme/x/missing.xpj")`: Shows the dialog "Project file not found" and returns `false` only after it is closed. The open project stays, with its unsaved changes. _(mpc-mate 038, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `Load("/tmp/x.mpcpattern")`: `true` without a dialog; replaces all events of the selected clip, automation included, and sets the loop end to the pattern length. One undo step brings everything back. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `Load("/tmp/x.mid")`: `true` without a dialog; replaces all events of the selected clip and changes the loop end. Neither `Undo()` nor the Undo button brings the old events back. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.engine`
 
@@ -1088,15 +1104,19 @@ Touches on the screen, in screen coordinates.
 
 The undo history.
 
-| Name                          | What it does                         | Known from         |
-| ----------------------------- | ------------------------------------ | ------------------ |
-| `CanRedo() → boolean`         | Whether there is something to redo.  | seen, program, SDK |
-| `CanUndo() → boolean`         | Whether there is something to undo.  | seen, program, SDK |
-| `NumCommands() → integer`     | Number of steps that can be undone.  | seen, program, SDK |
-| `Redo() → Result object`      | Redoes one step.                     | seen, program, SDK |
-| `Reset()`                     | Forgets the history.                 | seen, program, SDK |
-| `Undo() → Result object`      | Undoes one step.                     | seen, program, SDK |
-| `UndoToIndex(index: integer)` | Goes back to a point in the history. | seen, program, SDK |
+| Name                          | What it does                         | Known from                 |
+| ----------------------------- | ------------------------------------ | -------------------------- |
+| `CanRedo() → boolean`         | Whether there is something to redo.  | seen, program, SDK         |
+| `CanUndo() → boolean`         | Whether there is something to undo.  | seen, program, SDK         |
+| `NumCommands() → integer`     | Number of steps that can be undone.  | seen, program, SDK, tested |
+| `Redo() → Result object`      | Redoes one step.                     | seen, program, SDK         |
+| `Reset()`                     | Forgets the history.                 | seen, program, SDK         |
+| `Undo() → Result object`      | Undoes one step.                     | seen, program, SDK         |
+| `UndoToIndex(index: integer)` | Goes back to a point in the history. | seen, program, SDK         |
+
+Tested:
+
+- `NumCommands`: Mixer volume, tempo, track name, a plugin knob and a pad setting are one step each; one movement is one step, two turns of the same knob are two. No limit seen up to 315 steps. The count includes undone steps. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.features`
 
@@ -1129,24 +1149,33 @@ Tested:
 
 The samples of the project.
 
-| Name                                                  | What it does                      | Known from         |
-| ----------------------------------------------------- | --------------------------------- | ------------------ |
-| `AddSample(filePath: string, name: string)`           | Loads a sample file under a name. | seen, program, SDK |
-| `GetSampleMetadata(name: string) → SampleData object` | Data of a sample.                 | seen, program, SDK |
-| `GetSampleNames() → list of string`                   | Names of all samples.             | seen, program, SDK |
-| `RemoveAll()`                                         | Removes all samples.              | seen, program, SDK |
-| `RemoveSample(name: string) → boolean`                | Removes a sample.                 | seen, program, SDK |
+| Name                                                  | What it does                      | Known from                 |
+| ----------------------------------------------------- | --------------------------------- | -------------------------- |
+| `AddSample(filePath: string, name: string)`           | Loads a sample file under a name. | seen, program, SDK         |
+| `GetSampleMetadata(name: string) → SampleData object` | Data of a sample.                 | seen, program, SDK, tested |
+| `GetSampleNames() → list of string`                   | Names of all samples.             | seen, program, SDK, tested |
+| `RemoveAll()`                                         | Removes all samples.              | seen, program, SDK         |
+| `RemoveSample(name: string) → boolean`                | Removes a sample.                 | seen, program, SDK         |
+
+Tested:
+
+- `GetSampleMetadata`: A table with `_name`, `_key`, `_rootnote`, `_tune`, `_tempo`, `_samples`, `_channels`, `_bitdepth`, `_sourcebitdepth`, `_loadmethod`. Key and root note equal the project file (16 samples). A root note changed by hand is returned at once, without saving; changing the key was not tried. The pad of a sample is not in it. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `GetSampleNames`: A list, `#` works. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.filesystem`
 
-Reads and writes files, since 3.11; nothing of it was tried. Give absolute paths.
+Since 3.11. On 3.11.0.12 the table holds only `Help`, which returns nothing: a script cannot read, write or delete files this way, unlike the SDK says. A script has no `os` library either.
 
-| Name                                                        | What it does                                                                                                                                  | Known from   |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `Delete(path: string) → boolean`                            | Deletes a file, or a folder with everything in it, for good.                                                                                  | program, SDK |
-| `Write(path: string, data: string, mode: string) → boolean` | Writes a file; mode `a` appends, anything else replaces.                                                                                      | program, SDK |
-| `Read(path: string) → list of integer`                      | Content of a file as bytes. By the SDK it drops spaces, tabs and line breaks, so text with a layout does not come back as it was (not tried). | program, SDK |
-| `FileSizeMB(path: string) → number`                         | Size of a file in megabytes, 0 if there is none.                                                                                              | program, SDK |
+| Name                                                        | What it does                                                 | Known from           |
+| ----------------------------------------------------------- | ------------------------------------------------------------ | -------------------- |
+| `Delete(path: string) → boolean`                            | Deletes a file, or a folder with everything in it, for good. | program, SDK         |
+| `Write(path: string, data: string, mode: string) → boolean` | Writes a file; mode `a` appends, anything else replaces.     | program, SDK         |
+| `Read(path: string) → list of integer`                      | Content of a file as bytes, by the SDK.                      | program, SDK, tested |
+| `FileSizeMB(path: string) → number`                         | Size of a file in megabytes, 0 if there is none.             | program, SDK         |
+
+Tested:
+
+- ⚠️ **Differs:** `Read`: There is no such function. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_ The SDK says: it returns the content of a file.
 
 ## In the program, not seen by a script
 

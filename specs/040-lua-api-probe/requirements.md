@@ -126,5 +126,12 @@ template, a script of its own next to `mpcmate.lua`. Results read from the journ
   brings the old one back.
 - **Q6:** yes. `project.Load` of a `.mpcpattern` or a `.mid` returns `true` without a dialog and replaces **all** events of
   the selected clip, automation included. `.mpcpattern`: the loop end becomes the pattern length, one undo step brings
-  everything back. `.mid`: the loop end changes too, `Undo()` does **nothing** (tried twice). The Undo button, an empty
-  slot and `.xtk` not tried.
+  everything back. `.mid`: the loop end changes too, `Undo()` does **nothing** (tried twice). The Undo button does nothing either (user,
+  2026-12-29). An empty slot and `.xtk` not tried.
+
+**Not tried:** changing the key of a sample (Q1), modifiers on a copied clip (Q10), `.xtk` and loading into an empty slot (Q6),
+`InsertRowAndCapture` (Q7), the virtual keyboard of Row Settings (Q9), and whether automation numbers follow the order of the
+values in the plugin state (Q11, Q12).
+
+**Left:** the probe folder and `/tmp/mpcprobe` were removed and the app restarted (2026-12-29); only `mpc-mate` is loaded. The
+scripts to start a probe are in [tools/](tools/README.md).

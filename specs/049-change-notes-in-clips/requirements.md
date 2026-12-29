@@ -75,3 +75,14 @@ browser does is not documented (see "Write a part as a file"). Device check: Q6 
 ### Asking before a change, and switching it off
 
 In a spec of its own for all changes: [062](../062-permissions/requirements.md) (user, 2026-12-29).
+
+**Answers from [040](../040-lua-api-probe/requirements.md#outcome)** (2026-12-29, firmware 3.11.0.12), a recommendation, nothing decided:
+
+- **Changing in place works (Q10):** `DeleteEvent` and `SetNoteVelocity` act on a note made by hand if the string is built from the same
+  note, time, velocity, length and ratchet. The tool has these from the copy. Each change is one undo step. Recommended first:
+  a changed copy made with `CopyClip` (notes, ratchets, automation stay), which keeps ADR 0004.
+- **Risk:** a new note brings two automation points (132, 133), and in one case removed those of a note at the same place without
+  undo. Check this before building.
+- **Loading a file (Q6):** `project.Load` takes `.mpcpattern` and `.mid` and replaces all events, automation included. Use only
+  `.mpcpattern` (one undo step); `.mid` cannot be undone. A script cannot write the file (no `mpc.filesystem.Write`), so the tool
+  would copy it over SSH.

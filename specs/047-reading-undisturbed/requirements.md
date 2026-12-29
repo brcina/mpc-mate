@@ -84,3 +84,10 @@ script reads neither the name or path of the open project (`mpc.project` has non
   `CurrentProject` is nearly enough for the open one. Needed besides: the time of that file, the start of the app, whether
   the script is installed, and the name of the drive. Makes the code simpler; little time to win, as an overview on a young
   copy takes about 0.4 s over the kept connection.
+
+**Answers from [040](../040-lua-api-probe/requirements.md#outcome)** (2026-12-29, firmware 3.11.0.12), a recommendation, nothing decided:
+
+- **Undo steps (Q4):** every change tried counts (mixer, tempo, track name, plugin knob, pad setting), undone steps too. The number is
+  usable as a sign of a change if the script also notices an undo followed by a new change, e.g. by reading `CanRedo()` and the
+  number on its timer. Not tried: recording, and a limit above 315 steps.
+- **`Read` (Q2):** does not exist on the device. An overview over USB MIDI alone is not possible this way; drop that point.

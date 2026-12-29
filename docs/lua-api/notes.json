@@ -566,6 +566,28 @@
       "Type": "Track type, read-only.",
       "Volume": "Fader position, 0 to 1.",
       "VolumeDB": "Fader in decibels, read-only; -100 for silence, always 0 for MIDI and CV tracks."
+    },
+    "tests": {
+      "GetPluginPresetNamePreview": [
+        {
+          "result": "Returns names of presets by index without loading them; no category.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ],
+      "NextPluginPreset": [
+        {
+          "result": "Loads the next preset; undo brings the old one back.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ]
     }
   },
   "mpc.tracks.currentTrack.currentInstrument": {
@@ -643,6 +665,14 @@
           "by": "open-mpc C16",
           "device": "MPC Live II",
           "firmware": "3.10.1"
+        },
+        {
+          "result": "Takes notes, ratchets and automation along; modifiers not tried. One undo step.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
         }
       ],
       "DeleteClip": [
@@ -745,7 +775,7 @@
   },
   "mpc.clipMatrix.selectedClip.events": {
     "short": "write notes and other events into the selected clip",
-    "about": "Events of the selected clip. Positions and lengths are in pulses, 960 per quarter note, counted from the start of the clip. An event is a long string that only the MPC can make: the `Create…` functions return it, the others take it and return the changed one. The program text says that `Create…` only makes the string; for `CreateNoteEvent` the community found that it also **inserts** the note. Whether the other `Create…` functions insert is open. `mpc.currentSequence.events` and `mpc.masterClipMatrix.selectedClip.events` have the same functions. No function here returns the notes that are already in a clip.",
+    "about": "Events of the selected clip. Positions and lengths are in pulses, 960 per quarter note, counted from the start of the clip. An event is a long string that only the MPC can make: the `Create…` functions return it, the others take it and return the changed one. The program text says that `Create…` only makes the string; for `CreateNoteEvent` the community found that it also **inserts** the note. On 3.11.0.12 the three `Create…AutomationEvent` functions insert too. `mpc.currentSequence.events` and `mpc.masterClipMatrix.selectedClip.events` have the same functions. No function here returns the notes that are already in a clip.",
     "text": {
       "CreateAudioEvent": "Makes an audio event from a sample file and returns it.",
       "CreateInstrumentAutomationEvent": "Makes an automation point for a pad or keygroup and returns it.",
@@ -818,6 +848,14 @@
           "firmware": "3.10.1.12",
           "date": "2026-12-12",
           "spec": "007"
+        },
+        {
+          "result": "For a note that is there already it adds a second one. The note comes with two track automation points (parameters 132 and 133, value 0.5). In one case a new note removed those of a note at the same place, and undo did not bring them back.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
         }
       ],
       "DeleteEvent": [
@@ -827,6 +865,54 @@
           "by": "open-mpc force-link",
           "device": "MPC Live III",
           "firmware": "3.10.1.8"
+        },
+        {
+          "result": "Also deletes a note made by hand, if the string was made with the same note, time, velocity, length and ratchet, also in another clip; of two equal notes one per call. One undo step.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ],
+      "SetNoteVelocity": [
+        {
+          "result": "Also changes a note made by hand, found the same way as by `DeleteEvent`. One undo step.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ],
+      "CreateTrackAutomationEvent": [
+        {
+          "result": "Inserts the point into the selected clip; the first point of a parameter adds a second one at the start. The same parameter at the same time replaces the value. Heard and shown in the grid. A new point is one undo step; undo of a replaced value removes the point instead of bringing the old value back. `paramName` is not saved.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ],
+      "CreateProgramAutomationEvent": [
+        {
+          "result": "Inserts the point into the selected clip; the first point of a parameter adds a second one at the start. The same parameter at the same time replaces the value. Heard and shown in the grid. A new point is one undo step; undo of a replaced value removes the point instead of bringing the old value back. `paramName` is not saved. Parameter 7 is the track volume.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ],
+      "CreateInstrumentAutomationEvent": [
+        {
+          "result": "Inserts the point into the selected clip; the first point of a parameter adds a second one at the start. The same parameter at the same time replaces the value. Heard and shown in the grid. A new point is one undo step; undo of a replaced value removes the point instead of bringing the old value back. `paramName` is not saved. Parameter 513 is the pad tune, 514 presumably the filter cutoff, 4207 one DrumSynth knob. Pad A01 (note 37) has instrument index 36 in the file.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
         }
       ]
     }
@@ -1054,6 +1140,26 @@
           "device": "MPC Live III",
           "firmware": "3.10.1.8",
           "sdk": "it sets the Q-Link to the given position."
+        }
+      ],
+      "TargetName": [
+        {
+          "result": "Names the knobs of the plugin page shown (`.value`).",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ],
+      "ValueString": [
+        {
+          "result": "The value shown for the knobs of the plugin page (`.value`).",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
         }
       ]
     }
@@ -1315,6 +1421,24 @@
           "firmware": "3.11.0.12",
           "date": "2026-12-29",
           "spec": "038"
+        },
+        {
+          "call": "Load(\"/tmp/x.mpcpattern\")",
+          "result": "`true` without a dialog; replaces all events of the selected clip, automation included, and sets the loop end to the pattern length. One undo step brings everything back.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        },
+        {
+          "call": "Load(\"/tmp/x.mid\")",
+          "result": "`true` without a dialog; replaces all events of the selected clip and changes the loop end. Neither `Undo()` nor the Undo button brings the old events back.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
         }
       ]
     }
@@ -1436,6 +1560,18 @@
       "Reset": "Forgets the history.",
       "Undo": "Undoes one step.",
       "UndoToIndex": "Goes back to a point in the history."
+    },
+    "tests": {
+      "NumCommands": [
+        {
+          "result": "Mixer volume, tempo, track name, a plugin knob and a pad setting are one step each; one movement is one step, two turns of the same knob are two. No limit seen up to 315 steps. The count includes undone steps.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ]
     }
   },
   "mpc.features": {
@@ -1493,6 +1629,28 @@
       "GetSampleNames": "Names of all samples.",
       "RemoveAll": "Removes all samples.",
       "RemoveSample": "Removes a sample."
+    },
+    "tests": {
+      "GetSampleMetadata": [
+        {
+          "result": "A table with `_name`, `_key`, `_rootnote`, `_tune`, `_tempo`, `_samples`, `_channels`, `_bitdepth`, `_sourcebitdepth`, `_loadmethod`. Key and root note equal the project file (16 samples). A root note changed by hand is returned at once, without saving; changing the key was not tried. The pad of a sample is not in it.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ],
+      "GetSampleNames": [
+        {
+          "result": "A list, `#` works.",
+          "status": "ok",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29"
+        }
+      ]
     }
   },
   "ScriptableControlSurfaceWrapper": {
@@ -1524,12 +1682,25 @@
   },
   "mpc.filesystem": {
     "short": "read, write and delete files",
-    "about": "Reads and writes files, since 3.11; nothing of it was tried. Give absolute paths.",
+    "about": "Since 3.11. On 3.11.0.12 the table holds only `Help`, which returns nothing: a script cannot read, write or delete files this way, unlike the SDK says. A script has no `os` library either.",
     "text": {
       "Delete": "Deletes a file, or a folder with everything in it, for good.",
       "FileSizeMB": "Size of a file in megabytes, 0 if there is none.",
-      "Read": "Content of a file as bytes. By the SDK it drops spaces, tabs and line breaks, so text with a layout does not come back as it was (not tried).",
+      "Read": "Content of a file as bytes, by the SDK.",
       "Write": "Writes a file; mode `a` appends, anything else replaces."
+    },
+    "tests": {
+      "Read": [
+        {
+          "result": "There is no such function.",
+          "status": "contradicts",
+          "by": "mpc-mate 040",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-29",
+          "sdk": "it returns the content of a file."
+        }
+      ]
     }
   },
   "dev.clipMatrixAperture.clipProperties[i][j]": {
