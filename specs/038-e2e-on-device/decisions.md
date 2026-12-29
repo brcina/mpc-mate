@@ -40,3 +40,18 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 - **Instead of:** a project that stays on the MPC and is cleaned up after each run.
 - **Because:** every run starts the same, also after one that broke off, and nothing has to be cleaned up.
 - **Consequence:** no samples in it, as the repo is public; the file is checked for private content before it is committed.
+
+## D4 Five groups in the first version
+
+- **Decided** (user, 2026-12-29):
+  1. **Install:** build, copy, reload; the script answers with the identifier just built (037, 041).
+  2. **Write:** 8 and 256 notes, and a clip on the drum machine; pitch, start, length and velocity are right in the project file (008, 035).
+  3. **Copy:** a copy with two more notes, the original unchanged (008).
+  4. **Refuse:** occupied slot, unknown track, scene 99, drum kit, invalid notes, read-only mode; afterwards nothing has changed (008, 035).
+  5. **Take back:** the clip is gone; after a change by someone else it is refused (008).
+
+  Every run also measures the time of the answers and says when it is clearly worse.
+
+- **Instead of:** also testing the refusal while playing and with a dialog open. For that the test has to press Play or open windows on the MPC;
+  that is a second step.
+- **Consequence:** by hand remain the cable, recording, the switches in the Preferences and the sound.

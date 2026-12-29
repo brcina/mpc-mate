@@ -12,10 +12,11 @@ can run the tests yourself, with a real machine or with the desktop software".
 
 - How is it kept out of `npm test`? Own command (e.g. `npm run e2e:device`), run only on the user's word, because it
   writes to the device.
-- Desktop software: do device scripts load there at all (`research.md` says unconfirmed)? Is the Lua API the same?
-  Cheap check by the user first; if no, the desktop half is closed.
-- Look it up first (SDK FAQ "standalone versus desktop", manuals) before any device test.
-- What stays a manual test anyway (display, sound)?
+- When does it run: after every build, or only on the user's word?
+- What counts as "clearly worse" for the time of the answers (D4)?
+- Does it stop at the first failure or go on, and what does the user see at the end?
+- On the device: does the project file from the repo open without a dialog (D3)? Does selecting a track or changing the view count as an
+  unsaved change, and how do large songs and other kinds of tracks compare (T2)?
 
 ## Found before the grill phase (2026-12-29)
 
@@ -104,11 +105,14 @@ _Grill phase started on 2026-12-29._
 
 **Decisions**
 
-- **D1 to D3** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from.
+- **D1 to D4** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
+  first version tests.
 
 **Non-goals**
 
 - Replacing `manual-test.md` for what only a human sees or hears.
+- The desktop software (intent).
+- The refusal while playing and with a dialog open: a second step (D4).
 
 ## Acceptance criteria
 
