@@ -73,3 +73,14 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
   like a bill. The script reads local logs and fits only our folders.
 - **Consequence:** the dollars are a weight for comparing, not what is paid. The prices of 2026-12-29 stay fixed and only new models are added, so
   that old and new numbers can be compared. No times and no content of conversations are published.
+
+## D6 Counted at the end of each step, by the assistant
+
+- **Decided:** before the assistant moves a card on, it counts the step that ends and saves the number. If the step cost more than twice its
+  average, it tells the user, with the likely reason, and the user says whether it was worth it. The answer and the saved numbers go into the process
+  log before the pull request (user, 2026-12-29).
+- **Instead of:** counting once at the end of the spec; a hook that counts after every answer.
+- **Because:** right after a step everybody still knows what happened, and the local logs are not kept forever. A hook would run all the
+  time, although only the end of a step matters.
+- **Consequence:** the message comes after the money is spent; there is no hard limit (see the intent). If the count was forgotten, or the user moved
+  the card, it is made up for at the next step, at the latest when the process log is written.
