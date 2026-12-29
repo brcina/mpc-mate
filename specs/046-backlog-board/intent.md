@@ -17,7 +17,7 @@ that I have to read, and nothing shows who has taken what.
 
 I open the board and see at a glance which phase each piece of work is in and who is working on it. Several agents can each
 take a card without two of them taking the same one, and the state is kept in one place only. Anyone who looks at the public project
-can read there what is planned and where each piece stands.
+can read there what is planned and where each piece stands, and whoever checks it out can make a board of their own from it.
 
 ## Not included
 

@@ -27,6 +27,10 @@
   the last change counts. Moving a card starts nothing: the build still begins with the explicit "build it".
 - **D6 Every open spec with an `intent.md` gets a card** (user, 2026-12-29): 029, 040 and 042 to 062. Finished specs get none;
   ideas without an `intent.md` go to the follow-ups and keep their number and folder.
+- **D7 A second command makes a new board from `ROADMAP.md`** (user, 2026-12-29), for anyone who checks out the project. We need
+  it ourselves for the move, and it brings the board back if the private folder is lost, as of the last overview. So the
+  overview holds what a card needs: number, title, column, order, what it waits for. The command only fills an empty board
+  and never changes one that has cards: this is a start, not a sync (D4 stays).
 
 ## Trial (2026-12-29, Backlog.md 2.1.1, throwaway folder)
 
