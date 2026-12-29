@@ -20,6 +20,14 @@ The result of [intent.md](intent.md), taken apart: what the user can try and ans
 - **E6** I am told when the MPC answers clearly slower than usual.
 - **E7** Before I test by hand, the test has already run.
 
+## Open questions
+
+- With the test project open there is no copy (D9). But after a restart of the app `CurrentProject` still names the last project: a new song
+  begun then could be taken for the test project. Proposal: always make a copy; with the test project open it goes to a place of its own,
+  so that it does not push out the copies of songs.
+- **T9**, on the device: does `Load` really load again when the file of the open project was replaced and the path is the same (D3, D8)? What does
+  `CurrentProject` say after a restart, once a new project was begun?
+
 ## Found before the grill phase (2026-12-29)
 
 - The MPC's **Remote Screen** (Preferences → Enhancements, beta, from 3.10.1) has a documented network protocol (TCP 7447) with an MIT-licensed Python example: `features/protocols/screen-sharing/` in the MPC SDK. No viewer needed.
@@ -133,8 +141,8 @@ _Grill phase started on 2026-12-29._
 
 **Decisions**
 
-- **D1 to D10** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
-  first version tests, the safety copy, when it runs, the time of the answers, failures and the report, how many safety copies, the command.
+- **D1 to D11** in [decisions.md](decisions.md): how the test project is opened, what is open afterwards, where the project comes from, what the
+  first version tests, the safety copy, when it runs, the time of the answers, failures and the report, how many safety copies, the command, order and limits of a run.
 
 **Non-goals**
 
@@ -153,12 +161,18 @@ Start and safety (E1, E4, E5):
 - [ ] D5: with a song open that has an unsaved change, there is a new copy in the folder for it before the test project is loaded. The copy opens
       on the MPC and holds the change; the file of the song has the same checksum as before.
 - [ ] D5: a song that was never saved is copied as well.
-- [ ] D5: if the copy fails, the test ends with the reason, and the song is still open.
+- [ ] D5: if the copy fails, the test ends with the reason, and the song is still open (against the made-up MPC). A copy counts as made
+      only when the project file and all its samples are there.
+- [ ] D11: the copy is made before anything is installed; if the installed script does not answer or is too old, the test does not start.
+- [ ] D11: the app is still the same process after the run.
 - [ ] D9: after four runs with a song open there are three copies, the oldest is gone, and nothing else in the folder is touched. With the
       test project open no copy is made and none is deleted.
-- [ ] D1: while the MPC plays, records or shows a dialog, or if it does not answer, the test ends with the reason before anything is written.
+- [ ] D1: while the MPC plays, records or shows a dialog, or if it does not answer, the test ends with the reason before anything is written
+      (dialog and playing on the MPC, the rest against the made-up MPC).
 - [ ] D3: every run starts from the file in the repo; what an earlier run left of the test project, its AutoSave folder included, is removed before.
-- [ ] D1: nothing is written before the MPC names the test project as the open one.
+- [ ] D11: nothing is written before the MPC names the test project as the open one, and after loading its slots are empty.
+- [ ] D11: outside its own folders the test changes no file of a project; the script of the test is removed at the end, also after a failure.
+- [ ] D11: with `readOnly` set in the settings of the user the groups run all the same.
 
 Groups (E1, E3; D4):
 
@@ -174,7 +188,8 @@ Groups (E1, E3; D4):
 Failures and report (E2, E6):
 
 - [ ] D8: when one group fails, the others still run, each on a freshly loaded test project; the exit code is not 0.
-- [ ] D8: the run ends at once, with the reason, when the install fails, the MPC no longer answers, a dialog is open or another project is open.
+- [ ] D8, D11: the run ends at once, with the reason, when the install fails, the MPC no longer answers, a dialog is open, it plays or records, or
+      another project is open (against the made-up MPC, except for the dialog).
 - [ ] D8: the report has one line per group, for a failure what was expected and what came, the number of failed groups, and the place of a new
       safety copy. The project file of a failed group is on the laptop.
 - [ ] D7: the median of 20 calls each of `ping` and `state` is shown; from 100 ms there is a warning, and the exit code does not change. The

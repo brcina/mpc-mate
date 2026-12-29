@@ -99,7 +99,8 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 ## D9 The last three safety copies are kept
 
 - **Decided** (user, 2026-12-29): the last three, as in 045/D6. The oldest is deleted only when the new one is complete. If the test project of the
-  test itself is open, no copy is made. The name of a copy holds the name of the song and the date.
+  test itself is open, no copy is made. The name of a copy holds the name of the song (`unnamed` if it was never saved), date and time, so that
+  none is overwritten. Their folder is apart from the copies of 045 and from the project folders, so `mpc-mate list` does not show them.
 - **Because:** the test project stays open after a run (D2); three runs in a row would otherwise push out the copies of real songs.
 - **Consequence:** unsaved work that is missed only after three more runs with a song open is gone. So the report names the place of a new copy.
 
@@ -107,3 +108,18 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 
 - **Decided** (assistant, told to the user on 2026-12-29): the test has its own command, a script without AI.
 - **Because:** it writes to the MPC and needs it switched on; `npm test` runs everywhere, also on GitHub.
+
+## D11 Order and limits of a run
+
+From the requirements review of 2026-12-29 (assistant).
+
+- **The safety copy comes first**, made by the script that is already on the MPC, before anything is installed. If that script does not answer or
+  is too old, the test does not start. Otherwise the protection would hang on the code that is to be tested.
+- **The app is never restarted.** An install after which the new script does not report counts as failed.
+- **What only the test needs is not part of the script of `mpc-mate`:** loading a project, and the change "by someone else" for taking back. They
+  are in a script of the test, which is removed at the end. A command for loading in the product could drop unsaved work without a question.
+- **Before each loading** the test looks again: nothing plays or records, no dialog is open, and the test project is still the open one.
+- **Files over SSH:** the test creates and deletes only its own test project and its own safety copies, in folders of its own. That is no exception
+  for projects of the user: they are never changed over SSH (ADR 0001).
+- **Read-only mode** is set by the test itself: on for its case in the group Refuse, off for the rest, whatever the settings of the user say.
+- **The script that was tested stays on the MPC.** The report names it, and after a failure how to get back to the one of `main`.
