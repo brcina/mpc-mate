@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-_Written by the assistant, confirmed by the user (2026-12-29); comes before 042._
+_Draft of the assistant (2026-12-29), waits for the approval of the user. Comes before 042._
 
 ## Job story
 

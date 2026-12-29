@@ -17,7 +17,7 @@ Done. Open points: [Follow-ups](#follow-ups).
 
 First the tool is used in daily work for a while, new findings may change the order (2026-12-26).
 
-- [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Requirements (2026-12-29), draft; device checks T1 to T6 next; before 042 (user)
+- [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Idea (2026-12-29), intent waits for the approval of the user; requirements exist as a draft; before 042 (user)
 - [ ] [042 Assistant output](specs/042-assistant-output/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [043 Safer writing](specs/043-safer-writing/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea (2026-12-26), draft of the intent, not yet challenged

@@ -58,7 +58,7 @@ the user opens it and says yes before the script goes onto the MPC. After each s
 
 ## Requirements
 
-_Draft; becomes final after the device checks T1 to T6._ Decisions with reasons: [decisions.md](decisions.md).
+_Draft, written before the intent was approved: to be checked against it. Becomes final after the device checks T1 to T6._ Decisions with reasons: [decisions.md](decisions.md).
 
 - **The list.** The assistant proposes the steps as one list and asks once (D8). For each scene to delete it says which of its clips
   exist nowhere else (D5).
