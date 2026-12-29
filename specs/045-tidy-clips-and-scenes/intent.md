@@ -9,15 +9,20 @@ _Draft of the assistant (2026-12-29), waits for the approval of the user. Comes 
 When a song has grown and its clips have leftover names and there are duplicate scenes, I want the assistant to tidy up after
 asking me, so I can find my parts again without a lot of typing on the MPC.
 
-## Why
+## Motivation
 
-Renaming and deleting one by one is laborious on the MPC. The assistant already knows what is in the clips and can propose good
-names, but today I have to enter each of them myself.
+While I make music, clips and scenes pile up: leftover names, copies, scenes I no longer need. Tidying up on the MPC is laborious
+and takes me out of the music, so I leave it, and later I do not find my parts again. The assistant already knows what is
+in the clips and could do this work for me.
 
-## Afterwards
+## Result
 
-The assistant proposes a list of names and of scenes to delete. After my yes it makes a safety copy
-of the project, renames, copies and moves clips and scenes, deletes what is no longer needed and says what was done.
+- [ ] I say "tidy up", get a list of what is to be renamed, copied, moved and deleted, and one yes is enough.
+- [ ] Afterwards every clip has a name that tells me what it is and where it belongs, e.g. `Drums Chorus`.
+- [ ] I name a scene once, and the assistant makes more of it when I ask.
+- [ ] Clips lie in the scene where they belong, and what is no longer needed is gone.
+- [ ] Nothing of my music is lost: before it starts there is a safety copy that I can open on the MPC.
+- [ ] At the end I am told what was done and what was not.
 
 ## Not included
 
