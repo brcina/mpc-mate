@@ -179,6 +179,10 @@ From the AI review of 063 (2026-12-29). The hook that gives a card back compares
 under the same name by somebody who leaves no line in `holds.jsonl` (a person at the terminal, a worktree older than 063), the end of the
 first conversation releases it. Then the new holder takes it again.
 
+Also from there: a card archived and restored by the same conversation keeps its name and is not given back by the hook; a command that
+takes several cards and fails on one notes none; an earlier step that grows by a few cents is compared again with today's average and can
+raise a late alert.
+
 ### Smaller reviews: split a spec into parts that are reviewed one by one
 
 Wanted (user, 2026-12-25, in the review of 035): no more reviews of this size, they are hard to follow. 035 came as one

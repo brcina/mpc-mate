@@ -5,6 +5,7 @@ What a second AI found in the code. The kinds are explained in "Findings of the 
 | Date       | Model | Reviewed                   | Important | Small | Dropped | Missed |
 | ---------- | ----- | -------------------------- | --------- | ----- | ------- | ------ |
 | 2026-12-29 | Opus  | the build, with the script | 4         | 3     | 1       | 0      |
+| 2026-12-29 | Opus  | the fixes                  | 0         | 4     | 0       | 0      |
 
 ## Important
 
@@ -48,6 +49,9 @@ What a second AI found in the code. The kinds are explained in "Findings of the 
 
 - The hook compares only the name: a card released and taken again under the same name without a note would be released ([FOLLOW-UPS](../../FOLLOW-UPS.md)).
 - A line of a saved file that cannot be read is dropped at the next count without a word.
+- Fixes: the flag `--force` before the card number kept a take from being noted, and a log appearing while the logs were read counted as
+  read. Both fixed.
+- Fixes: archive and restore, and a late alert after a few cents of growth, are rare and stay ([FOLLOW-UPS](../../FOLLOW-UPS.md)).
 - The first entry in the process log with the cost of a real spec is still to come.
 
 ## Dropped
