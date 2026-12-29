@@ -65,10 +65,37 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
   the `programNumber` of the project (2 "Lost in Trap", 5 "High Pitcher").
 - So the files on the MPC are the only source left, otherwise the screen or the entry of the user.
 
+### Findings: preset files on the MPC (2026-12-29, az0x 5.0.18, read-only over SSH: `ls` and `find` on the preset folders)
+
+- **Homage has categories.** "Dim Dog" is `005-Bass-Dim Dog.xpl`, "Mitch Bass" `001-Bass-Mitch Bass.xpl`: both "Bass".
+  This replaces the older statement that Homage and Feel It have none. Not checked: what the screen of the MPC shows.
+- **Where the presets are** (`<plugin folder>/Presets/`):
+  - `/usr/share/Akai/Content/Synths/`: among others Bassline and the DrumSynth plugins (`DrumSynth:Multi` in the
+    project is the folder `DrumSynthMulti`);
+  - `/synths/Synths/`: among others Hype, OPx-4, Fabric, Odyssey;
+  - `/media/<drive>/Synths/`: Jura, Mini D and Native Instruments (Homage, Feel It, Nacht, Utopia, Luxa, Sway);
+  - `/nvme/Synths/`: among others Fabric Select;
+  - expansions of a plugin: `/nvme/Plugin Expansions/<plugin>/Preset Banks/<bank>/` (seen for OPx-4 and Jura).
+- **File names:** `NNN-Category-Name.xpl`, without subfolders. Some plugins and many effects have no category part, and
+  some files in other plugins have none either (`000-Init.xpl`). Native Instruments writes the category in capitals in
+  Feel It and Utopia (`BASS`).
+- **`programNumber` is the position in the folder, sorted by file name, counted from 0. It is not the number in the file
+  name:** Fingerblast is 26 and `027-LEAD-…`, Anax Pad (OPx-4) is 267 and `0266-Pad-…`. It matched every preset of the
+  sample projects except those below.
+  - **Expansion presets follow the factory presets:** OPx-4 has 672 factory presets; the numbers 799, 801, 804 and 808
+    of the samples are the positions 127, 129, 132 and 136 in the bank, all four with the right name. Not checked: the
+    order with more than one bank, and Jura.
+  - **"Orchestra"** (AIR Channel Strip 16, Limiter 7, Reverb 43, one sample project) has no factory file of that name,
+    and another preset is at that position. Unknown.
+  - An edited preset (`presetEdited`) keeps name and number (Dim Dog, Eightball).
+- **Same name, different category** in one plugin: none in Homage, Feel It, Nacht and Utopia; many in others, without
+  counting "Preview" for example Jura "Spit Bass" (`Bass Bright` and `Bass Thump`). So the name alone is not enough,
+  name and `programNumber` are.
+- **Presets of the user:** none for an instrument at this time (one for an insert effect).
+
 ### Still open
 
-- Does the MPC show categories for Homage at all, and which one for "Dim Dog"? (user, on the screen)
-- Where are the presets of the Native Instruments plugins, Jura, DrumSynth, Bassline and some of OPx-4? (read-only over SSH)
+- Does the screen of the MPC show the category "Bass" for "Dim Dog"? (user)
 - Should 052 wait for 055? Only the entry of the user needs it: where entries are kept, how a preset is recognised, how the user tells it.
   Proposal: if Homage has a category on the MPC, 052 goes first and that fallback moves to 055 (changes the intent); if not, 055 goes first.
 
