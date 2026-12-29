@@ -2,7 +2,7 @@
 
 **Kind:** research
 
-_Draft of the assistant (2026-12-29), waits for the approval of the user. To be answered before
+_Approved by the user (2026-12-29). To be answered before
 [047](../047-reading-undisturbed/intent.md)._
 
 ## Motivation
