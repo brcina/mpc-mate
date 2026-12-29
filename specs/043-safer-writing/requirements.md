@@ -40,6 +40,8 @@ No technical reason is known, the limit comes from the old rule of at most 16 ba
 tool (`MAX_BEATS`) and in the script (`well_formed`, 61440 pulses), the limit of 256 notes stays. Then try a clip of 128
 beats on the MPC. The length of the sequence as a fixed length was talked about and is not proposed: a clip of 2 bars
 shall loop in a sequence of 32; the assistant sees the lengths in the overview and can suggest one.
+Daily use (2026-12-29): 16 bars were too short for a lead; wanted is no limit at all. With longer clips the 256 notes per
+write may become the next limit; the number is a guess, so measure the time of a write with more notes in the same session.
 
 ## Requirements
 

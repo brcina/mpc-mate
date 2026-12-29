@@ -17,6 +17,7 @@ Done. Open points: [Follow-ups](#follow-ups).
 
 First the tool is used in daily work for a while, new findings may change the order (2026-12-26).
 
+- [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Idea (2026-12-29), draft of the intent; before 042 (user)
 - [ ] [042 Assistant output](specs/042-assistant-output/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [043 Safer writing](specs/043-safer-writing/) · Idea (2026-12-26), draft of the intent, not yet challenged
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea (2026-12-26), draft of the intent, not yet challenged
@@ -67,6 +68,12 @@ Without a spec yet, ideas:
 
 Gaps found in daily use:
 
+- [ ] [Write clips on every track type](FOLLOW-UPS.md#write-clips-on-every-track-type)
+- [ ] [Change notes in an existing clip](FOLLOW-UPS.md#change-notes-in-an-existing-clip)
+- [ ] [Read notes while the MPC plays](FOLLOW-UPS.md#read-notes-while-the-mpc-plays)
+- [ ] [Written clip found in another scene](FOLLOW-UPS.md#written-clip-found-in-another-scene)
+- [ ] [Learn how a preset sounds and keep it](FOLLOW-UPS.md#learn-how-a-preset-sounds-and-keep-it)
+- [ ] [Operate the screen of the MPC over the network](FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)
 - [ ] [Lua reference still lists the names of 3.10](FOLLOW-UPS.md#lua-reference-still-lists-the-names-of-310)
 - [ ] [Script installed but not loaded costs every read 10 s](FOLLOW-UPS.md#script-installed-but-not-loaded-costs-every-read-10-s)
 - [ ] [Two processes writing the same copy](FOLLOW-UPS.md#two-processes-writing-the-same-copy)

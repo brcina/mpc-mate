@@ -32,6 +32,14 @@ Parked, changes the project, needs a separate yes of the user:
 - **Q6** Does `project.Load` take a `.mpcpattern` or a `.mid`? The SDK describes loading them by the file browser only.
   ([Follow-up](../../FOLLOW-UPS.md#sdk-does-projectload-take-mpcpattern-or-mid))
 
+For [045](../045-tidy-clips-and-scenes/requirements.md) (2026-12-29), these change the project, only in a throwaway project and with a
+separate yes of the user:
+
+- **Q7 Name of a scene.** Does `CopyRow` take the name of the row along, and which name does a row get by `InsertRows` and
+  `InsertRowAndCapture`? Is there a way to a new name (e.g. from the name of a clip)?
+- **Q8 Undo.** How many undo steps are `SetClipName` and `DeleteRow`, and does undo bring back everything, the name of the
+  scene included?
+
 Answered without the device (2026-12-25):
 
 - **Q3** `project.BPM` is the tempo of the sequencer, `currentSequence.GetBPM()` that of the current sequence (SDK, API

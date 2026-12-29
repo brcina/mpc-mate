@@ -39,6 +39,69 @@ Moved out of v1.1 by the user (2026-12-11). (Device test of #3, 2026-11-30)
 
 ## Gaps found in daily use
 
+### Write clips on every track type
+
+`write_clip` refuses everything but plugin tracks (008/D12), because nothing else was tried on the device. Wanted (daily use,
+2026-12-29): no limit by track type, drum kits first. For drum kits the notes are known (`padNoteMap` in the copy), so the
+assistant could name pads (`A01`) instead of note numbers. Needs a device check per type (drum, keygroup, MIDI); an audio
+track has no notes and stays refused. Also open: the drum plugins, refused as drum machines today. Needs a spec.
+
+### Change notes in an existing clip
+
+Wanted (daily use, 2026-12-29): delete or change single notes in a clip of the user after asking, with undo; and hand over a
+part recorded with Note Repeat to have it humanised (velocity, length, timing, notes left out). The API cannot return the
+notes that are there, so a script cannot delete one of them directly (see [034](specs/034-write-sequences/requirements.md)). Two ways:
+
+1. **Small step:** the tool reads the clip from the copy and writes the changed version into an empty slot. Possible for the
+   assistant today on plugin tracks, but note by note; a tool that takes only the changes would save much. Keeps ADR 0004.
+2. **In place:** delete the clip and make it again in the same slot. Loses what the script cannot write (e.g. automation), and
+   changes [ADR 0004](docs/adr/0004-write-only-to-new-clips.md).
+
+Drum kits need "Write clips on every track type" first.
+
+### Read notes while the MPC plays
+
+`get_material` refuses while the MPC plays (007/D6), so the user has to stop the music (daily use, 2026-12-29). The rule is a
+precaution: saving during playback was never tried (006, 007). Ways: give the last copy with its age when nothing was
+changed ("Save a copy only when something changed"); test `Save` during playback on the device; live notes (029).
+
+### Written clip found in another scene
+
+Daily use, 2026-12-29: `write_clip` reported scene 5 for a clip; later it lay in scene 3 with all its notes, scenes 4 and 5 were no
+longer there, scene 6 was unchanged. Cause unknown. The script checks after `CreateClip` that the slot holds a clip and is
+selected, so a move on the device is more likely than a wrong write; not proven. Do: when it happens again, read right
+after the write and compare. The assistant should read again before it names a scene it wrote to earlier.
+
+### Learn how a preset sounds and keep it
+
+Idea (daily use, 2026-12-29): the assistant knows only the name of a preset. It should find out once how the preset sounds and
+keep that for every song: held or decaying, release time, sounding octave, bright or dark, a rhythm of its own; per track also
+the frequency range and where tracks overlap. Open: can a preset be played and recorded from outside at all (`mpc.exporter`
+crashed the app, 006)? Cheaper first step: the user says it once and it is kept ([018](specs/018-song-notes/requirements.md) is per
+song, this would be per preset). Analysis of audio: [010](specs/010-mixdown-analysis/requirements.md).
+
+### Operate the screen of the MPC over the network
+
+Idea (user, 2026-12-29): the assistant takes over touch and keyboard for what the Lua API cannot do, first of all the name of a
+scene. The SDK documents the protocol (`refs/mpc-sdk`, `features/protocols/screen-sharing`, beta, 3.10.1 or later): TCP port 7447,
+picture, touch, mouse and keys, a password, and a Python example that takes a screenshot. Read only, nothing tried. Facts:
+
+- Remote Screen and "Allow Remote Control" are switched on by the user on the MPC. Not encrypted: trusted network only.
+- One client at a time: with the viewer of Akai open, the tool gets no connection.
+- Keys have no Shift: capitals and special characters only by touching the on-screen keyboard.
+- It costs computing power on the MPC while connected; dropouts are possible in a heavy project.
+- Audio of the main output can be sent along ("Share Audio"): a possible way for "Learn how a preset sounds and keep it".
+
+Kept in mind, not started (user, 2026-12-29): operating the screen is rather a hack. **Only looking** is the better first use: a
+screenshot on request, no input sent. It could show what neither the file nor Lua gives: the settings of a plugin, the drum
+chosen in a DrumSynth, the category of a preset in the browser, the sounding key of a pad (a question of 042), an open dialog.
+Limits: only what is on the screen at that moment, and notes read from a picture are less exact than those of the copy.
+
+For operating: Lua stays the first choice; the screen only for fixed, small procedures that check the picture or the copy after each
+step, no free clicking. Risks: a firmware update moves buttons, a wrong tap changes the project, the user touches the screen at the
+same time. Less tapping: `SelectRow` and `mpc.engineMode.RequestModeChange("Row Settings")` should open the window with the name field
+by Lua (popup name from the SDK, not tried). First a trial: screenshot, then rename one scene in a throwaway project.
+
 ### Lua reference still lists the names of 3.10
 
 `docs/lua-api/reference.md` still lists the names of 3.10 (`api.json` from the 3.10 binary): regenerate with the names of 3.11
@@ -82,6 +145,7 @@ there. The SDK (`refs/mpc-sdk`, `features/code/plugins/docs/host-behaviour.md`) 
 `NNN-Group-Folder-Name.xpl` and the file `programNumber` is the index; on the device the AIR plugins have their
 folders under `/usr/share/Akai/Content/Synths/<Maker - MPC - Plugin>/Presets/`, Homage and Feel It (Native
 Instruments) have none: category unknown there.
+Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, so exactly where no category is known.
 
 ### Automation
 
@@ -97,6 +161,9 @@ assistant sees name and notes side by side and can judge a misleading name bette
 The note that names may be defaults or copy leftovers goes into the `get_overview` tool description (always
 sent, unlike the server `instructions`); wording still open, it must be general, not drawn from one project.
 Changes the names decision in 012; touches 004. (Device test of #2, 2026-11-29)
+Update 2026-12-29 (daily use): scene numbers in a conversation help little and go stale when clips move. Wanted besides: a clip
+can be asked for by its name (`get_material` requires a scene), and every written clip gets a telling name (`name` in
+`write_clip` is optional today).
 
 ## C · Device questions: still open
 
@@ -171,6 +238,9 @@ recording, names)? Where it does not, the old copy would be given as current, wh
 Q4 of [040](specs/040-lua-api-probe/requirements.md). Known already: an undo followed by one new change gives the same number
 as before ([033](specs/033-copy-without-samples/requirements.md)), so the number at the last copy is not enough; the script
 would have to notice the undo in between.
+
+Update 2026-12-29 (daily use): the saving disturbs. The sound goes on, but a dialog appears for a moment and the MPC cannot be
+operated meanwhile. Cheap relief until then: a higher `copyMaxAgeSeconds`, at the price of older data.
 
 ### Is project.BPM the tempo of the selected sequence
 

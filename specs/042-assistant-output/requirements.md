@@ -40,7 +40,10 @@ The overview adds `· drum machine` to a track with the plugin `DrumSynth`. The 
 is a plugin; but the assistant should treat it differently from other synths (user, 2026-12-20, during 035). Rename the
 mark to `drum synth` and say in the tool description what it means for the assistant: drum sounds, not a part for a
 melody or bassline. Look up in the user guide (DrumSynth, p. 441) whether a note picks a sound (`Multi`) or the pitch of
-one (`Kick`, `Snare`, …), and word it after that. Keep that its notes are not shifted (015/D6).
+one (`Kick`, `Snare`, …), and word it after that. Daily use (2026-12-29): the grid showed only `D-2` for a DrumSynth track, and the
+assistant missed that it was a hi-hat. By the MPC Bible 3 (rev. 7, p. 1613) `DrumSynth:Multi` uses the pad layout "Chromatic
+C-2", so D-2 would be pad A03; that this is its sound 3 is assumed. Which drum is loaded there is in the opaque plugin state:
+show at least `sound 3`, the kind of drum stays unknown. Keep that its notes are not shifted (015/D6).
 
 ### Transpose split in the track header
 
