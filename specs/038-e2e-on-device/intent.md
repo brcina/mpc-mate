@@ -1,0 +1,26 @@
+# 038 End-to-end tests on the device: intent
+
+**Kind:** feature
+
+- [ ] Approved by the user
+
+## Motivation
+
+After every change I try a lot by hand on the MPC, and what worked before is not tried again. I want to rely on it that the old things still
+work, without repeating everything myself.
+
+## Result
+
+One command checks on the real MPC, from start to end without me, whether writing, refusing and taking back still work, and tells me what is
+broken. By hand I only try what is new and what has to be heard, seen or judged.
+
+## Not included
+
+- Running while I work on a song: the MPC is switched on, connected and free for the test. If a song with unsaved changes is open, the test
+  does not start, so nothing of my music is lost.
+- Judging sound, looks and the answers of the assistant: that stays with me.
+- The MPC software for the computer: only the real device is tested.
+
+## Effort
+
+Medium to large: the checks themselves are simple, but opening the test project without me has not been tried yet.
