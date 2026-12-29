@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-- [ ] Approved by the user
+- [x] Approved by the user (2026-12-29)
 
 ## Motivation
 

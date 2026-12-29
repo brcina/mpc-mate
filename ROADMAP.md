@@ -23,7 +23,7 @@ the device one after the other.
 
 - [ ] ⇉ [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · Idea, challenged (2026-12-29, user); requirements exist as a draft; before 042 (user)
 - [ ] ⇉ [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [043 True error reasons](specs/043-true-error-reasons/) · Idea (2026-12-29), intent widened, waits for a new approval of the user; best before 045, 048 and 049
+- [ ] ⇉ [043 True error reasons](specs/043-true-error-reasons/) · Idea, challenged (2026-12-29, user); best before 045, 048 and 049
 - [ ] ⇉ [044 Ping diagnosis](specs/044-ping-diagnosis/) · Idea, challenged (2026-12-29, user)
 - [ ] ⇉ [046 Backlog board](specs/046-backlog-board/) · Idea, challenged (2026-12-29, user); first a trial in a throwaway folder
 - [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · Idea (2026-12-29), intent waits for the outcome of 029 (user)
@@ -36,10 +36,10 @@ the device one after the other.
 - [ ] ⇉ [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea, challenged (research, 2026-12-29, user); for 053 and 010
 - [ ] [055 Plugin database](specs/055-plugin-database/) · Idea, challenged (2026-12-29, user); before 052 and 053; needs Q12 of 040
 - [ ] ⇉ [056 Longer clips](specs/056-longer-clips/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [057 Misleading output](specs/057-misleading-output/) · Idea (2026-12-29), intent widened, waits for a new approval of the user
+- [ ] ⇉ [057 Misleading output](specs/057-misleading-output/) · Idea, challenged (2026-12-29, user)
 - [ ] ⇉ [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · Idea, challenged (2026-12-29, user)
-- [ ] ⇉ [060 Read the mix](specs/060-read-mix/) · Idea (2026-12-29), intent waits for the approval of the user; the settings first, the real level needs research (053, 054)
-- [ ] [061 Change settings](specs/061-change-settings/) · Idea (2026-12-29), intent waits for the approval of the user; after 060
+- [ ] ⇉ [060 Read the mix](specs/060-read-mix/) · Idea, challenged (2026-12-29, user); the settings first, the real level needs research (053, 054)
+- [ ] [061 Change settings](specs/061-change-settings/) · Idea, challenged (2026-12-29, user); after 060
 
 ## Then (v2: Lua script on the MPC)
 
