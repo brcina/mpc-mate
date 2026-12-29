@@ -27,3 +27,5 @@
 - **Not over the Lua API:** it gives names of presets without a category, only for the selected track.
 - **If Akai completes `mpc.filesystem`** (the user expects it, 2026-12-29): the functions in the SDK are `Read`, `Write`, `Delete` and
   `FileSizeMB`, none lists a folder. So SSH stays, unless a later version brings one.
+- **Instruments only, effects later** (user, 2026-12-29): most effects have no category, and those that have one say what the preset is meant for
+  ("Drums"), not what the sound is. The way is the same, so effects can be added without rebuilding.

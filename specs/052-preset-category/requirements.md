@@ -1,21 +1,22 @@
 # 052 Preset category
 
-**Area:** code | device | both · **Version:** v1 | v2 | … · **Depends on:** – · **Design:** –
+**Area:** code · **Version:** v1 · **Depends on:** – · **Design:** [design.md](design.md)
 
 ## Goal
 
-What should work afterwards, and why does it matter?
+The assistant knows whether a sound of the song is a bass, a pad or a lead, as the MPC shows it, and need not ask or guess.
 
 ## Expectations
 
 The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no. The acceptance criteria and
 the manual test refer to the numbers.
 
-- **E1** …
+- **E1** I ask what a sound in my song is, and the assistant names the category the MPC shows ("Dim Dog" of Homage: Bass).
+- **E2** For a sound without a category on the MPC ("Epic Upright" of Homage) the assistant says that it is unknown and does not guess one.
 
 ## Open questions
 
-- …
+See "Still open" and the planned device test below.
 
 ## Requirements
 
@@ -23,15 +24,33 @@ _Outcome of the grill phase. What and why, no implementation._
 
 Decisions, with reasons: [decisions.md](decisions.md).
 
+- The category comes from the file name of the preset, read over SSH when a song is shown, only for the instrument plugins in it.
+- It is shown only if `programNumber` and name lead to the same file; otherwise, or if the file name has none, `category unknown`.
+- It is written as in the file name, also in capitals (`BASS`).
+- If the preset folders cannot be read, the song is still shown, with `category unknown`; the same for a local `.xpj` without the MPC.
+- Nothing is written to the MPC.
+
 **Non-goals**
 
-- …
+- Effects: later.
+- What the user tells about a sound: [055](../055-plugin-database/intent.md).
+- Searching all presets: [follow-up](../../FOLLOW-UPS.md#search-the-presets-of-the-mpc).
 
-User-visible behaviour: commands, output examples, messages, configuration.
+User-visible behaviour (proposal): the category stands behind the name of the preset, wherever that is shown.
+
+```text
+Bass · Plugin Homage · preset "Dim Dog" · category Bass
+Keys · Plugin Homage · preset "Epic Upright" · category unknown
+```
 
 ## Acceptance criteria
 
-- [ ] …
+- [ ] (E1) "Dim Dog" of Homage is shown with the category Bass.
+- [ ] (E1) Two presets of one plugin with the same name and different categories each get their own.
+- [ ] (E1) A preset of an expansion gets its category.
+- [ ] (E2) "Epic Upright" of Homage is shown with `category unknown`.
+- [ ] (E2) If number and name do not fit together, `category unknown` is shown.
+- [ ] The song is shown also when the preset folders cannot be read.
 
 ## Outcome
 
