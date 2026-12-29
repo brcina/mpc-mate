@@ -15,7 +15,8 @@ can run the tests yourself, with a real machine or with the desktop software".
 - When does it run: after every build, or only on the user's word?
 - What counts as "clearly worse" for the time of the answers (D4)?
 - Does it stop at the first failure or go on, and what does the user see at the end?
-- On the device: how do large songs and other kinds of tracks compare (T2)?
+- What takes the place of the comparison in D1, as T8 shows that it does not work for real songs? Proposal: a safety copy of the open song
+  before each run, without a comparison. It changes the intent ("does not start").
 
 ## Found before the grill phase (2026-12-29)
 
@@ -111,6 +112,18 @@ Auto Load is the way out if `Load` does not work: it changes the startup setting
   The price: a song in which only the record arm or the target track of these Q-Links was changed counts as unchanged.
 - **Also seen:** `mpc.commandManager.NumCommands()` stayed 0 while selecting and was 1 after the change of tempo; loading sets it back to 0.
   Not tried: what it says after saving.
+
+**T8, two real songs** (2026-12-29, with the consent of the user)
+
+- **A song saved with firmware 3.8** (7 tracks, drum and plugin, 169 MB of samples) opens in 7.8 s, the copy takes 4.3 s. File and copy differ in
+  31,061 places without any change, as the MPC converts the file on loading.
+- **The copy against a copy of itself**, both from 3.11: still 10 places, among them the stored state of a plugin. So comparing files does not
+  show reliably whether a song was changed, and leaving out the state of the plugins would hide real changes of the sound.
+- **A second song opened a dialog** (`MPC Question`), and `Load` waited until the user had answered it. Afterwards the file of the song was a
+  newer version. This fits the recovery of an AutoSave: the MPC copies it over the project and deletes the AutoSave folder (SDK,
+  `docs/project-structure-and-file-types.md`). The text of the dialog was not seen.
+- **For the test:** the old copy of the test project goes with its `_[AutoSave]` folder before each run, or the dialog can stop the run.
+- Not tried: keygroup, MIDI and audio tracks.
 
 ## Requirements
 
