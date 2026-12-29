@@ -121,16 +121,38 @@ Update 2026-12-29 (daily use): wanted again, this time for a preset of Homage, s
 
 ### Still open
 
-- Does the position also count on for Jura? Expected for the bank "Jura Midnight Moods" (128 presets after 503 factory
-  presets): "Behave" is saved as 503, "Stratosphere" as 563.
+The planned device checks were done on 2026-12-29, see "Device test" below. To settle from them: what is shown for a preset of the user, which
+has no file among the factory and expansion presets (the MPC shows "User").
 
-- How much longer does the overview take when the preset folders of the plugins in the song are listed over SSH? To be measured before Ready
-  (read-only). If it is noticeable, the result is kept as with the samples.
+### Device test (2026-12-29, az0x 5.0.18, MPC application 3.11.0.12)
 
-### Planned device test: same name, different category (idea of the user)
+**Time to list the preset folders** (read-only over SSH from the laptop in the WLAN, one `ls` call over the folders of 8 instrument
+plugins and the Jura and OPx-4 banks, 3972 lines; 6 runs, each on a new connection):
 
-In the project `mpc-mate-test`, when the MPC is free:
+- first call 503 ms, the five following 392–468 ms;
+- a bare `ssh … true` for comparison 285–313 ms, so the listing itself adds about 0.1–0.2 s.
+- Not checked: the first call after a restart of the MPC (the folders had been listed before on that day).
+- Small enough: no cache is needed.
 
-1. Look for two factory presets of one plugin with the same name and different categories. Load each, save, compare `programNumber`.
-2. The user saves a preset of their own under the name of a factory preset. Which category does the MPC show, which number is in the project, do
-   the numbers of the factory presets shift? By the MPC Bible 3 (rev. 7, p. 345) presets of the user are in the category "User".
+**Expansion of Jura** (test project, saved after each load): "Behave" of the bank "Jura Midnight Moods" is saved with
+`programNumber` 503, "Stratosphere" of the same bank with 563, as expected: the bank counts on after the 503 factory presets, in name order.
+Not checked: more than one bank.
+
+**Same name, different category:** the two factory presets "Spit Bass" of Jura are saved with different numbers, `Bass Thump` as 84 and `Bass
+Bright` as 133, both matching the position in the folder. Name and `programNumber` tell them apart.
+
+**A preset of the user** under the name of a factory preset (saved on the MPC as "Spit Bass" of Jura):
+
+- The file is `/nvme/MPC Documents/Plugin Presets/Instruments/AIR Music Technology - MPC - Jura/Spit Bass.xpl`: no number, no category in
+  the name, not in the folder of the factory presets.
+- The MPC lists it under the category "User" (user, on the screen).
+- The project saves it as "Spit Bass" with `programNumber` 631 = 503 factory + 128 expansion presets: it counts after both.
+- With it on the MPC, "Stratosphere" is still saved as 563: the numbers of factory and expansion presets did not shift.
+- Saving it removed or renamed no `.xpl` file (lists before and after compared). The test preset was deleted over SSH afterwards (agreed
+  with the user); the list is then the same as before.
+- Not checked: the order of several presets of the user, presets of the user saved on a drive, other plugins, whether the MPC asks for a
+  category when saving.
+
+**Not checked:** whether `GetPluginPresetNamePreview` gives a category in the name for Homage; it needs a script of its own on the MPC.
+The screen was not looked at for the categories of "Behave", "Stratosphere" and the two "Spit Bass".
+
