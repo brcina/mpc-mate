@@ -1,16 +1,15 @@
-# 042 Assistant output
+# 042 Key of tuned pads
 
 **Area:** code · **Version:** v1.1 · **Depends on:** 017, 021 · **Design:** –
 
 ## Goal
 
-The assistant knows in which key a pad with a sample sounds, no longer takes a chord name for a note,
-and sees whether a track or the whole sequence is transposed.
+The assistant knows in which key a sample on a pad really sounds, the same as the MPC shows it.
 
 ## Open questions
 
-Taken over from the follow-ups (2026-12-26), nothing decided. The point about the DrumSynth moved to
-[055](../055-plugin-database/requirements.md) (user, 2026-12-29).
+Taken over from the follow-ups (2026-12-26), nothing decided. The DrumSynth moved to
+[055](../055-plugin-database/requirements.md), chord names and transposition to [057](../057-misleading-output/requirements.md) (user, 2026-12-29).
 
 ### Pad tune with Warp on is not shown
 
@@ -28,18 +27,6 @@ it is the stored key. To check:
 
 The Lua API cannot replace the file here: there is no function for the tune of a pad or layer (`currentInstrument` has
 only index, pan and volume). Whether it gives the key of a sample is Q1 of [040](../040-lua-api-probe/requirements.md). The copy the script saves has both, unsaved changes included.
-
-### Chord name looks like a note
-
-The chord name after a chord looks like a note: `[C#2 G#2] C#5` means a power chord on C#, but C#5 is also a
-note name, so an assistant can read it as a third note. Mark it, e.g. `[C#2 G#2] (chord C#5)`. Changes the note
-format of 012. (Device test of #3, 2026-11-30)
-
-### Transpose split in the track header
-
-Transpose split: the track header shows only the sum (`transpose +24`); with a sequence transpose the assistant
-took it for a change on every track. Show `transpose +24 (track +12, sequence +12)`? (Manual test 015,
-2026-12-11)
 
 ## Requirements
 

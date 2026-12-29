@@ -1,10 +1,10 @@
-# 043 Safer writing
+# 043 True error reasons
 
 **Area:** both · **Version:** v2 · **Depends on:** 008, 009, 035 · **Design:** –
 
 ## Goal
 
-A refused write names the true reason, and the assistant sees which tracks exist.
+A refused write names the true reason.
 
 ## Open questions
 
@@ -25,14 +25,6 @@ misleads. Wanted:
 
 Open: does one track whose name cannot be read stop every write, or only a write whose track was not found (proposal)? A
 change of its own, not part of 041 (user, 2026-12-26). Afterwards repeat on the device: writing, refusals, take back.
-
-### The current state names only started clips, not all tracks
-
-Found in the manual test of 035 (2026-12-20): `mpc-mate state` and the "in front of you" line name the selected track and
-the clips that are started, so a track without a started clip (here `Lead`) does not appear, and the assistant cannot
-tell from it which tracks exist. The track names came only from a refused `write` ("Tracks: …"). To talk over with the
-user: should `state` also list the tracks (name and type, from `normalTracks`; the script knows both), and how long may
-the line get with 8 to 64 tracks. Touches 009/D4 and the state line of 035.
 
 ## Requirements
 

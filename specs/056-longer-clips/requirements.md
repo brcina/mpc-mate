@@ -39,7 +39,7 @@ _After the build: findings, deviations._
 
 ## Input for the grill phase
 
-Moved from [043](../043-safer-writing/requirements.md) (2026-12-29), nothing decided.
+Moved from [043](../043-true-error-reasons/requirements.md) (2026-12-29), nothing decided.
 
 ### Clips longer than 64 beats
 
