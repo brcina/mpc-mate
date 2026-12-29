@@ -90,8 +90,9 @@ one with `readOnly: true`. The file of the user is only read.
 3. Fetch the file, decode it, and check that every `path` in `samples` is a file in the data folder. What is missing is named.
 4. Move file and data folder to `<song> <date> <time>.xpj` and `…_[ProjectData]`. Only names change, not the content: a project names its samples without
    the folder (SDK, `project-structure-and-file-types.md`, 1.2). `<song>` comes from `CurrentProject`, `unnamed` if that is empty.
-5. Put an empty file `<name>.made` next to it. Only what has such a file is ever deleted, and only if the project file is not newer than it.
-6. Delete the oldest beyond three, but never the project that is open at that moment.
+5. Put a file `<name>.made` next to it, with the time of the project file and the time of the computer. Only what has such a file is ever deleted,
+   and only if the project file still has that time; the clock of the MPC may have been set back.
+6. Delete the oldest beyond three, by the time of the computer, but never the copy just made or the project that is open at that moment.
 
 After a restart of the app `CurrentProject` names the project before (T9), so the name of a copy can be wrong; the date is right.
 

@@ -310,6 +310,13 @@ itself, so the old one has nothing to react to. On OK it ticks the box and hands
 (user, 2026-12-29): arguments for source and target, so that a second script, such as the trial script of a research,
 is installed and removed by the CLI instead of copied by hand (seen in the device session of 040).
 
+### A copy takes away the warning about unsaved changes
+
+After `mpc.project.Save` to another file the MPC loads a project without asking about unsaved changes
+([038](specs/038-e2e-on-device/requirements.md), T9). That probably holds for every copy `mpc-mate` makes. Not tried: whether the MPC still asks
+when a song is opened by hand after a copy, and whether AutoSave still runs. If it does not ask, the user has to be told; the
+end-to-end test, too, says nothing when it stops after its safety copy (AI review of 038, 2026-12-29).
+
 ## Under observation
 
 ### Touchscreen lag

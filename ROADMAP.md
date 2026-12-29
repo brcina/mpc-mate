@@ -168,6 +168,7 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 - [ ] [A card taken again without a note can be released by the hook](FOLLOW-UPS.md#a-card-taken-again-without-a-note-can-be-released-by-the-hook)
 - [ ] [A fresh session for every approval](FOLLOW-UPS.md#a-fresh-session-for-every-approval)
 - [ ] [script install with source and target](FOLLOW-UPS.md#script-install-with-source-and-target)
+- [ ] [A copy takes away the warning about unsaved changes](FOLLOW-UPS.md#a-copy-takes-away-the-warning-about-unsaved-changes)
 
 ## Under observation
 
