@@ -27,18 +27,17 @@ in the clips and could do this work for me.
 
 ## Not included
 
-- Names of scenes, as long as no safe way is known (see the open questions).
-- Changing notes, names of tracks.
-- Finding names without being asked ([013](../013-content-based-naming/requirements.md)).
+- Giving a scene a new name: the MPC does not let us do that, so the names of the clips say where they belong.
+- Changing notes, or the names of tracks.
+- Tidying up without being asked.
 
 ## Challenge
 
-- **Cheaper way?** Typing the names on the MPC, or on the laptop with the Remote Screen Viewer of Akai. Fine for one name, not
-  for a whole song.
-- **If we do nothing?** Nothing breaks; names stay wrong, and talking about parts by name does not work well.
-- **Conflicts with another spec?** Yes: [ADR 0004](../../docs/adr/0004-write-only-to-new-clips.md) says that clips of the user are
-  never changed. Needs a new ADR. Deleting a scene is the first command that can destroy work of the user.
+- **Cheaper way?** Doing it by hand on the MPC. Fine for one name, not for a whole song.
+- **If we do nothing?** Nothing breaks; the names stay wrong, and talking about parts by name does not work well.
+- **Conflicts with something we decided?** Yes: so far the assistant never touches clips of mine. This is the first time that it can
+  delete my work, hence the safety copy.
 
 ## Worth
 
-_Open: to be settled with the user. Guess: small, as the script has the parts already; the care goes into deleting._
+_Open: to be settled with the user._
