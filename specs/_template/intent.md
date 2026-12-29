@@ -11,13 +11,16 @@ confirms it before the grill phase. What is decided and how it is built goes int
 
 When ⟨situation⟩, I want ⟨what⟩, so I can ⟨result⟩.
 
-## Why
+## Motivation
 
-What is missing, or what do we want to have? One paragraph, in everyday words.
+Why do we want this? What bothers us today, or what do we want to have? One paragraph, in everyday words.
 
-## Afterwards
+## Result
 
-What can the user do or see that they could not before?
+Bird's-eye view: what is there when this is done? Three to six points the user can look at and accept with yes or no. Only
+what they see or can do, not how it is built; the acceptance criteria in `requirements.md` follow from these points.
+
+- [ ] …
 
 ## Not included
 

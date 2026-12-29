@@ -78,6 +78,7 @@ anything else parked on the side; several of them may later be collected in one 
 
 The user reads and approves every `intent.md`, also the short one of a bug, before anything else is written from it: requirements,
 design, manual test and code all follow from this page. The assistant commits the file, opens it for the user and waits.
+The page stays on this level: the motivation, and a result the user can accept point by point, no details of the solution.
 A yes in the conversation to single points is not the approval; the user has to have seen the finished page. If the intent
 changes later in something the user would notice, they approve it again.
 
@@ -321,23 +322,23 @@ Local branches without a pull request are rebased and merged with `--ff-only`, w
 
 ### Where things live
 
-| What         | Where                                      | Holds                                                                                                                                                        |
-| ------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Roadmap      | [ROADMAP.md](ROADMAP.md)                   | Order, phase and link of every spec. The only place for status.                                                                                              |
-| Follow-ups   | [FOLLOW-UPS.md](FOLLOW-UPS.md)             | Text of everything without a spec: ideas, small fixes, untested cases. The titles are in the roadmap.                                                        |
-| Intent       | `specs/NNN-title/intent.md`                | _Why_, for the person: one page without technical terms. Why, what is different afterwards, what stays out, worth. The name is our own, not from a standard. |
-| Requirements | `specs/NNN-title/requirements.md`          | _What and why_: goal, non-goals, user-visible behaviour, acceptance criteria. No implementation.                                                             |
-| Decisions    | `specs/NNN-title/decisions.md`             | Decisions of this spec with reasons (D1, D2, …, never renumbered). Specs before 040 keep them in `requirements.md`.                                          |
-| Design       | `specs/NNN-title/design.md`                | _How_: modules, interfaces, data formats, errors, testing, tasks.                                                                                            |
-| Trial tools  | `specs/NNN-title/tools/`                   | Scripts of a [research](#research) that will be used again, with a `README.md`. Not part of the tool, not covered by `npm test`.                             |
-| Manual test  | `specs/NNN-title/manual-test.md`           | What to try by hand, step by step.                                                                                                                           |
-| ADR          | [docs/adr/](docs/adr/README.md)            | A decision that outlives a single spec.                                                                                                                      |
-| Glossary     | [GLOSSARY.md](GLOSSARY.md)                 | Fixed terms.                                                                                                                                                 |
-| Workflow     | [docs/workflow.md](docs/workflow.md)       | This workflow as diagrams. The rules are here, not there.                                                                                                    |
-| Process log  | [docs/process-log.md](docs/process-log.md) | What each step of the workflow brought, per spec, and what was changed because of it.                                                                        |
-| Research     | [docs/research.md](docs/research.md)       | Research, rejected paths, device findings.                                                                                                                   |
-| API gaps     | [docs/api-gaps.md](docs/api-gaps.md)       | What we cannot build because the Lua API lacks it, and what we do instead.                                                                                   |
-| Format       | [docs/xpj-format.md](docs/xpj-format.md)   | The `.xpj` file format, verified on the device.                                                                                                              |
+| What         | Where                                      | Holds                                                                                                                                                                                |
+| ------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Roadmap      | [ROADMAP.md](ROADMAP.md)                   | Order, phase and link of every spec. The only place for status.                                                                                                                      |
+| Follow-ups   | [FOLLOW-UPS.md](FOLLOW-UPS.md)             | Text of everything without a spec: ideas, small fixes, untested cases. The titles are in the roadmap.                                                                                |
+| Intent       | `specs/NNN-title/intent.md`                | _Why_, for the person: one page without technical terms. Motivation, the result the user accepts (bird's-eye view), what stays out, worth. The name is our own, not from a standard. |
+| Requirements | `specs/NNN-title/requirements.md`          | _What and why_: goal, non-goals, user-visible behaviour, acceptance criteria. No implementation.                                                                                     |
+| Decisions    | `specs/NNN-title/decisions.md`             | Decisions of this spec with reasons (D1, D2, …, never renumbered). Specs before 040 keep them in `requirements.md`.                                                                  |
+| Design       | `specs/NNN-title/design.md`                | _How_: modules, interfaces, data formats, errors, testing, tasks.                                                                                                                    |
+| Trial tools  | `specs/NNN-title/tools/`                   | Scripts of a [research](#research) that will be used again, with a `README.md`. Not part of the tool, not covered by `npm test`.                                                     |
+| Manual test  | `specs/NNN-title/manual-test.md`           | What to try by hand, step by step.                                                                                                                                                   |
+| ADR          | [docs/adr/](docs/adr/README.md)            | A decision that outlives a single spec.                                                                                                                                              |
+| Glossary     | [GLOSSARY.md](GLOSSARY.md)                 | Fixed terms.                                                                                                                                                                         |
+| Workflow     | [docs/workflow.md](docs/workflow.md)       | This workflow as diagrams. The rules are here, not there.                                                                                                                            |
+| Process log  | [docs/process-log.md](docs/process-log.md) | What each step of the workflow brought, per spec, and what was changed because of it.                                                                                                |
+| Research     | [docs/research.md](docs/research.md)       | Research, rejected paths, device findings.                                                                                                                                           |
+| API gaps     | [docs/api-gaps.md](docs/api-gaps.md)       | What we cannot build because the Lua API lacks it, and what we do instead.                                                                                                           |
+| Format       | [docs/xpj-format.md](docs/xpj-format.md)   | The `.xpj` file format, verified on the device.                                                                                                                                      |
 
 **Requirements or design?** Whatever a user sees or decides (commands, output, messages, configuration) is a
 requirement. How it is built (modules, algorithms, commands on the device, cache file layout) is design.
