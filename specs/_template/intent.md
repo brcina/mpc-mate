@@ -20,6 +20,6 @@ What do we expect when this is done? Two sentences in everyday words, no list an
 
 What the user might expect but does not get. Two or three short points.
 
-## Worth
+## Effort
 
-One line: an evening, a weekend, as long as it takes?
+small | medium | large, and half a sentence why. An estimate of the assistant; the user decides with it whether it is worth it.
