@@ -66,3 +66,14 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
   tells what can be undone, not what is saved; whether it counts the knobs of a plugin was not tried. The copy is right in every case.
 - **Consequence:** a run takes some seconds more (4.3 s for a song with 169 MB of samples) and the copies need space. The test runs also with
   unsaved changes; the user finds them in the copy, not in the song itself.
+
+## D6 It runs before the manual test, and again before the pull request if the code has changed
+
+- **Decided** (user, 2026-12-29): in every build that changes the script or the writing to the MPC, the assistant runs the test right before the
+  manual test of the user. It runs again before the pull request only if the code has changed since. Each time the assistant first asks whether
+  the MPC is free. The user can start it by hand at any time.
+- **Instead of:** after every build, only on the user's word, or only before the pull request.
+- **Because:** on the user's word alone it is forgotten; before the pull request alone the user has already tried by hand what was broken. At the
+  manual test the MPC is on and free anyway.
+- **Consequence:** it is a step of the workflow, so the build of this spec adds it to `CONTRIBUTING.md`. Whether the user is working on something
+  cannot be read from the MPC, so the question stays.
