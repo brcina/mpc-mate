@@ -106,6 +106,8 @@ npm run backlog -- task edit 62 -s Design       # move a card
 npm run backlog -- task edit 62 --clear-assignees   # give it back
 ```
 
+A new spec gets its card in "Intent" from `npm run new-spec`; `npm run new-card -- 034` makes one for an idea that already has a folder (D13).
+
 ### The move
 
 - The 23 open specs with an `intent.md` get a card (D6): 029, 040, 042 to 062, with today's order. 047 lies in "Intent", 046
@@ -137,6 +139,8 @@ npm run backlog -- task edit 62 --clear-assignees   # give it back
 - [ ] D7: a folder that already has a board is not changed, exit code 1 (test).
 - [ ] D7: a test reads the `ROADMAP.md` in the repo; it fails when the part between the marks no longer has the right form. It needs no board, so it
       also runs on GitHub.
+- [ ] D11: a worktree uses the same board, and a card that is taken is refused there (test).
+- [ ] D13: a new spec gets a card with its number in "Intent"; a second card for the same number is refused (test).
 - [ ] E7: no document still says that the state is entered in `ROADMAP.md` by hand.
 - [ ] D6: every spec from today's `ROADMAP.md` is afterwards on the board, in the follow-ups or in the list of finished specs.
 

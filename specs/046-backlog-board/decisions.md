@@ -33,7 +33,7 @@
   and never changes one that has cards: this is a start, not a sync (D4 stays).
 
 On 2026-12-29 the user asked for the spec to be finished without further questions and to look at the result. D8 to D12 were therefore
-settled by the assistant and are open to objection:
+settled by the assistant and are open to objection, as is D13, which came up in the build:
 
 - **D8 At most two specs in the build at the same time.** Each ends with a manual test and a code review by the user.
 - **D9 A card of an agent that has stopped is released by the user only.** An agent cannot tell whether the other one still works.
@@ -41,6 +41,8 @@ settled by the assistant and are open to objection:
 - **D11 One command for everything on the board, `npm run backlog -- …`.** It finds the folder of the board through a local file, also from a
   worktree. Otherwise each agent would have to know a private path, and one would sooner or later change a copy.
 - **D12 Backlog.md is a development dependency with a fixed version.** 2.0 is only a few days old and changes quickly. The tool for the user does not need it.
+- **D13 `npm run new-spec` also makes the card, `npm run new-card -- 034` makes one for an idea that has a folder.** Backlog.md numbers its
+  cards itself, so a card made there would not have the number of its spec.
 
 ## Trial (2026-12-29, Backlog.md 2.1.1, throwaway folder)
 
