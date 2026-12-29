@@ -9,8 +9,11 @@
 - **If we do nothing?** The assistant asks or guesses (daily use, 2026-12-29).
 - **Conflicts with something we decided?** None.
 - **Plugin database** (user, 2026-12-29): where the MPC has no category, the entry of the user from [055](../055-plugin-database/intent.md)
-  counts. So 055 comes first.
+  counts. So 055 comes first. (Replaced the same day, see "052 before 055".)
 - **Another way to look:** a screenshot of the MPC ([follow-up](../../FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)) could show the category of a preset in the browser. Only if
   file and API do not give it.
 - **What is read from the MPC wins** (user, 2026-12-29): if the MPC has a category for a preset, it counts, also when the user has an entry of
   their own in 055. The entry of the user only fills the gap.
+- **052 before 055** (user, 2026-12-29): the MPC has a category for nearly every instrument preset (at most 2 without one per plugin, except
+  Fabric Piano, Fabric Electric Piano and Flex Beat Player), so there is little for an entry of the user to fill. That fallback moves to
+  055; until then such a sound is shown with an unknown category. The intent has changed and has to be approved again.

@@ -49,20 +49,14 @@ Collected on 2026-12-29, nothing decided.
   tried. Or by comparison: turn one knob, save, see which number changed.
 - Presets: `PluginPresetIndex` (writable), `NextPluginPreset()` and `GetPluginPresetNamePreview(index)` of the selected track, not tried.
 
-### Idea: a database of all presets, to search in (user, 2026-12-29)
-
-Something like "init preset db": read all presets of the MPC once, so that the assistant can also propose one ("a warm
-bass I have not used yet"), not only name those of the song. Not decided. It would be a new expectation, and the intent
-leaves out automatic filling at first. To settle: part of 055 or a spec of its own; how it stays current (a new
-expansion moves positions); what is read stays apart from what the user told. Where the files are: findings of
-[052](../052-preset-category/requirements.md) (about 10,400 factory presets).
-
 ### Open questions
 
 - Is the kind of drum among the 403 values, and can a drum of the DrumSynth be exchanged at all (the user thinks not)?
 - Which number is which knob, and is the order the same in every preset and after a firmware update?
 - What does `presetEdited` mean? Or is a changed preset found by comparing the values with those of the preset?
-- Where does the database live, and is a part of it shipped with the tool?
+- Is a part of the database shipped with the tool? (It lies on the laptop, see [decisions.md](decisions.md).)
+- What the user tells about a preset that was changed in the song (it keeps name and number): does it count for the preset in every song or
+  only for this sound? Proposal: for the preset, and the assistant says that it is changed here.
 
 ### DrumSynth marked as drum machine (from 042)
 

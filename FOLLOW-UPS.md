@@ -23,6 +23,14 @@ Pi may be the host and need not register as one); what still needs SSH (the copy
 does the assistant run on the Pi with the model in the cloud; how does the user talk to it (phone, tablet, voice);
 which model of the Pi is enough. Try with the laptop and a USB cable before buying anything.
 
+### Search the presets of the MPC
+
+Something like "init preset db" (user, 2026-12-29, moved from 055): the assistant can also propose a preset ("a bass I have not used
+yet"), not only name those of the song. After [052](specs/052-preset-category/intent.md), which reads the names and categories (about 10,400
+factory presets). A sound such as "warm" is only found if the name or the category says it, otherwise it needs
+[053](specs/053-learn-preset-sounds/intent.md). Open: how the list stays current, as a new expansion moves positions.
+The user has favourite presets on the MPC, they should be read as well (user, 2026-12-29). Not checked: where the MPC keeps them.
+
 ### History of project states
 
 History of project states ("what changed since yesterday?"), maybe offline work on a project with the
