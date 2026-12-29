@@ -91,6 +91,7 @@ Decisions, with reasons: [decisions.md](decisions.md).
 `npm run board -- <folder>` makes a board in this folder (D7): the ten columns and one card for each open spec in the overview.
 
 - If the folder already has a board, the command says so, changes nothing and ends with exit code 1.
+- The same for a folder inside of the project (D1). An error leaves no half board. If the board has been lost, a new one can be made.
 - At the end it prints how to open the board.
 - Who works on a card is not in the overview, so nobody holds a card on a new board.
 - The folder is remembered in a local file that is not committed, so the other commands find the board without being told (D11).
@@ -103,14 +104,14 @@ Decisions, with reasons: [decisions.md](decisions.md).
 npm run backlog -- browser                      # the board in the browser
 npm run backlog -- task edit 62 -a @agent1      # take a card
 npm run backlog -- task edit 62 -s Design       # move a card
-npm run backlog -- task edit 62 --clear-assignees   # give it back
+npm run backlog -- task edit 62 --clear-assignees   # give it back, then again with the code it prints
 ```
 
 A new spec gets its card in "Intent" from `npm run new-spec`; `npm run new-card -- 034` makes one for an idea that already has a folder (D13).
 
 ### The move
 
-- The 23 open specs with an `intent.md` get a card (D6): 029, 040, 042 to 062, with today's order. 047 lies in "Intent", 046
+- The 23 open specs with an `intent.md` get a card (D6): 029, 040, 042 to 062, with today's order, but 029, 040 and 062 first: 029 is next (user, 2026-12-29), others wait for 040 and 062. 047 lies in "Intent", 046
   where it is at that time, the others in "Requirements".
 - 001, 010, 011, 013, 014, 018, 030, 031, 033, 034, 036 and 038 have no `intent.md`: they become entries in `FOLLOW-UPS.md` and keep their
   number and folder.

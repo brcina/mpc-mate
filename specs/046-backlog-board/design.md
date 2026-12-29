@@ -24,7 +24,7 @@ type Card = { number: string; title: string; folder: string; column: string; kin
   the one in `specs/` that starts with the number.
 - **Making the board:** `backlog init` in the folder, without agent instructions, without looking at other branches or the remote. Then the columns
   and the kinds are written into `backlog/config.yml`, and one file per card into `backlog/tasks/`. Backlog.md gives out its own numbers, so the files are
-  written directly; `backlog doctor` and reading the cards back check the result.
+  written directly, in a temporary folder beside the target; the cards are read back, and only then the board is moved to its place.
 - **Where the board lies:** `board.local.json` in the main working folder, `{ "folder": "/path" }`. The pattern `*.local.json` is ignored by Git already. The
   main working folder is found with `git rev-parse --git-common-dir`, so the commands also work from a worktree.
 - **The marks:** `<!-- board: … -->` and `<!-- /board -->` around the open specs, `<!-- finished -->` above the list of finished specs. A line is
