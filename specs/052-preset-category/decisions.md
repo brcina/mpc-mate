@@ -99,3 +99,5 @@ requirements review (2026-12-29) and are proposals of the assistant.
 - **Instead of:** taking a new copy of the project: the file names are read fresh at every view and the copy is at most 30 seconds old, so
   only the number stored in the song can be out of date. Correcting it there would be a write to the song.
 - **Because:** a name that exists once in the plugin leaves no doubt which preset is meant, unless the right one was deleted.
+- **The user is told** (user, 2026-12-30): one line in the result names the presets concerned and what came of it; the assistant passes it on,
+  once per conversation, as the line comes back at every view as long as the song holds the old number.

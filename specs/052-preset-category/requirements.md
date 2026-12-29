@@ -32,6 +32,8 @@ Decisions, with reasons: [decisions.md](decisions.md).
 - If number and name do not lead to the same file (for example after a new expansion), mpc-mate notices it and finds the preset again by its
   name: exactly one file of that name in the plugin, also among the presets of the user, counts as found. With several, all their categories
   are named as `probably …`; with none it is `category unknown` (D9).
+- After such a collision the result has one line that names the presets and what came of it, and the assistant tells the user, once per
+  conversation (D9).
 - A preset saved by the user is shown with `category User`. The assistant adds which category the name suggests and says that this is a
   guess; if the name suggests none, it says only "User" (D7).
 - If a preset of the user has the name of another preset of the plugin that has a category, this is added as an assumption. Several
@@ -62,6 +64,8 @@ Track list:    Bass · Plugin Homage · preset "Dim Dog" · category Bass
                Sub · Plugin Jura · preset "Spit Bass" · category User, probably Bass Thump or Bass Bright (same name)
                Lead · Plugin Jura · preset "Spit Bass" · category unknown, probably Bass Thump or Bass Bright (same name)
 Short form:    Bass (Homage, preset "Dim Dog", category Bass)
+Collision:     Preset numbers do not fit the MPC (new expansion?): "Stratosphere" (Jura) found again by its name;
+               "Spit Bass" (Jura) not clear, several have this name; "Old Pad" (Jura) not found.
 Not looked up: Preset categories not read: the MPC does not answer.
                Preset categories not read: local file.
 ```
@@ -78,6 +82,8 @@ Not looked up: Preset categories not read: the MPC does not answer.
 - [ ] (E1) If number and name do not fit together and the name exists once in the plugin, the category of that preset is shown; if it is one
       of the user, `category User`.
 - [ ] (E2) If the name exists several times then, `category unknown, probably …` names their categories; if it does not exist, `category unknown`.
+- [ ] (E1) A collision is named in one line: found again, not clear or not found, each with preset and plugin. Without a collision there is no
+      such line. The instructions tell the assistant to pass it on once.
 - [ ] (E2) "Epic Upright", found by number and name but without a category, gets no assumption.
 - [ ] (E3) A preset of the user with the name of a factory preset ("Spit Bass" of Jura, 631) is shown with `category User, probably Bass
 Thump or Bass Bright (same name)`.
