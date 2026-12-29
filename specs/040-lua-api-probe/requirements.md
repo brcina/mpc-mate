@@ -84,9 +84,9 @@ Answered without the device (2026-12-25):
 _After the session: answers with date and firmware. They also go into `docs/lua-api/notes.json` and the follow-ups._
 
 **Q7, Q7b, Q8, Q9 on 2026-12-29**, MPC Live III, firmware 3.11.0.12, a new, unsaved project, a script of its own next to
-`mpcmate.lua`, removed afterwards. Q1, Q2 and Q4 are still open.
+`mpcmate.lua`, removed afterwards.
 
-**Next session** (user, 2026-12-29): Q1, Q2, Q4, Q10, Q11, Q12 and last Q6, in a new, unsaved throwaway project.
+**Next session** (user, 2026-12-29): done the same day, below.
 
 - **Q7:** yes, `CopyRow` takes the name along, unchanged (`Test` twice). `InsertRows` gives a row without a name, shown as its
   number. `InsertRowAndCapture` not tried. No way to a new name was found.
@@ -96,3 +96,35 @@ _After the session: answers with date and firmware. They also go into `docs/lua-
   back; if another scene has the same name, the scene comes back as `Test-1`. Tried with one empty clip; notes and row settings not.
 - **Q9:** `RequestModeChange("Row Settings")` opens the window. `GetButtons()` is empty there, so only taps at fixed positions would be
   left. Not looked at: the virtual keyboard, and whether the window belongs to the selected row. Not pursued (045/D1).
+
+**Q1, Q2, Q4, Q6, Q10, Q11, Q12 on 2026-12-29**, MPC Live III, firmware 3.11.0.12, a new, unsaved project from the user's
+template, a script of its own next to `mpcmate.lua`. Results read from the journal and from copies saved with
+`project.Save` to `/tmp`.
+
+- **Q1:** `GetSampleMetadata(name)` returns a table with `_name`, `_key`, `_rootnote`, `_tune`, `_tempo`, `_samples`,
+  `_channels`, `_bitdepth`, `_sourcebitdepth`, `_loadmethod`. Key and root note equal the project file (16 samples). A
+  root note changed by hand is returned at once, without saving. Changing the key itself was not tried. Which pad a sample
+  lies on is not in it. `GetSampleNames()` returns a list (`#` works).
+- **Q2:** no. `mpc.filesystem` holds only `Help`, which returns nothing; there is no `Read`, unlike the SDK. A script
+  has no `os` library.
+- **Q4:** yes. Mixer volume, tempo, track name, a plugin knob and a pad setting are one undo step each; one movement is one
+  step, two turns of the same knob are two. No limit seen up to 315 steps. The count includes undone steps.
+- **Q10:** `CopyClip` takes notes, ratchets and automation along. Modifiers not tried (the lane "Pad Tune" is stored as
+  pad automation). `CreateNoteEvent` of a note that is there adds a second one. `DeleteEvent` and `SetNoteVelocity` act on a
+  note made by hand if the string was made with the same note, time, velocity, length and ratchet, also in another clip; of
+  two equal notes one per call. Each is one undo step. A note made by a script comes with two track automation points
+  (parameters 132, 133, value 0.5). In one case a new note removed those of a note at the same place, and undo did not bring
+  them back.
+- **Q11:** the three `Create…AutomationEvent` functions insert the point into the selected clip; the first point of a
+  parameter adds a second one at the start. `paramName` is not stored. The same parameter at the same time replaces the
+  value. Heard, shown in the grid and on the fader. A new point is one undo step. **Undo of a replaced value removes the
+  point instead of bringing the old value back.** Numbers: track volume 7 (program automation), pad tune 513, pad filter
+  cutoff presumably 514, one DrumSynth knob 4207. In the file the instrument index of pad A01 (note 37) is 36.
+- **Q12:** `qlinks[i].TargetName.value` and `ValueString.value` name the knobs of the plugin page shown. One turned knob
+  changes one 4-byte float in the decoded plugin state, equal to the raw Q-Link value.
+  `GetPluginPresetNamePreview(index)` returns preset names without loading them, `NextPluginPreset` loads the next, undo
+  brings the old one back.
+- **Q6:** yes. `project.Load` of a `.mpcpattern` or a `.mid` returns `true` without a dialog and replaces **all** events of
+  the selected clip, automation included. `.mpcpattern`: the loop end becomes the pattern length, one undo step brings
+  everything back. `.mid`: the loop end changes too, `Undo()` does **nothing** (tried twice). The Undo button, an empty
+  slot and `.xtk` not tried.
