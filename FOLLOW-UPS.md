@@ -85,7 +85,7 @@ after the write and compare. The assistant should read again before it names a s
 
 ### Learn how a preset sounds and keep it
 
-Now in [052](specs/052-preset-knowledge/) (2026-12-29).
+Now in [053](specs/053-learn-preset-sounds/) (2026-12-29).
 
 Idea (daily use, 2026-12-29): the assistant knows only the name of a preset. It should find out once how the preset sounds and
 keep that for every song: held or decaying, release time, sounding octave, bright or dark, a rhythm of its own; per track also
@@ -151,7 +151,7 @@ State id in the source line (`state 3f9a1c`), only when daily use asks for it; m
 
 ### Preset categories
 
-Now in [052](specs/052-preset-knowledge/) (2026-12-29).
+Now in [052](specs/052-preset-category/) (2026-12-29).
 
 Preset categories ("Bass Warm"), moved from the Follow-ups (2026-12-11): not in the project file. On the MPC
 they are in the file names of `/synths/Synths/<plugin>/Presets/` (`0089-Bass Warm-Analog Thump Sub.xpl`), found
