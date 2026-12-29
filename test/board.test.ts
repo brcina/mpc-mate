@@ -220,6 +220,25 @@ test("D11: a worktree older than a spec still handles its card", (t) => {
   assert.match(readFileSync(join(tree, "ROADMAP.md"), "utf8"), /\(specs\/005-later\/\)/);
 });
 
+test("a spec is written in the main folder: a worktree gets no card for a spec of its own", (t) => {
+  const { root, board, git, ok } = project(t);
+  ok("board", board);
+  const tree = join(root, "../tree");
+  git("worktree", "add", "-q", tree, "-b", "build");
+  symlinkSync(join(ROOT, "node_modules"), join(tree, "node_modules"));
+  const there = (tool: string, ...args: string[]) =>
+    spawnSync(process.execPath, [`tools/${tool}.ts`, ...args], { cwd: tree, encoding: "utf8" });
+  mkdirSync(join(tree, "specs/005-later"));
+  writeFileSync(join(tree, "specs/005-later/requirements.md"), "# 005 Later\n");
+
+  const refused = there("new-card", "005");
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /no folder specs\/005-… in the main folder/);
+  assert.match(there("new-spec", "there").stdout, /card 005/);
+  assert.equal(existsSync(join(root, "specs/005-there/intent.md")), true);
+  assert.equal(existsSync(join(tree, "specs/005-there")), false);
+});
+
 test("a faulty card does not stop the links of the others", (t) => {
   const { root, board, ok } = project(t);
   ok("board", board);
