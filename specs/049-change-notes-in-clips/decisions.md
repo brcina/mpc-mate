@@ -49,13 +49,43 @@
   every time is the strict case and needs no settings, so 049 can be built first. Known gap: as in 008/D16 the tool is marked as writing and its
   description demands the question, but nothing in the tool enforces it.
 
-**Device test, to do** (in `mpc-mate-test`, only when the MPC is free):
+**Answered by the device test** (MPC Live III, firmware 3.11.0.12, `mpc-mate-test`, 2026-12-30). Files loaded with
+`mpc.project.Load` from a trial script (tag `archive/049-change-notes-in-clips`), compared with a fresh copy, screen read over
+Remote Screen.
 
-- Does automation in a `.mpcpattern` arrive in the clip (track, program and pad automation), and do ratchets, modifiers and probability? The
-  file loaded in 040 held four notes only. Load a clip again from its own events and compare the saved projects.
-- What sets the length of the clip: the length in the file (as 040 says) or the end of the last note, rounded up to a bar (SDK)? The file of 040 fits
-  both. Use one with an empty last bar, and set clip and loop end again afterwards.
-- Modifiers: does a changed value (cutoff, pan, tuning) arrive, on drum and on plugin tracks, and which value means what on the screen?
-- Clip length and loop: longer and shorter; do notes behind the end stay?
+- **A clip loaded from its own events arrives whole**, in the form the project file stores them: track, program and pad
+  automation, ratchet, probability, mute and the modifiers. Into an existing clip and into an empty slot; drum, keygroup,
+  plugin, MIDI and CV tracks. So D2 works and the condition of D4 is met: the original can be kept as a file. The automation
+  tried was made by script, not recorded by hand.
+- **Modifier values** of index 2 to 15 are stored in steps of 1/127; tuning (0, 1) keeps them. A copy loaded again is unchanged.
+- **Pan and Level share one on/off switch.** In a loaded file the flag of Level (6) decides for both: Pan alone is lost
+  without a word, Level alone switches Pan on. A Pan set on the screen is saved with both on, Level at 100%. So the file
+  must have both on: the one that was not wanted at its neutral value (Level 1.0, Pan 0.5), as the MPC does itself. A Level
+  alone therefore always comes with Pan in the centre.
+- **Screen values** (event list, drum track; loading also tried on a plugin track, the screen not):
 
-**For the design:** the tool must notice when the clip has changed between reading and loading, and then not load.
+  | Modifier (index)                                                                                         | 0    | 0.25 | 0.5 | 0.75 | 1    |
+  | -------------------------------------------------------------------------------------------------------- | ---- | ---- | --- | ---- | ---- |
+  | Tuning coarse (0), fine (1)                                                                              | -120 | -60  | 0   | +60  | +120 |
+  | Cutoff (2), Resonance (3), Filter Env Amount (4), Env Attack, Decay, Release (7 to 9), Sample Layer (14) | 0    | 32   | 64  | 96   | 127  |
+  | Pan (5)                                                                                                  | 50L  | 25L  | C   | 25R  | 50R  |
+  | Level (6)                                                                                                | 0%   | 25%  | 50% | 75%  | 100% |
+
+  Sample Slice (15) arrives; its value on the screen was not read. The project setting `modifierPlaybackProperties` says
+  tuning is relative, the others absolute.
+
+- **Length:** `length` in the file is ignored. Loading sets the **loop length** to the end of the last note, rounded up to a
+  bar (4/4 tried), longer or shorter, and keeps the loop start. Start and end of an existing clip stay. A new clip in an empty
+  slot gets the default end (here 2 bars), also when the loop is longer. So the tool sets end and loop end after every load.
+- **`SetClipLoopEnd(x)` sets the loop length:** with a loop start of 1 bar, x = 4 bars gave a loop end at bar 5.
+  `SetClipLoopStart` moves the loop and keeps its length; `SetClipStart` leaves the loop alone.
+- **Notes behind the end stay** in the clip, when it is shortened and after loading.
+- **One Undo** takes a load back, loop included. The name of an existing clip stays, a new one is called like the file.
+
+**Not checked:** whether the modifiers are heard, on drum or plugin tracks; loading while the MPC plays; other time
+signatures; automation recorded by hand.
+
+**For the design:**
+
+- The tool must notice when the clip has changed between reading and loading, and then not load.
+- It needs a fresh copy before changing and after loading: a kept copy (`copyMaxAgeSeconds`) can be older than the last load.

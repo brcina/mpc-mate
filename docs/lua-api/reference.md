@@ -552,10 +552,10 @@ Clips by column (track) and row. Row 0 is the sequence (arrangement) of the trac
 | `SelectRow(rowIndex: integer)`                                                       | Selects a row.                                        | seen, program, SDK         |
 | `SelectTrack(trackIndex: integer)`                                                   | Selects a track.                                      | seen, program, SDK         |
 | `SetClipEnd(column: integer, row: integer, endPosition: integer)`                    | End of the clip, in pulses.                           | seen, program, SDK         |
-| `SetClipLoopEnd(column: integer, row: integer, loopEndPosition: integer)`            | End of the loop, in pulses.                           | seen, program, SDK         |
-| `SetClipLoopStart(column: integer, row: integer, loopStartPosition: integer)`        | Start of the loop, in pulses.                         | seen, program, SDK         |
+| `SetClipLoopEnd(column: integer, row: integer, loopEndPosition: integer)`            | End of the loop, in pulses.                           | seen, program, SDK, tested |
+| `SetClipLoopStart(column: integer, row: integer, loopStartPosition: integer)`        | Start of the loop, in pulses.                         | seen, program, SDK, tested |
 | `SetClipName(column: integer, row: integer, name: string)`                           | Renames a clip.                                       | seen, program, SDK, tested |
-| `SetClipStart(column: integer, row: integer, startPosition: integer)`                | Start of the clip, in pulses.                         | seen, program, SDK         |
+| `SetClipStart(column: integer, row: integer, startPosition: integer)`                | Start of the clip, in pulses.                         | seen, program, SDK, tested |
 | `SetRowColour(rowIndex: integer, colour: integer)`                                   | Row colour as ARGB number.                            | seen, program, SDK         |
 | `SetRowTempoTrigger(rowIndex: integer, tempo: number)`                               | Launching the row also sets this tempo.               | seen, program, SDK         |
 | `SetTrackName(trackIndex: integer, name: string)`                                    | Renames a track.                                      | seen, program, SDK         |
@@ -570,6 +570,9 @@ Clips by column (track) and row. Row 0 is the sequence (arrangement) of the trac
 
 Tested:
 
+- `SetClipLoopEnd`: The value is the length of the loop: with a loop start of 1 bar, 4 bars put the loop end at bar 5. _(mpc-mate 049, MPC Live III, 3.11.0.12, 2026-12-30)_
+- `SetClipLoopStart`: Moves the loop and keeps its length. _(mpc-mate 049, MPC Live III, 3.11.0.12, 2026-12-30)_
+- `SetClipStart`: Leaves the loop as it is. _(mpc-mate 049, MPC Live III, 3.11.0.12, 2026-12-30)_
 - `CopyClip`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
 - `CopyClip`: Takes notes, ratchets and automation along; modifiers not tried. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 - `DeleteClip`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
@@ -1031,6 +1034,7 @@ Tested:
 - `Load("/nvme/x/missing.xpj")`: Shows the dialog "Project file not found" and returns `false` only after it is closed. The open project stays, with its unsaved changes. _(mpc-mate 038, MPC Live III, 3.11.0.12, 2026-12-29)_
 - `Load("/tmp/x.mpcpattern")`: `true` without a dialog; replaces all events of the selected clip, automation included, and sets the loop end to the pattern length. One undo step brings everything back. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 - `Load("/tmp/x.mid")`: `true` without a dialog; replaces all events of the selected clip and changes the loop end. Neither `Undo()` nor the Undo button brings the old events back. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `Load("/tmp/x/a.mpcpattern")`: `true`. Replaces all events of the selected clip (an empty slot gets a new clip), one undo step. Sets the loop length to the end of the last note, rounded up to a bar; the `length` in the file is ignored. Pan and Level modifiers share one on/off switch, the flag of Level wins. _(mpc-mate 049, MPC Live III, 3.11.0.12, 2026-12-30)_
 
 ### `mpc.engine`
 

@@ -323,7 +323,8 @@ described. Measured on the device (040/Q11, firmware 3.11.0.12): 7 track volume 
 presumably pad filter cutoff, 4207 one DrumSynth knob; the instrument index of pad A01 (note 37) is 36. A note made by a
 script comes with track automation 132 and 133, value 0.5. `mpc-mate` only counts automation events. Per-note modifiers (`modifierValue0` … `15`) are, by index:
 0 Tuning (coarse), 1 Tuning (fine), 2 Cutoff, 3 Resonance, 4 Filter Env Amount, 5 Pan, 6 Level, 7 Env Attack, 8 Env
-Decay, 9 Env Release, 14 Sample Layer, 15 Sample Slice (10–13 unused) 📘.
+Decay, 9 Env Release, 14 Sample Layer, 15 Sample Slice (10–13 unused) 📘. ✅ Pan and Level share one on/off switch: a
+note with a Pan set on the screen is saved with both active (049, firmware 3.11.0.12).
 
 ### 7.1 ✅ Which part of a clip plays
 
