@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-- [x] Approved by the user (2026-12-29, again after D5)
+- [x] Approved by the user (2026-12-29, again after D5 and D12)
 
 ## Motivation
 
@@ -12,7 +12,7 @@ work, without repeating everything myself.
 ## Result
 
 One command checks on the real MPC, from start to end without me, whether writing, refusing and taking back still work, and tells me what is
-broken. By hand I only try what is new and what has to be heard, seen or judged.
+broken. By hand I only try what the test cannot check: what has to be heard, seen or judged, or needs my hand on the MPC.
 
 ## Not included
 
