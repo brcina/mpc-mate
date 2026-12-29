@@ -29,6 +29,7 @@ First the tool is used in daily work for a while, new findings may change the or
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · Idea (2026-12-29), intent waits for the approval of the user
 - [ ] [052 Preset category](specs/052-preset-category/) · Idea (2026-12-29), intent waits for the approval of the user
 - [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · Idea (2026-12-29), intent waits for the approval of the user; research first
+- [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · Idea (research, 2026-12-29), intent waits for the approval of the user; for 053 and 010
 
 The rest of [Follow-ups B](#b--assistant-interface-one-spec-ends-with-conversation-tests) waits (no
 error from it in the conversation tests of 024); v2 comes first (2026-12-11).
