@@ -40,6 +40,11 @@ separate yes of the user:
 - **Q8 Undo.** How many undo steps are `SetClipName` and `DeleteRow`, and does undo bring back everything, the name of the
   scene included?
 
+- **Q9 Row Settings by script** (idea of the user, 2026-12-29). Does `SelectRow` plus `RequestModeChange("Row Settings")` open the
+  window for the selected row? What does `GetButtons()` list there, and with the virtual keyboard open: are the keys buttons for
+  `PushButton`, or only positions for `mpc.tui`? Does the new name arrive in `sceneProperties[row].Name`? The first two only
+  look and change nothing; tapping a name does.
+
 Answered without the device (2026-12-25):
 
 - **Q3** `project.BPM` is the tempo of the sequencer, `currentSequence.GetBPM()` that of the current sequence (SDK, API
