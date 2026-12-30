@@ -42,7 +42,7 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 - [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement · waits for 065
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement · waits for 048, 065
 
-### AI review
+### Code review
 
 - [ ] [065 E2e screenshot](specs/065-e2e-screenshot/) · improvement
 
