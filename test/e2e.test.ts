@@ -35,6 +35,25 @@ test("038/D4, D8: all eight groups pass against a made-up MPC, and the test leav
   assert.equal(readFileSync(configFile(mpc.env), "utf8"), JSON.stringify({ readOnly: true }));
 });
 
+test("--only runs Install and the named groups, and says that it is a partial run", async () => {
+  const mpc = fakeE2eMpc();
+  assert.equal(await mpc.e2e({ only: ["take back", "Copy"] }), 0, mpc.lines.join("\n"));
+  assert.deepEqual(
+    groupLines(mpc.lines),
+    GROUPS.map((g) => `${["Install", "Copy", "Take back"].includes(g) ? "ok     " : "not run"} ${g}`),
+  );
+  assert.match(mpc.lines.join("\n"), /^Partial run, only Install and take back, Copy: not the end-to-end run/m);
+});
+
+test("--only with a name that is no group, or with none, starts nothing", async () => {
+  for (const only of [["Scren"], []]) {
+    const mpc = fakeE2eMpc();
+    assert.equal(await mpc.e2e({ only }), 2);
+    assert.match(mpc.lines.join("\n"), /^Not started: --only takes these groups: Write, Copy, /);
+    assert.deepEqual(mpc.commands, []);
+  }
+});
+
 test("038/D5, D11: the safety copy is made before anything is installed or written", async () => {
   const { mpc } = await run();
   assert.ok(mpc.commands.indexOf("save") < mpc.commands.indexOf("reload"));

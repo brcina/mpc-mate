@@ -39,6 +39,9 @@ const openScreen = password
   ? () => connectScreen({ host: hostName(loadConfig(process.env).host), password })
   : undefined;
 
+const flag = process.argv.indexOf("--only");
+const only = flag < 0 ? undefined : (process.argv[flag + 1]?.split(",").map((name) => name.trim()) ?? []);
+
 try {
   const source = `branch ${git("rev-parse", "--abbrev-ref", "HEAD")}${git("status", "--porcelain") ? ", with uncommitted changes" : ""}`;
   process.exitCode = await runE2e({
@@ -54,6 +57,7 @@ try {
     outDir: relative(process.cwd(), at("build/e2e")),
     source,
     openScreen,
+    only,
     renewInterface: process.argv.includes("--renew-interface"),
     out: (line) => console.log(line),
     signal: stop.signal,

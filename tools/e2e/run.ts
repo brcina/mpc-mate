@@ -37,6 +37,8 @@ export interface E2eOptions {
   /** The kept result of the pass over the script interface; written only with `renewInterface`. */
   interfaceFile?: string;
   renewInterface?: boolean;
+  /** Run only these groups after Install, for building a check; such a run is not the one of the spec. */
+  only?: string[];
   /** Where the project file of a failed group goes; emptied at the start. */
   outDir: string;
   /** Said in the report: which branch the script is from. */
@@ -70,6 +72,8 @@ function envWith(env: Deps["env"], readOnly: boolean): { env: Deps["env"]; dir: 
   return { env: { ...env, XDG_CONFIG_HOME: dir }, dir };
 }
 
+const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+
 /** Exit code: 0 all groups ok, 1 a group failed, 2 not started or ended early. */
 export async function runE2e(o: E2eOptions): Promise<0 | 1 | 2> {
   const roots = o.roots ?? device.E2E_ROOTS;
@@ -81,6 +85,9 @@ export async function runE2e(o: E2eOptions): Promise<0 | 1 | 2> {
   const temporary: string[] = [];
   let port: Port | undefined;
   try {
+    const unknown = (o.only ?? []).filter((name) => !GROUPS.some((g) => same(g.name, name)));
+    if (unknown.length || o.only?.length === 0)
+      throw new Stop(`--only takes these groups: ${GROUPS.map((g) => g.name).join(", ")}`);
     // read first: a broken settings file stops everything
     loadConfig(o.deps.env);
     const rw = envWith(o.deps.env, false);
@@ -388,12 +395,15 @@ async function tested(r: Run): Promise<0 | 1 | 2> {
         },
       ),
     );
+    let last = install;
     for (const [i, g] of GROUPS.entries()) {
+      if (o.only && !o.only.some((name) => same(g.name, name))) continue;
       await load(false);
-      await group(results[i + 1]!, () => g.run(context));
+      last = results[i + 1]!;
+      await group(last, () => g.run(context));
     }
     // no loading comes after the last group, so its failure is looked at here
-    if (results.at(-1)!.outcome === "failed") await quiet(port, config, held);
+    if (last.outcome === "failed") await quiet(port, config, held);
     if (!(await sameProcess())) throw new Stop("the app was restarted");
   } catch (err) {
     // nothing is sent to an app that was restarted
@@ -424,6 +434,7 @@ async function tested(r: Run): Promise<0 | 1 | 2> {
   o.out(
     `${{ no: "Not installed", perhaps: "Perhaps installed", yes: "Tested" }[installed]}: script ${o.script.buildId}, ${o.source}`,
   );
+  if (o.only) o.out(`Partial run, only Install and ${o.only.join(", ")}: not the end-to-end run of a spec`);
   o.out("");
   for (const g of results) o.out(groupLine(g));
   o.out("");
