@@ -118,6 +118,8 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
 - **Instead of:** the rules as fixed behaviour of the tool.
 - **Because:** they would be rigid, and the tool cannot tell whether the user typed a name or what the user said.
 - **Consequence:** those rules are not guaranteed. The safety copy (D3) covers a mistake.
+- **Also the assistant's part:** to delete only what the user told it to (D10) and to say afterwards what was changed and what not
+  (user, 2026-12-30). Neither is an expectation of the tool.
 
 ## D15 Tracks can be renamed
 
