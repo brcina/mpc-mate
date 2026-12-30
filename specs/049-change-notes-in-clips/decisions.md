@@ -55,6 +55,30 @@
 - **D15 No comparing with a trial clip in this spec** (user, 2026-12-30): goes to the follow-ups. Drops D5, the trial clip of D12 and D14, and
   the trial clip in the checks of D7. — _because_ it is not part of changing a clip, and one Undo and the kept original bring the old version back.
 
+## Requirements (assistant, 2026-12-30)
+
+- **D16 Only clips of a scene, named by track and scene; a clip of the Arrange is refused.** — _because_ loading was tried only into the clip matrix, and `write_clip` names its
+  target the same way (008/D4). The user would notice this one.
+- **D17 Reading shows everything that can be changed.** — _because_ the assistant can only judge what it sees; otherwise it would flatten a ratchet or a setting it does not
+  know of.
+- **D18 Only notes that play are chosen, unless the call says otherwise.** Muted and hidden notes stay. — _because_ the user speaks of what they hear
+  ([ADR 0003](../../docs/adr/0003-audible-notes-only.md)), and E3 protects the rest. If a new length makes hidden notes audible, the answer says so.
+- **D19 A value given outright is refused if impossible, a calculated one stops at the limit.** — _because_ a wrong number is a mistake to be seen, while "10 louder" for a whole clip should not
+  fail at one note of 120. Transposing is refused, as stopping at the limit would make wrong notes. The length stays at 64 beats at most, as nothing longer was tried
+  ([056](../056-longer-clips/intent.md)).
+- **D20 Two checks for changes in the meantime:** against the state the assistant read, and right before the load. Instead of the second alone: the user may have played on while the assistant was
+  thinking. A change elsewhere in the song does not stop it, or E1 would fail for no reason. Known gap, as in 008/D15: one Undo and exactly one new change between copy and load can look
+  as if nothing had happened. The kept original does not have that change.
+- **D21 An original belongs to song, track and scene, and can be brought back into a later version of the song.** — _because_ the user saves versions under new names (Berlin-34, Berlin-35), and "later"
+  in E5 would end with the next one. A clip that was moved is found in the list under its old place.
+- **D22 A state that is kept already is not kept twice.** — _because_ change, Undo, change again would push out the older originals with three equal ones.
+- **D23 After the load the result is read back and compared.** Instead of trusting the load as `write_clip` does (035): here the user's own notes are at stake, and Pan showed that a file can lose
+  something without a word. Price: one more copy per change.
+- **D24 No manual test** (changes D7): what D7 left to it, hearing and judging, is not promised by the intent. That the assistant does not ask and reports briefly is checked in a conversation, as 048/D16.
+- **D25 "Take that back" uses the kept original, not the undo history.** — _because_ it also works after other changes and takes none of the user's work along (as 045/D4).
+
+## Device test
+
 **Answered by the device test** (MPC Live III, firmware 3.11.0.12, `mpc-mate-test`, 2026-12-30). Files loaded with
 `mpc.project.Load` from a trial script (tag `archive/049-change-notes-in-clips`), compared with a fresh copy, screen read over
 Remote Screen.
