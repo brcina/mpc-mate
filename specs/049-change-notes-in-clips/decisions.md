@@ -11,8 +11,8 @@
   and the API gives it only for notes it has just made. Possible way, not tried: Q10 in
   [040](../040-lua-api-probe/requirements.md).
 - **Conflicts with something we decided?** Replacing the original changes
-  [ADR 0004](../../docs/adr/0004-write-only-to-new-clips.md) (existing clips are never modified) and needs a new ADR: only after a yes of the
-  user, with a safety copy as in 045.
+  [ADR 0004](../../docs/adr/0004-write-only-to-new-clips.md) (existing clips are never modified) and needs a new ADR: without a question, but
+  with the original kept first (D4, D14).
 
 ## Grill phase (user, 2026-12-29)
 
@@ -25,9 +25,9 @@
 - **D4 The original is kept as a file on the laptop before it is replaced**, so that it can come back when Undo no longer helps. Instead of: a
   clip in a free scene, which clutters the song. So the safety copy of 045 is not needed here. **Only if** automation in the file arrives (device
   test); otherwise the original is kept with `CopyClip` in a free scene.
-- **D5 First a trial clip in a free scene, then the decision.** When the user takes the new version, it goes into the place of the original and
-  the tool deletes the trial clip, but only one it made itself and that is unchanged since; otherwise it asks. — _because_ nothing piles up.
-- **D6 Changing the clip directly, without a trial clip, only when the user says so.** — _because_ the detour is a nuisance for a small change.
+- **D5 (only when the user wants to compare: D14) First a trial clip in a free scene, then the decision.** When the user takes the new version, it goes into the place of the original and
+  the tool deletes the trial clip, but only one it made itself and that is unchanged since; otherwise it stays, and the answer says so. — _because_ nothing piles up.
+- **D6 (replaced by D14) Changing the clip directly, without a trial clip, only when the user says so.** — _because_ the detour is a nuisance for a small change.
 - **D7 The end-to-end test on the device gets groups for this spec** ([038](../038-e2e-on-device/requirements.md), D12 there): changed clip in a free
   scene, replacing, one Undo, bringing the original back from the laptop, refusal when the clip has changed in between; with automation, ratchet and
   modifiers. The manual test keeps only hearing and judging.
@@ -44,10 +44,14 @@
   the number of 045/D6; counted per song, one request for four clips would already push out the first original.
 - **D12 Name and tracks** (assistant, not objected to): the trial clip is called like the original with an addition (`Bass v2`), a replaced clip
   keeps its name; every type of track that holds notes, as in [048](../048-write-on-every-track-type/decisions.md), audio stays out.
-- **D13 Until 062 is there, the assistant always asks before it writes** (user, 2026-12-30): it says what it will change in which clip and waits
+- **D13 (replaced by D14) Until 062 is there, the assistant always asks before it writes** (user, 2026-12-30): it says what it will change in which clip and waits
   for the yes, for the trial clip, for replacing and for a direct change (D6). [062](../062-permissions/intent.md) loosens this later. — _because_ asking
   every time is the strict case and needs no settings, so 049 can be built first. Known gap: as in 008/D16 the tool is marked as writing and its
   description demands the question, but nothing in the tool enforces it.
+- **D14 The assistant changes the clip directly and does not ask first** (user, 2026-12-30). The original is kept before (D4); if that fails, nothing
+  is changed. Afterwards the assistant says briefly what it changed. A trial clip (D5) is made only when the user wants to compare. A clip of
+  the user is deleted only when the user says so. Replaces D6 and D13. — _because_ the user does not want to be asked, and a change is
+  heard at once.
 
 **Answered by the device test** (MPC Live III, firmware 3.11.0.12, `mpc-mate-test`, 2026-12-30). Files loaded with
 `mpc.project.Load` from a trial script (tag `archive/049-change-notes-in-clips`), compared with a fresh copy, screen read over

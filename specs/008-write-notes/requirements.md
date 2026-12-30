@@ -66,8 +66,11 @@ _Grill phase 2026-12-20; D1 to D8 decided by the user, D9 to D21 written from th
 
 **Decisions**
 
-- **D1 The assistant offers to write, it does not write on its own** (user, 2026-12-12). It shows the idea in the
+- **D1 The assistant offers to write, it does not write on its own** (user, 2026-12-12; the question is dropped, see below). It shows the idea in the
   conversation as today and writes only after a yes. — _because_ most ideas are only talked about.
+  **Changed (user, 2026-12-30):** when the user wants something on the MPC, the assistant writes it without asking first and says
+  afterwards in one sentence what it wrote and where. An idea that is only talked about still stays in the conversation. Not built
+  yet: the description of `write_clip` still tells the assistant to ask.
 - **D2 A whole new part goes into a new clip** (user, 2026-12-12). — _because_ nothing of the user's can get lost, and the
   part goes away as a whole by deleting its clip, while Undo takes one note at a time.
 - **D3 A variation of an existing clip is a copy with the new notes added** (user, 2026-12-20; replaces the wish of
@@ -132,6 +135,8 @@ back`). Known gap: if the user presses Undo once and then makes exactly one new 
   that clips cannot be written (changes 007/D13 and 004; the other tools stay read-only). In the read-only mode of
   007/D14 the writing tools refuse. The command line has `write` and `take-back` likewise. — _because_ a description
   does not force anything, but the mark lets the client ask, and the assistant must not be told two opposite things.
+  **Changed (user, 2026-12-30):** the descriptions no longer tell the assistant to ask first (D1); the mark as writing stays. Not
+  built yet.
 - **D17 Time limits and what a running command does** (like 007/D10, estimates): the script has 10 s to take a command;
   writing then runs to its end, it is a matter of well under a second, and the answer may come late but is never lost.
   The tool waits 60 s for the answer. A command that was given up before it was taken never runs later. If something

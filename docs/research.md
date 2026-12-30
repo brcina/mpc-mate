@@ -12,7 +12,7 @@ tracks, clips, tempo, Q-Links and ideally the notes.
 | Repo                                      | Content                                                                                                                | Use for this project                                                                                                    |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `inmusic-software/az0x-open-source`       | GPL sources of the MPC's Linux environment (Yocto/poky, branches `mpc-g1/3.10`, `mpc-g2/3.10`)                         | Toolchain/glibc version for native binaries on the device. No MPC app code.                                             |
-| `inmusic-software/mpc-remote-screen`      | Only README + changelog of the viewer (screen + audio over the network, remote control). No protocol docs in the repo. | Screenshots as visual context; protocol undocumented.                                                                   |
+| `inmusic-software/mpc-remote-screen`      | Only README + changelog of the viewer (screen + audio over the network, remote control). No protocol docs in the repo. | Screenshots as visual context; protocol documented since in the MPC SDK (`features/protocols/screen-sharing`).          |
 | `inmusic-software/mpc-plugin-builder-sdk` | Official VST2 plugin SDK (C++, cross-build armv7/aarch64), `tools/mpc_remote.py` (SSH in developer mode)               | Plugins see the transport (tempo, position, bar, loop). `mpc_remote.py` shows SSH as root via developer mode (3.10.1+). |
 | `open-mpc/mpc-controllers`                | Reverse-engineered docs of the **Lua controller script API** (MPC 3.10), findings, example scripts                     | **The core**: state-aware access to the running project.                                                                |
 
@@ -41,7 +41,7 @@ tracks, clips, tempo, Q-Links and ideally the notes.
 1. **Lua script → MIDI SysEx** to an output port (USB MIDI to the computer). No native code, safe, but slow/awkward.
 2. **Lua script + `package.loadlib` library** opens a TCP/Unix socket or writes state as JSON; a daemon (via `systemd-run`) serves it.
 3. **SSH (developer mode)**: read project files/exports, logs (`journalctl`), deploy files. Good for snapshot context.
-4. **Remote screen**: screenshot as image context (protocol undocumented; viewer app manual).
+4. **Remote screen**: screenshot as image context (protocol in the MPC SDK, `features/protocols/screen-sharing`).
 5. **VST plugin as a sensor** on a track: transport + incoming MIDI notes of the track (only instrument plugins receive MIDI).
 
 ## Open questions (as of the research)

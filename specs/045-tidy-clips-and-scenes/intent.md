@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-- [x] Approved by the user (2026-12-29)
+- [ ] Approved by the user
 
 _Comes before 042._
 
@@ -14,7 +14,8 @@ in the clips and could do this work for me.
 
 ## Result
 
-The assistant tidies up my song after I said yes, and I find my parts again by their names. Nothing of my music is lost.
+When I say so, the assistant tidies up my song without asking back, and I find my parts again by their names. It makes a safety copy first
+and tells me afterwards what it changed. It deletes only what I told it to delete; what else could go it only names.
 
 ## Not included
 

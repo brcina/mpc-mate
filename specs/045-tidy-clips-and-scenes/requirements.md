@@ -4,18 +4,18 @@
 
 ## Goal
 
-The assistant renames clips and deletes scenes in the open project after the user has said yes, and it can be undone. From daily
+The assistant renames clips and deletes scenes in the open project when the user tells it to, without asking back, and it can be undone. From daily
 use (2026-12-29).
 
 ## Expectations
 
 The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no.
 
-- **E1** I say "tidy up", get a list of what is to be renamed, copied, moved and deleted, and one yes is enough.
-- **E2** Afterwards the clips have the names from the list, which say what a clip is and where it belongs, e.g. `Drums Chorus`.
+- **E1** I say "tidy up", and the assistant renames, copies and moves without asking back. What it would delete it only names.
+- **E2** Afterwards the clips have names that say what a clip is and where it belongs, e.g. `Drums Chorus`.
 - **E3** I name a scene once, and the assistant makes a copy of it with the same name when I ask.
 - **E4** Clips I want in another scene lie there, sound the same and are gone from the old place.
-- **E5** Scenes I agreed to delete are gone, everything else is untouched.
+- **E5** Scenes I told it to delete are gone, everything else is untouched.
 - **E6** Before it starts there is a safety copy that I can open on the MPC, with everything as it was before.
 - **E7** At the end I am told what was done and what was not.
 
@@ -72,8 +72,9 @@ the user opens it and says yes before the script goes onto the MPC. After each s
 
 _Draft, written before the intent was approved: to be checked against it. Becomes final after the device checks T1 to T6._ Decisions with reasons: [decisions.md](decisions.md).
 
-- **The list.** The assistant proposes the steps as one list and asks once (D8). For each scene to delete it says which of its clips
-  exist nowhere else (D5).
+- **No question before it starts** (D10). The steps run as one list, one tidying (D8).
+- **Deleting** a clip or a scene only when the user has told it to delete that one. What the assistant itself would delete it only names, and
+  says which of the clips exist nowhere else (D5, D10). The original of a moved clip is part of the move (D2).
 - **Steps:** rename a clip; copy a scene; copy or move a clip into another scene of the same track; delete a clip or a scene.
 - **Before the first step:** the state of the MPC (D9), then the safety copy (D3, D6). Without it nothing is changed.
 - **Each step names its target twice:** by place (track, scene) and by the present name. If they do not match, the step is refused
@@ -94,10 +95,11 @@ _Draft, written before the intent was approved: to be checked against it. Become
       and nothing is changed.
 - [ ] D3: before the first change there is a new safety copy that the user can open on the MPC; if saving fails, nothing is changed.
 - [ ] D4: a scene or clip made by the tool is taken back after other changes too; if the user has edited it, the tool refuses.
-- [ ] D5: a scene is deleted only after a yes; the question names the clips that exist nowhere else.
+- [ ] D5, D10: a scene the user told it to delete is deleted without a question; the answer names its clips that existed nowhere else. After
+      "tidy up" alone nothing is deleted, and the answer names what could go.
 - [ ] D6: after four tidyings there are three safety copies; nothing else in the folder is touched.
 - [ ] D7: a copied scene has the name of its source, its clips the names given in the list.
-- [ ] D8: a list runs after one yes; if a step fails, the answer says what was done and what not.
+- [ ] D8, D10: a list runs without a question; if a step fails, the answer says what was done and what not.
 - [ ] D9: refused with the reason while the MPC plays, records or shows a dialog.
 - [ ] A step whose name does not match what lies there is refused.
 

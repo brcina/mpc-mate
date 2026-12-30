@@ -41,10 +41,10 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
   2026-12-29).
 - **Instead of:** `UndoToIndex` as in `take_back_clip` (008/D15).
 - **Because:** Undo works only as long as nothing else was done, and would take changes of the user along.
-- **Consequence:** the assistant deletes only what it made itself and what is still unchanged; otherwise it asks. A rename is taken
+- **Consequence:** the assistant deletes only what it made itself and what is still unchanged; otherwise it leaves it and says so (D10). A rename is taken
   back by setting the old name. What was deleted comes back only from the safety copy, or by Undo right afterwards by the user.
 
-## D5 Any scene may be deleted after a yes
+## D5 Any scene may be deleted after a yes (the yes: changed by D10)
 
 - **Decided:** the assistant may delete any scene once the user has said yes to it (user, 2026-12-29).
 - **Instead of:** only scenes whose clips all lie in another scene with the same notes.
@@ -66,7 +66,7 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
 - **Instead of:** asking the user to rename the copy on the MPC each time.
 - **Because:** a script cannot set the name (D1).
 
-## D8 One yes for the whole list
+## D8 One yes for the whole list (the yes: changed by D10)
 
 - **Decided:** the assistant shows everything it will rename, copy, move and delete as one list; after one yes, safety copy and all
   steps run (user, 2026-12-29).
@@ -79,6 +79,16 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
 
 - **Decided:** no tidying while the MPC plays or records, or with a dialog open (user, 2026-12-29).
 - **Because:** the safety copy cannot be saved then anyway (007/D6).
+
+## D10 No question before a change; deleting only on the user's word
+
+- **Decided:** the assistant renames, copies and moves without asking first. The safety copy (D3) comes before, and afterwards it says briefly
+  what it changed. It deletes a clip or a scene only when the user has told it to delete that one; then it does not ask again. What it
+  would delete by its own judgement it only names (user, 2026-12-30). Changes D4, D5 and D8.
+- **Instead of:** one yes for the whole list.
+- **Because:** the user does not want to be asked. A changed clip is heard at once, a missing scene perhaps only days later, when its safety
+  copy may already be gone (D6).
+- **Consequence:** the safety copy is the only protection against a misunderstanding, so there is still no change without it.
 
 ## Notes
 
