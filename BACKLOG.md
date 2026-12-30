@@ -14,6 +14,14 @@ the tool made it and it is unchanged.
 
 Occasion: Undo and the kept original are not enough to judge a change.
 
+### Change notes in Arrange clips
+
+Changing the notes of clips in the Arrange, too ([049](specs/049-change-notes-in-clips/decisions.md), D16 and Q5, user,
+2026-12-30). Open, on the MPC: can notes be loaded into an Arrange clip at all? Loading was tried into the clip matrix
+only.
+
+Occasion: a recording went into the arrangement and should be changed there.
+
 ### Watch for new MPC versions automatically
 
 The release notes of Akai (`https://www.akaipro.com/mpc-release-notes/`) cannot be fetched by a program, the page needs

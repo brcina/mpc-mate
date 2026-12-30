@@ -58,7 +58,7 @@
 ## Requirements (assistant, 2026-12-30)
 
 - **D16 Only clips of a scene, named by track and scene; a clip of the Arrange is refused.** — _because_ loading was tried only into the clip matrix, and `write_clip` names its
-  target the same way (008/D4). The user would notice this one, so it goes to them (Q5).
+  target the same way (008/D4). The user would notice this one, so it went to them (Q5: left out, user, 2026-12-30).
 - **D17 Reading shows everything that can be changed.** — _because_ the assistant can only judge what it sees; otherwise it would flatten a ratchet or a setting it does not
   know of. Automation means every kind: today's reading counts type 1 only and would miss program automation (type 2, seen in Berlin-32).
 - **D18 Only notes that play are chosen, unless the call says otherwise.** Muted and hidden notes stay. — _because_ the user speaks of what they hear

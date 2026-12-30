@@ -30,6 +30,7 @@ recorded.
 - Hearing the new version next to my original and then choosing.
 - Deleting a clip I did not tell it to delete.
 - Recordings of sound (audio clips).
+- Clips of the Arrange (user, 2026-12-30).
 - A promise that the settings per note are heard: that they arrive is checked, how they sound is not.
 
 ## Effort

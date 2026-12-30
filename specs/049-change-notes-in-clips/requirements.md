@@ -40,7 +40,6 @@ Source, if not named otherwise: device test in [decisions.md](decisions.md) (MPC
 ## Open questions
 
 Q1 to Q4 need the MPC and are not tried yet. They are answered before the design is finished, as the answer can change the way or the intent.
-Q5 is for the user.
 
 - **Q1 Is one Undo enough when the tool has to set something after the load?** (E4) `unknown`, probably no: `SetClipEnd` and `SetClipLoopEnd` were an undo
   step each (008, device checks), `SetClipName` as well (040/Q8). Loading sets the loop length to the end of the last note, hidden ones included, rounded up
@@ -64,9 +63,8 @@ Q5 is for the user.
     loop off is refused as well.
 - **Q4 Does it work on a CV track of type Drum?** (E7) `unknown`: the type of the CV track tried is not recorded.
   - _Trial:_ load a clip there and compare. _If no:_ refused with the reason, and that goes to the user.
-- **Q5 May clips of the Arrange be left out?** (E1, E7) Open, for the user. The intent does not leave them out, D16 does. With Rec to Arrange on, a recording goes
-  into the arrangement (User Guide 3.10.1, "Rec to Arrange"), and the assistant could not change it. Loading was tried into the clip matrix only.
-  - _Proposal:_ leave them out, name it in the intent under "Not included", and note a follow-up. Until the answer, D16 holds.
+- **Q5 May clips of the Arrange be left out?** (E1, E7) Yes (user, 2026-12-30): named in the intent under "Not included", follow-up in
+  [BACKLOG.md](../../BACKLOG.md#change-notes-in-arrange-clips).
 
 ## Requirements
 
@@ -221,7 +219,7 @@ Brought back: Hats, scene 2, as of 14:32 (32 notes). The version before is kept 
 
 - Comparing the new version with the original in a trial clip (D15, follow-up).
 - Deleting clips; audio clips.
-- Clips of the Arrange (D16; waits for Q5).
+- Clips of the Arrange (D16, Q5).
 - Changing automation ([050](../050-write-automation/intent.md)).
 - Fixed styles such as "swing" or "humanise" in the tool: the assistant puts them together from the changes above (D8).
 - Several clips in one call (D10).
