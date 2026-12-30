@@ -109,6 +109,15 @@ Every acceptance criterion names how it is checked, the requirements review look
 yet is built first ([build.md](docs/process/build.md#end-to-end-test)). Today the test covers install, writing, copying, refusing and taking back; reading,
 output, network and sound are missing (review of the workflow and user, 2026-12-30).
 
+### The first tap on the menu button sometimes has no effect
+
+In the group Screen of `npm run e2e` the first tap on the menu button in Main Mode sometimes opens nothing, although it goes to the right
+place ([065](specs/065-e2e-screenshot/requirements.md), Outcome; failed in two of four full runs of part 6, 2026-12-30). Cause not found. Both
+failed runs tapped about 2 s after the screen was connected, not tried whether that matters. A second tap in the check would make it pass, but
+could hide a real failure.
+
+Occasion: a whole run of the end-to-end test fails without anything being wrong in what it checks.
+
 ## Ideas with a spec folder
 
 From the time before ideas had to be approved first. When one is taken up: `npm run new-card -- <number>`, write `intent.md`, and take

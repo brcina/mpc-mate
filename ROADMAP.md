@@ -17,6 +17,7 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 ### Requirements
 
 - [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
+- [ ] [056 Longer clips](specs/056-longer-clips/) · improvement
 - [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
 - [ ] [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · improvement
@@ -26,16 +27,11 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 - [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · feature · waits for 055
 - [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · research
 - [ ] [055 Plugin database](specs/055-plugin-database/) · feature
-- [ ] [056 Longer clips](specs/056-longer-clips/) · improvement
 - [ ] [057 Misleading output](specs/057-misleading-output/) · improvement
 - [ ] [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · improvement
 - [ ] [060 Read the mix](specs/060-read-mix/) · feature
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
-
-### AI requirements review
-
-- [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
 
 ### Design
 
@@ -44,8 +40,9 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 ### E2E checks
 
 - [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement · waits for 065
+- [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement · waits for 048, 065
 
-### Build
+### AI review
 
 - [ ] [065 E2e screenshot](specs/065-e2e-screenshot/) · improvement
 
@@ -185,6 +182,7 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 - [ ] [A copy takes away the warning about unsaved changes](BACKLOG.md#a-copy-takes-away-the-warning-about-unsaved-changes)
 - [ ] [Presets with a space at the end of the name](BACKLOG.md#presets-with-a-space-at-the-end-of-the-name)
 - [ ] [Device questions before "Ready"](BACKLOG.md#device-questions-before-ready)
+- [ ] [The first tap on the menu button sometimes has no effect](BACKLOG.md#the-first-tap-on-the-menu-button-sometimes-has-no-effect)
 
 ## Under observation
 
