@@ -390,7 +390,7 @@ Occasion: it happens again, in a test run or in daily use.
 
 ### Split the run of the end-to-end test
 
-`tested()` in `tools/e2e/run.ts` is one function of about 260 lines (on the branch of 065). A new group is one entry in `GROUPS`, but a new ability of the groups
+`tested()` in `tools/e2e/run.ts` is one function of about 260 lines. A new group is one entry in `GROUPS`, but a new ability of the groups
 (pictures, sound, the pass) had to be wired in there. It should be possible to change one step of the run without reading all of it.
 
 Occasion: the next spec that changes the end-to-end test.

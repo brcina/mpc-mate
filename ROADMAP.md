@@ -39,12 +39,8 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 
 ### E2E checks
 
-- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement · waits for 065
-- [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement · waits for 048, 065
-
-### Code review
-
-- [ ] [065 E2e screenshot](specs/065-e2e-screenshot/) · improvement
+- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
+- [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement · waits for 048
 
 <!-- /board -->
 
@@ -55,6 +51,7 @@ tried on the device one after the other.
 
 <!-- finished -->
 
+- [x] [065 E2e screenshot](specs/065-e2e-screenshot/) (2026-12-30)
 - [x] [052 Preset category](specs/052-preset-category/) (2026-12-30)
 - [x] [038 End-to-end tests on the device](specs/038-e2e-on-device/) (2026-12-29)
 - [x] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) (2026-12-29)
