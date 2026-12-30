@@ -2,7 +2,7 @@
 
 **Kind:** improvement
 
-- [x] Approved by the user (2026-12-29)
+- [x] Approved by the user (2026-12-29, with the numbered expectations 2026-12-30)
 
 ## Motivation
 
@@ -11,7 +11,8 @@ phrases.
 
 ## Result
 
-The assistant writes a clip as long as I ask for. Only the MPC itself sets a limit, and if I run into it, the assistant tells me.
+- **E1** The assistant writes a clip as long as I ask for.
+- **E2** Only the MPC itself sets a limit. If I run into it, the assistant tells me.
 
 ## Not included
 

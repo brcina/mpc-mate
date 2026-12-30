@@ -8,7 +8,7 @@ A lead that takes its time, with pauses between the phrases, fits into one clip.
 
 ## Expectations
 
-The result of [intent.md](intent.md), taken apart. The intent itself has no numbers yet, see Q1.
+From [intent.md](intent.md).
 
 - **E1** The assistant writes a clip as long as I ask for.
 - **E2** Only the MPC itself sets a limit. If I run into it, the assistant tells me.
@@ -26,8 +26,7 @@ On the laptop, 2026-12-30: code, SDK, manuals, sample projects. Nothing was run 
 
 ## Open questions
 
-- **Q1 Does the approval of the intent hold?** (user) It is from 2026-12-29 and has no numbered expectations. By the rule in
-  [spec.md](../../docs/process/spec.md#approving-the-intent) such an intent goes back to the user before the spec goes on. E1 and E2 above are the proposal.
+- **Q1 Does the approval of the intent hold?** Yes, with E1 and E2 (user, 2026-12-30).
 - **T1** and **T2**, below.
 
 ## Device checks
@@ -78,6 +77,7 @@ Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D11 and the l
 ## Acceptance criteria
 
 `e2e` is the end-to-end test on the MPC, in the test project, compared by a saved copy. It does not read the length of a clip yet; that is added first.
+It runs once, at the end of the build ([build.md](../../docs/process/build.md#end-to-end-test)); all `e2e` criteria are checked in that run.
 
 - [ ] **AK1** A clip of 128 beats with a note in the first and one in the last beat: clip end and loop end are at 128 beats, both notes are there (E1; D1) · e2e.
 - [ ] **AK2** A clip of 128 beats with notes only in the first 32, in a sequence that is shorter: clip end and loop end are at 128 beats (E1; D2) · e2e.
