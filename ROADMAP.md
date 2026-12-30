@@ -34,11 +34,14 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 - [ ] [060 Read the mix](specs/060-read-mix/) · feature
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
-- [ ] [065 E2e screenshot](specs/065-e2e-screenshot/) · improvement
 
 ### Design
 
 - [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
+
+### E2E checks
+
+- [ ] [065 E2e screenshot](specs/065-e2e-screenshot/) · improvement
 
 ### AI review
 
