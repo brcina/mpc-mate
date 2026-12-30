@@ -23,13 +23,13 @@ numbers.
 
 Found out on the laptop on 2026-12-30, from the code and the sample projects. Nothing was tried on the MPC for this spec.
 
-| Expectation | Answer                                                                                                                                                                                                       |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| E1          | Yes: the copy holds the names of scenes and clips, also of clips without notes (Berlin-35, scene 5, `Lead 2`). Clips on audio tracks: `unknown` (Q1).                                                        |
-| E2          | Yes: a scene can be asked for by name today, a clip cannot yet.                                                                                                                                              |
-| E3          | Yes: `SetClipName` works (008, 040). That the names are telling is a matter of the texts for the assistant.                                                                                                  |
-| E4          | Yes. It happens in real songs: Berlin-32 has seven clips named `Chorus` in two scenes. Two scenes with the same name in words: no sample has them.                                                           |
-| E5          | Yes, from a new copy. Gap: a copy younger than 30 s is used again, so a move by the user within that time is missed (D11, Q2). Not while the MPC plays (007/D6). If the name exists more than once, see D14. |
+| Expectation | Answer                                                                                                                                                                                                                                                                                       |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E1          | Yes: the copy holds the names of scenes and clips, also of clips without notes (Berlin-35, scene 5, `Lead 2`). Clips on audio tracks: `unknown` (Q1).                                                                                                                                        |
+| E2          | Yes: a scene can be asked for by name today, a clip cannot yet.                                                                                                                                                                                                                              |
+| E3          | Yes: `SetClipName` works (008, 040). That the names are telling is a matter of the texts for the assistant.                                                                                                                                                                                  |
+| E4          | Yes. It happens in real songs: Berlin-32 has seven clips named `Chorus` in two scenes. Two scenes with the same name in words: no sample has them.                                                                                                                                           |
+| E5          | Yes: the script reads which slots hold a clip and their names, without a copy (`HasClip`, `GetClipName`, used for the selected clip today). For the whole matrix, and for scene names: `unknown` (T1, T2), with a new copy as the way out (D15). If the name exists more than once, see D14. |
 
 ## Open questions
 
@@ -37,20 +37,46 @@ Found out on the laptop on 2026-12-30, from the code and the sample projects. No
   is finished.
   - _Trial:_ in the test project, an audio track with a named clip; save a copy, look in the clip matrix.
   - _Yes, if_ the scene holds an entry for that track with the name.
-  - _If no:_ the overview says for such a track that its clips are not shown, and that goes to the user, as E1 says all.
-- **Q2 Is it all right that a move the user makes is noticed up to 30 s late?** (E5) For the user, answered before the design is finished. Within
-  30 s of the last reading the tool answers from the same copy, so it can name the old place, or copy the clip that lies there now.
-  - _Proposal:_ yes. The answer says from when the copy is, a wrong copy lands in an empty slot and can be taken back, and a new copy for each
-    look-up disturbs more (047).
-  - _Otherwise:_ looking up by name always takes a new copy. Closes the gap up to the moment of the look-up, costs a save each time.
+  - _If no:_ the script may still give place and name (T1). If it does not either, the overview says for such a track that its clips are not shown, and that
+    goes to the user, as E1 says all.
+- **Q2 Is it all right that a move the user makes is noticed up to 30 s late?** (E5) Answered by the user on 2026-12-30: only if the API has nothing
+  faster. It has: the script reads the places directly (D15).
+
+## Device checks
+
+**Planned, none run yet** (2026-12-30): the MPC is in use for 065. They run together with the colour trials of
+[045](../045-tidy-clips-and-scenes/requirements.md#device-checks), in the test project, with a trial script of its own; the clips made for it are removed again. Q1 is the same trial as
+045/T2. Raw output goes into this folder.
+
+### T1 How long does reading all clip names take, and how long is the answer? (E5, D15)
+
+- _Trial:_ `HasClip` for every track and scene, `GetClipName` where there is a clip, sent as one answer over USB MIDI. Ten times each: the test project as it
+  is; a full matrix (clips copied into every slot of 16 tracks and 16 scenes, names of 64 characters); the full matrix while the MPC plays.
+  One audio track with a named clip is among them.
+- _Noted:_ time inside the script, time from request to answer, bytes and parts, names compared with a saved copy.
+- _Good, if_ all names and places equal those in the copy, the script takes at most 100 ms and the answer is there within 1 s. Both limits are
+  estimates. For comparison: 256 slots of `ClipIsPlaying` took 9 to 13 ms (009); an answer holds at most 127 parts of 4000 bytes.
+- _If no:_ each look-up takes a new copy (D15), and while the MPC plays no places are given: that criterion goes.
+
+### T2 Can the script read the scene names? (E2, E5, D15)
+
+- _Known:_ `sceneProperties[i].Name` of the script's own window gives the name, or the number if there is none (040). `clipMatrix` has no call for it. The window
+  shows only some of the rows.
+- _Trial:_ in a project with named scenes, also below the window: `SetFollowsTUI(false)`, then move the window down step by step (`BankDown`) and read all
+  names. Time as in T1. Before and after: selection, the part of the matrix the screen shows, a picture of the screen.
+- _Good, if_ all names equal those in the copy and nothing changes on the screen.
+- _If no:_ a look-up by scene name, and the overview, take a new copy (D15).
 
 ## Requirements
 
-Decisions, with reasons: [decisions.md](decisions.md). Changes 007/D5, 008/D14, 012/D5 and 012/D13.
+Decisions, with reasons: [decisions.md](decisions.md). Changes 007/D5, 007/D6 (for places), 008/D14, 012/D5 and 012/D13.
 
 ```mermaid
 flowchart TD
-  A[User names a clip] --> B[Tool looks in the copy]
+  A[User names a clip] --> P[Script says where every clip lies now]
+  P --> S{Copy younger than 30 s<br/>with the same places and names?}
+  S -- yes --> B[Tool looks in the copy]
+  S -- no, or no places --> N[New copy] --> B
   B --> C{How many have this name?}
   C -- one --> D[Notes, with track and scene of now]
   C -- several --> E[Places only]
@@ -93,8 +119,13 @@ flowchart TD
 - The name says part, then scene, with a word on what is special if needed. If the scene has only a default name, the word on what is special
   takes its place: `Bass octaves`, not `Bass 5`.
 
-### Places that have changed (D10, D11)
+### Places that have changed (D10, D11, D15)
 
+- Before the overview or an answer about a clip or scene uses a copy again, the tool asks the script for the present places: every clip with track, scene
+  and name, and the names of the scenes. If anything differs from the copy, it takes a new one. So a move by the user shows at once.
+- If the script cannot say it (no answer, unreadable, too many slots, no scene names), the tool takes a new copy instead of using one again.
+- The copy stays the source of the notes. Notes the user changes without touching a place or a name, or two clips of the same name that swapped places, can still be up to 30 s old; the answer says from
+  when the copy is, as today.
 - Before the assistant names a place it knows from earlier, or uses it for a write or a copy, it looks the clip or scene up again by name. If the
   place is another one, it says so.
 - If the name is no longer found, it says that, and does not present the old place as true.
@@ -103,7 +134,8 @@ flowchart TD
   found by its clips (D14).
 - After every command of the tool that changes the project, or may have changed it because its outcome is unknown, the next reading takes a new
   copy, whoever reads (command line or assistant). After a refusal nothing has changed and the copy stays (D11).
-- While the MPC plays there is no copy: the assistant says that it cannot check the place now.
+- While the MPC plays there is no new copy. A clip asked for by name then gives its places from the script, without notes, and the reason. If the script
+  cannot say them either, the assistant says that it cannot check the place now.
 
 ### What the assistant is told
 
@@ -150,7 +182,7 @@ Not written: the clip needs a name.
 - Refusing a name that exists already (D9).
 - A target scene given by name in `write_clip`: the assistant finds the number in the overview.
 - Checking in the script that the clip to copy is still the one meant (D12).
-- Finding clips by name while the MPC plays ([047](../047-reading-undisturbed/requirements.md)).
+- Notes of a clip while the MPC plays ([047](../047-reading-undisturbed/requirements.md)).
 - Whether the assistant may write without asking first: decided (008/D1). The old sentence in the description of `write_clip` goes when it is
   rewritten here, unless an earlier spec has done it.
 
@@ -190,11 +222,16 @@ Written clips:
 
 Moved clips:
 
-- [ ] A clip is written and read by name, then a scene is inserted above it: more than 30 s later the same name gives the new scene (E5; D10) · e2e, the inserted
-      scene is removed again.
+- [ ] A clip is written and read by name, then a scene is inserted above it: the same name gives the new scene at once. The second reading comes less than 30 s
+      after the first, and the test fails if not (E5; D10, D15) · e2e, the inserted scene is removed again.
+- [ ] If places and names are the same, the young copy is used again. If a clip has moved, is new, gone or renamed, or a scene is renamed, a new one is taken; also
+      if the script gives no places (E5; D15) · `npm test`.
+- [ ] While the MPC plays, a clip asked for by name gives its track and scene, no notes and the reason (E5; D15) · `npm test`; e2e with playback started by the
+      test; waits for T1.
 - [ ] The project is read, then a clip is written: found by its name at once. Taken back: not found any more at once. Each reading comes less than 30 s after the
-      one before, and the test fails if not, as it would prove nothing (E5; D11) · e2e.
-- [ ] After a write without an answer the next reading takes a new copy, after a refused one it does not (E5; D11) · `npm test`.
+      one before, and the test fails if not, as it would prove nothing (E5; D11, D15) · e2e.
+- [ ] After a write, and after one without an answer, the next reading takes a new copy although places and names are the same; after a refused one it does not
+      (E5; D11) · `npm test`.
 - [ ] A clip that has moved between two questions: the assistant names the new place and says that it has moved. If it is gone, it says so and does not name the
       old place as true (E5; D10) · conversation.
 - [ ] Two clips have the name, and after a scene is inserted another one lies at the old place: the assistant tells them apart by their notes, or asks if the notes

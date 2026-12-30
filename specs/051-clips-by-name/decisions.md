@@ -40,11 +40,11 @@
   earlier in the conversation or uses it for a write. — _because_ the assistant knows the old place from the conversation, and the
   copy shows the new one.
 - **D11 A copy from before a command of the tool that changes the project is not used again**, also when the outcome of the command is unknown.
-  Changes 007/D5. Today these are write and take back; it holds for later ones too (045, 049). — _because_ otherwise a clip just written is
-  "not found" for up to 30 s. For changes the user makes the 30 s stay: a new copy each time disturbs more (047).
+  Changes 007/D5. Today these are write and take back; it holds for later ones too (045, 049). — _because_ such a command can
+  change what places and names do not show, e.g. notes (049) or colours (045). Moves by the user: D15.
 - **D12 No check of the name in the script when a clip is copied.** `copyOf` keeps track and scene. — _because_ a wrong copy lands in an empty slot
-  and can be taken back, and the script stays as it is. The look-up of D10 comes before it, but can rest on a copy up to 30 s old, so it does not
-  rule out a wrong copy (Q2).
+  and can be taken back, and the look-up of D10 comes right before it with the present places (D15). What
+  is left is a move between the look-up and the write.
 
 ## Requirements review (assistant, 2026-12-30)
 
@@ -55,3 +55,11 @@
 - **D14 A name that exists more than once does not prove a place.** The assistant compares what it knows of the clip, else it asks; a scene without a
   name of its own is found by its clips. No mark is kept per clip. — _because_ after a move another clip with the same name can lie at the old place,
   and the copy holds nothing else that tells copies apart.
+
+## Answer to Q2 (user, 2026-12-30)
+
+- **D15 Where clips and scenes lie now is asked from the script; the copy stays for the notes.** A copy younger than 30 s is used again only if its places and
+  names are still the present ones, else a new one is taken, also when the script cannot say them. Changes 007/D5, and 007/D6 for places: they can be
+  told while the MPC plays. — _because_ the user accepts the 30 s only if the API has nothing faster, and it has: a request takes about 50 ms (ADR 0012) and
+  saves nothing, while a new copy for each look-up disturbs (047). The price is one more command in the script. Not measured yet for the whole matrix and for
+  scene names (T1, T2); a bad result means more copies, not other expectations.
