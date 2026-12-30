@@ -6,6 +6,7 @@ export const COLUMNS = [
   "Design",
   "E2E checks",
   "Build",
+  "E2E",
   "AI review",
   "Code review",
   "Pull request",

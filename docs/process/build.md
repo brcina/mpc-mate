@@ -165,7 +165,8 @@ finding: the assistant then runs its test without and with the fix. The file is 
 - **When:** first in "E2E checks", on the branch that holds the new checks and no code of the spec: every
   new check fails, and for the reason the spec gives, not because of the setup. A check that passes there proves nothing and
   is rewritten, unless its criterion asks that something stays as it is; that reason goes into `decisions.md`. Then in the
-  stages, and once with everything after the review fixes, before the pull request.
+  stages, with everything in the column "E2E" after the build, and again with everything before the pull request if the code
+  has changed since.
 - **Who:** the assistant, without asking (user, 2026-12-30). The user can start it by hand at any time.
 - **Once per computer:** the password of the MPC's screen, in `MPC_SCREEN_PASSWORD` or as `MPC_SCREEN_PASSWORD=…` in `.env` of the
   repo (a worktree also takes the one of the main folder). `node tools/e2e/whole.ts` checks from outside what one run cannot: a

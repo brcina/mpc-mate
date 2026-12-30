@@ -170,8 +170,8 @@ flowchart TB
   class done result
 ```
 
-The [end-to-end test](process/build.md#end-to-end-test) runs after the user's yes, before the code (the new checks fail) and at the end of the build, with the groups that
-check the spec.
+The [end-to-end test](process/build.md#end-to-end-test) runs without asking: before the code (the new checks fail), in the stages with the groups of the changed parts, in the
+column "E2E" after the build as a whole, and again as a whole before the pull request if the code has changed.
 
 After every three specs the [process log](process-log.md) is read together: at most one change to the workflow, with its reason.
 
@@ -208,7 +208,7 @@ flowchart LR
   end
   subgraph b["BUILD PHASE"]
     direction LR
-    y["E2E checks"] --> c["Build"] --> a["AI review<br/>and e2e test"] --> v["Code review"] --> p["Pull request"] --> x(["Done"])
+    y["E2E checks"] --> c["Build"] --> e["E2E"] --> a["AI review"] --> v["Code review"] --> p["Pull request"] --> x(["Done"])
     a -. "error" .-> c
   end
   s -- "an agent takes<br/>the top card" --> b
