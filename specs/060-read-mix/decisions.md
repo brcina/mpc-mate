@@ -47,14 +47,17 @@ Written by the assistant after the approval, on the laptop only.
 - **D3 `MUTED` is the mute of the mixer, in all views.** — _because_ today's field was `false` in every project, also for the two tracks that are muted. The assistant would otherwise
   hear "muted" from the mix and nothing from the overview. It is a bug that comes to light here; repairing it in one place costs less than a spec of its own.
 - **D4 All tracks and buses, the unused ones in one line.** — _because_ a project has 28 buses and outputs, mostly untouched, and leaving them out silently would read as "nothing
-  there" ("Unknown stays visible"). A choice of tracks brings its buses along: whether the bass gets lost may be decided on `Bass Bus`.
-- **D5 dB as on the screen, by the formula 40 × log10(value) + 6.02.** — _because_ the user compares with the display (E1), and the one pair measured there fits it to 0.01 dB. The linear
+  there" ("Unknown stays visible"). A choice of tracks brings its buses along: whether the bass gets lost may be decided on `Bass Bus`. Outputs get no route: in the copy
+  `Out 1/2` is routed to itself and every other output to `Out 1/2`, which would read as a connection that the user never made.
+- **D5 dB as on the screen, by the formula 40 × log10(value) + 6.00.** — _because_ the user compares with the display (E1), and it gives the one pair measured there (-7.02) as well as 0.00 dB at the default. The linear
   reading (0.708 = -3 dB, from another project) gives -6.51 where the MPC showed -7.02.
 - **D6 Solo is shown too.** Not named in the intent. — _because_ a soloed track silences all others, and "MUTED" alone would then give a wrong answer to "why do I not hear the bass?".
 - **D7 Effects by slot, with `OFF` and `preset changed`; the unknown is named.** — _because_ a preset name alone claims more than is known once a knob was turned.
-- **D8 Automation is a mark, only the volume by name.** — _because_ the intent wants only that there is some, and only the number of the volume was measured (040/Q11). Naming others would be guessing.
+- **D8 Automation is a mark for the volume only (type 2, number 7), over all sequences.** — _because_ the intent asks only about volume that moves over time.
+  A second mark for "other automation" would name controllers, pitch bend or program changes on plugin tracks, which do not move the mix. All sequences count, as the
+  mix view is not tied to one; muted events do nothing and do not count. The sequence is not named: the intent asks only whether there is a movement.
 - **D9 The limits are in the output and in the instructions.** — _because_ the intent asks for "says so instead of guessing", and a list of dB values looks like loudness.
 - **D10 Pads only for one chosen kit, equal ones together, with a mark for layers turned down.** — _because_ a kit has up to 128 pads (016/D3 asks for exactly one kit as well). Without the mark for
-  the layer "the snare is set lower than the kick" could be wrong. The level of the layer itself is not shown: its scale is not known, and the intent asks for the pad.
+  a layer that is turned down, muted or off, "the snare is set lower than the kick" could be wrong. The level of the layer itself is not shown: its scale is not known, and the intent asks for the pad.
 - **D11 The test project gets two samples of our own.** — _because_ its kit has no sound, so E3 could not be checked on the MPC. Made by the build, as nothing of Akai goes into the repo
   (027/D2). Built after 048, which changes the same project.

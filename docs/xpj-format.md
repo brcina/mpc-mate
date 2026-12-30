@@ -113,8 +113,8 @@ Buses and outputs are also listed as tracks.
 A typical project has ~35 entries, of which only 6–8 are real instruments; the rest are buses and outputs.
 
 **The mixer is `program.mixable`** (2026-12-30, 8 projects; the tool does not read it yet, [060](../specs/060-read-mix/requirements.md)): `volume`, `pan` (0 left, 0.5 centre, 1 right),
-`mute`, `solo`, `sends`, `audioRoute`, `inserts`. The fader in dB is 40 × log10(`volume`) + 6.02: 0.47269 is stored where the Track Mixer showed -7.02 dB, and 0.70795 is the
-default, 0.00 dB. ⚠️ One value measured on the device. `audioRoute.destination`: 0 the track (pads), 1 a submix, 2 an output, `audioRouteSubIndex` counts from 0. Each pad has a `mixable` too.
+`mute`, `solo`, `sends`, `audioRoute`, `inserts`. The fader in dB is 40 × log10(`volume`) + 6.00: 0.47269 is stored where the Track Mixer showed -7.02 dB, and 0.70795 is the
+default, 0.00 dB; 1.0 is +6.00. ⚠️ One value measured on the device. `audioRoute.destination`: 0 the track (pads), 1 a submix, 2 an output, `audioRouteSubIndex` counts from 0. Each pad has a `mixable` too.
 
 ### 4.1 Plugin tracks (type 3) ✅
 
@@ -325,7 +325,7 @@ velocity 0 does not sound; both count as muted.
   "note": { "note": 49, "velocity": 0.9055, "length": 958, "probability": 100, "ratchet": 1, "articulation": 197, "modifierValue0": 0.5, … } }
 ```
 
-**Automation (`type: 1`):**
+**Automation (`type: 1` track, `type: 2` program):**
 
 ```json
 { "time": 0, "type": 1, "invented": true, "automation": { "parameter": 114, "value": 0.504, "note": 256 } }
@@ -334,9 +334,10 @@ velocity 0 does not sound; both count as muted.
 What `parameter` means is only partly known. 📘 On a track-automation event (`type` 1), the SDK says: `0`–`127` is a MIDI
 controller with that CC number (value ÷ 127), `128` pitch bend, `129` channel pressure, `130` program change, `131`
 polyphonic aftertouch (the note in `note`); other ids are MPC's own track, program and sequence parameters and are not
-described. Measured on the device (040/Q11, firmware 3.11.0.12): 7 track volume (program automation), 513 pad tune, 514
+described. Program automation has `type` 2 and the same `automation` object. Measured on the device (040/Q11, firmware 3.11.0.12): 7 track volume (`type` 2; on `type` 1 the
+same number is MIDI CC 7), 513 pad tune, 514
 presumably pad filter cutoff, 4207 one DrumSynth knob; the instrument index of pad A01 (note 37) is 36. A note made by a
-script comes with track automation 132 and 133, value 0.5. `mpc-mate` only counts automation events. Per-note modifiers (`modifierValue0` … `15`) are, by index:
+script comes with track automation 132 and 133, value 0.5. `mpc-mate` only counts the events of `type` 1. Per-note modifiers (`modifierValue0` … `15`) are, by index:
 0 Tuning (coarse), 1 Tuning (fine), 2 Cutoff, 3 Resonance, 4 Filter Env Amount, 5 Pan, 6 Level, 7 Env Attack, 8 Env
 Decay, 9 Env Release, 14 Sample Layer, 15 Sample Slice (10–13 unused) 📘. ✅ Pan and Level share one on/off switch: a
 note with a Pan set on the screen is saved with both active (049, firmware 3.11.0.12).
