@@ -87,6 +87,13 @@ Models that generate notes propose melodies that fit the context of the project,
 after 008). Two cheap tries first: does `project.Load` take a `.mid`, and is the output of MIDI-GPT or Text2midi good enough.
 The licence of MIDI-GPT is contradictory (MIT on GitHub, CC-BY-NC on Hugging Face), to be settled before it is used.
 
+### A second agent that answers questions about the code in Design
+
+The agent that writes the design asks another one how the code is today and gets a short answer with file and line; only decisions and reasons go into
+`design.md` (user, 2026-12-30).
+
+Occasion: the design step is measured and reading code is a large part of its context.
+
 ## End-to-end test
 
 Improvements to our own test framework (`npm run e2e`), collected in one place (user, 2026-12-30).

@@ -14,7 +14,7 @@ is added.
 
 ## Interfaces and data
 
-Only what another part, the user or the MPC relies on, or what is costly to get wrong. Nothing the code says by itself: no
+Only what another part, the user or the MPC relies on, or what is costly to get wrong. Nothing the new code will say by itself: no
 types, signatures or steps of an algorithm. Measured values go into `research.md`. One `###` heading per stage.
 
 ## Errors
