@@ -26,7 +26,8 @@ None.
 ## Requirements
 
 Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D12, 008/D19 and 035/D5 (plugin tracks only), and the group
-"Refuse" of [038](../038-e2e-on-device/requirements.md), which expects a drum kit to be refused. Everything else of
+"Refuse" of [038](../038-e2e-on-device/requirements.md), which expects a drum kit to be refused, and 065/D12 (the test project has eight tracks
+instead of four, see [design.md](design.md)). Everything else of
 [008](../008-write-notes/requirements.md) and [035](../035-faster-commands/requirements.md) stays: only a new clip in an empty slot, only
 while the MPC stands still, 1 to 64 beats, take back, no fresh copy before a write, no SSH for a write.
 
@@ -114,7 +115,8 @@ End-to-end test on the MPC (D11), each compared with the saved project:
 - [ ] An audio track is refused as target and as source, with the reason, and the project is unchanged (E6; D6).
 - [ ] Note numbers on a drum track and pads on a keygroup track are refused, and the project is unchanged (E2; D3).
 
-Tests without the MPC:
+Tests without the MPC (`npm test`), because they need copies with a certain content or age (another map, silent pads, a CV track of type Drum, a missing track), which
+can be made up but not produced on the MPC by the end-to-end test, or concern texts and requests only:
 
 - [ ] On a CV track that is Drum in the copy, pads are written by its map and note numbers are refused; on a Melodic one it is the other way round;
       without a copy both are written, pads with A01 = 0 and the remark that they were not checked. No answer speaks of missing sounds (E2; D12).

@@ -205,7 +205,7 @@ transcript is quoted in "Outcome". It is run by hand, not by `npm test`.
 Independent of that, [052](../052-preset-category/design.md) changes the same places in `parse.ts`, `raw.ts`, `model.ts`, `render.ts`, `current.ts` and the instructions in `mcp.ts`, but nothing in what
 they do for this spec. Whoever comes second rebases.
 
-**Tried first, on the test project** (allowed without asking):
+**Unknown, tried first on the test project** (allowed without asking); both concern only how the test project is made, not whether an expectation can be met:
 
 1. Does `CreateTrack("Audio")` make an audio track? Tried so far: Drum, Keygroup, MIDI, CV. If not: `CreateAudioTrack()`, else the user adds it once by hand.
 2. Do new tracks go behind the four, and does the project open again with the old current track? The names are taken as the MPC gives them.
