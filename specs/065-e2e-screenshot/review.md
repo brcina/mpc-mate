@@ -8,6 +8,7 @@ What a second AI found in the code. The kinds are explained in "Findings of the 
 | 2026-12-30 | Opus  | part 2, script and list of calls (`be23efd`)                                             | 0         | 4     | 3       | 0      |
 | 2026-12-30 | Opus  | part 3, seeing and operating (`6c1ae28`, from `b2b030a` only the group Screen)           | 0         | 8     | 4       | 0      |
 | 2026-12-30 | Opus  | part 4, hearing (`7e09d52`, from `b2b030a` only the group Sound)                         | 0         | 6     | 4       | 0      |
+| 2026-12-30 | Opus  | part 5, interface and crash (`8692ba2`, from `b2b030a` only the group Interface)         | 0         | 6     | 4       | 0      |
 
 ## Part 1: connecting and starting
 
@@ -163,6 +164,46 @@ All open.
 - **If the stream stopped without a new block, no gap would be counted.** Gaps are told from the positions of the blocks; no such case is known, and a connection that breaks off is noticed.
 - **A second note below -30 dBFS into the fading of the first is not found.** The threshold is measured and stands in the design; the notes of the check are louder.
 - **`Heard` is declared in `groups.ts` and not in `sound.ts` as in the design.** A matter of taste; the other types of the checks are there too.
+
+### Missed
+
+None so far.
+
+## Part 5: interface and crash
+
+Compared with the state of the branch at `8692ba2`. The crash report and the pass were tried with the made-up MPC; for the gaps in the tests single lines were changed in a copy, where
+`test/e2e-interface.test.ts` and `test/e2e.test.ts` were run. Nothing was run on the MPC.
+
+### Important
+
+None.
+
+### Small
+
+All open.
+
+1. **Several rules of the pass and of the crash report have no test that notices when they are gone.** The tests that were run stay green (each tried) if the group no longer compares project and settings file
+   before and after the pass, no longer wants 1300 names, or does not look at how the unlisted function is refused; if the process number is not compared, the process is not looked at after a
+   call without an answer or at the end of the run, or requests still go out after a crash; if the journal is read without the cursor, old minidumps count as new, a minidump is taken before its size
+   is stable, or a switch that was off before is named as well. The code itself does all of this. Proposal, to be done first: a made-up MPC with an old minidump, a switch that was off and a
+   journal that heeds the cursor, and a pass that changes the project or the settings.
+2. **An old minidump that moves from `pending` to `completed` counts as new.** `crash.ts` compares whole paths, the design says names. With the made-up MPC the old file was fetched next to the new one, and
+   if the new one was not there yet, only the old one, without a hint (tried). Whether the MPC moves old files at a restart is not known. Proposal: compare the names of the files.
+3. **If the process ends only some time after the call without an answer, the report names the wrong last call.** The run then goes on asking, and each request replaces the one before: with a process that
+   changed a little later the report said `state` instead of `mpc.engine.Version()` (tried). How long the app takes to end on the MPC is not known; the wait for the answer is 2 s.
+   Proposal: keep the first request without an answer until another one is answered.
+4. **The kept result is renewed before the group has checked the pass.** `runPass` writes the file, and only then come the limit of 1300 names and the comparison of project and settings. With a lookup that found
+   nothing it wrote a file with 0 names (tried with `runPass` alone); the group fails, but the file is replaced. `git diff` shows it. Proposal: do not write below the limit.
+5. **An error of an entry with an index is named with `#`.** The report says `mpc.tracks.normalTracks[#].VolumeDB(0): …` (tried), the crash report writes the index in its place. Proposal: one function for both.
+6. **Two places in the docs do not fit.** The diagram in `docs/architecture.md` shows password and switches after the look, but they come before it, and the order matters (D11). `docs/process/build.md` still names
+   a sound as an example of what no extension could check, a few lines above the item "Sound".
+
+### Dropped
+
+- **A crash during the safety copy gives no crash report.** The run ends with "Not started" and the missing answer (tried). The design asks for the report only after the install.
+- **A restart by hand is reported as a crash.** The requirements go by the changed process; the test cannot tell the two apart.
+- **After a touch the last call is the request before it, not the touch.** The design says that the last request over the port is the last call.
+- **The pass does not say that the firmware is another one than in the kept result.** Not asked for; the names that differ are given.
 
 ### Missed
 
