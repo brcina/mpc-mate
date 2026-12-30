@@ -171,7 +171,7 @@ flowchart TB
 ```
 
 The [end-to-end test](process/build.md#end-to-end-test) runs without asking: before the code (the new checks fail), in the stages with the groups of the changed parts, in the
-column "E2E" after the build as a whole, and again as a whole before the pull request if the code has changed.
+column "E2E" after the build with the checks that failed before, and as a whole before the pull request.
 
 After every three specs the [process log](process-log.md) is read together: at most one change to the workflow, with its reason.
 
