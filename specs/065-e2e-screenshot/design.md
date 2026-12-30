@@ -198,31 +198,33 @@ An excerpt; the list also holds `StopAllClips` and `mpc.sequencer.Stop`, both wi
 
 ### Map (`views.ts`)
 
-Pixels of 1280 × 800. An area is a rectangle, tapped in its middle unless it names a point. Tried on the device, unless marked:
+Pixels of 1280 × 800. An area is a rectangle, tapped in its middle unless it names a point. Tried on the device:
 
-| Screen or menu     | Area             | Place                          | For                                         |
-| ------------------ | ---------------- | ------------------------------ | ------------------------------------------- |
-| every screen       | `menu`           | point 60, 52                   | opens and closes `Mode Select`              |
-| `Main Mode`        | `track settings` | point 327, 372                 | opens `Track Settings` of the current track |
-| `Track Mixer`      | `strip Lead`     | 318, 0, 160 × 736              | picture                                     |
-| `Track Mixer`      | `strip Lead 2`   | 478, 0, 160 × 736              | picture                                     |
-| `Track Mixer`      | `strips`         | 0, 0, 638 × 736                | picture of all four tracks                  |
-| `Track Mixer`      | `fader Lead 2`   | from 607, 411 to 607, 500      | drag                                        |
-| `Track Mixer`      | `volume tab`     | point 107, 770, **not tried**  | the faders show only on this tab            |
-| `Track Settings`   | `name`           | point 1112, 210                | opens the on-screen keyboard                |
-| `Track Settings`   | `close`          | point 1152, 90                 | closes the menu                             |
-| on-screen keyboard | `enter`          | point 1166, 740                | takes the text, closes the keyboard         |
-| on-screen keyboard | `keyboard`       | lower half, **to be measured** | has it opened?                              |
-| `Track Edit`       | `cancel`         | point 746, 770                 | closes the menu                             |
+| Screen or menu     | Area             | Place                     | For                                                                                |
+| ------------------ | ---------------- | ------------------------- | ---------------------------------------------------------------------------------- |
+| every screen       | `menu`           | point 60, 52              | opens and closes `Mode Select`; not on the `Track Mixer`, which has no such button |
+| `Main Mode`        | `track edit`     | point 1220, 470           | opens `Track Edit` of the current track                                            |
+| `Track Mixer`      | `strip Lead`     | 318, 0, 160 × 736         | picture                                                                            |
+| `Track Mixer`      | `strip Lead 2`   | 478, 0, 160 × 736         | picture                                                                            |
+| `Track Mixer`      | `strips`         | 0, 0, 638 × 736           | picture of all four tracks                                                         |
+| `Track Mixer`      | `fader Lead 2`   | from 607, 411 to 607, 500 | drag                                                                               |
+| `Track Mixer`      | `volume tab`     | point 107, 770            | the faders show only on this tab                                                   |
+| `Track Edit`       | `track settings` | point 327, 372            | opens `Track Settings`                                                             |
+| `Track Edit`       | `cancel`         | point 746, 770            | closes the menu                                                                    |
+| `Track Settings`   | `name`           | point 1112, 210           | opens the on-screen keyboard                                                       |
+| `Track Settings`   | `close`          | point 1152, 90            | closes the menu                                                                    |
+| on-screen keyboard | `enter`          | point 1166, 740           | takes the text, closes the keyboard                                                |
+| on-screen keyboard | `back`           | point 40, 55              | closes the keyboard, the text is not taken                                         |
+| on-screen keyboard | `keyboard`       | 0, 400, 1280 × 400        | has it opened?                                                                     |
 
 ### Operating (`operate.ts`)
 
 - `show(mode)`: `RequestModeChange`, wait until `state` names the screen (3 s), then until the picture is still.
 - Before every input: `state` has to say `project=yes` and the expected screen and menu. Otherwise nothing is sent and the check fails with both, expected and found.
-- `type(field, text)`: tap on the field, then the area `keyboard` has to have changed in at least a fifth of its pixels within 2 s; otherwise no key is sent. Then the keys, 50 ms apart, then `enter`, or
-  `esc` if the check asks for it (`type(field, text, "esc")`); `\b` in the text is Backspace. A character that has no key is refused before the tap.
+- `type(field, text)`: tap on the field, then the area `keyboard` has to have changed in at least a fifth of its pixels within 2 s; otherwise no key is sent. Then the keys, 50 ms apart, then `enter`, or the key Esc if the check asks for it
+  (`type(field, text, "esc")`), which does not close the keyboard; `\b` in the text is Backspace. A character that has no key is refused before the tap.
 - `picture(area, question)`: waits for a still picture, saves it at half size as `<group>-<name>.png`, enters it for the report. Taken at the limit: "(still moving)" behind the name.
-- `tidy()`, after every group, also of 038, and before the save of a failed one: `state`; if something plays, `stop`; if the keyboard was opened and not closed by the test, `enter`; if a menu is open, the
+- `tidy()`, after every group, also of 038, and before the save of a failed one: `state`; if something plays, `stop`; if the keyboard was opened and not closed by the test, `back`; if a menu is open, the
   area of the map that closes it, and `state` once more. A menu without an entry stays open; the look before the next loading then ends the run (038/D8). It opens a connection only if a menu
   has to be closed.
 
@@ -253,7 +255,7 @@ They run after those of 038, each on the freshly loaded project. Interface comes
 | Screen    | 1. Main Mode, tap `menu` twice                                                                                             | `CurrentPopup`: `Mode Select`, then `No Popup`                                                               |
 |           | 2. an input that expects the Track Mixer while Main Mode is open                                                           | refused by `operate.ts`, no input sent                                                                       |
 |           | 3. Track Mixer, pictures `strips` and `strip Lead 2`; drag the fader of `Lead 2`; picture `strips`                         | `VolumeDB` of `Lead 2` lower, the others the same; three pictures with questions                             |
-|           | 4. Main Mode, `track settings`, `type(name, "e2e 65")`, `close`, `save`                                                    | exactly one of the four names is now `e2e 65`                                                                |
+|           | 4. Main Mode, `track edit`, `track settings`, `type(name, "e2e 65")`, `close`, `save`                                                    | exactly one of the four names is now `e2e 65`                                                                |
 | Sound     | Clips on `Lead`, 4 beats each: scene 1 one note; scene 2 notes on beats 1 and 3; scene 3 velocity 120, scene 4 velocity 20 | silence before; sound and a start within 0.5 s; an end after `stop`                                          |
 |           | Per clip: listen, 0.5 s of silence, launch, 1.7 s, `stop`, 1.5 s                                                           | scene 2: the first two starts 2 × 60 / tempo apart, ± 50 ms; scene 3 at least 6 dB louder than 4             |
 | Interface | checksum of `MPC.settings`, `save`; a call that is not on the list; the pass; `save`, checksum                             | `refused closed`; both files byte for byte the same, both checksums too; the result against `interface.json` |
@@ -339,7 +341,7 @@ A wrong password: a run of its own, with the names and times of the three places
 **Unknown, tried first in the part that needs it** (test project only, nothing that goes beyond "Working on the MPC without asking"):
 
 1. Part 2: `normalTracks[3].VolumeDB`. Tried so far up to index 2; the project has four tracks, `Name` of index 3 is read in every run. Then the range goes to 3.
-2. Part 3: is the tab Volume open after loading? If not, does a tap on `volume tab` open it? And the area of the on-screen keyboard. What does Esc do there (tried only on `Track Edit`, which it did not close)?
+2. Part 3, answered (D23): the tab of the Track Mixer stays as it was across a loading, so the tap on `volume tab` is needed. Area and Esc of the on-screen keyboard: see the map.
 3. Part 5: does `journalctl` on the MPC know cursors? If not: number of lines before the run, and everything after them.
 
 ## Parts

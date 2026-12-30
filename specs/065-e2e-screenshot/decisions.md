@@ -93,3 +93,11 @@ Decided by the assistant, 2026-12-30.
   everything works. Changed in the table there.
 - **D22 The list of calls is a JSON file that the build puts into the script.** So test, `npm test` and script use the same list and the MPC enforces it (D6). Instead of a list in Lua, which the laptop
   would have to read or fetch.
+
+## From the build
+
+Decided by the assistant, 2026-12-30.
+
+- **D23 The way to `Track Settings` goes over `Track Edit`, and the keyboard is left by its back arrow.** Tried on the device: in `Main Mode` the pencil at 1220, 470 opens `Track Edit`, and only there
+  327, 372 is `Track settings`. Without that menu the same point opens the menu that changes the type of the track, which `CurrentPopup` does not name (`No Popup`): the look before an input cannot see
+  every menu, so the map has to be right. Esc does nothing on the on-screen keyboard; the back arrow closes it without taking the text, so tidying up uses it instead of `enter`, which would rename.
