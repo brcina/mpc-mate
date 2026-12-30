@@ -1,7 +1,8 @@
 # 049 Change notes in clips
 
 **Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md) (pads and track types),
-[065](../065-e2e-screenshot/requirements.md) (the end-to-end test uses the Undo button) · **Design:** –
+[051](../051-clips-by-name/requirements.md) (a clip by name), [065](../065-e2e-screenshot/requirements.md) (the end-to-end test uses the Undo button),
+[066](../066-take-back-full-history/requirements.md) (undoing own steps) · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -39,7 +40,7 @@ Source, if not named otherwise: device test in [decisions.md](decisions.md) (MPC
 
 ## Open questions
 
-Q1 to Q4 need the MPC and are not tried yet. They are answered before the design is finished, as the answer can change the way or the intent.
+Q1 to Q4 need the MPC and are not tried yet. The design holds for every answer ([Open](design.md#open)); it is ready only when they are answered, as the answer can change the intent.
 
 - **Q1 Is one Undo enough when the tool has to set something after the load?** (E4) `unknown`, probably no: `SetClipEnd` and `SetClipLoopEnd` were an undo
   step each (008, device checks), `SetClipName` as well (040/Q8). Loading sets the loop length to the end of the last note, hidden ones included, rounded up
@@ -49,6 +50,8 @@ Q1 to Q4 need the MPC and are not tried yet. They are answered before the design
     with start and end.
   - _Trial 2:_ load an original into an empty slot, set end, loop and name, press Undo once: is the slot empty again?
   - _Yes, if_ everything is as before. _No, if_ only the last setting is taken back.
+  - _Since then (2026-12-30):_ 066 has counted `SetClipEnd` and `SetClipLoopEnd` on the MPC as one step each, also when the value is the same. With the one step of the load, the answer is
+    nearly certain no; what remains to be tried is whether there is another way. The design found none.
   - _If no:_ look for a way in which the load is the last step or needs no setting afterwards. If there is none, E4 cannot be met as approved for these clips,
     and that goes to the user.
 - **Q2 Does automation recorded by hand arrive unchanged?** (E3) `unknown`.
@@ -69,7 +72,7 @@ Q1 to Q4 need the MPC and are not tried yet. They are answered before the design
 ## Requirements
 
 Decisions, with reasons: [decisions.md](decisions.md). Changes [ADR 0004](../../docs/adr/0004-write-only-to-new-clips.md) (existing clips are never
-modified): a new ADR, written with the design, allows changing the notes of a clip the user named, with the original kept first (D1, D14). `write_clip` keeps
+modified): [ADR 0014](../../docs/adr/0014-change-clips-the-user-names.md), written with the design, allows changing the notes of a clip the user named, with the original kept first (D1, D14). `write_clip` keeps
 its rule: only empty slots.
 
 ### Order of a change

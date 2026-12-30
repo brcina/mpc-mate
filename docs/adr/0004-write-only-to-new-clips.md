@@ -1,6 +1,6 @@
 # 0004 The assistant writes only to new or empty clips
 
-**Status:** Accepted (2026-12-20, grill phase of spec 008) · **Date:** 2026-11-28 · **Spec:** 008
+**Status:** Accepted (2026-12-20, grill phase of spec 008), amended 2026-12-30 by [0014](0014-change-clips-the-user-names.md) · **Date:** 2026-11-28 · **Spec:** 008
 
 ## Context
 

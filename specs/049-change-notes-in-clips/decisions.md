@@ -93,6 +93,23 @@ From the requirements review (2026-12-30):
   these are not touched.
 - **D29 Two notes with the same start and pitch are changed together.** — _because_ nothing in the choice tells them apart, and they sound as one. Berlin-35 has four such pairs in its scenes.
 
+## Design (assistant, 2026-12-30)
+
+- **D30 The tool changes the raw events of the project file and passes on what it does not know.** Instead of building the file from its own note model. — _because_ the model holds only what
+  the tool reads; whatever is missing there would be lost without a word (E3).
+- **D31 After the load only what would be wrong is set, and if no event changes nothing is loaded.** Instead of setting end and loop end every time (device test). — _because_ each setting is an undo
+  step of its own (066, T1), so most changes keep their one step.
+- **D32 The originals lie in the data folder of the user, one file each, and are thinned out only after a change that has arrived.** Instead of the cache, which may be emptied at any time. — _because_ they
+  can be the only copy of what was played, and a refused change should not push one out.
+- **D33 The undo steps of a load are undone as 066 does it, not by loading the original again.** Changes nothing for "take that back" (D25). — _because_ it only happens when a load has not arrived as
+  intended; a second load could go wrong in the same way and would add steps for the user.
+- **D34 With a full undo history the script leaves a step waiting for Redo at the copy.** Only then. — _because_ the number of steps stands still at 512. Always doing it would hide an Undo of
+  the user, which is seen without it. Widens the known gap of D20: with a full history, an Undo or Redo alone, within the about two seconds between copy and load, can go unnoticed.
+- **D35 No new tool for reading: `get_material` shows more when it is asked for one clip.** — _because_ the assistant already reads clips there, and a second way to read would leave open which one
+  gives the mark.
+- **D36 `change_clip` requires the mark, the command line does not.** — _because_ between reading and changing the assistant thinks and the user goes on playing (D20); who types a command
+  has given no reading to compare with.
+
 ## Device test
 
 **Answered by the device test** (MPC Live III, firmware 3.11.0.12, `mpc-mate-test`, 2026-12-30). Files loaded with
