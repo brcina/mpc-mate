@@ -57,7 +57,8 @@ Everything read stays in the conversation and is read again at every step ([063]
   spec that is being built, and code that is being rebuilt. Larger questions about the SDK or the manuals go to a research agent.
 - **Read nothing twice** that is already in the conversation and has not changed.
 - **Where something is defined and who uses it:** ask the language server (tool `LSP`, for TypeScript and Lua) if it is installed, not a text
-  search. Run `cd` into this repo first, also for a worktree: from a folder above that ignores it in Git, the tool hides all uses and says "Nothing
+  search. For a large file, take its outline first (`documentSymbol`), then read the lines you need.
+  Run `cd` into this repo first, also for a worktree: from a folder above that ignores it in Git, the tool hides all uses and says "Nothing
   was found elsewhere". How the parts fit together: [docs/architecture.md](docs/architecture.md).
 
 ## Cost and the card
