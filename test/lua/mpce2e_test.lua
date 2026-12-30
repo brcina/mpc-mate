@@ -61,8 +61,8 @@ fresh()
 assert(#sent == 0, "no ready: an install waits for that word")
 assert(ask("ping") == "pong")
 assert(ask("open") == "opened slots=0")
-assert(#calls == 1 and calls[1] == "load " .. PROJECT, "open does not save")
-assert(ask("open", ", path = \"/nvme/other.xpj\"") == "opened slots=0" and calls[1] == "load " .. PROJECT, "one file only")
+assert(calls[1] == "save " .. SAVED and calls[2] == "load " .. PROJECT, "open saves aside, so that the MPC does not ask")
+assert(ask("open", ", path = \"/nvme/other.xpj\"") == "opened slots=0" and calls[2] == "load " .. PROJECT, "one file only")
 assert(ask("again") == "opened slots=0")
 assert(calls[1] == "save " .. SAVED and calls[2] == "load " .. PROJECT, "again saves before it loads")
 assert(ask("save") == "saved" and calls[1] == "save " .. SAVED)
@@ -102,6 +102,10 @@ end
 fresh()
 state.save = false
 assert(ask("again"):match("^refused failed reason="))
+assert(#calls == 1, "no load after a save that failed")
+fresh()
+state.save = false
+assert(ask("open"):match("^refused failed reason="))
 assert(#calls == 1, "no load after a save that failed")
 fresh()
 state.load = false

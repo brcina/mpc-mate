@@ -29,6 +29,9 @@ Talked through on 2026-12-29. What the user said is marked; the rest is the asse
 - **Consequence:** with unsaved changes the MPC opens a dialog and waits; after a copy it drops them without a question (T9). So nothing is loaded
   before the safety copy (D5) is complete.
 
+- **Changed** (user, 2026-12-30): unsaved changes are thrown away without a question. The test script also saves aside before its first
+  loading, as before every further one, so the dialog cannot stop the run (048, first run). The safety copy of D5 still comes first.
+
 ## D2 The test does not open the earlier song again
 
 - **Decided:** the test project stays open at the end; the user opens the song again (user, 2026-12-29).

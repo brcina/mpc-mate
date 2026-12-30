@@ -452,7 +452,7 @@ esac`,
     if (!existsSync(at("nvme/MPC Documents/Devices/mpc-mate-e2e/mpce2e.lua"))) return "";
     if (cmd === "ping") return "pong";
     if (cmd === "open" || cmd === "again") {
-      if (cmd === "again") put("nvme/mpc-mate-e2e/after.xpj", xpj());
+      put("nvme/mpc-mate-e2e/after.xpj", xpj());
       clips = new Map();
       record = undefined;
       app = fresh();

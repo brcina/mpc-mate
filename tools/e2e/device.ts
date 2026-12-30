@@ -194,7 +194,7 @@ export async function placeProject(d: Device, data: Buffer): Promise<void> {
   const b = `${d.roots.e2e}/${TEST_NAME}`;
   await sh(
     d,
-    `mkdir -p ${q(d.roots.e2e)} && rm -rf ${q(`${b}.xpj`)} ${q(`${b}_[ProjectData]`)} ${q(`${b}_[AutoSave]`)} ${q(savedProject(d.roots))}`,
+    `mkdir -p ${q(d.roots.e2e)} && rm -rf ${q(`${b}.xpj`)} ${q(`${b}_[ProjectData]`)} ${q(`${b}_[AutoSave]`)} ${q(savedProject(d.roots))} ${q(`${d.roots.e2e}/after_[ProjectData]`)}`,
   );
   await write(d, testProject(d.roots), data);
 }

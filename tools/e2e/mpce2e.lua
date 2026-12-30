@@ -221,8 +221,8 @@ local commands = {
   end,
   call = call,
   ping = function() return "pong" end,
-  -- without saving first: the question of the MPC about unsaved changes stays a safeguard for the song of the user
-  open = load_project,
+  -- saved aside first, whatever is open: unsaved changes are dropped without the MPC asking (038/D5: the safety copy has them)
+  open = function() return save() or load_project() end,
   again = function()
     if not is_test_project() then return "refused tracks" end
     return save() or load_project()
