@@ -17,6 +17,10 @@ export interface E2eRoots {
   /** Where the script of mpc-mate saves its copy. */
   work: string;
   currentProject: string;
+  /** The settings of the MPC, with the switches of the enhancements. */
+  settings: string;
+  /** Where the app leaves its minidumps. */
+  sentry: string;
 }
 
 export const E2E_ROOTS: E2eRoots = {
@@ -25,6 +29,8 @@ export const E2E_ROOTS: E2eRoots = {
   devices: "/nvme/MPC Documents/Devices",
   work: CHANNEL_ROOTS.copy,
   currentProject: CHANNEL_ROOTS.currentProject,
+  settings: "/data/Settings/MPC/MPC.settings",
+  sentry: "/data/sentry/.sentry-db",
 };
 
 export const TEST_NAME = "mpc-mate-test";
@@ -53,22 +59,60 @@ async function sh(d: Device, script: string): Promise<string> {
 export function lookScript(roots: E2eRoots, dropAutoSave: boolean): string {
   const autoSave = q(`${roots.e2e}/${TEST_NAME}_[AutoSave]`);
   return `${dropAutoSave ? `rm -rf ${autoSave} || return 1\n` : ""}app=$(systemctl show acvs -p InvocationID --value)
+pid=$(systemctl show acvs -p MainPID --value)
 v=$(sed -n 's/.*name="lastProjectPath"[[:space:]]*val="\\([^"]*\\)".*/\\1/p' ${q(roots.currentProject)} | head -n 1)
-printf 'LOOK\\t%s\\t%s\\n' "$app" "$v"`;
+printf 'LOOK\\t%s\\t%s\\t%s\\n' "$app" "$pid" "$v"`;
 }
 
 export interface Seen {
   /** This start of the app; another id means it was restarted. */
   app: string;
+  /** Its process, "0" if there is none. */
+  pid: string;
   /** The open project, "" if it was never saved. */
   project: string;
 }
 
 export async function look(d: Device, { dropAutoSave = false } = {}): Promise<Seen> {
   const out = await sh(d, lookScript(d.roots, dropAutoSave));
-  const m = /^LOOK\t([^\t\n]*)\t(.*)$/m.exec(out);
-  if (!m?.[1]) throw new Error("the MPC did not say which project is open");
-  return { app: m[1], project: decodeXmlEntities(m[2]!) };
+  const m = /^LOOK\t([^\t\n]*)\t([^\t\n]*)\t(.*)$/m.exec(out);
+  if (!m?.[2]) throw new Error("the MPC did not say which project is open");
+  return { app: m[1]!, pid: m[2], project: decodeXmlEntities(m[3]!) };
+}
+
+/** The switches of Preferences > Enhancements. The filter runs on the MPC, so that no password of the file leaves it. */
+export async function readSwitches(d: Device): Promise<Map<string, string>> {
+  const out = await sh(
+    d,
+    `[ -r ${q(d.roots.settings)} ] || { echo "cannot read the settings of the MPC" >&2; return 1; }
+grep -o 'name="Enhancements\\.[A-Za-z0-9_]*" val="[01]"' ${q(d.roots.settings)} | grep -v Password
+return 0`,
+  );
+  return new Map([...out.matchAll(/^name="Enhancements\.(\w+)" val="([01])"$/gm)].map((m) => [m[1]!, m[2]!]));
+}
+
+/** Where the journal of the app ends now; what comes later is read from here, whatever the clock of the MPC says. */
+export async function journalCursor(d: Device): Promise<string> {
+  const out = await sh(d, "journalctl -u acvs -n 0 --show-cursor");
+  const cursor = /^-- cursor: (.+)$/m.exec(out)?.[1];
+  if (!cursor) throw new Error("the journal of the MPC names no cursor");
+  return cursor.trim();
+}
+
+export async function journalSince(d: Device, cursor: string): Promise<string> {
+  return sh(d, `journalctl -u acvs --after-cursor=${q(cursor)}`);
+}
+
+/** The minidumps of the app with their sizes. */
+export async function listDumps(d: Device): Promise<{ path: string; size: number }[]> {
+  const out = await sh(
+    d,
+    `for f in ${q(`${d.roots.sentry}/pending`)}/*.dmp ${q(`${d.roots.sentry}/completed`)}/*.dmp; do
+  [ -f "$f" ] && stat -c '%s %n' "$f"
+done
+return 0`,
+  );
+  return [...out.matchAll(/^(\d+) (.+)$/gm)].map((m) => ({ size: Number(m[1]), path: m[2]! }));
 }
 
 /** A sample left from another song could otherwise stay in the copy. */

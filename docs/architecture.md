@@ -286,12 +286,14 @@ started again over SSH instead, which closes the open project.
 
 `npm run e2e` runs on the computer and calls the same functions as the CLI and the MCP server. What only the test needs
 (load the test project, save it, change something as someone else) is a second Lua script, `mpce2e.lua`, which is on the
-MPC only during a run. Its messages start differently, so each script ignores those of the other.
+MPC only during a run. Its messages start differently, so each script ignores those of the other. It sees and hears the MPC
+over the screen sharing of the SDK, with a client of its own (`tools/e2e/screen.ts`).
 
 ```mermaid
 flowchart LR
   e2e["npm run e2e"] -- "write, take back, …" --> script["mpcmate.lua"]
-  e2e -- "open, save, change" --> test["mpce2e.lua,<br/>only during the run"]
+  e2e -- "open, save, change,<br/>listed calls" --> test["mpce2e.lua,<br/>only during the run"]
+  e2e <-- "Wi-Fi: picture, touch,<br/>keys, sound" --> app
   e2e -- "SSH: place the test project,<br/>read what was saved" --> file[("Test project<br/>.xpj")]
   script -- "Lua API" --> app["MPC app"]
   test -- "Lua API" --> app
@@ -303,27 +305,34 @@ flowchart LR
   class script,test,file,app device
 ```
 
-One run, in order. A failed group does not stop the run; blue is decided or reported by the computer.
+One run, in order. A failed group does not stop the run, a crash of the app does; blue is decided or reported by the computer.
 
 ```mermaid
 flowchart TB
   look{"MPC free?<br/>not playing or recording,<br/>no dialog"}
-  look -- yes --> copy["safety copy of<br/>the open song"]
+  access{"password and<br/>switches?"}
+  access -- yes --> look
+  look -- yes --> ready{"picture and sound?"}
+  ready -- yes --> copy["safety copy of<br/>the open song"]
   copy --> inst["install the new script<br/>and mpce2e.lua"]
   inst --> load["load the test project,<br/>fresh from the repo"]
-  load --> group["one group: call mpc-mate,<br/>save, compare the file"]
-  group -- "next: Install, Write, Copy,<br/>Refuse, Take back" --> load
+  load --> group["one group: call mpc-mate or operate,<br/>compare file, picture, sound, names"]
+  group -- "next: Install, Write, Copy, Refuse,<br/>Take back, Screen, Sound, Interface" --> load
+  group -- "app crashed" --> crash["fetch journal and<br/>minidump over SSH"]
+  crash --> clean
   group --> clean["take mpce2e.lua off"]
   clean --> report["report"]
   look -- no --> stop(["end with the reason"])
+  ready -- no --> stop
+  access -- no --> stop
   copy -- failed --> stop
   inst -- failed --> clean
 
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef device fill:#22c55e,stroke:#14532d,color:#000
   classDef side fill:#9ca3af,stroke:#374151,color:#000
-  class look,report ai
-  class copy,inst,load,group,clean device
+  class access,look,ready,report ai
+  class copy,inst,load,group,crash,clean device
   class stop side
 ```
 

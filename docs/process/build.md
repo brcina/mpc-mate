@@ -155,14 +155,27 @@ finding: the assistant then runs its test without and with the fix. The file is 
   for what only the device can show.
 - **Who:** the assistant, after the user's yes, for the run at the end of the build and for each further one. The user can
   start it by hand at any time.
+- **Once per computer:** the password of the MPC's screen, in `MPC_SCREEN_PASSWORD` or as `MPC_SCREEN_PASSWORD=…` in `.env` of the
+  repo (a worktree also takes the one of the main folder). `node tools/e2e/whole.ts` checks from outside what one run cannot: a
+  wrong password, the password in the output, the pictures and a clean `git status`.
 - **What it does on the MPC:** it first saves a safety copy of the open project to `Internal > mpc-mate-safety`, then loads
   its own test project, which stays open at the end. The tested script stays installed; the report names it.
-- **New behaviour:** every spec adds its checks. Today the test covers install, writing, copying, refusing and taking back.
+- **New behaviour:** every spec adds its checks. Today the test covers install, writing, copying, refusing, taking back, the
+  screen, sound and the script interface ([065](../../specs/065-e2e-screenshot/)).
 - **The test cannot check it yet:** when an expectation needs it, the framework is extended first and then the spec goes on
   (user, 2026-12-30). This is part of the spec, in commits of its own, before its checks are written. "Not verified" is left
-  for what no extension could check, such as a sound or the feel of a control, with the reason.
-- **The screen:** what is shown on the MPC is checked with a screenshot (screen sharing of the SDK), which the assistant reads
-  itself, without comparing pixels. Not built yet: until then it is not verified.
+  for what no extension could check, such as the feel of a control or whether something sounds good, with the reason.
+- **The screen:** what is shown on the MPC is checked with a picture, which the assistant reads itself, without comparing
+  pixels. A group (`tools/e2e/groups.ts`) opens the screen with `operate.show`, taps and drags only areas named in the map
+  (`tools/e2e/views.ts`; a new screen or menu gets its entry there, with what closes it) and asks
+  `ask(screen, area, question)`. The report names the pictures with their questions. Before the pull request the assistant
+  looks at every one and answers its question in "Outcome" (yes or no, date). A "no" counts like a failed check.
+- **Sound:** `operate.record` records while the check launches a clip; level, starts, end and gaps come back as numbers
+  (`tools/e2e/sound.ts`), and the check compares them. Notes closer than 0.3 s count as one, and the time from the launch to
+  the start is only good to 0.5 s.
+- **The script interface:** a check calls an entry of `tools/e2e/calls.json` with `mpc(path, …)`. A new function is tried on
+  the device first and goes on the list with where it was proven. The last group compares all names of the SDK with
+  `tools/e2e/interface.json`; `npm run e2e -- --renew-interface` renews that file, on purpose only.
 - **Outcome:** for each expectation the check or screenshot that proves it, or "not verified" and why. Never reported as met
   without one of the two. The assistant writes it into "Outcome" of `requirements.md`, with the date, and ticks the criteria.
 

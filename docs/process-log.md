@@ -178,6 +178,28 @@ No spec: 46% of $110.37 since 2026-12-29.
 | 4   | Five behaviours could be broken without a test of the spec noticing     | AI review  | AI review    | gap in a test | build: break each behaviour once       |
 | 5   | The new module was missing in two diagrams although the task was ticked | AI review  | AI review    | docs          | build                                  |
 
+## 065 End-to-end test: screen, sound, script interface (2026-12-30)
+
+The end-to-end test sees and operates the screen of the MPC, hears what it plays and calls its script interface.
+[Requirements](../specs/065-e2e-screenshot/requirements.md)
+
+| Step         | Who  | Result                                                                                       | Cost         |
+| ------------ | ---- | -------------------------------------------------------------------------------------------- | ------------ |
+| E2E checks   | AI   | three new groups and a run with a wrong password, failing                                    | not measured |
+| Build        | AI   | five parts; on the MPC found that a key without release is held                              | not measured |
+| AI review    | Opus | one review per part: no important and 31 small findings, all fixed; 18 dropped               | not measured |
+| Whole run    | AI   | not passed: group Screen fails at times; a too tight limit and a too short wait found, fixed | not measured |
+| Code review  | user | needed (screen of the MPC with password, taps; a new pattern); approved without comments     | –            |
+| Pull request | user | –                                                                                            | –            |
+
+| #   | Finding                                                         | Found by   | Step      | Kind          | Could have been found in                  |
+| --- | --------------------------------------------------------------- | ---------- | --------- | ------------- | ----------------------------------------- |
+| 1   | The MPC holds a key without release and drops the next press    | AI, on MPC | Build     | wrong output  | research: type a word with a double press |
+| 2   | Several safety rules of operating had no test that noticed      | AI review  | AI review | gap in a test | build: break each rule once               |
+| 3   | The limit for the end of a sound after the stop was too tight   | AI, on MPC | Whole run | wrong limit   | review fix: run it on the MPC             |
+| 4   | Writing many notes can take longer than the wait for the answer | AI, on MPC | Whole run | wrong output  | part 5, where it showed first             |
+| 5   | The first tap on the menu button sometimes has no effect (open) | AI, on MPC | Build     | flaky check   | not clear, cause unknown                  |
+
 ## What the AI review finds
 
 Important, small, dropped and missed are explained in [build.md](process/build.md#findings-of-the-ai-review). Missed ones are added
@@ -191,6 +213,7 @@ when they come up, also after the merge.
 | 038  | the build              | 3         | 7     | 0       | 0                               |
 | 038  | the changes since then | 2         | 3     | 0       | 0                               |
 | 052  | the build              | 0         | 4     | 2       | 0                               |
+| 065  | the build, by part     | 0         | 31    | 18      | 0                               |
 
 `?`: 12 real findings, not sorted by weight at the time.
 

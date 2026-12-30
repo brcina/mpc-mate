@@ -3,12 +3,16 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, relative } from "node:path";
+import { hostName, loadConfig } from "../src/config.ts";
 import { readBuiltScript } from "../src/install.ts";
 import { REAL_MIDI_ENV, openPort } from "../src/midi.ts";
 import { ScriptError } from "../src/script.ts";
 import { ownGroupSsh } from "./e2e/device.ts";
+import { takePassword } from "./e2e/ready.ts";
 import { runE2e } from "./e2e/run.ts";
-import { buildScript } from "./script/build.ts";
+import { connectScreen } from "./e2e/screen.ts";
+import { buildTestScript } from "./e2e/script.ts";
+import { buildScript, type BuildResult } from "./script/build.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const at = (path: string) => join(root, path);
@@ -24,11 +28,16 @@ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const)
     stop.abort();
   });
 
-const build = (source: string) => {
-  const r = buildScript({ source: at(source), outDir: at("build/e2e-script") });
+const built = (r: BuildResult) => {
   r.warnings.forEach((w) => console.error(w));
   return readBuiltScript(r.luaPath);
 };
+
+// the password stays in the function below: the run, the report and the errors never get it
+const password = takePassword(process.env, root);
+const openScreen = password
+  ? () => connectScreen({ host: hostName(loadConfig(process.env).host), password })
+  : undefined;
 
 try {
   const source = `branch ${git("rev-parse", "--abbrev-ref", "HEAD")}${git("status", "--porcelain") ? ", with uncommitted changes" : ""}`;
@@ -40,10 +49,12 @@ try {
       env: process.env,
     },
     project: readFileSync(at("test/fixtures/mpc-mate-test.xpj")),
-    script: build("src/mpc/mpcmate.lua"),
-    testScript: build("tools/e2e/mpce2e.lua"),
+    script: built(buildScript({ source: at("src/mpc/mpcmate.lua"), outDir: at("build/e2e-script") })),
+    testScript: built(buildTestScript({ source: at("tools/e2e/mpce2e.lua"), outDir: at("build/e2e-script") })),
     outDir: relative(process.cwd(), at("build/e2e")),
     source,
+    openScreen,
+    renewInterface: process.argv.includes("--renew-interface"),
     out: (line) => console.log(line),
     signal: stop.signal,
   });
