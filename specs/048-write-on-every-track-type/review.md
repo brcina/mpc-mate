@@ -6,7 +6,8 @@ What a second AI found in the code. The kinds are explained in "Findings of the 
 | ---------- | ----- | ----------------------------------------------------------------- | --------- | ----- | ------- | ------ |
 | 2026-12-30 | Opus  | the whole spec, branch at `41c86f1`, without `specs/` and roadmap | 1         | 5     | 4       | 0      |
 
-The full test suite was not run again, and nothing was run on the MPC. Nothing is fixed yet.
+The review did not run the full test suite or anything on the MPC. All findings are fixed on the branch (2026-12-30); `npm test` and
+the type check are green. Nothing was run on the MPC, and the conversation of the proof was not repeated.
 
 ## Important
 
@@ -28,11 +29,12 @@ The full test suite was not run again, and nothing was run on the MPC. Nothing i
   `Pads: A01 Shaker, A02 Rimshot, …`.
 - **Proposal:** name the pads with their sounds where the assistant looks first, one line per drum kit in the overview (`padList` in
   `src/pads.ts` makes it already), with a test for a kit without clips. It changes what the overview shows, so `requirements.md` needs a line.
-- **Settled:** open
+- **Settled:** fixed as proposed (2026-12-30): a second line per drum kit in the overview, `Pads: A02 Kick Deep, …`, with a test on a kit
+  without clips that failed before. The line is in `requirements.md` and `design.md`.
 
 ## Small
 
-All open.
+All fixed (2026-12-30). Tests for 2 and 5 failed before the fix; those for 1 and 3 fail with the code concerned taken out.
 
 1. **The new refusals have no test for their words.** The tests compare only the code of the refusal. With the sentences for "takes pads", "has no
    pads", "audio track" and "changed while writing" replaced by `XX`, and with song and age left out of the refusal of a CV track, all 111 tests of
