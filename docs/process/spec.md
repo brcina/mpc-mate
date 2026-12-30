@@ -153,7 +153,8 @@ a spec of its own, without design and build (example: [006](../../specs/006-prob
 
 ## Working on the MPC without asking
 
-Research and end-to-end test run on the user's MPC without asking each time (user, 2026-12-30).
+Research runs on the user's MPC without asking each time (user, 2026-12-30). The end-to-end test runs only after the
+user's yes ([build.md](build.md#end-to-end-test), user, 2026-12-30).
 
 | Without asking                                      | Only when the user says so                      |
 | --------------------------------------------------- | ----------------------------------------------- |

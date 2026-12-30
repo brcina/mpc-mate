@@ -4,13 +4,14 @@ Part of the workflow of `mpc-mate`; the overview is in [CONTRIBUTING.md](../../C
 
 ## From Ready to the pull request
 
-The assistant works on its own: branch, spec check, end-to-end checks, build, AI review, fixing findings, end-to-end test,
+The assistant works on its own: branch, spec check, end-to-end checks, build, end-to-end test, AI review, fixing findings,
 pull request. No word of the user starts the build, and it asks only in the [exceptions](spec.md#when-the-user-is-asked).
 Each step is its own commit (checks, build, review fixes), so the history shows what changed.
 
 **The end-to-end checks come before the code.** A separate agent writes them from `requirements.md` and `design.md` alone;
-they are run once and have to fail. Then the build goes on until they pass. The builder does not change a check to make it
-pass: if it thinks one is wrong, it says why in `decisions.md`. A check that never failed proves nothing.
+the build starts with unit tests (`npm test`, made-up MPC) that fail. A code change is proven by `npm test`; the
+end-to-end checks run on the MPC [once, at the end of the build](#end-to-end-test). The builder does not change a check to make it
+pass: if it thinks one is wrong, it says why in `decisions.md`. A test that never failed proves nothing.
 
 **Spec documents change on `main` only**, in commits of their own, never together with code. When the spec check, the
 build, a review or the test shows that requirements or design are wrong or incomplete, change them on `main`, rebase the
@@ -68,7 +69,7 @@ artificially small).
    design. The fourth: has every expectation an end-to-end check, and would it fail if the expectation were not met. A finding that claims a bug comes with proof: a failing test or the steps that show it. Without proof it is a guess,
    which is checked first and not fixed on suspicion. Findings are fixed on the branch or answered, and each is
    written down in `review.md` ([below](#findings-of-the-ai-review)); deferred ones go into [BACKLOG.md](../../BACKLOG.md), with a title line under "Follow-ups" in `ROADMAP.md`.
-3. The [end-to-end test](#end-to-end-test) on the device.
+3. No new [end-to-end run](#end-to-end-test): the fixes are proven by `npm test`.
 4. No second AI review after the review fixes, as a rule: the tests and step 1 are enough. One short review of a fix
    commit alone, by a separate agent as in step 2, only when the fix touches something that is costly to get wrong:
    security, a lock or an open port, data loss, or a write to the device. Not for every fix that changes logic, and
@@ -95,9 +96,9 @@ artificially small).
    [process log](#process-log) by then.
 
    Pull request, after asking the user; if the code review was left out, the assistant pushes the branch and opens it without asking. Only when the end-to-end test has passed and every acceptance
-   criterion is ticked, or named as not verified with the reason. If the code has changed since the
-   [end-to-end test](#end-to-end-test), it runs again first. The same commit round fills in "Outcome"
-   and the entry in the [process log](#process-log).
+   criterion is ticked, or named as not verified with the reason. Code that changed since the
+   [end-to-end run](#end-to-end-test) does not need a new one. The same commit round completes "Outcome"
+   and adds the entry in the [process log](#process-log).
    Description: what it delivers in one sentence and the link to the spec; no checklist, no review findings. The
    template `.github/pull_request_template.md` gives the sections (what changes, side effects, expectations, decisions the user
    would notice, tested, left out), so that the user sees at the merge what they accept.
@@ -112,7 +113,7 @@ Work without a spec (docs, tooling) takes the same steps; the end-to-end test is
 
 ### Is the code review needed?
 
-The assistant decides after the end-to-end test and does not ask. The user reads the code when it
+The assistant decides after the AI review and does not ask. The user reads the code when it
 
 - can damage music or the MPC, concerns access or rights, or is hard to take back,
 - is the first of a new pattern, or differs from the design,
@@ -148,9 +149,12 @@ finding: the assistant then runs its test without and with the fix. The file is 
 `npm run e2e` checks on the real MPC, without anything being pressed on it, whether the expectations are met
 ([038](../../specs/038-e2e-on-device/)). It takes the place of a test by hand (user, 2026-12-30). `npm test` does not start it.
 
-- **When:** first the new checks, which have to fail; then after the AI review, and again before the pull request if the code
-  has changed since.
-- **Who:** the assistant, [without asking](spec.md#working-on-the-mpc-without-asking). The user can start it by hand at any time.
+- **When:** once per spec, at the end of the build (user, 2026-12-30). Not after a code change, not after review fixes and
+  not again before the pull request: `npm test` covers those. No second run for review fixes either, also not for one that
+  writes on the MPC: the risk that something breaks is accepted (user, 2026-12-30). Any other further run is an exception,
+  for what only the device can show.
+- **Who:** the assistant, after the user's yes, for the run at the end of the build and for each further one. The user can
+  start it by hand at any time.
 - **What it does on the MPC:** it first saves a safety copy of the open project to `Internal > mpc-mate-safety`, then loads
   its own test project, which stays open at the end. The tested script stays installed; the report names it.
 - **New behaviour:** every spec adds its checks. Today the test covers install, writing, copying, refusing and taking back.

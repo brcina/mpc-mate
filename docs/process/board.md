@@ -42,9 +42,9 @@ it is moved; `npm run card-links` sets them for all cards.
 | Requirements           | Research, write the requirements                                               | assistant          | every expectation can be met and has its criteria                          |
 | AI requirements review | [Review](spec.md#requirements-review) by a separate agent, settle the findings | assistant          | the real findings are settled                                              |
 | Design                 | Write `design.md`                                                              | assistant          | the Definition of Ready is met                                             |
-| E2E checks             | Free to build: take the top card, write the end-to-end checks                  | assistant          | the checks are written and fail                                            |
-| Build                  | Code and tests                                                                 | assistant          | the tasks are ticked off and the tests pass                                |
-| AI review              | Review by a separate agent, fix the findings, run the end-to-end test          | assistant          | the real findings are settled and the test has passed                      |
+| E2E checks             | Free to build: take the top card, write the end-to-end checks                  | assistant          | the checks are written                                                     |
+| Build                  | Code and tests, at the end the end-to-end test (ask first)                     | assistant          | the tasks are ticked off, the tests and the end-to-end test pass           |
+| AI review              | Review by a separate agent, fix the findings                                   | assistant          | the real findings are settled and `npm test` passes                        |
 | Code review            | Read the code, if [needed](build.md#is-the-code-review-needed)                 | user               | the comments are settled, or the reason for leaving it out is written down |
 | Pull request           | Check on GitHub, merge                                                         | user               | it is merged                                                               |
 | Done                   | `npm run roadmap`, then take the card off                                      | assistant          | –                                                                          |
