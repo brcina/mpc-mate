@@ -36,5 +36,4 @@ Challenged again:
   assistant that has to ask for the list may leave it out and guess.
 - **The overview names all tracks already** (008/D22), so its "In front of you" line should not repeat them, except when the copy is refused.
   To be settled in the requirements.
-- **The tempo of the selected sequence** (follow-up in [requirements.md](requirements.md)) has nothing to do with the tracks. Proposal: not here, back to
-  the follow-ups. The SDK describes `mpc.currentSequence.GetBPM()` for it, not tried.
+- **The tempo of the selected sequence** is not part of this spec: it is [067](../067-tempo-of-the-sequence/intent.md) (user, 2026-12-30).
