@@ -106,6 +106,12 @@ local function whole(v) return math.type(v) == "integer" end
 local function well_formed(r)
   if not whole(r.row) then return false end
   if type(r.track) ~= "string" or (r.name ~= nil and type(r.name) ~= "string") then return false end
+  if r.types ~= nil then
+    if type(r.types) ~= "table" then return false end
+    for _, t in ipairs(r.types) do
+      if type(t) ~= "string" then return false end
+    end
+  end
   if r.from ~= nil then
     if type(r.from) ~= "table" or type(r.from.track) ~= "string" or not whole(r.from.row) then return false end
   elseif not (whole(r.pulses) and r.pulses >= 960 and r.pulses <= 61440) then -- 1 to 64 beats
@@ -194,6 +200,17 @@ local function roll_back(r, before)
   return has_clip(r.column, r.row) == false
 end
 
+-- The track types that hold notes; an audio track holds recordings.
+local NOTE_TYPES = { Drum = true, Keygroup = true, Plugin = true, MIDI = true, CV = true }
+
+-- Whether the notes of the request are meant for this type; a request without `types` is for plugin tracks.
+local function meant_for(r, kind)
+  for _, t in ipairs(r.types or { "Plugin" }) do
+    if t == kind then return NOTE_TYPES[kind] == true end
+  end
+  return false
+end
+
 local function write_clip(r)
   if r.protocol ~= VERSION then return "refused outdated" end
   local reason = busy()
@@ -207,14 +224,14 @@ local function write_clip(r)
   local target, names = track_named(r.track)
   if not target then return "refused track-unknown track=" .. text(r.track) .. " known=" .. table.concat(names, ",") end
   if r.row < 1 or r.row > scenes then return row_unknown(r.row) end
-  if target.type ~= "Plugin" then return "refused track-type track=" .. text(r.track) .. " type=" .. text(target.type) end
+  if not meant_for(r, target.type) then return "refused track-type track=" .. text(r.track) .. " type=" .. text(target.type) end
   local column = target.column
   local source
   if r.from then
     source = track_named(r.from.track)
     if not source then return "refused track-unknown track=" .. text(r.from.track) .. " known=" .. table.concat(names, ",") end
     if r.from.row < 1 or r.from.row > scenes then return row_unknown(r.from.row) end
-    if source.type ~= "Plugin" then
+    if not NOTE_TYPES[source.type] then
       return "refused track-type track=" .. text(r.from.track) .. " type=" .. text(source.type)
     end
   end

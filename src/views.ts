@@ -1,7 +1,7 @@
 /**
  * The three song views shared by the CLI and the MCP server: argument resolution plus rendering.
  */
-import { isDrumTrack, type Project, type Track } from "./model.ts";
+import { isCvDrum, isDrumTrack, type Project, type Track } from "./model.ts";
 import { padList, selectPads, type PadFocus } from "./pads.ts";
 import { selectMaterialBars, selectRange } from "./range.ts";
 import {
@@ -69,6 +69,11 @@ function checkPads(tracks: Track[] | undefined): { invalid: string; usage: boole
   if (distinct.length > 1)
     return { invalid: `pads works on one drum kit; tracks names ${distinct.length}.`, usage: true };
   const t = distinct[0]!;
+  if (isCvDrum(t))
+    return {
+      invalid: `${t.name} is a CV track of type Drum: its sounds are outside the MPC; ask for the whole track.`,
+      usage: false,
+    };
   if (isDrumTrack(t) && t.kind !== "drum")
     return { invalid: `${t.name} is a drum plugin and has no pads; ask for the whole track.`, usage: false };
   if (t.kind !== "drum") return { invalid: `${t.name} is not a drum kit; pads work on drum kits only.`, usage: false };

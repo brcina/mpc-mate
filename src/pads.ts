@@ -1,7 +1,7 @@
 /**
  * Pads of a drum kit: names, grid row labels and selection by label or name.
  */
-import type { Pad, Track } from "./model.ts";
+import { padLabel, type Pad, type Track } from "./model.ts";
 
 /**
  * Shorten pad sample names by dropping words shared by most pads of the kit:
@@ -36,9 +36,17 @@ export function padTitle(track: Track, pad: Pad): string {
 /** Grid row label per note: all pads on the note in pad order, joined by " / ". */
 export function rowLabels(track: Track): Map<number, string> {
   const byNote = new Map<number, string[]>();
-  for (const p of track.pads) byNote.set(p.note, [...(byNote.get(p.note) ?? []), padTitle(track, p)]);
+  // a CV track of type Drum has its sounds outside the MPC: only the pads
+  const rows: [number, string][] =
+    track.kind === "cv"
+      ? (track.padNotes ?? []).map((note, i) => [note, padLabel(i)])
+      : track.pads.map((p) => [p.note, padTitle(track, p)]);
+  for (const [note, title] of rows) byNote.set(note, [...(byNote.get(note) ?? []), title]);
   return new Map([...byNote].map(([note, titles]) => [note, titles.join(" / ")]));
 }
+
+/** The note of a pad without a map: a drum kit starts at C1, a CV track of type Drum at the lowest note. */
+export const usualNote = (kind: "drum" | "cv", pad: number) => (kind === "drum" ? (36 + pad) % 128 : pad);
 
 /** Pad index of a label like `A01`, `a1`, `H16`; undefined for anything else. */
 export function parsePadLabel(text: string): number | undefined {

@@ -1,12 +1,15 @@
 import { createHash } from "node:crypto";
 import type { StateAnswer } from "./channel.ts";
 import { readFileSync } from "node:fs";
+import { cacheDir } from "./config.ts";
+import { newestScriptCopy, readScriptCopy } from "./copy.ts";
 import { FetchFailure } from "./errors.ts";
 import type { Project } from "./model.ts";
 import { parseProject } from "./parse.ts";
 import { loadPresetCategories } from "./presets.ts";
 import { loadSampleFiles } from "./samples.ts";
-import { resolveSource, type Deps, type ResolvedSource } from "./source.ts";
+import { formatAge, formatTime, resolveSource, type Deps, type ResolvedSource } from "./source.ts";
+import type { LastCopy } from "./targets.ts";
 import { decodeXpj } from "./xpj.ts";
 
 export interface CurrentProject {
@@ -70,4 +73,18 @@ async function readCurrentProject(deps: Deps, state: boolean): Promise<CurrentPr
     loadPresetCategories(source, deps, memo.project),
   ]);
   return { project: { ...project, sampleFiles }, line: source.line, ...(source.state && { state: source.state }) };
+}
+
+/** The copy of the open song that was read last, saved or not; undefined if there is none that can be read. */
+export function lastCopy(deps: Deps): LastCopy | undefined {
+  const newest = newestScriptCopy(cacheDir(deps.env));
+  const name = newest && readScriptCopy(newest.file)?.name;
+  if (!name) return undefined;
+  try {
+    const project = parseProject(decodeXpj(readFileSync(newest.file)));
+    const now = deps.now();
+    return { name, when: `${formatTime(newest.writtenAt, now)}, ${formatAge(newest.writtenAt, now)}`, project };
+  } catch {
+    return undefined;
+  }
 }

@@ -38,6 +38,7 @@ import {
   type Track,
   type TrackKind,
 } from "./model.ts";
+import { usualNote } from "./pads.ts";
 
 const KIND_BY_PROGRAM_TYPE: Record<number, TrackKind> = {
   0: "drum",
@@ -127,6 +128,7 @@ function parseTrack(raw: RawTrack, index: number, projectSamples: ReadonlyMap<st
   const desc = program.plugin?.plugin?.description;
 
   const pads = kind === "drum" ? parsePads(program) : [];
+  const layout = kind === "drum" ? "drum" : kind === "cv" && program.cv?.isDrumProgram ? "cv" : undefined;
   return {
     index,
     name: raw.name ?? `Track ${index + 1}`,
@@ -141,6 +143,12 @@ function parseTrack(raw: RawTrack, index: number, projectSamples: ReadonlyMap<st
     velocityScale: raw.velocityScale ?? 1,
     plugin: desc?.name ? parsePlugin(desc, desc.name, program) : undefined,
     pads,
+    ...(layout && {
+      padNotes: Array.from(
+        { length: 128 },
+        (_, i) => program.padNoteMap?.noteForPad?.[`value${i}`] ?? usualNote(layout, i),
+      ),
+    }),
     samples: trackSamples(program, pads, projectSamples),
   };
 }
@@ -205,7 +213,7 @@ function parsePads(program: RawProgram): Pad[] {
     pads.push({
       index,
       label: padLabel(index),
-      note: notes[`value${index}`] ?? 36 + index,
+      note: notes[`value${index}`] ?? usualNote("drum", index),
       sampleNames: layers.map((l) => l.sampleName),
       triggerMode: inst.triggerMode ?? 0,
       monophonic: inst.monophonic ?? false,

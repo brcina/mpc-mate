@@ -59,7 +59,7 @@ const TOO_OLD =
   "the script on the MPC is too old for the safety copy. Install the one of main first: npm run install-script in a checkout of main";
 
 /** The settings of the user with `readOnly` set as the test needs it; the file of the user is only read. */
-function envWith(env: Deps["env"], readOnly: boolean): { env: Deps["env"]; dir: string } {
+export function envWith(env: Deps["env"], readOnly: boolean): { env: Deps["env"]; dir: string } {
   let user: Record<string, unknown> = {};
   try {
     user = JSON.parse(readFileSync(configFile(env), "utf8")) as Record<string, unknown>;
@@ -69,7 +69,8 @@ function envWith(env: Deps["env"], readOnly: boolean): { env: Deps["env"]; dir: 
   const dir = mkdtempSync(join(tmpdir(), "mpc-mate-e2e-"));
   mkdirSync(join(dir, "mpc-mate"));
   writeFileSync(join(dir, "mpc-mate", "config.json"), JSON.stringify({ ...user, readOnly }));
-  return { env: { ...env, XDG_CONFIG_HOME: dir }, dir };
+  // an empty cache: the pads must not come from the last copy of a song of the user
+  return { env: { ...env, XDG_CONFIG_HOME: dir, XDG_CACHE_HOME: dir }, dir };
 }
 
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();

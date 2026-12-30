@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { runCli } from "../src/cli.ts";
-import { loadCurrentProject } from "../src/current.ts";
+import { lastCopy, loadCurrentProject } from "../src/current.ts";
 import { FetchFailure } from "../src/errors.ts";
 import { describeError } from "../src/messages.ts";
 import { READ_ONLY_NOTICE, resolveSource, type Deps } from "../src/source.ts";
@@ -93,6 +93,8 @@ test("007/D3: the open project is read from a copy, named or not", async () => {
   assert.equal(await t.line("berlin-35"), line);
   assert.equal(t.saves.length, 1);
   assert.deepEqual(readFileSync((await resolveSource(undefined, t.deps, "fetch")).path), xpj);
+  // a write finds the song of this copy (048)
+  assert.equal(lastCopy(t.deps)?.name, "Berlin-35");
 });
 
 test("007/D5: a young copy is used again, an old one is not; 0 saves every time", async () => {

@@ -56,7 +56,11 @@
   { "path": "mpc.tracks.normalTracks[0].Solo", "proven": "output-api.txt" },
   { "path": "mpc.tracks.normalTracks[0].RecArm", "proven": "output-api.txt" },
   { "path": "mpc.tracks.normalTracks[0].Type", "proven": "output-api.txt" },
-  { "path": "mpc.tracks.normalTracks[#].Name", "args": [{ "from": 0, "to": 3 }], "proven": "2026-12-30, measure2.ts" },
+  {
+    "path": "mpc.tracks.normalTracks[#].Name",
+    "args": [{ "from": 0, "to": 7 }],
+    "proven": "2026-12-30, measure2.ts; index 4 to 7 with the test project of 048"
+  },
   { "path": "mpc.tracks.normalTracks[0].Send1", "proven": "output-api.txt" },
   { "path": "mpc.tracks.normalTracks[0].Send2", "proven": "output-api.txt" },
   { "path": "mpc.tracks.normalTracks[0].Send3", "proven": "output-api.txt" },

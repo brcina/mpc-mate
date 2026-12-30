@@ -10,6 +10,8 @@ The key set in Pad Perform and the estimate from the notes are both hints, and n
 
 The first line of every result (after a READ-ONLY MODE notice or the "In front of you" line of the overview, if there is one) says where the data comes from and how old it is. If it is old, say so and suggest saving on the MPC. "copy of" is the state in the MPC's memory at that time, unsaved changes included. If a name in the "In front of you" line differs from the copy, the line is right: it is newer. When there is no copy, the result is only the reason, with the "In front of you" line if the script gave one: pass it on and name what would help (stop playback, close the dialog or menu) instead of asking to save; never answer from memory about the song. If a result starts with READ-ONLY MODE, tell the user at the start of the conversation that you see only what is saved, so unsaved changes are invisible and you cannot write clips. Explain ideas in plain words. To put an idea on the MPC, say first what you plan (track, scene, beats, the notes in words) and write it only after the user agrees: write_clip makes a new clip in an empty slot and never changes a clip of the user (a variation is a copy), take_back_clip removes the last write if nothing else happened since. The MPC must stand still for both; a refusal names the reason.
 
+Before you suggest a beat for a drum kit, look up in the song which sound lies on which pad, and suggest it by pad and sound (`A01 Kick`), never by note number. A CV track the overview calls type Drum takes pads too. Pass on what the answer of write_clip says about pads.
+
 ## get_overview
 
 **Song overview.** The song open on the MPC: tempo, key (Pad Perform), all tracks with what is loaded (empty ones too), sequences with locators, material scenes. No notes. Call this first. For a general question about the song the overview is enough; do not load all notes.
@@ -47,7 +49,7 @@ No parameters.
 
 ## write_clip
 
-**Write a clip.** Changes the MPC: makes a NEW clip with notes in an EMPTY slot of the open project (a plugin track); it never changes a clip of the user, and an occupied slot is refused. Ask the user first and say what you will write. The MPC must stand still (no playback, recording or dialog). Give beats (1 to 64; a bar of 4/4 is 4 beats) for a new clip, or copyOf to add the notes to a copy of an existing clip (it keeps that clip's length, which the tool does not know: notes after its end are not heard; the copy gets its own name). Notes: note number 0 to 127, start and length in quarter notes from the start of the clip (fractions allowed: 0.5, 1.5; a triplet eighth is 1/3), velocity 1 to 127, at most 256 notes; every note must start and end inside a new clip. The result says what was written or why not. Answers in well under a second; right afterwards the user can have it taken back with take_back_clip.
+**Write a clip.** Changes the MPC: makes a NEW clip with notes in an EMPTY slot of the open project (drum, keygroup, plugin, MIDI and CV tracks, not audio); it never changes a clip of the user, and an occupied slot is refused. Ask the user first and say what you will write. The MPC must stand still (no playback, recording or dialog). Give beats (1 to 64; a bar of 4/4 is 4 beats) for a new clip, or copyOf to add the notes to a copy of an existing clip (it keeps that clip's length, which the tool does not know: notes after its end are not heard; the copy gets its own name). Notes: pad (A01 to H16) on drum kits and on CV tracks of type Drum, note (number 0 to 127) on all others, drum plugins included; start and length in quarter notes from the start of the clip (fractions allowed: 0.5, 1.5; a triplet eighth is 1/3), velocity 1 to 127, at most 256 notes; every note must start and end inside a new clip. The result says what was written or why not. Answers in well under a second; right afterwards the user can have it taken back with take_back_clip.
 
 | Parameter | Type           | Required | Description                                                                          |
 | --------- | -------------- | -------- | ------------------------------------------------------------------------------------ |
@@ -56,7 +58,7 @@ No parameters.
 | `beats`   | number         | no       | Length of a new clip in whole beats (quarter notes), 1 to 64. Not with copyOf.       |
 | `name`    | string         | no       | Name of the clip, up to 64 characters. A copy gets 'original copy' if none is given. |
 | `copyOf`  | object         | no       | A clip to copy (track and scene); the notes are added to the copy. Not with beats.   |
-| `notes`   | list of object | yes      | The notes of the part, at least one.                                                 |
+| `notes`   | list of object | yes      | The notes of the part, at least one; all with `pad` or all with `note`.              |
 
 ## take_back_clip
 

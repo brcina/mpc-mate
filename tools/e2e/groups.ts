@@ -108,11 +108,21 @@ export function testNotes(count: number, from = 0): NoteInput[] {
   });
 }
 
+/** The same notes on pads of bank A and B, for a drum track. */
+export function testPads(count: number, from = 0): NoteInput[] {
+  return testNotes(count, from).map(({ start, length, velocity }, i) => {
+    const pad = ((from + i) * 5) % 32;
+    return { pad: `${pad < 16 ? "A" : "B"}${String((pad % 16) + 1).padStart(2, "0")}`, start, length, velocity };
+  });
+}
+
 const check = (difference: string | undefined) => {
   if (difference !== undefined) throw new Mismatch(difference);
 };
 
-async function refused(attempt: Promise<unknown>, code: WriteRefusal["code"], what: string): Promise<WriteRefusal> {
+type Code = WriteRefusal["code"] | "padsNeeded" | "noPads";
+
+async function refused(attempt: Promise<unknown>, code: Code, what: string): Promise<WriteRefusal> {
   try {
     await attempt;
   } catch (err) {
@@ -124,9 +134,10 @@ async function refused(attempt: Promise<unknown>, code: WriteRefusal["code"], wh
   throw new Mismatch(`${what}: expected the refusal "${code}", but it was done`);
 }
 
-const clip = (track: string, scene: number, count: number, from = 0) => {
-  const notes = testNotes(count, from);
-  return { input: { track, scene, beats: Math.ceil((from + count) / 4), notes }, want: expected(track, scene, notes) };
+const clip = (track: string, scene: number, count: number, from = 0, make = testNotes) => {
+  const notes = make(count, from);
+  const beats = Math.ceil((from + count) / 4);
+  return { input: { track, scene, beats, notes }, want: expected(track, scene, notes, beats) };
 };
 
 export const median = (values: number[]) => {
@@ -172,14 +183,50 @@ async function write(c: GroupContext) {
   );
 }
 
+/** One clip on each type that "Write" does not have, all of different lengths (048). */
+async function trackTypes(c: GroupContext) {
+  const clips = [
+    clip("Drums", 1, 4, 0, testPads),
+    clip("Keygroup 001", 1, 8),
+    clip("MIDI 001", 1, 12),
+    clip("CV 001", 1, 16),
+  ];
+  for (const x of clips) await writeClip(c.deps, x.input);
+  check(
+    difference(
+      clips.map((x) => x.want),
+      clipsOf(await c.save()),
+    ),
+  );
+}
+
+/** The answer to a copy between types says nothing about them (048/D8); the names of the tracks do not count. */
+function noWordOnTypes(answer: string) {
+  if (/type|drum|keygroup|plugin/i.test(answer.replace(/Drums|Keygroup 001/g, "")))
+    throw new Mismatch(`the answer of a copy speaks of the track types: ${answer}`);
+}
+
 async function copy(c: GroupContext) {
   const original = clip("Lead", 1, 8);
   await writeClip(c.deps, original.input);
   check(difference([original.want], clipsOf(await c.save())));
   const added = testNotes(2, 8);
   await writeClip(c.deps, { track: "Lead 2", scene: 2, copyOf: { track: "Lead", scene: 1 }, notes: added });
-  const both = expected("Lead 2", 2, [...original.input.notes, ...added]);
+  const both = expected("Lead 2", 2, [...original.input.notes, ...added], original.input.beats);
   check(difference([original.want, both], clipsOf(await c.save())));
+
+  const pads = testPads(1, 8);
+  noWordOnTypes(
+    await writeClip(c.deps, { track: "Drums", scene: 2, copyOf: { track: "Lead", scene: 1 }, notes: pads }),
+  );
+  const onDrums = [...original.input.notes, ...pads];
+  const more = testNotes(1, 9);
+  noWordOnTypes(
+    await writeClip(c.deps, { track: "Keygroup 001", scene: 2, copyOf: { track: "Drums", scene: 2 }, notes: more }),
+  );
+  const drums = expected("Drums", 2, onDrums, original.input.beats);
+  const keygroup = expected("Keygroup 001", 2, [...onDrums, ...more], original.input.beats);
+  check(difference([original.want, both, drums, keygroup], clipsOf(await c.save())));
 }
 
 async function refuse(c: GroupContext) {
@@ -192,7 +239,12 @@ async function refuse(c: GroupContext) {
   await refused(writeClip(c.deps, at("Lead", 1)), "occupied", "an occupied slot");
   await refused(writeClip(c.deps, at("No Such Track", 1)), "trackUnknown", "an unknown track");
   await refused(writeClip(c.deps, at("Lead", 99)), "sceneUnknown", "scene 99");
-  await refused(writeClip(c.deps, at("Drums", 1)), "trackType", "a drum kit");
+  await refused(writeClip(c.deps, at("Drums", 1)), "padsNeeded", "note numbers on the drum track");
+  const pads = { ...at("Keygroup 001", 1), notes: testPads(2) };
+  await refused(writeClip(c.deps, pads), "noPads", "pads on the keygroup track");
+  await refused(writeClip(c.deps, at("Audio 001", 1)), "trackType", "an audio track as target");
+  const fromAudio = { track: "Lead", scene: 2, copyOf: { track: "Audio 001", scene: 1 }, notes };
+  await refused(writeClip(c.deps, fromAudio), "trackType", "an audio track as source");
   const bad = { track: "Lead", scene: 2, beats: 1, notes: [{ note: 128, start: 0, length: 0.25, velocity: 100 }] };
   await refused(writeClip(c.deps, bad), "invalid", "a note 128");
   // the script has to refuse it as well, not only the tool
@@ -209,6 +261,16 @@ async function refuse(c: GroupContext) {
 }
 
 async function takeBack(c: GroupContext) {
+  // on each of the other types; only the last write can be taken back
+  for (const x of [
+    clip("Drums", 1, 4, 0, testPads),
+    clip("Keygroup 001", 1, 4),
+    clip("MIDI 001", 1, 4),
+    clip("CV 001", 1, 4),
+  ]) {
+    await writeClip(c.deps, x.input);
+    await takeBackClip(c.deps);
+  }
   const first = clip("Lead", 1, 8);
   await writeClip(c.deps, first.input);
   await takeBackClip(c.deps);
@@ -225,10 +287,10 @@ const fail: (what: string) => never = (what) => {
   throw new Mismatch(what);
 };
 
-/** The names of the four normal tracks, in the order of the project. */
+/** The names of the eight normal tracks of the test project, in the order of the project. */
 async function trackNames(c: GroupContext): Promise<string[]> {
   const names: string[] = [];
-  for (let i = 0; i < 4; i++) names.push(String(await c.mpc("mpc.tracks.normalTracks[#].Name", i)));
+  for (let i = 0; i < 8; i++) names.push(String(await c.mpc("mpc.tracks.normalTracks[#].Name", i)));
   return names;
 }
 
@@ -248,6 +310,7 @@ async function popup(c: GroupContext, want: string) {
   fail(`menu: expected "${want}", found "${got}"`);
 }
 
+/** Of the four tracks on the pictures; the strips of a MIDI and a CV track have no such fader. */
 async function volumes(c: GroupContext): Promise<number[]> {
   const all: number[] = [];
   for (let i = 0; i < 4; i++) all.push(Number(await c.mpc("mpc.tracks.normalTracks[#].VolumeDB", i)));
@@ -276,7 +339,7 @@ async function screen(c: GroupContext) {
   const dragged = indexOf(names, "Lead 2");
   await c.operate.show("Track Mixer");
   await c.operate.tap("Track Mixer", "volume tab");
-  await c.ask("Track Mixer", "strips", "Are there four tracks, readable as Lead, Lead 2, DrmSynth and Drums?");
+  await c.ask("Track Mixer", "strips", "Are the four strips readable as Lead, Lead 2, DrmSynth and Drums?");
   await c.ask("Track Mixer", "strip Lead 2", 'Does the picture show the strip of "Lead 2" and no other one?');
   const before = await volumes(c);
   await c.operate.drag("Track Mixer", "fader Lead 2");
@@ -392,6 +455,7 @@ async function scriptInterface(c: GroupContext) {
 /** The groups after Install, each on the freshly loaded test project. */
 export const GROUPS: { name: string; run: (c: GroupContext) => Promise<void> }[] = [
   { name: "Write", run: write },
+  { name: "Track types", run: trackTypes },
   { name: "Copy", run: copy },
   { name: "Refuse", run: refuse },
   { name: "Take back", run: takeBack },

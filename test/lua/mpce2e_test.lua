@@ -9,7 +9,7 @@ print = function(line) printed[#printed + 1] = line end
 local function fresh()
   sent, calls, clips, printed = {}, {}, {}, {}
   state = { playing = false, record = 0, popup = "No Popup", bpm = 130, save = true, load = true }
-  names = { [0] = "Drums", "DrmSynth", "Lead", "Lead 2" }
+  names = { [0] = "Drums", "DrmSynth", "Lead", "Lead 2", "Keygroup 001", "MIDI 001", "CV 001", "Audio 001" }
   local function value(get) return setmetatable({}, { __index = function(_, k) if k == "value" then return get() end end }) end
   local tracks = setmetatable({}, {
     __index = function(_, i)
@@ -24,7 +24,7 @@ local function fresh()
   mpc = {
     sequencer = { RecordState = value(function() return state.record end), Playing = value(function() return state.playing end) },
     engineMode = { CurrentPopup = value(function() return state.popup end) },
-    tracks = { normalTracks = tracks, SizeNormalTracks = function() return 4 end },
+    tracks = { normalTracks = tracks, SizeNormalTracks = function() return 8 end },
     clipMatrix = { GetRows = function() return 9 end, HasClip = function(c, r) return clips[c .. "," .. r] == true end },
     project = {
       Save = function(path) calls[#calls + 1] = "save " .. path; return state.save end,
@@ -82,14 +82,14 @@ for _, case in ipairs({ { "playing", true, "playing" }, { "record", 2, "recordin
   assert(ask("ping") == "pong")
 end
 
--- three of the four names are the test project: a check may rename one track
+-- seven of the eight names are the test project: a check may rename one track
 fresh()
 names[3] = "Bass"
 assert(ask("save") == "saved")
 
--- a fifth track: not the test project, although four names are known
+-- a ninth track: not the test project, although eight names are known
 fresh()
-names[4] = "Keys"
+names[8] = "Keys"
 assert(ask("save") == "refused tracks" and #calls == 0)
 
 -- another project: nothing is saved, loaded or changed
@@ -184,7 +184,7 @@ end
 assert(#resolved == 0 and #calls == 0)
 
 -- values outside the allowed ones
-for _, args in ipairs({ "4", "-1", "1.0", '"1"', "", "1, 1" }) do
+for _, args in ipairs({ "8", "-1", "1.0", '"1"', "", "1, 1" }) do
   assert(call("mpc.tracks.normalTracks[#].Name", args) == "refused args", args)
 end
 assert(call("mpc.engineMode.RequestModeChange", '"Preferences"') == "refused args")
@@ -221,7 +221,7 @@ for _, case in ipairs({ { "playing", true, "playing" }, { "popup", "Mode Select"
   assert(call("mpc.sequencer.Stop") == "refused " .. case[3] and #calls == 0)
   assert(call("mpc.project.BPM") == "refused " .. case[3])
   -- the arguments are looked at first
-  assert(call("mpc.tracks.normalTracks[#].Name", "4") == "refused args")
+  assert(call("mpc.tracks.normalTracks[#].Name", "8") == "refused args")
 end
 
 -- an error of the interface is named

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, renameSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, renameSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { WavInfo } from "./wav.ts";
 
@@ -31,6 +31,8 @@ export function saveCopy(file: string, bytes: Uint8Array, mtime: number): void {
 
 /** What belongs to a copy the script has saved, next to the `.xpj` on this computer. */
 export interface ScriptCopy {
+  /** The song; a copy from before 048 has none. */
+  name?: string;
   takenAt: number;
   currentMtime: number;
   /** The start of the MPC app it was taken in. */
@@ -57,4 +59,23 @@ export function readScriptCopy(file: string): ScriptCopy | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** The copy written last by the clock of this computer, whatever the song; undefined if there is none. */
+export function newestScriptCopy(root: string): { file: string; writtenAt: Date } | undefined {
+  const dir = join(root, "copies");
+  let songs: string[];
+  try {
+    songs = readdirSync(dir);
+  } catch {
+    return undefined;
+  }
+  let newest: { file: string; writtenAt: Date } | undefined;
+  for (const song of songs) {
+    // `copy.json` is written after the copy; the time of the copy itself is that of the MPC
+    const st = statSync(join(dir, song, "copy.json"), { throwIfNoEntry: false });
+    if (st && (!newest || st.mtime > newest.writtenAt))
+      newest = { file: join(dir, song, "copy.xpj"), writtenAt: st.mtime };
+  }
+  return newest;
 }

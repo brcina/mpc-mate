@@ -4,13 +4,18 @@
  */
 import { REFUSED_STATE, sendCommand, withPort, type CommandAnswer } from "./channel.ts";
 import { loadConfig } from "./config.ts";
+import { lastCopy } from "./current.ts";
 import { FetchFailure, type WriteRefusal } from "./errors.ts";
 import { PPQ } from "./model.ts";
+import { parsePadLabel } from "./pads.ts";
 import type { Deps } from "./source.ts";
+import { attemptFor, NOTE_TRACK_TYPES, type Attempt, type LastCopy } from "./targets.ts";
 
 export interface NoteInput {
-  /** MIDI note number, 0 to 127. */
-  note: number;
+  /** MIDI note number, 0 to 127; a note has this or `pad`. */
+  note?: number;
+  /** `A01` to `H16`. */
+  pad?: string;
   /** Quarter notes from the start of the clip. */
   start: number;
   /** Quarter notes. */
@@ -60,6 +65,20 @@ export function checkShape(input: WriteInput): void {
   }
   if (!Array.isArray(input.notes) || input.notes.length === 0) throw invalid("there are no notes");
   if (input.notes.length > MAX_NOTES) throw invalid(`at most ${MAX_NOTES} notes in one clip`);
+  checkPitches(input.notes);
+}
+
+/** Each note has a pad or a note number, and all of a clip the same. */
+function checkPitches(notes: NoteInput[]): void {
+  notes.forEach((n, i) => {
+    const at = `note ${i + 1}`;
+    if (n.pad !== undefined && n.note !== undefined) throw invalid(`${at}: give a pad or a note number, not both`);
+    if (n.pad === undefined && n.note === undefined) throw invalid(`${at}: give a pad or a note number`);
+    if (n.pad !== undefined && (typeof n.pad !== "string" || parsePadLabel(n.pad) === undefined))
+      throw invalid(`${at}: there is no pad "${n.pad}" (A01 to H16)`);
+  });
+  if (new Set(notes.map((n) => n.pad === undefined)).size > 1)
+    throw invalid("pads and note numbers are mixed: give one or the other");
 }
 
 /**
@@ -69,10 +88,11 @@ export function checkShape(input: WriteInput): void {
 export function notesFor(notes: NoteInput[], clipPulses: number | undefined): number[][] {
   return notes.map((n, i) => {
     const at = `note ${i + 1}`;
-    if (![n.note, n.start, n.length, n.velocity].every((x) => typeof x === "number" && Number.isFinite(x)))
+    // the number of a pad is known only with the type of the track
+    const note = n.pad === undefined ? n.note : 0;
+    if (![note, n.start, n.length, n.velocity].every((x) => typeof x === "number" && Number.isFinite(x)))
       throw invalid(`${at} is not made of numbers`);
-    if (!Number.isInteger(n.note) || n.note < 0 || n.note > 127)
-      throw invalid(`${at}: the note number must be 0 to 127`);
+    if (!Number.isInteger(note) || note! < 0 || note! > 127) throw invalid(`${at}: the note number must be 0 to 127`);
     if (!Number.isInteger(n.velocity) || n.velocity < 1 || n.velocity > 127)
       throw invalid(`${at}: the velocity must be a whole number from 1 to 127`);
     const start = Math.round(n.start * PPQ);
@@ -82,7 +102,7 @@ export function notesFor(notes: NoteInput[], clipPulses: number | undefined): nu
     if (length < 1) throw invalid(`${at}: the length is too short`);
     if (clipPulses !== undefined && start + length > clipPulses)
       throw invalid(`${at}: it ends after the end of the clip`);
-    return [n.note, start, n.velocity / 127, length];
+    return [note!, start, n.velocity / 127, length];
   });
 }
 
@@ -210,8 +230,46 @@ export async function writeClip(deps: Deps, input: WriteInput): Promise<string> 
   if (config.readOnly) throw refuse({ code: "readOnly" });
   checkShape(input);
   const plan = planWrite(input);
-  const answer = await withPort(deps.midi, config, (port) => sendCommand(port, config, "write", plan.fields));
-  return conclude(plan, answer);
+  let read: { copy: LastCopy | undefined } | undefined;
+  const copy = () => (read ??= { copy: lastCopy(deps) }).copy;
+  let attempt = attemptFor(undefined, input, copy);
+  const answer = await withPort(deps.midi, config, async (port) => {
+    const send = () => {
+      const notes = (plan.fields.notes as number[][]).map(([, ...rest], i) => [attempt.numbers[i]!, ...rest]);
+      return sendCommand(port, config, "write", { ...plan.fields, types: attempt.types, notes });
+    };
+    const first = await send();
+    const type = namedType(first, attempt, input);
+    if (type === undefined) return first;
+    // refused, so nothing has been written: once more with the notes for this type
+    attempt = attemptFor(type, input, copy);
+    const second = await send();
+    if (second.kind === "refused" && second.reason === "track-type" && second.type) refuseOldScript(second, attempt);
+    return second;
+  });
+  const text = conclude(plan, answer);
+  return attempt.remark ? `${text} ${attempt.remark}` : text;
+}
+
+const holdsNotes = (type: string) => (NOTE_TRACK_TYPES as readonly string[]).includes(type);
+const outdated = () => refuse({ code: "state", reason: "script is outdated" });
+
+/** A script from before 048 refuses what it was told the notes are meant for. */
+function refuseOldScript(answer: CommandAnswer & { kind: "refused" }, attempt: Attempt): void {
+  if ((attempt.types as string[]).includes(answer.type!)) throw outdated();
+}
+
+/** The type of the target if the script has refused it and it may take these notes in another form. */
+function namedType(answer: CommandAnswer, attempt: Attempt, input: WriteInput): string | undefined {
+  if (answer.kind !== "refused" || answer.reason !== "track-type" || !answer.type) return undefined;
+  refuseOldScript(answer, attempt);
+  const source = input.copyOf?.track;
+  if (source !== undefined && answer.track === source && source !== input.track) {
+    // every script writes from the types that hold notes, except one from before 048
+    if (holdsNotes(answer.type)) throw outdated();
+    return undefined;
+  }
+  return answer.type;
 }
 
 /** Takes the last write back, if the script finds that nothing else happened since (D15). */

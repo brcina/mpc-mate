@@ -200,6 +200,34 @@ The end-to-end test sees and operates the screen of the MPC, hears what it plays
 | 4   | Writing many notes can take longer than the wait for the answer | AI, on MPC | Whole run | wrong output  | part 5, where it showed first             |
 | 5   | The first tap on the menu button sometimes has no effect (open) | AI, on MPC | Build     | flaky check   | not clear, cause unknown                  |
 
+## 048 Write on every track type (2026-12-30)
+
+Clips and copies on drum, keygroup, plugin, MIDI and CV tracks, drum notes by pad.
+[Requirements](../specs/048-write-on-every-track-type/requirements.md)
+
+| Step                   | Who      | Result                                                                                   | Cost                       |
+| ---------------------- | -------- | ---------------------------------------------------------------------------------------- | -------------------------- |
+| Intent                 | user, AI | approved                                                                                 | not measured               |
+| Requirements           | user, AI | D1 to D17, device tests                                                                  | not measured               |
+| AI requirements review | AI       | 8 findings, 8 real                                                                       | not measured               |
+| Design                 | AI       | design, three parts                                                                      | not measured               |
+| E2E checks             | AI       | a group for writing per track type, more in the groups Write, Copy, Refuse and Take back | $9.22, 3 runs (incomplete) |
+| Build                  | AI, user | spec check nothing to change; code and tests; conversation met; 8 of 9 groups on the MPC | $2.77                      |
+| AI review              | Opus     | build: 1 important and 5 small findings, all fixed; 4 dropped                            | $2.68, 1 run               |
+| Code review            | user     | needed: the script now writes into songs on five track types instead of one              | –                          |
+| Pull request           | user     | –                                                                                        | –                          |
+
+No spec: 48% of $229.02 since 2026-12-29.
+
+| #   | Finding                                                                      | Found by   | Step      | Kind          | Could have been found in                    |
+| --- | ---------------------------------------------------------------------------- | ---------- | --------- | ------------- | ------------------------------------------- |
+| 1   | The end-to-end run ended at the question of the MPC about unsaved changes    | AI, on MPC | Build     | test setup    | E2E checks: load the project a second time  |
+| 2   | The first tap on the menu button had no effect (known from 065, open)        | AI, on MPC | Build     | flaky check   | not clear, cause unknown                    |
+| 3   | On a kit without clips the assistant could not see which sound lies on a pad | AI review  | AI review | missing case  | requirements: each view for an unplayed kit |
+| 4   | Refusal texts and a copy within one track had no test that noticed           | AI review  | AI review | gap in a test | build: break each behaviour once            |
+| 5   | Two different usual notes for the pads F13 to H16; a helper existed twice    | AI review  | AI review | wrong output  | build: one way per task                     |
+| 6   | Two texts were not complete                                                  | AI review  | AI review | docs          | build: hold the texts against D12           |
+
 ## What the AI review finds
 
 Important, small, dropped and missed are explained in [build.md](process/build.md#findings-of-the-ai-review). Missed ones are added
@@ -214,6 +242,7 @@ when they come up, also after the merge.
 | 038  | the changes since then | 2         | 3     | 0       | 0                               |
 | 052  | the build              | 0         | 4     | 2       | 0                               |
 | 065  | the build, by part     | 0         | 31    | 18      | 0                               |
+| 048  | the build              | 1         | 5     | 4       | 0                               |
 
 `?`: 12 real findings, not sorted by weight at the time.
 
