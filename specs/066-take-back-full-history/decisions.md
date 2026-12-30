@@ -74,3 +74,21 @@ _Changed by D6: that something can be redone is not enough, it has to be the ste
 - **Decided:** 048, then 056, then 066; 049 follows.
 - **Instead of:** 066 before 056, as it is a bug and 049 waits for it.
 - **Because:** 056 is Ready, 066 waits for a device question. 056 raises the protocol number; a branch with the old one does not reach the script on the MPC afterwards.
+
+## D9 Proposal: take back by deleting the clip, without Undo (not decided, waits for the user)
+
+Checked on the user's request (2026-12-30), from code and earlier device checks, nothing new tried on the MPC. Until the user decides, D1 to D8, requirements and design stay as they are.
+
+- **Proposed:** the tool takes a fresh copy, compares the clip with what was written (track, scene, name, length, notes, automation), and the script deletes it with `DeleteClip` if it is
+  the same. Right before that the script checks name and number of notes once more. A failed write is deleted the same way, without a copy: the slot was empty before. Would replace D1, D2, D3 and D5 to
+  D7; D4 stays in spirit: in doubt the clip stays.
+- **Instead of:** D1 with the mark of D6; deleting after a look at name and number of notes only (no copy, but a note the user moved or made louder would not be seen); Undo, and deleting
+  only with a full history (two ways for one task).
+- **Because:** deleting can only hit our own clip. A wrong count or mark in D1 undoes a step of the user, the very thing E2 forbids. A full history does not matter, no mark is needed, and 045/D4 (user) takes back
+  the same way.
+- **Price:** the next Undo of the user brings our clip back, and their own older steps lie behind all steps of the write (up to 260) and the deletion. Taking back needs SSH and one more copy: about 1 to 2 s with a short window on the
+  MPC, longer for large songs. Writing costs nothing more.
+- **Needs the user:** E2 says that any other change stops the taking back. A copy shows only whether _the clip_ was changed. Proposed E2: "If the clip itself was changed since, it stays and I am told. My
+  other changes stay and do not stop it."
+- **Limits:** a clip made as a copy is compared with its original as it is now plus the added notes; if the original was changed since, it stays. An edit in the moment between copy and deletion that keeps name and
+  number of notes is not seen; Undo brings it back.
