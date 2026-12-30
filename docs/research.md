@@ -99,3 +99,11 @@ Live access (Lua, plugins) comes later (ADR 0001).
   Berlin-35: 8-bar sequence, ~3500 note events.
 - **AutoSave:** the MPC writes `NAME_[AutoSave]/NAME.xpj` next to the project (e.g. Berlin-34 AutoSave 2026-11-28 13:11,
   original 2026-11-27). If that happens regularly, v1 gets a near-live state without saving by hand.
+
+## Update 2026-12-30 (device): clip matrix from a script, firmware 3.11.0.12
+
+- `clipMatrix.SetRowColour` and `tracks.SetTrackColour` work; a single clip cannot be coloured, and the colour of a scene does not change its clips
+  ([045/T4](../specs/045-tidy-clips-and-scenes/requirements.md#t4-results-2026-12-30)).
+- SysEx parts of an answer sent back to back are lost after about 4000 bytes; 20 ms apart they arrive
+  ([051/T1](../specs/051-clips-by-name/requirements.md#t1-how-long-does-reading-all-clip-names-take-and-how-long-is-the-answer-e5-d15)).
+- A script has no `os` library. The undo history ends at 512 steps.

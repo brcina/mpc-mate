@@ -1,0 +1,77 @@
+== asis.txt (laptop, request to last part)
+answer 1: 1/1 parts, 0 bytes, 0 clips, 27.3 ms
+answer 2: 1/1 parts, 0 bytes, 0 clips, 44.5 ms
+answer 3: 1/1 parts, 0 bytes, 0 clips, 48.2 ms
+answer 4: 1/1 parts, 0 bytes, 0 clips, 50.1 ms
+answer 5: 1/1 parts, 0 bytes, 0 clips, 46.6 ms
+answer 6: 1/1 parts, 0 bytes, 0 clips, 50.1 ms
+answer 7: 1/1 parts, 0 bytes, 0 clips, 47.9 ms
+answer 8: 1/1 parts, 0 bytes, 0 clips, 49.9 ms
+answer 9: 1/1 parts, 0 bytes, 0 clips, 50.5 ms
+answer 10: 1/1 parts, 0 bytes, 0 clips, 49.5 ms
+== full.txt (laptop, request to last part)
+answer 1: 1/6 parts, 4000 bytes, 54 clips, 5000.3 ms
+answer 2: 1/6 parts, 4000 bytes, 54 clips, 5000.3 ms
+answer 3: 1/6 parts, 4000 bytes, 54 clips, 5000.8 ms
+answer 4: 1/6 parts, 4000 bytes, 54 clips, 5000.3 ms
+answer 5: 1/6 parts, 4000 bytes, 54 clips, 5000.8 ms
+answer 6: 1/6 parts, 4000 bytes, 54 clips, 5000.2 ms
+answer 7: 1/6 parts, 4000 bytes, 54 clips, 5000.9 ms
+answer 8: 1/6 parts, 4000 bytes, 54 clips, 5000.2 ms
+answer 9: 1/6 parts, 4000 bytes, 54 clips, 5001.0 ms
+answer 10: 1/6 parts, 4000 bytes, 54 clips, 5000.5 ms
+== play.txt (laptop, request to last part)
+answer 1: 1/6 parts, 4000 bytes, 54 clips, 5001.1 ms
+answer 2: 1/6 parts, 4000 bytes, 54 clips, 5001.0 ms
+answer 3: 1/6 parts, 4000 bytes, 54 clips, 5000.2 ms
+answer 4: 1/6 parts, 4000 bytes, 54 clips, 5000.3 ms
+answer 5: 1/6 parts, 4000 bytes, 54 clips, 5000.6 ms
+answer 6: 1/6 parts, 4000 bytes, 54 clips, 5000.3 ms
+answer 7: 1/6 parts, 4000 bytes, 54 clips, 5001.1 ms
+answer 8: 1/6 parts, 4000 bytes, 54 clips, 5000.2 ms
+answer 9: 1/6 parts, 4000 bytes, 54 clips, 5000.1 ms
+answer 10: 1/6 parts, 4000 bytes, 54 clips, 5000.1 ms
+== paced.txt (laptop, request to last part)
+answer 1: 6/6 parts, 20630 bytes, 272 clips, 144.7 ms
+answer 2: 6/6 parts, 20630 bytes, 272 clips, 144.4 ms
+answer 3: 6/6 parts, 20630 bytes, 272 clips, 149.4 ms
+answer 4: 6/6 parts, 20630 bytes, 272 clips, 151.4 ms
+answer 5: 6/6 parts, 20630 bytes, 272 clips, 148.5 ms
+answer 6: 6/6 parts, 20630 bytes, 272 clips, 148.7 ms
+answer 7: 6/6 parts, 20630 bytes, 272 clips, 149.8 ms
+answer 8: 6/6 parts, 20630 bytes, 272 clips, 148.0 ms
+answer 9: 6/6 parts, 20630 bytes, 272 clips, 149.3 ms
+answer 10: 6/6 parts, 20630 bytes, 272 clips, 150.9 ms
+== paced-play.txt (laptop, request to last part)
+answer 1: 6/6 parts, 20630 bytes, 272 clips, 124.8 ms
+answer 2: 6/6 parts, 20630 bytes, 272 clips, 147.0 ms
+answer 3: 6/6 parts, 20630 bytes, 272 clips, 151.4 ms
+answer 4: 6/6 parts, 20630 bytes, 272 clips, 130.6 ms
+answer 5: 6/6 parts, 20630 bytes, 272 clips, 170.4 ms
+answer 6: 6/6 parts, 20630 bytes, 272 clips, 127.3 ms
+answer 7: 6/6 parts, 20630 bytes, 272 clips, 158.4 ms
+answer 8: 6/6 parts, 20630 bytes, 272 clips, 143.4 ms
+answer 9: 6/6 parts, 20630 bytes, 272 clips, 160.1 ms
+answer 10: 6/6 parts, 20630 bytes, 272 clips, 148.0 ms
+== full-j.txt (inside the script, journal timestamps)
+read 7.2 ms, sent 7.3 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.1 ms, sent 7.1 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 6.7 ms, sent 6.8 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.1 ms, sent 7.3 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.2 ms, sent 7.3 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.1 ms, sent 7.2 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.1 ms, sent 7.2 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.2 ms, sent 7.3 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.2 ms, sent 7.3 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.2 ms, sent 7.3 ms, playing=false | clips=272 slots=272 rows=17 bytes=20630 parts=6
+== play-j.txt (inside the script, journal timestamps)
+read 7.1 ms, sent 7.2 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.1 ms, sent 7.3 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.3 ms, sent 7.5 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.2 ms, sent 7.3 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 6.9 ms, sent 7.0 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.3 ms, sent 7.4 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.2 ms, sent 7.4 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.2 ms, sent 7.4 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.0 ms, sent 7.2 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6
+read 7.1 ms, sent 7.2 ms, playing=true | clips=272 slots=272 rows=17 bytes=20630 parts=6

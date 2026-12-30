@@ -27,16 +27,16 @@ From [intent.md](intent.md), same numbers.
 | E1          | Clips: yes, `SetClipName` (008, 040). Tracks: `unknown`, `SetTrackName` is in the SDK, not tried (T5).                                                                                                                                     |
 | E2          | Probably: `CopyClip` takes notes, ratchets and automation along (040/Q10). Settings per note, loop, launch settings and audio clips: `unknown` (T1, T2).                                                                                   |
 | E3          | Probably: `CopyRow` takes the name along (040/Q7), tried with one empty clip only. Full scenes, colour and the target: `unknown` (T3).                                                                                                     |
-| E4          | `unknown`: `SetRowColour` and `SetTrackColour` are in the SDK, not tried (T4).                                                                                                                                                             |
+| E4          | Yes: `SetRowColour` and `SetTrackColour` work, a single clip cannot be coloured (T4, run on 2026-12-30).                                                                                                                                                              |
 | E5          | Yes: `DeleteClip` (008), `DeleteRow` (040/Q8). With notes and at the smallest number of scenes: `unknown` (T6).                                                                                                                            |
 | E6          | Yes: `Save` leaves the open project alone (007), and a renamed copy opened on the MPC with its samples (038, checked by the user).                                                                                                         |
 | E7          | Yes for the check before the list: names and contents are in the copy. A change by the user while the list runs shows in the number of undo steps, with the known gap of 008/D15; whether each of our steps counts as one: `unknown` (T7). |
 
 ## Device checks
 
-**Planned, none run yet** (2026-12-30): the MPC is in use for 065. They come before the requirements review, as T1 to T6 can still change the requirements. All in the test project,
-never in a song; script to start from: [`040/tools`](../040-lua-api-probe/tools/README.md). Before and after each step a copy of the project is saved and both are compared in all fields. Raw output goes into this
-folder.
+**T4 run on 2026-12-30** ([results](#t4-results-2026-12-30)); T1 to T3 and T5 to T7 not run. All in the test project, never in a song; script to start from:
+[`040/tools`](../040-lua-api-probe/tools/README.md), for T4 the one on the local branch `research/045-colours-clip-names`. Before and after each step a copy of the project is
+saved and both are compared in all fields. Raw output goes into this folder.
 
 ### T1 Does a copied clip arrive complete? (E2)
 
@@ -77,6 +77,30 @@ every clip is `0`, so `0` is presumably `As Track`. Three colours that can be to
 - _If T4a fails:_ E4 cannot be met for scene or track, and that goes to the user.
 - _If T4e shows a change:_ the answer of the tool says that the clips of the scene changed too, and a colour of a clip chosen by hand is not lost without a word.
 - _If T4f works:_ the intent says that the assistant cannot colour a single clip. The user decides whether it is added.
+
+#### T4 results (2026-12-30)
+
+MPC Live III, firmware 3.11.0.12, test project. Trial script over USB MIDI, `GetClipColour` and `GetTrackColour`, a saved copy of the project, pictures of the screen
+([`device/`](device/), steps and answers in [`output.txt`](device/output.txt)).
+
+| No. | Answer |
+| --- | --- |
+| T4a | **Yes.** `mpc.clipMatrix.SetRowColour(row, 0xFFEE3311)` and `mpc.tracks.SetTrackColour(trackName, 0xFF1133EE)` set the colour ([picture](device/t4-3-scene-colour-clips-unchanged.png)). In the file the track has the value without its first byte (`0x1133EE`), the scene the whole value (`0xFFEE3311`); the scenes of the project before had theirs without it |
+| T4b | **Yes** by the picture: after `SetRowColour(3, 0)` the scene is black ([picture](device/t4-1-scene3-without-colour-new-clip.png)). The file was not read in this state |
+| T4c | **Yes, the clip follows the track.** `GetClipColour` gives the track's colour, before `0x00FF0000`, after `0xFF1133EE`; the colour in the file stays `0` ([picture](device/t4-2-track-colour.png)) |
+| T4d | **Yes:** a new clip has colour `0`, `As Track` |
+| T4e | **No change** of any clip: the one that was there, the one copied in with `CopyClip` (from another track), the one made with `CreateClip`. All three: colour `0` in the file, the track's colour on the screen ([picture](device/t4-3-scene-colour-clips-unchanged.png)) |
+| T4f | **No.** `clipProperties[1][3].Colour = 0xFF11EE33` gives no error but only replaces the entry of the Lua table: `GetClipColour`, the file and the screen are unchanged ([picture](device/t4-4-after-assign.png)). `Colour` is a plain number, `.Colour.value = …` fails. The same for `[0][0]` |
+
+Seen on the way, for T7 and the design:
+
+- `CreateClip`, `CopyClip`, `SetRowColour`, `SetClipName`, `InsertRows`, `CreateMidiTrack`, `CreateAudioTrack`: one undo step each. **`SetTrackColour` adds none**, so
+  `Undo` does not take a track colour back.
+- **The undo history ends at 512 steps:** `NumCommands()` stays at 512, older steps cannot be undone.
+- `CopyClip` works from a track to another track of the same type; the copy keeps the name.
+- By hand the dialog "Row Settings" has a button `Apply to Clips` ([picture](device/t4-5-row-settings-apply-to-clips.png)). The API has no call for it; not tried.
+
+For E4: scenes and tracks can be coloured, single clips cannot.
 
 ### T5 What hangs on the name of a track? (E1)
 

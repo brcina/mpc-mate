@@ -1,0 +1,770 @@
+06:50:03.749477 step fill 16 16
+06:50:03.760352 InsertRows ok steps 6->1
+06:50:03.783780 CreateMidiTrack ok steps 1->2
+06:50:03.804160 CreateMidiTrack ok steps 2->3
+06:50:03.823127 CreateMidiTrack ok steps 3->4
+06:50:03.841638 CreateMidiTrack ok steps 4->5
+06:50:03.860027 CreateMidiTrack ok steps 5->6
+06:50:03.878573 CreateMidiTrack ok steps 6->7
+06:50:03.897377 CreateMidiTrack ok steps 7->8
+06:50:03.916406 CreateMidiTrack ok steps 8->9
+06:50:03.935661 CreateMidiTrack ok steps 9->10
+06:50:03.955157 CreateMidiTrack ok steps 10->11
+06:50:03.974747 CreateMidiTrack ok steps 11->12
+06:50:03.994516 CreateMidiTrack ok steps 12->13
+06:50:03.994516 tracks=16 rows=17
+06:50:14.589178 step audio
+06:50:14.682633 CreateAudioTrack ok steps 13->14
+06:50:14.682633 tracks=17
+06:50:16.241974 step fillcolumn 0 16
+06:50:16.278089 column 0 made=16 steps=46
+06:50:17.395834 step fillcolumn 1 16
+06:50:17.432158 column 1 made=16 steps=78
+06:50:18.551648 step fillcolumn 2 16
+06:50:18.588132 column 2 made=16 steps=110
+06:50:19.654954 step fillcolumn 3 16
+06:50:19.679016 column 3 made=16 steps=142
+06:50:21.406130 step fillcolumn 4 16
+06:50:21.443059 column 4 made=16 steps=174
+06:50:22.512717 step fillcolumn 5 16
+06:50:22.549661 column 5 made=16 steps=206
+06:50:23.618968 step fillcolumn 6 16
+06:50:23.655795 column 6 made=16 steps=238
+06:50:24.776389 step fillcolumn 7 16
+06:50:24.814901 column 7 made=16 steps=270
+06:50:25.926091 step fillcolumn 8 16
+06:50:25.963671 column 8 made=16 steps=302
+06:50:27.079083 step fillcolumn 9 16
+06:50:27.117219 column 9 made=16 steps=334
+06:50:28.231650 step fillcolumn 10 16
+06:50:28.269438 column 10 made=16 steps=366
+06:50:29.387473 step fillcolumn 11 16
+06:50:29.414399 column 11 made=16 steps=398
+06:50:30.538406 step fillcolumn 12 16
+06:50:30.576910 column 12 made=16 steps=430
+06:50:32.343747 step fillcolumn 13 16
+06:50:32.382494 column 13 made=16 steps=462
+06:50:33.450790 step fillcolumn 14 16
+06:50:33.489577 column 14 made=16 steps=494
+06:50:34.602113 step fillcolumn 15 16
+06:50:34.642429 column 15 made=16 steps=512
+06:50:35.761343 step fillcolumn 16 16
+06:50:35.800364 column 16 made=16 steps=512
+06:50:43.933727 step clip 16 1
+06:50:43.934441 clip 16,1 has=true colour=0x0000FFC4 name='probe45 16 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:50:45.582677 step selectrow 12
+06:50:45.591693 SelectRow 12 ok steps 512->512
+06:50:47.187540 step mode Row Settings
+06:50:47.203243 RequestModeChange Row Settings ok steps 512->512
+06:50:49.872644 step where
+06:50:49.872644 mode=Clip Matrix popup=Row Settings
+06:51:33.360463 step selectrow 2
+06:51:33.367751 SelectRow 2 ok steps 512->512
+06:51:34.962076 step mode Row Settings
+06:51:34.977688 RequestModeChange Row Settings ok steps 512->512
+06:51:57.619726 step where
+06:51:57.619726 mode=Clip Matrix popup=No Popup
+06:52:05.368048 step info
+06:52:05.368048 columns=17 matrixcolumns=17 rows=17 steps=512
+06:52:05.368849 track 0 'Drums' type=Drum colour=0x00FF0000
+06:52:05.368849 track 1 'DrmSynth' type=Plugin colour=0x00FF0000
+06:52:05.368849 track 2 'Lead' type=Plugin colour=0x000022FF
+06:52:05.368849 track 3 'Lead 2' type=Plugin colour=0x000022FF
+06:52:05.368849 track 4 'MIDI 001' type=MIDI colour=0x00B200FF
+06:52:05.368849 track 5 'MIDI 002' type=MIDI colour=0x00FF0077
+06:52:05.368849 track 6 'MIDI 003' type=MIDI colour=0x00FF0000
+06:52:05.368849 track 7 'MIDI 004' type=MIDI colour=0x00FFD500
+06:52:05.368849 track 8 'MIDI 005' type=MIDI colour=0x0055FF00
+06:52:05.368849 track 9 'MIDI 006' type=MIDI colour=0x0000FF80
+06:52:05.368849 track 10 'MIDI 007' type=MIDI colour=0x0000AAFF
+06:52:05.368849 track 11 'MIDI 008' type=MIDI colour=0x005200FF
+06:52:05.368849 track 12 'MIDI 009' type=MIDI colour=0x00FF00FF
+06:52:05.368849 track 13 'MIDI 010' type=MIDI colour=0x00FF4400
+06:52:05.368849 track 14 'MIDI 011' type=MIDI colour=0x00E6FF00
+06:52:05.368849 track 15 'MIDI 012' type=MIDI colour=0x0011FF00
+06:52:05.368849 track 16 'Audio 001' type=Audio colour=0x0000FFC4
+06:52:05.368849 clip 0,0 has=true colour=0x00FF0000 name='Drums'
+06:52:05.368849 clip 0,1 has=true colour=0x00FF0000 name='probe45 00 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.368849 clip 0,2 has=true colour=0x00FF0000 name='probe45 00 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,3 has=true colour=0x00FF0000 name='probe45 00 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,4 has=true colour=0x00FF0000 name='probe45 00 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,5 has=true colour=0x00FF0000 name='probe45 00 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,6 has=true colour=0x00FF0000 name='probe45 00 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,7 has=true colour=0x00FF0000 name='probe45 00 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,8 has=true colour=0x00FF0000 name='probe45 00 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,9 has=true colour=0x00FF0000 name='probe45 00 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,10 has=true colour=0x00FF0000 name='probe45 00 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,11 has=true colour=0x00FF0000 name='probe45 00 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,12 has=true colour=0x00FF0000 name='probe45 00 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,13 has=true colour=0x00FF0000 name='probe45 00 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,14 has=true colour=0x00FF0000 name='probe45 00 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,15 has=true colour=0x00FF0000 name='probe45 00 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 0,16 has=true colour=0x00FF0000 name='probe45 00 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 1,0 has=true colour=0x00FF0000 name='DrmSynth'
+06:52:05.370613 clip 1,1 has=true colour=0x00FF0000 name='probe45 01 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.370613 clip 1,2 has=true colour=0x00FF0000 name='probe45 01 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,3 has=true colour=0x00FF0000 name='probe45 01 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,4 has=true colour=0x00FF0000 name='probe45 01 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,5 has=true colour=0x00FF0000 name='probe45 01 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,6 has=true colour=0x00FF0000 name='probe45 01 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,7 has=true colour=0x00FF0000 name='probe45 01 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,8 has=true colour=0x00FF0000 name='probe45 01 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,9 has=true colour=0x00FF0000 name='probe45 01 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,10 has=true colour=0x00FF0000 name='probe45 01 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,11 has=true colour=0x00FF0000 name='probe45 01 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,12 has=true colour=0x00FF0000 name='probe45 01 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,13 has=true colour=0x00FF0000 name='probe45 01 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,14 has=true colour=0x00FF0000 name='probe45 01 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,15 has=true colour=0x00FF0000 name='probe45 01 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 1,16 has=true colour=0x00FF0000 name='probe45 01 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 2,0 has=true colour=0x000022FF name='Lead'
+06:52:05.372020 clip 2,1 has=true colour=0x000022FF name='probe45 02 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.372020 clip 2,2 has=true colour=0x000022FF name='probe45 02 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,3 has=true colour=0x000022FF name='probe45 02 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,4 has=true colour=0x000022FF name='probe45 02 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,5 has=true colour=0x000022FF name='probe45 02 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,6 has=true colour=0x000022FF name='probe45 02 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,7 has=true colour=0x000022FF name='probe45 02 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,8 has=true colour=0x000022FF name='probe45 02 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,9 has=true colour=0x000022FF name='probe45 02 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,10 has=true colour=0x000022FF name='probe45 02 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,11 has=true colour=0x000022FF name='probe45 02 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,12 has=true colour=0x000022FF name='probe45 02 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,13 has=true colour=0x000022FF name='probe45 02 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,14 has=true colour=0x000022FF name='probe45 02 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,15 has=true colour=0x000022FF name='probe45 02 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 2,16 has=true colour=0x000022FF name='probe45 02 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 3,0 has=true colour=0x000022FF name='Lead 2'
+06:52:05.373308 clip 3,1 has=true colour=0x000022FF name='probe45 03 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.373308 clip 3,2 has=true colour=0x000022FF name='probe45 03 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,3 has=true colour=0x000022FF name='probe45 03 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,4 has=true colour=0x000022FF name='probe45 03 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,5 has=true colour=0x000022FF name='probe45 03 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,6 has=true colour=0x000022FF name='probe45 03 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,7 has=true colour=0x000022FF name='probe45 03 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,8 has=true colour=0x000022FF name='probe45 03 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,9 has=true colour=0x000022FF name='probe45 03 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,10 has=true colour=0x000022FF name='probe45 03 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,11 has=true colour=0x000022FF name='probe45 03 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,12 has=true colour=0x000022FF name='probe45 03 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,13 has=true colour=0x000022FF name='probe45 03 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,14 has=true colour=0x000022FF name='probe45 03 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,15 has=true colour=0x000022FF name='probe45 03 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 3,16 has=true colour=0x000022FF name='probe45 03 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 4,0 has=true colour=0x00B200FF name='MIDI 001'
+06:52:05.374684 clip 4,1 has=true colour=0x00B200FF name='probe45 04 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.374684 clip 4,2 has=true colour=0x00B200FF name='probe45 04 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,3 has=true colour=0x00B200FF name='probe45 04 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,4 has=true colour=0x00B200FF name='probe45 04 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,5 has=true colour=0x00B200FF name='probe45 04 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,6 has=true colour=0x00B200FF name='probe45 04 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,7 has=true colour=0x00B200FF name='probe45 04 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,8 has=true colour=0x00B200FF name='probe45 04 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,9 has=true colour=0x00B200FF name='probe45 04 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,10 has=true colour=0x00B200FF name='probe45 04 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,11 has=true colour=0x00B200FF name='probe45 04 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,12 has=true colour=0x00B200FF name='probe45 04 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,13 has=true colour=0x00B200FF name='probe45 04 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,14 has=true colour=0x00B200FF name='probe45 04 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,15 has=true colour=0x00B200FF name='probe45 04 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 4,16 has=true colour=0x00B200FF name='probe45 04 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 5,0 has=true colour=0x00FF0077 name='MIDI 002'
+06:52:05.375965 clip 5,1 has=true colour=0x00FF0077 name='probe45 05 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.375965 clip 5,2 has=true colour=0x00FF0077 name='probe45 05 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,3 has=true colour=0x00FF0077 name='probe45 05 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,4 has=true colour=0x00FF0077 name='probe45 05 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,5 has=true colour=0x00FF0077 name='probe45 05 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,6 has=true colour=0x00FF0077 name='probe45 05 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,7 has=true colour=0x00FF0077 name='probe45 05 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,8 has=true colour=0x00FF0077 name='probe45 05 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,9 has=true colour=0x00FF0077 name='probe45 05 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,10 has=true colour=0x00FF0077 name='probe45 05 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,11 has=true colour=0x00FF0077 name='probe45 05 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,12 has=true colour=0x00FF0077 name='probe45 05 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,13 has=true colour=0x00FF0077 name='probe45 05 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,14 has=true colour=0x00FF0077 name='probe45 05 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,15 has=true colour=0x00FF0077 name='probe45 05 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 5,16 has=true colour=0x00FF0077 name='probe45 05 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 6,0 has=true colour=0x00FF0000 name='MIDI 003'
+06:52:05.377247 clip 6,1 has=true colour=0x00FF0000 name='probe45 06 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.377247 clip 6,2 has=true colour=0x00FF0000 name='probe45 06 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,3 has=true colour=0x00FF0000 name='probe45 06 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,4 has=true colour=0x00FF0000 name='probe45 06 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,5 has=true colour=0x00FF0000 name='probe45 06 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,6 has=true colour=0x00FF0000 name='probe45 06 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,7 has=true colour=0x00FF0000 name='probe45 06 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,8 has=true colour=0x00FF0000 name='probe45 06 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,9 has=true colour=0x00FF0000 name='probe45 06 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,10 has=true colour=0x00FF0000 name='probe45 06 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,11 has=true colour=0x00FF0000 name='probe45 06 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,12 has=true colour=0x00FF0000 name='probe45 06 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,13 has=true colour=0x00FF0000 name='probe45 06 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,14 has=true colour=0x00FF0000 name='probe45 06 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,15 has=true colour=0x00FF0000 name='probe45 06 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 6,16 has=true colour=0x00FF0000 name='probe45 06 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 7,0 has=true colour=0x00FFD500 name='MIDI 004'
+06:52:05.378608 clip 7,1 has=true colour=0x00FFD500 name='probe45 07 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.378608 clip 7,2 has=true colour=0x00FFD500 name='probe45 07 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,3 has=true colour=0x00FFD500 name='probe45 07 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,4 has=true colour=0x00FFD500 name='probe45 07 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,5 has=true colour=0x00FFD500 name='probe45 07 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,6 has=true colour=0x00FFD500 name='probe45 07 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,7 has=true colour=0x00FFD500 name='probe45 07 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,8 has=true colour=0x00FFD500 name='probe45 07 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,9 has=true colour=0x00FFD500 name='probe45 07 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,10 has=true colour=0x00FFD500 name='probe45 07 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,11 has=true colour=0x00FFD500 name='probe45 07 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,12 has=true colour=0x00FFD500 name='probe45 07 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,13 has=true colour=0x00FFD500 name='probe45 07 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,14 has=true colour=0x00FFD500 name='probe45 07 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,15 has=true colour=0x00FFD500 name='probe45 07 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 7,16 has=true colour=0x00FFD500 name='probe45 07 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 8,0 has=true colour=0x0055FF00 name='MIDI 005'
+06:52:05.379894 clip 8,1 has=true colour=0x0055FF00 name='probe45 08 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.379894 clip 8,2 has=true colour=0x0055FF00 name='probe45 08 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,3 has=true colour=0x0055FF00 name='probe45 08 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,4 has=true colour=0x0055FF00 name='probe45 08 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,5 has=true colour=0x0055FF00 name='probe45 08 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,6 has=true colour=0x0055FF00 name='probe45 08 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,7 has=true colour=0x0055FF00 name='probe45 08 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,8 has=true colour=0x0055FF00 name='probe45 08 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,9 has=true colour=0x0055FF00 name='probe45 08 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,10 has=true colour=0x0055FF00 name='probe45 08 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,11 has=true colour=0x0055FF00 name='probe45 08 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,12 has=true colour=0x0055FF00 name='probe45 08 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,13 has=true colour=0x0055FF00 name='probe45 08 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,14 has=true colour=0x0055FF00 name='probe45 08 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,15 has=true colour=0x0055FF00 name='probe45 08 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 8,16 has=true colour=0x0055FF00 name='probe45 08 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 9,0 has=true colour=0x0000FF80 name='MIDI 006'
+06:52:05.381175 clip 9,1 has=true colour=0x0000FF80 name='probe45 09 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.381175 clip 9,2 has=true colour=0x0000FF80 name='probe45 09 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,3 has=true colour=0x0000FF80 name='probe45 09 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,4 has=true colour=0x0000FF80 name='probe45 09 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,5 has=true colour=0x0000FF80 name='probe45 09 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,6 has=true colour=0x0000FF80 name='probe45 09 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,7 has=true colour=0x0000FF80 name='probe45 09 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,8 has=true colour=0x0000FF80 name='probe45 09 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,9 has=true colour=0x0000FF80 name='probe45 09 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,10 has=true colour=0x0000FF80 name='probe45 09 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,11 has=true colour=0x0000FF80 name='probe45 09 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,12 has=true colour=0x0000FF80 name='probe45 09 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,13 has=true colour=0x0000FF80 name='probe45 09 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,14 has=true colour=0x0000FF80 name='probe45 09 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,15 has=true colour=0x0000FF80 name='probe45 09 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 9,16 has=true colour=0x0000FF80 name='probe45 09 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 10,0 has=true colour=0x0000AAFF name='MIDI 007'
+06:52:05.382568 clip 10,1 has=true colour=0x0000AAFF name='probe45 10 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.382568 clip 10,2 has=true colour=0x0000AAFF name='probe45 10 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,3 has=true colour=0x0000AAFF name='probe45 10 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,4 has=true colour=0x0000AAFF name='probe45 10 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,5 has=true colour=0x0000AAFF name='probe45 10 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,6 has=true colour=0x0000AAFF name='probe45 10 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,7 has=true colour=0x0000AAFF name='probe45 10 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,8 has=true colour=0x0000AAFF name='probe45 10 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,9 has=true colour=0x0000AAFF name='probe45 10 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,10 has=true colour=0x0000AAFF name='probe45 10 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,11 has=true colour=0x0000AAFF name='probe45 10 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,12 has=true colour=0x0000AAFF name='probe45 10 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,13 has=true colour=0x0000AAFF name='probe45 10 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,14 has=true colour=0x0000AAFF name='probe45 10 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,15 has=true colour=0x0000AAFF name='probe45 10 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 10,16 has=true colour=0x0000AAFF name='probe45 10 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 11,0 has=true colour=0x005200FF name='MIDI 008'
+06:52:05.383844 clip 11,1 has=true colour=0x005200FF name='probe45 11 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.383844 clip 11,2 has=true colour=0x005200FF name='probe45 11 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,3 has=true colour=0x005200FF name='probe45 11 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,4 has=true colour=0x005200FF name='probe45 11 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,5 has=true colour=0x005200FF name='probe45 11 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,6 has=true colour=0x005200FF name='probe45 11 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,7 has=true colour=0x005200FF name='probe45 11 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,8 has=true colour=0x005200FF name='probe45 11 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,9 has=true colour=0x005200FF name='probe45 11 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,10 has=true colour=0x005200FF name='probe45 11 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,11 has=true colour=0x005200FF name='probe45 11 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,12 has=true colour=0x005200FF name='probe45 11 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,13 has=true colour=0x005200FF name='probe45 11 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,14 has=true colour=0x005200FF name='probe45 11 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,15 has=true colour=0x005200FF name='probe45 11 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 11,16 has=true colour=0x005200FF name='probe45 11 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 12,0 has=true colour=0x00FF00FF name='MIDI 009'
+06:52:05.385196 clip 12,1 has=true colour=0x00FF00FF name='probe45 12 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.385196 clip 12,2 has=true colour=0x00FF00FF name='probe45 12 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,3 has=true colour=0x00FF00FF name='probe45 12 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,4 has=true colour=0x00FF00FF name='probe45 12 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,5 has=true colour=0x00FF00FF name='probe45 12 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,6 has=true colour=0x00FF00FF name='probe45 12 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,7 has=true colour=0x00FF00FF name='probe45 12 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,8 has=true colour=0x00FF00FF name='probe45 12 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,9 has=true colour=0x00FF00FF name='probe45 12 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,10 has=true colour=0x00FF00FF name='probe45 12 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,11 has=true colour=0x00FF00FF name='probe45 12 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,12 has=true colour=0x00FF00FF name='probe45 12 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,13 has=true colour=0x00FF00FF name='probe45 12 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,14 has=true colour=0x00FF00FF name='probe45 12 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,15 has=true colour=0x00FF00FF name='probe45 12 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 12,16 has=true colour=0x00FF00FF name='probe45 12 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 13,0 has=true colour=0x00FF4400 name='MIDI 010'
+06:52:05.386624 clip 13,1 has=true colour=0x00FF4400 name='probe45 13 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.386624 clip 13,2 has=true colour=0x00FF4400 name='probe45 13 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,3 has=true colour=0x00FF4400 name='probe45 13 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,4 has=true colour=0x00FF4400 name='probe45 13 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,5 has=true colour=0x00FF4400 name='probe45 13 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,6 has=true colour=0x00FF4400 name='probe45 13 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,7 has=true colour=0x00FF4400 name='probe45 13 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,8 has=true colour=0x00FF4400 name='probe45 13 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,9 has=true colour=0x00FF4400 name='probe45 13 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,10 has=true colour=0x00FF4400 name='probe45 13 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,11 has=true colour=0x00FF4400 name='probe45 13 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,12 has=true colour=0x00FF4400 name='probe45 13 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,13 has=true colour=0x00FF4400 name='probe45 13 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,14 has=true colour=0x00FF4400 name='probe45 13 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,15 has=true colour=0x00FF4400 name='probe45 13 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 13,16 has=true colour=0x00FF4400 name='probe45 13 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 14,0 has=true colour=0x00E6FF00 name='MIDI 011'
+06:52:05.387895 clip 14,1 has=true colour=0x00E6FF00 name='probe45 14 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.387895 clip 14,2 has=true colour=0x00E6FF00 name='probe45 14 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,3 has=true colour=0x00E6FF00 name='probe45 14 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,4 has=true colour=0x00E6FF00 name='probe45 14 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,5 has=true colour=0x00E6FF00 name='probe45 14 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,6 has=true colour=0x00E6FF00 name='probe45 14 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,7 has=true colour=0x00E6FF00 name='probe45 14 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,8 has=true colour=0x00E6FF00 name='probe45 14 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,9 has=true colour=0x00E6FF00 name='probe45 14 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,10 has=true colour=0x00E6FF00 name='probe45 14 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,11 has=true colour=0x00E6FF00 name='probe45 14 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,12 has=true colour=0x00E6FF00 name='probe45 14 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,13 has=true colour=0x00E6FF00 name='probe45 14 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,14 has=true colour=0x00E6FF00 name='probe45 14 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,15 has=true colour=0x00E6FF00 name='probe45 14 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 14,16 has=true colour=0x00E6FF00 name='probe45 14 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 15,0 has=true colour=0x0011FF00 name='MIDI 012'
+06:52:05.389163 clip 15,1 has=true colour=0x0011FF00 name='probe45 15 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.389163 clip 15,2 has=true colour=0x0011FF00 name='probe45 15 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,3 has=true colour=0x0011FF00 name='probe45 15 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,4 has=true colour=0x0011FF00 name='probe45 15 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,5 has=true colour=0x0011FF00 name='probe45 15 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,6 has=true colour=0x0011FF00 name='probe45 15 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,7 has=true colour=0x0011FF00 name='probe45 15 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,8 has=true colour=0x0011FF00 name='probe45 15 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,9 has=true colour=0x0011FF00 name='probe45 15 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,10 has=true colour=0x0011FF00 name='probe45 15 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,11 has=true colour=0x0011FF00 name='probe45 15 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,12 has=true colour=0x0011FF00 name='probe45 15 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,13 has=true colour=0x0011FF00 name='probe45 15 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,14 has=true colour=0x0011FF00 name='probe45 15 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,15 has=true colour=0x0011FF00 name='probe45 15 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 15,16 has=true colour=0x0011FF00 name='probe45 15 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 16,0 has=true colour=0x0000FFC4 name='Audio 001'
+06:52:05.390466 clip 16,1 has=true colour=0x0000FFC4 name='probe45 16 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.390466 clip 16,2 has=true colour=0x0000FFC4 name='probe45 16 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,3 has=true colour=0x0000FFC4 name='probe45 16 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,4 has=true colour=0x0000FFC4 name='probe45 16 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,5 has=true colour=0x0000FFC4 name='probe45 16 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,6 has=true colour=0x0000FFC4 name='probe45 16 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,7 has=true colour=0x0000FFC4 name='probe45 16 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,8 has=true colour=0x0000FFC4 name='probe45 16 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,9 has=true colour=0x0000FFC4 name='probe45 16 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,10 has=true colour=0x0000FFC4 name='probe45 16 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,11 has=true colour=0x0000FFC4 name='probe45 16 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,12 has=true colour=0x0000FFC4 name='probe45 16 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,13 has=true colour=0x0000FFC4 name='probe45 16 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,14 has=true colour=0x0000FFC4 name='probe45 16 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,15 has=true colour=0x0000FFC4 name='probe45 16 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 clip 16,16 has=true colour=0x0000FFC4 name='probe45 16 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:05.391823 aperture origin=9,0 size=8x8 global=18x21
+06:52:07.017663 step scenes 8 10
+06:52:07.017663 scenes start origin=9,0 rows=8
+06:52:07.670416 scenes read moves=64 differ-when-read-at-once=0
+06:52:07.670416 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9'
+06:52:07.670416 scenes 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:07.671917 scenes end origin=9,0 rows=8
+06:52:08.618144 step scenes 8 10
+06:52:08.618144 scenes start origin=9,0 rows=8
+06:52:09.272593 scenes read moves=64 differ-when-read-at-once=0
+06:52:09.272593 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9'
+06:52:09.272593 scenes 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:09.274025 scenes end origin=9,0 rows=8
+06:52:10.220109 step scenes 8 10
+06:52:10.220814 scenes start origin=9,0 rows=8
+06:52:10.875068 scenes read moves=64 differ-when-read-at-once=0
+06:52:10.875068 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9'
+06:52:10.875068 scenes 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:10.876534 scenes end origin=9,0 rows=8
+06:52:11.921975 step scenes 16 10
+06:52:11.921975 scenes start origin=9,0 rows=8
+06:52:12.577350 scenes read moves=64 differ-when-read-at-once=0
+06:52:12.577350 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9'
+06:52:12.577350 scenes 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:12.579126 scenes end origin=9,0 rows=8
+06:52:15.592184 step info
+06:52:15.592184 columns=17 matrixcolumns=17 rows=17 steps=512
+06:52:15.592933 track 0 'Drums' type=Drum colour=0x00FF0000
+06:52:15.592933 track 1 'DrmSynth' type=Plugin colour=0x00FF0000
+06:52:15.592933 track 2 'Lead' type=Plugin colour=0x000022FF
+06:52:15.592933 track 3 'Lead 2' type=Plugin colour=0x000022FF
+06:52:15.592933 track 4 'MIDI 001' type=MIDI colour=0x00B200FF
+06:52:15.592933 track 5 'MIDI 002' type=MIDI colour=0x00FF0077
+06:52:15.592933 track 6 'MIDI 003' type=MIDI colour=0x00FF0000
+06:52:15.592933 track 7 'MIDI 004' type=MIDI colour=0x00FFD500
+06:52:15.592933 track 8 'MIDI 005' type=MIDI colour=0x0055FF00
+06:52:15.592933 track 9 'MIDI 006' type=MIDI colour=0x0000FF80
+06:52:15.592933 track 10 'MIDI 007' type=MIDI colour=0x0000AAFF
+06:52:15.592933 track 11 'MIDI 008' type=MIDI colour=0x005200FF
+06:52:15.592933 track 12 'MIDI 009' type=MIDI colour=0x00FF00FF
+06:52:15.592933 track 13 'MIDI 010' type=MIDI colour=0x00FF4400
+06:52:15.592933 track 14 'MIDI 011' type=MIDI colour=0x00E6FF00
+06:52:15.592933 track 15 'MIDI 012' type=MIDI colour=0x0011FF00
+06:52:15.592933 track 16 'Audio 001' type=Audio colour=0x0000FFC4
+06:52:15.592933 clip 0,0 has=true colour=0x00FF0000 name='Drums'
+06:52:15.594287 clip 0,1 has=true colour=0x00FF0000 name='probe45 00 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,2 has=true colour=0x00FF0000 name='probe45 00 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,3 has=true colour=0x00FF0000 name='probe45 00 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,4 has=true colour=0x00FF0000 name='probe45 00 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,5 has=true colour=0x00FF0000 name='probe45 00 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,6 has=true colour=0x00FF0000 name='probe45 00 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,7 has=true colour=0x00FF0000 name='probe45 00 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,8 has=true colour=0x00FF0000 name='probe45 00 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,9 has=true colour=0x00FF0000 name='probe45 00 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,10 has=true colour=0x00FF0000 name='probe45 00 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,11 has=true colour=0x00FF0000 name='probe45 00 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,12 has=true colour=0x00FF0000 name='probe45 00 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,13 has=true colour=0x00FF0000 name='probe45 00 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,14 has=true colour=0x00FF0000 name='probe45 00 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,15 has=true colour=0x00FF0000 name='probe45 00 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 0,16 has=true colour=0x00FF0000 name='probe45 00 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.594287 clip 1,0 has=true colour=0x00FF0000 name='DrmSynth'
+06:52:15.595605 clip 1,1 has=true colour=0x00FF0000 name='probe45 01 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,2 has=true colour=0x00FF0000 name='probe45 01 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,3 has=true colour=0x00FF0000 name='probe45 01 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,4 has=true colour=0x00FF0000 name='probe45 01 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,5 has=true colour=0x00FF0000 name='probe45 01 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,6 has=true colour=0x00FF0000 name='probe45 01 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,7 has=true colour=0x00FF0000 name='probe45 01 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,8 has=true colour=0x00FF0000 name='probe45 01 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,9 has=true colour=0x00FF0000 name='probe45 01 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,10 has=true colour=0x00FF0000 name='probe45 01 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,11 has=true colour=0x00FF0000 name='probe45 01 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,12 has=true colour=0x00FF0000 name='probe45 01 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,13 has=true colour=0x00FF0000 name='probe45 01 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,14 has=true colour=0x00FF0000 name='probe45 01 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,15 has=true colour=0x00FF0000 name='probe45 01 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 1,16 has=true colour=0x00FF0000 name='probe45 01 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.595605 clip 2,0 has=true colour=0x000022FF name='Lead'
+06:52:15.596850 clip 2,1 has=true colour=0x000022FF name='probe45 02 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,2 has=true colour=0x000022FF name='probe45 02 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,3 has=true colour=0x000022FF name='probe45 02 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,4 has=true colour=0x000022FF name='probe45 02 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,5 has=true colour=0x000022FF name='probe45 02 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,6 has=true colour=0x000022FF name='probe45 02 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,7 has=true colour=0x000022FF name='probe45 02 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,8 has=true colour=0x000022FF name='probe45 02 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,9 has=true colour=0x000022FF name='probe45 02 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,10 has=true colour=0x000022FF name='probe45 02 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,11 has=true colour=0x000022FF name='probe45 02 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,12 has=true colour=0x000022FF name='probe45 02 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,13 has=true colour=0x000022FF name='probe45 02 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,14 has=true colour=0x000022FF name='probe45 02 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,15 has=true colour=0x000022FF name='probe45 02 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 2,16 has=true colour=0x000022FF name='probe45 02 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.596850 clip 3,0 has=true colour=0x000022FF name='Lead 2'
+06:52:15.598098 clip 3,1 has=true colour=0x000022FF name='probe45 03 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,2 has=true colour=0x000022FF name='probe45 03 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,3 has=true colour=0x000022FF name='probe45 03 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,4 has=true colour=0x000022FF name='probe45 03 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,5 has=true colour=0x000022FF name='probe45 03 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,6 has=true colour=0x000022FF name='probe45 03 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,7 has=true colour=0x000022FF name='probe45 03 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,8 has=true colour=0x000022FF name='probe45 03 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,9 has=true colour=0x000022FF name='probe45 03 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,10 has=true colour=0x000022FF name='probe45 03 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,11 has=true colour=0x000022FF name='probe45 03 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,12 has=true colour=0x000022FF name='probe45 03 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,13 has=true colour=0x000022FF name='probe45 03 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,14 has=true colour=0x000022FF name='probe45 03 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,15 has=true colour=0x000022FF name='probe45 03 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 3,16 has=true colour=0x000022FF name='probe45 03 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.598098 clip 4,0 has=true colour=0x00B200FF name='MIDI 001'
+06:52:15.599387 clip 4,1 has=true colour=0x00B200FF name='probe45 04 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,2 has=true colour=0x00B200FF name='probe45 04 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,3 has=true colour=0x00B200FF name='probe45 04 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,4 has=true colour=0x00B200FF name='probe45 04 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,5 has=true colour=0x00B200FF name='probe45 04 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,6 has=true colour=0x00B200FF name='probe45 04 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,7 has=true colour=0x00B200FF name='probe45 04 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,8 has=true colour=0x00B200FF name='probe45 04 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,9 has=true colour=0x00B200FF name='probe45 04 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,10 has=true colour=0x00B200FF name='probe45 04 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,11 has=true colour=0x00B200FF name='probe45 04 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,12 has=true colour=0x00B200FF name='probe45 04 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,13 has=true colour=0x00B200FF name='probe45 04 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,14 has=true colour=0x00B200FF name='probe45 04 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,15 has=true colour=0x00B200FF name='probe45 04 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 4,16 has=true colour=0x00B200FF name='probe45 04 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.599387 clip 5,0 has=true colour=0x00FF0077 name='MIDI 002'
+06:52:15.600645 clip 5,1 has=true colour=0x00FF0077 name='probe45 05 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,2 has=true colour=0x00FF0077 name='probe45 05 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,3 has=true colour=0x00FF0077 name='probe45 05 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,4 has=true colour=0x00FF0077 name='probe45 05 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,5 has=true colour=0x00FF0077 name='probe45 05 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,6 has=true colour=0x00FF0077 name='probe45 05 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,7 has=true colour=0x00FF0077 name='probe45 05 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,8 has=true colour=0x00FF0077 name='probe45 05 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,9 has=true colour=0x00FF0077 name='probe45 05 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,10 has=true colour=0x00FF0077 name='probe45 05 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,11 has=true colour=0x00FF0077 name='probe45 05 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,12 has=true colour=0x00FF0077 name='probe45 05 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,13 has=true colour=0x00FF0077 name='probe45 05 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,14 has=true colour=0x00FF0077 name='probe45 05 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,15 has=true colour=0x00FF0077 name='probe45 05 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 5,16 has=true colour=0x00FF0077 name='probe45 05 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.600645 clip 6,0 has=true colour=0x00FF0000 name='MIDI 003'
+06:52:15.601899 clip 6,1 has=true colour=0x00FF0000 name='probe45 06 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,2 has=true colour=0x00FF0000 name='probe45 06 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,3 has=true colour=0x00FF0000 name='probe45 06 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,4 has=true colour=0x00FF0000 name='probe45 06 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,5 has=true colour=0x00FF0000 name='probe45 06 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,6 has=true colour=0x00FF0000 name='probe45 06 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,7 has=true colour=0x00FF0000 name='probe45 06 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,8 has=true colour=0x00FF0000 name='probe45 06 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,9 has=true colour=0x00FF0000 name='probe45 06 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,10 has=true colour=0x00FF0000 name='probe45 06 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,11 has=true colour=0x00FF0000 name='probe45 06 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,12 has=true colour=0x00FF0000 name='probe45 06 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,13 has=true colour=0x00FF0000 name='probe45 06 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,14 has=true colour=0x00FF0000 name='probe45 06 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,15 has=true colour=0x00FF0000 name='probe45 06 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 6,16 has=true colour=0x00FF0000 name='probe45 06 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.601899 clip 7,0 has=true colour=0x00FFD500 name='MIDI 004'
+06:52:15.603189 clip 7,1 has=true colour=0x00FFD500 name='probe45 07 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,2 has=true colour=0x00FFD500 name='probe45 07 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,3 has=true colour=0x00FFD500 name='probe45 07 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,4 has=true colour=0x00FFD500 name='probe45 07 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,5 has=true colour=0x00FFD500 name='probe45 07 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,6 has=true colour=0x00FFD500 name='probe45 07 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,7 has=true colour=0x00FFD500 name='probe45 07 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,8 has=true colour=0x00FFD500 name='probe45 07 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,9 has=true colour=0x00FFD500 name='probe45 07 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,10 has=true colour=0x00FFD500 name='probe45 07 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,11 has=true colour=0x00FFD500 name='probe45 07 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,12 has=true colour=0x00FFD500 name='probe45 07 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,13 has=true colour=0x00FFD500 name='probe45 07 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,14 has=true colour=0x00FFD500 name='probe45 07 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,15 has=true colour=0x00FFD500 name='probe45 07 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 7,16 has=true colour=0x00FFD500 name='probe45 07 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.603189 clip 8,0 has=true colour=0x0055FF00 name='MIDI 005'
+06:52:15.604439 clip 8,1 has=true colour=0x0055FF00 name='probe45 08 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,2 has=true colour=0x0055FF00 name='probe45 08 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,3 has=true colour=0x0055FF00 name='probe45 08 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,4 has=true colour=0x0055FF00 name='probe45 08 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,5 has=true colour=0x0055FF00 name='probe45 08 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,6 has=true colour=0x0055FF00 name='probe45 08 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,7 has=true colour=0x0055FF00 name='probe45 08 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,8 has=true colour=0x0055FF00 name='probe45 08 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,9 has=true colour=0x0055FF00 name='probe45 08 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,10 has=true colour=0x0055FF00 name='probe45 08 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,11 has=true colour=0x0055FF00 name='probe45 08 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,12 has=true colour=0x0055FF00 name='probe45 08 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,13 has=true colour=0x0055FF00 name='probe45 08 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,14 has=true colour=0x0055FF00 name='probe45 08 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,15 has=true colour=0x0055FF00 name='probe45 08 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 8,16 has=true colour=0x0055FF00 name='probe45 08 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.604439 clip 9,0 has=true colour=0x0000FF80 name='MIDI 006'
+06:52:15.605692 clip 9,1 has=true colour=0x0000FF80 name='probe45 09 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,2 has=true colour=0x0000FF80 name='probe45 09 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,3 has=true colour=0x0000FF80 name='probe45 09 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,4 has=true colour=0x0000FF80 name='probe45 09 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,5 has=true colour=0x0000FF80 name='probe45 09 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,6 has=true colour=0x0000FF80 name='probe45 09 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,7 has=true colour=0x0000FF80 name='probe45 09 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,8 has=true colour=0x0000FF80 name='probe45 09 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,9 has=true colour=0x0000FF80 name='probe45 09 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,10 has=true colour=0x0000FF80 name='probe45 09 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,11 has=true colour=0x0000FF80 name='probe45 09 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,12 has=true colour=0x0000FF80 name='probe45 09 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,13 has=true colour=0x0000FF80 name='probe45 09 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,14 has=true colour=0x0000FF80 name='probe45 09 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,15 has=true colour=0x0000FF80 name='probe45 09 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 9,16 has=true colour=0x0000FF80 name='probe45 09 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.605692 clip 10,0 has=true colour=0x0000AAFF name='MIDI 007'
+06:52:15.606971 clip 10,1 has=true colour=0x0000AAFF name='probe45 10 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,2 has=true colour=0x0000AAFF name='probe45 10 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,3 has=true colour=0x0000AAFF name='probe45 10 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,4 has=true colour=0x0000AAFF name='probe45 10 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,5 has=true colour=0x0000AAFF name='probe45 10 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,6 has=true colour=0x0000AAFF name='probe45 10 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,7 has=true colour=0x0000AAFF name='probe45 10 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,8 has=true colour=0x0000AAFF name='probe45 10 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,9 has=true colour=0x0000AAFF name='probe45 10 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,10 has=true colour=0x0000AAFF name='probe45 10 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,11 has=true colour=0x0000AAFF name='probe45 10 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,12 has=true colour=0x0000AAFF name='probe45 10 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,13 has=true colour=0x0000AAFF name='probe45 10 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,14 has=true colour=0x0000AAFF name='probe45 10 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,15 has=true colour=0x0000AAFF name='probe45 10 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 10,16 has=true colour=0x0000AAFF name='probe45 10 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.606971 clip 11,0 has=true colour=0x005200FF name='MIDI 008'
+06:52:15.608233 clip 11,1 has=true colour=0x005200FF name='probe45 11 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,2 has=true colour=0x005200FF name='probe45 11 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,3 has=true colour=0x005200FF name='probe45 11 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,4 has=true colour=0x005200FF name='probe45 11 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,5 has=true colour=0x005200FF name='probe45 11 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,6 has=true colour=0x005200FF name='probe45 11 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,7 has=true colour=0x005200FF name='probe45 11 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,8 has=true colour=0x005200FF name='probe45 11 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,9 has=true colour=0x005200FF name='probe45 11 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,10 has=true colour=0x005200FF name='probe45 11 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,11 has=true colour=0x005200FF name='probe45 11 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,12 has=true colour=0x005200FF name='probe45 11 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,13 has=true colour=0x005200FF name='probe45 11 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,14 has=true colour=0x005200FF name='probe45 11 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,15 has=true colour=0x005200FF name='probe45 11 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 11,16 has=true colour=0x005200FF name='probe45 11 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.608233 clip 12,0 has=true colour=0x00FF00FF name='MIDI 009'
+06:52:15.609478 clip 12,1 has=true colour=0x00FF00FF name='probe45 12 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,2 has=true colour=0x00FF00FF name='probe45 12 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,3 has=true colour=0x00FF00FF name='probe45 12 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,4 has=true colour=0x00FF00FF name='probe45 12 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,5 has=true colour=0x00FF00FF name='probe45 12 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,6 has=true colour=0x00FF00FF name='probe45 12 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,7 has=true colour=0x00FF00FF name='probe45 12 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,8 has=true colour=0x00FF00FF name='probe45 12 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,9 has=true colour=0x00FF00FF name='probe45 12 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,10 has=true colour=0x00FF00FF name='probe45 12 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,11 has=true colour=0x00FF00FF name='probe45 12 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,12 has=true colour=0x00FF00FF name='probe45 12 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,13 has=true colour=0x00FF00FF name='probe45 12 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,14 has=true colour=0x00FF00FF name='probe45 12 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,15 has=true colour=0x00FF00FF name='probe45 12 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 12,16 has=true colour=0x00FF00FF name='probe45 12 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.609478 clip 13,0 has=true colour=0x00FF4400 name='MIDI 010'
+06:52:15.610866 clip 13,1 has=true colour=0x00FF4400 name='probe45 13 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,2 has=true colour=0x00FF4400 name='probe45 13 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,3 has=true colour=0x00FF4400 name='probe45 13 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,4 has=true colour=0x00FF4400 name='probe45 13 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,5 has=true colour=0x00FF4400 name='probe45 13 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,6 has=true colour=0x00FF4400 name='probe45 13 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,7 has=true colour=0x00FF4400 name='probe45 13 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,8 has=true colour=0x00FF4400 name='probe45 13 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,9 has=true colour=0x00FF4400 name='probe45 13 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,10 has=true colour=0x00FF4400 name='probe45 13 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,11 has=true colour=0x00FF4400 name='probe45 13 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,12 has=true colour=0x00FF4400 name='probe45 13 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,13 has=true colour=0x00FF4400 name='probe45 13 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,14 has=true colour=0x00FF4400 name='probe45 13 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,15 has=true colour=0x00FF4400 name='probe45 13 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 13,16 has=true colour=0x00FF4400 name='probe45 13 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.610866 clip 14,0 has=true colour=0x00E6FF00 name='MIDI 011'
+06:52:15.612109 clip 14,1 has=true colour=0x00E6FF00 name='probe45 14 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,2 has=true colour=0x00E6FF00 name='probe45 14 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,3 has=true colour=0x00E6FF00 name='probe45 14 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,4 has=true colour=0x00E6FF00 name='probe45 14 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,5 has=true colour=0x00E6FF00 name='probe45 14 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,6 has=true colour=0x00E6FF00 name='probe45 14 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,7 has=true colour=0x00E6FF00 name='probe45 14 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,8 has=true colour=0x00E6FF00 name='probe45 14 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,9 has=true colour=0x00E6FF00 name='probe45 14 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,10 has=true colour=0x00E6FF00 name='probe45 14 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,11 has=true colour=0x00E6FF00 name='probe45 14 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,12 has=true colour=0x00E6FF00 name='probe45 14 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,13 has=true colour=0x00E6FF00 name='probe45 14 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,14 has=true colour=0x00E6FF00 name='probe45 14 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,15 has=true colour=0x00E6FF00 name='probe45 14 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 14,16 has=true colour=0x00E6FF00 name='probe45 14 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.612109 clip 15,0 has=true colour=0x0011FF00 name='MIDI 012'
+06:52:15.613369 clip 15,1 has=true colour=0x0011FF00 name='probe45 15 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,2 has=true colour=0x0011FF00 name='probe45 15 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,3 has=true colour=0x0011FF00 name='probe45 15 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,4 has=true colour=0x0011FF00 name='probe45 15 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,5 has=true colour=0x0011FF00 name='probe45 15 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,6 has=true colour=0x0011FF00 name='probe45 15 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,7 has=true colour=0x0011FF00 name='probe45 15 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,8 has=true colour=0x0011FF00 name='probe45 15 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,9 has=true colour=0x0011FF00 name='probe45 15 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,10 has=true colour=0x0011FF00 name='probe45 15 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,11 has=true colour=0x0011FF00 name='probe45 15 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,12 has=true colour=0x0011FF00 name='probe45 15 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,13 has=true colour=0x0011FF00 name='probe45 15 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,14 has=true colour=0x0011FF00 name='probe45 15 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,15 has=true colour=0x0011FF00 name='probe45 15 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 15,16 has=true colour=0x0011FF00 name='probe45 15 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.613369 clip 16,0 has=true colour=0x0000FFC4 name='Audio 001'
+06:52:15.614649 clip 16,1 has=true colour=0x0000FFC4 name='probe45 16 01 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,2 has=true colour=0x0000FFC4 name='probe45 16 02 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,3 has=true colour=0x0000FFC4 name='probe45 16 03 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,4 has=true colour=0x0000FFC4 name='probe45 16 04 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,5 has=true colour=0x0000FFC4 name='probe45 16 05 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,6 has=true colour=0x0000FFC4 name='probe45 16 06 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,7 has=true colour=0x0000FFC4 name='probe45 16 07 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,8 has=true colour=0x0000FFC4 name='probe45 16 08 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,9 has=true colour=0x0000FFC4 name='probe45 16 09 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,10 has=true colour=0x0000FFC4 name='probe45 16 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,11 has=true colour=0x0000FFC4 name='probe45 16 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,12 has=true colour=0x0000FFC4 name='probe45 16 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,13 has=true colour=0x0000FFC4 name='probe45 16 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,14 has=true colour=0x0000FFC4 name='probe45 16 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,15 has=true colour=0x0000FFC4 name='probe45 16 15 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 clip 16,16 has=true colour=0x0000FFC4 name='probe45 16 16 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+06:52:15.614649 aperture origin=9,0 size=8x8 global=18x21
+06:52:29.745871 step scenes 8
+06:52:29.746632 scenes start origin=9,0 rows=8
+06:52:29.749416 scenes read moves=3
+06:52:29.749549 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:29.749549 scenes end origin=9,0 rows=8
+06:52:30.994867 step scenes 8
+06:52:30.994867 scenes start origin=9,0 rows=8
+06:52:30.998621 scenes read moves=3
+06:52:30.998731 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:30.998731 scenes end origin=9,0 rows=8
+06:52:32.246026 step scenes 8
+06:52:32.246794 scenes start origin=9,0 rows=8
+06:52:32.249925 scenes read moves=3
+06:52:32.250049 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:32.250049 scenes end origin=9,0 rows=8
+06:52:33.446566 step scenes 8
+06:52:33.446566 scenes start origin=9,0 rows=8
+06:52:33.450468 scenes read moves=3
+06:52:33.450588 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:33.450588 scenes end origin=9,0 rows=8
+06:52:34.696941 step scenes 8
+06:52:34.696941 scenes start origin=9,0 rows=8
+06:52:34.700701 scenes read moves=3
+06:52:34.700701 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:34.700911 scenes end origin=9,0 rows=8
+06:52:36.547545 step scenes 8
+06:52:36.547879 scenes start origin=9,0 rows=8
+06:52:36.549182 scenes read moves=3
+06:52:36.549216 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:36.549216 scenes end origin=9,0 rows=8
+06:52:37.796871 step scenes 8
+06:52:37.796871 scenes start origin=9,0 rows=8
+06:52:37.800631 scenes read moves=3
+06:52:37.800631 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:37.800631 scenes end origin=9,0 rows=8
+06:52:39.050090 step scenes 8
+06:52:39.050090 scenes start origin=9,0 rows=8
+06:52:39.053847 scenes read moves=3
+06:52:39.053847 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:39.054060 scenes end origin=9,0 rows=8
+06:52:40.300213 step scenes 8
+06:52:40.300213 scenes start origin=9,0 rows=8
+06:52:40.303920 scenes read moves=3
+06:52:40.303920 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:40.304131 scenes end origin=9,0 rows=8
+06:52:41.551535 step scenes 8
+06:52:41.551535 scenes start origin=9,0 rows=8
+06:52:41.555254 scenes read moves=3
+06:52:41.555254 scenes 0='0' 1='1' 2='Verse' 3='3' 4='4' 5='5' 6='6' 7='7' 8='8' 9='9' 10='10' 11='11' 12='Bridge' 13='13' 14='14' 15='15' 16='16'
+06:52:41.555494 scenes end origin=9,0 rows=8
+06:53:50.450526 step play
+06:53:50.452593 Play ok steps 512->512
+06:54:46.827215 step stop
+06:54:46.829733 Stop ok steps 512->512
+06:56:29.071844 step paced 20
+06:56:29.073132 paced start playing=false
+06:56:29.080323 paced read clips=272 bytes=20630 parts=6
+06:56:29.170585 paced end
+06:56:29.971476 step play
+06:56:29.973426 Play ok steps 512->512
+06:56:37.374799 step stop
+06:56:37.377662 Stop ok steps 512->512

@@ -1,0 +1,63 @@
+06:48:47.307773 step row 3 0
+06:48:47.313145 SetRowColour 3 0 ok steps 0->1
+06:48:48.957516 step new 1 3
+06:48:48.969530 CreateClip 1,3 ok steps 1->2
+06:48:48.969530 clip 1,3 has=true colour=0x00FF0000 name='DrmSynth 3'
+06:48:53.931105 step track 1 0xFF1133EE
+06:48:53.931807 SetTrackColour 'DrmSynth' 0xFF1133EE ok steps 2->2
+06:48:53.931807 track 1 colour=0xFF1133EE
+06:48:55.632328 step clip 1 3
+06:48:55.632328 clip 1,3 has=true colour=0xFF1133EE name='DrmSynth 3'
+06:49:06.419996 step row 3 0xFFEE3311
+06:49:06.425644 SetRowColour 3 0xFFEE3311 ok steps 2->3
+06:49:08.072518 step clip 1 3
+06:49:08.072518 clip 1,3 has=true colour=0xFF1133EE name='DrmSynth 3'
+06:49:11.338699 step new 1 1
+06:49:11.350676 CreateClip 1,1 ok steps 3->4
+06:49:11.350676 clip 1,1 has=true colour=0xFF1133EE name='DrmSynth 1'
+06:49:13.741177 step copy 1 1 2 3
+06:49:13.752493 CopyClip 1,1,2,3 ok steps 4->5
+06:49:13.752493 clip 2,3 has=true colour=0x000022FF name='DrmSynth 1'
+06:49:15.392380 step new 3 3
+06:49:15.404338 CreateClip 3,3 ok steps 5->6
+06:49:15.404338 clip 3,3 has=true colour=0x000022FF name='Lead 2 3'
+06:49:16.993775 step clip 1 3
+06:49:16.993775 clip 1,3 has=true colour=0xFF1133EE name='DrmSynth 3'
+06:49:29.752506 step assign 1 3 0xFF11EE33
+06:49:29.753201 prop local 1,3 = global 1,3 Colour=0xFF1133EE Name='DrmSynth 3'
+06:49:29.753201 clip 1,3 has=true colour=0xFF1133EE name='DrmSynth 3'
+06:49:29.753201 assign clipProperties.Colour = 0xFF11EE33 ok steps 6->6
+06:49:29.753201 member now number
+06:49:29.753201 prop local 1,3 = global 1,3 Colour=ERR /nvme/MPC Documents/Devices/mpc-mate-probe/mpcprobe.lua:47: attempt to index a number value (field 'Colour') Name='DrmSynth 3'
+06:49:29.753201 clip 1,3 has=true colour=0xFF1133EE name='DrmSynth 3'
+06:49:31.403783 step assignvalue 1 3 0xFF11EE33
+06:49:31.404455 assign clipProperties.Colour.value = 0xFF11EE33 ERR /nvme/MPC Documents/Devices/mpc-mate-probe/mpcprobe.lua:115: attempt to index a number value (field 'Colour') steps 6->6
+06:49:31.404455 prop local 1,3 = global 1,3 Colour=ERR /nvme/MPC Documents/Devices/mpc-mate-probe/mpcprobe.lua:47: attempt to index a number value (field 'Colour') Name='DrmSynth 3'
+06:49:31.404455 clip 1,3 has=true colour=0xFF1133EE name='DrmSynth 3'
+06:49:33.104699 step assign 0 0 0xFF11EE33
+06:49:33.104699 prop local 0,0 = global 0,0 Colour=0x00FF0000 Name='Drums'
+06:49:33.105487 clip 0,0 has=true colour=0x00FF0000 name='Drums'
+06:49:33.105487 assign clipProperties.Colour = 0xFF11EE33 ok steps 6->6
+06:49:33.105487 member now number
+06:49:33.105487 prop local 0,0 = global 0,0 Colour=ERR /nvme/MPC Documents/Devices/mpc-mate-probe/mpcprobe.lua:47: attempt to index a number value (field 'Colour') Name='Drums'
+06:49:33.105487 clip 0,0 has=true colour=0x00FF0000 name='Drums'
+06:49:36.207177 step clip 1 3
+06:49:36.207177 clip 1,3 has=true colour=0xFF1133EE name='DrmSynth 3'
+06:49:37.856330 step clip 0 0
+06:49:37.856330 clip 0,0 has=true colour=0x00FF0000 name='Drums'
+06:49:58.830054 step undo 0
+06:49:58.831574 undone 6 steps=6
+06:50:00.450321 step track 1 0x00FF0000
+06:50:00.451112 SetTrackColour 'DrmSynth' 0x00FF0000 ok steps 6->6
+06:50:00.451112 track 1 colour=0x00FF0000
+06:50:02.098613 step info
+06:50:02.098613 columns=4 matrixcolumns=4 rows=9 steps=6
+06:50:02.099411 track 0 'Drums' type=Drum colour=0x00FF0000
+06:50:02.099411 track 1 'DrmSynth' type=Plugin colour=0x00FF0000
+06:50:02.099411 track 2 'Lead' type=Plugin colour=0x000022FF
+06:50:02.099411 track 3 'Lead 2' type=Plugin colour=0x000022FF
+06:50:02.099411 clip 0,0 has=true colour=0x00FF0000 name='Drums'
+06:50:02.099411 clip 1,0 has=true colour=0x00FF0000 name='DrmSynth'
+06:50:02.099411 clip 2,0 has=true colour=0x000022FF name='Lead'
+06:50:02.099411 clip 3,0 has=true colour=0x000022FF name='Lead 2'
+06:50:02.099411 aperture origin=0,0 size=8x8 global=5x13

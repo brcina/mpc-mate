@@ -201,6 +201,12 @@ looks like a limit of the MPC, not a random fault. Not said for the project's Pa
 
 ## Unsorted
 
+### A long answer of the script arrives cut off
+
+Measured with 051/T1 (2026-12-30, firmware 3.11.0.12): SysEx parts sent one right after the other are lost after about 4000 bytes. `send` in `mpcmate.lua` sends them
+that way, so an answer of more than one part does not arrive (today's answers are short; the list of started clips could grow that far). Sent over the timer 20 ms apart
+they arrive complete. Occasion: 051 needs it for the names of all clips.
+
 ### When the user reads the code, and when not
 
 Idea of the user (2026-12-29, 046): not every build needs a code review by the user; which rules decide it, and how does the decision stay

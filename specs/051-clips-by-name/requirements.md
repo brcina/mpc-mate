@@ -29,7 +29,7 @@ Found out on the laptop on 2026-12-30, from the code and the sample projects. No
 | E2          | Yes: a scene can be asked for by name today, a clip cannot yet.                                                                                                                                                                                                                              |
 | E3          | Yes: `SetClipName` works (008, 040). That the names are telling is a matter of the texts for the assistant.                                                                                                                                                                                  |
 | E4          | Yes. It happens in real songs: Berlin-32 has seven clips named `Chorus` in two scenes. Two scenes with the same name in words: no sample has them.                                                                                                                                           |
-| E5          | Yes: the script reads which slots hold a clip and their names, without a copy (`HasClip`, `GetClipName`, used for the selected clip today). For the whole matrix, and for scene names: `unknown` (T1, T2), with a new copy as the way out (D15). If the name exists more than once, see D14. |
+| E5          | Yes: the script reads which slots hold a clip and their names, without a copy (`HasClip`, `GetClipName`, used for the selected clip today). For the whole matrix and for scene names: yes, the parts of a long answer sent apart (T1, T2). If the name exists more than once, see D14. |
 
 ## Open questions
 
@@ -39,14 +39,15 @@ Found out on the laptop on 2026-12-30, from the code and the sample projects. No
   - _Yes, if_ the scene holds an entry for that track with the name.
   - _If no:_ the script may still give place and name (T1). If it does not either, the overview says for such a track that its clips are not shown, and that
     goes to the user, as E1 says all.
+  Partly answered on 2026-12-30: a clip made with `CreateClip` on an audio track is in the copy, with name and place (T1). A clip with a recording was not tried (045/T2).
 - **Q2 Is it all right that a move the user makes is noticed up to 30 s late?** (E5) Answered by the user on 2026-12-30: only if the API has nothing
   faster. It has: the script reads the places directly (D15).
 
 ## Device checks
 
-**Planned, none run yet** (2026-12-30): the MPC is in use for 065. They run together with the colour trials of
-[045](../045-tidy-clips-and-scenes/requirements.md#device-checks), in the test project, with a trial script of its own; the clips made for it are removed again. Q1 is the same trial as
-045/T2. Raw output goes into this folder.
+**T1 and T2 run on 2026-12-30** (results below each), in the test project, with a trial script on the local branch `research/045-colours-clip-names`; afterwards the project was
+loaded again without saving and its copy was the same as before. Q1 is the same trial as [045/T2](../045-tidy-clips-and-scenes/requirements.md#device-checks). Raw output is in
+[`device/`](device/).
 
 ### T1 How long does reading all clip names take, and how long is the answer? (E5, D15)
 
@@ -58,6 +59,20 @@ Found out on the laptop on 2026-12-30, from the code and the sample projects. No
   estimates. For comparison: 256 slots of `ClipIsPlaying` took 9 to 13 ms (009); an answer holds at most 127 parts of 4000 bytes.
 - _If no:_ each look-up takes a new copy (D15), and while the MPC plays no places are given: that criterion goes.
 
+**Result (2026-12-30, MPC Live III, firmware 3.11.0.12): yes, if the parts of the answer are sent apart.** ([times](device/times.txt), [log](device/output.txt))
+
+| Project | Inside the script | Request to last part | Answer |
+| --- | --- | --- | --- |
+| as it is (no clip in a scene) | under 1 ms | 27 to 50 ms | 0 bytes |
+| 17 tracks (one audio) × 16 scenes, 272 clips, names of 64 characters, parts 20 ms apart | 7 ms to read | 144 to 151 ms (10 times) | 20 630 bytes, 6 parts |
+| the same while the MPC plays | 7 ms to read | 125 to 170 ms (10 times) | the same |
+
+- All 272 names and places equal those in the saved copy, the audio track included.
+- **Parts sent one right after the other are lost:** the laptop got 4069 bytes, the first part and the start of the second, 10 times out of 10, with no overrun on its side.
+  Over the timer of the script: parts 1, 5 or 10 ms apart still lost some, 20 ms (10 of 10 complete) and 40 ms (3 of 3) none. Smaller parts were not tried.
+- The script has no `os`: times inside it are from the timestamps of the journal.
+- The criterion for asking while the MPC plays stays.
+
 ### T2 Can the script read the scene names? (E2, E5, D15)
 
 - _Known:_ `sceneProperties[i].Name` of the script's own window gives the name, or the number if there is none (040). `clipMatrix` has no call for it. The window
@@ -66,6 +81,11 @@ Found out on the laptop on 2026-12-30, from the code and the sample projects. No
   names. Time as in T1. Before and after: selection, the part of the matrix the screen shows, a picture of the screen.
 - _Good, if_ all names equal those in the copy and nothing changes on the screen.
 - _If no:_ a look-up by scene name, and the overview, take a new copy (D15).
+
+**Result (2026-12-30): yes.** In a matrix of 16 scenes, scene 2 named `Verse` and scene 12, below the window, `Bridge` (both typed on the screen): all 16 names equal those in the
+copy. `SetFollowsTUI(false)`, `SetRows(8)`, `MoveToRow` window by window, then `MoveTo` back and `SetFollowsTUI(true)`: 1.3 to 4 ms (10 times), all in one call, the names are
+there right after the move. The screen is the same before and after ([before](device/t2-screen-before.png), [after](device/t2-screen-after.png)). `CanMoveDown` stays `true`
+past the end of the matrix: the loop ends at `mpc.clipMatrix.GetRows()`.
 
 ## Requirements
 
