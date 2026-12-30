@@ -6,6 +6,7 @@ What a second AI found in the code. The kinds are explained in "Findings of the 
 | ---------- | ----- | ---------------------------------------------------------------------------------------- | --------- | ----- | ------- | ------ |
 | 2026-12-30 | Opus  | part 1, connecting and starting (`b589101`, from `b2b030a` only `whole.ts` and `run.ts`) | 0         | 7     | 3       | 0      |
 | 2026-12-30 | Opus  | part 2, script and list of calls (`be23efd`)                                             | 0         | 4     | 3       | 0      |
+| 2026-12-30 | Opus  | part 3, seeing and operating (`6c1ae28`, from `b2b030a` only the group Screen)           | 0         | 8     | 4       | 0      |
 
 ## Part 1: connecting and starting
 
@@ -78,6 +79,50 @@ All open.
 - **`call` reads nothing while something plays, so `mpc.sequencer.IsPlaying` can never say yes.** Decided that way; `state` tells whether something plays.
 - **`stop` leaves out `mpc.sequencer.Stop` if `StopAllClips` gives an error.** No such error is known, and the answer names it, so the check fails visibly.
 - **Not every pair of values of `HasClip` and `TriggerClip` was tried.** The requirements ask for the two ends of each range; for `TriggerClip` rows 1 and 6 are found in the research.
+
+### Missed
+
+None so far.
+
+## Part 3: seeing and operating
+
+Compared with the state of the branch at `8692ba2`. For the gaps in the tests, single lines were changed in a copy and the tests of the end-to-end test were run there; the behaviour of
+`operate.ts` was tried with a made-up screen. Nothing was run on the MPC.
+
+### Important
+
+None.
+
+### Small
+
+All open.
+
+1. **Several safety rules of operating have no test that notices when they are gone.** All tests of the end-to-end test stay green (each tried) if `type` no longer checks project and screen
+   before the tap, or no longer before the keys; if `tidy` also taps in another project, never stops the playback, or does not close the keyboard; if a picture is taken on another screen
+   than expected; if a character without a key is let through; if the codes of Esc and Backspace are wrong. The made-up MPC always reports `playing=no`, and no check types Esc or Backspace.
+   The code itself is right in all of this, as far as reading shows. Proposal, to be done first: the table "no input is sent" also for `type`,
+   and a few cases for `tidy` with an operator alone.
+2. **That the picture of a failure comes before tidying up is not tested.** With `tidy` moved before the picture everything stays green (tried); the test only looks for the tap that closes the menu,
+   although its comment says "after the picture". Proposal: compare the order, or the content of the picture.
+3. **A keyboard that opens after the 2 s stays open.** `type` then fails rightly without a key, but `tidy` does not know of the keyboard and taps three times on the place of `close` behind it. The menu stays open
+   (tried with a made-up screen, keyboard after 2.2 s), so the run would end at the next loading instead of only the group failing. Whether the MPC is ever that slow is not known.
+   Proposal: if a menu is still open after its button was tapped, tap `back` of the keyboard once; to be tried on the device.
+4. **After typing with Esc the next tap goes into the open keyboard.** The script does not name the keyboard, so the look before the input passes, although `operate.ts` knows that it is open
+   (tried with a made-up screen). No check uses Esc today. Proposal: refuse an input while the keyboard is known to be open.
+5. **`tidy` looks first and then connects.** Between reading the state and the tap lie the connection and the wait for a still picture, several seconds at worst; every other input looks last.
+   Proposal: read the state again after the wait, as `ready` does. Found by reading.
+6. **The check of the refused input takes any error as the refusal.** With an area that is not in the map the group Screen passes all the same (tried). Proposal: accept only the
+   message with the expected and the found screen.
+7. **The picture of a failure does not say if it was still moving.** `failure` does not use what `still` answers (tried); the requirements want the report to say so for a picture taken at
+   the limit. Proposal: the same "(still moving)" as for the other pictures.
+8. **Two leftovers.** `TRACK_NAMES` in `groups.ts` is not used anywhere, and the picture of an early end is called `ended-failure.png`, in the design `ended.png`.
+
+### Dropped
+
+- **A menu that `CurrentPopup` does not name is not noticed before an input.** Known and written down (D23); the script interface offers nothing better.
+- **A tap on a menu that opens slowly would fail, because the look comes only once.** The wait for a still picture lies before it, and the group has passed on the device; no case is known.
+- **The drag check is content with any lower volume.** The criterion asks for no more, and the third picture is there for the clear difference.
+- **The operation is called `ask` in the code and `picture` in the design.** A matter of taste; `docs/process/build.md` uses the name of the code.
 
 ### Missed
 
