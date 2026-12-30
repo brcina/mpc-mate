@@ -1,7 +1,7 @@
-# 065 E2e screenshot: research so far
+# 065 E2e screenshot: research
 
-2026-12-30, MPC Live III, firmware 3.11.0.12. Not finished; goes into `requirements.md` once the intent is approved. Trial code: branch
-`research/065-e2e-screenshot`, `specs/065-e2e-screenshot/tools/` (`run.sh`, `screen.ts`, `listen.ts`, `api.ts`, `mpcapi.lua`; `fake.ts` checks the client
+2026-12-30, MPC Live III, firmware 3.11.0.12. Finished, except where marked. Trial code: local tag
+`archive/065-e2e-screenshot`, `specs/065-e2e-screenshot/tools/` (`run.sh`, `screen.ts`, `listen.ts`, `api.ts`, `mpcapi.lua`; `fake.ts` checks the client
 without an MPC). Protocol: SDK, `features/protocols/screen-sharing/`.
 
 ## For each expectation
@@ -39,11 +39,13 @@ without an MPC). Protocol: SDK, `features/protocols/screen-sharing/`.
 - One client at a time (SDK).
 
 - Launching: columns count from 0 (0 is the first track), rows from 1; row 0 is the arrangement. Stopping: `StopAllClips` and `mpc.sequencer.Stop`.
-- Getting to a view by touch is unreliable: the menu button exists only in Main Mode, and a tap on Clip Matrix ended in the Track Mixer (cause
-  unknown). `RequestModeChange` is the other way, not tried here for the main views.
+- Screens: `RequestModeChange` opened Clip Matrix, Arrange, Grid View, List Edit, Track Edit, Pad Mixer, Track Mixer and Main Mode, 1 to 2 s each
+  until the picture was still; `CurrentMode` names the screen. An unknown name does nothing. By touch it is unreliable: a tap on Clip Matrix ended in
+  the Track Mixer (cause unknown).
+- The switches lie in `/data/Settings/MPC/MPC.settings` as `Enhancements.<name>`, 0 or 1, also `RemoteScreenAllowControl` and `RemoteScreenShareAudio`.
+  The passwords lie in the same file in plain text: read only the names needed.
 - `Pads` in the bar at the top switches the real pads between 4x4 and 8x8: not a harmless tap.
 
-## Still to do
+## Not tried
 
-1. Smallest scale between 0.35 and 0.5, if it matters.
-2. Close the research: tag `archive/065-e2e-screenshot`, delete branch and worktree, tools worth keeping to `main`.
+- The smallest scale between 0.35 and 0.5; the volume knob against the recorded level.

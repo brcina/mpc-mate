@@ -32,3 +32,23 @@ decided, what else was possible, why this one. Newest at the bottom.
   function is tried when a spec needs it, with a valid index (user, 2026-12-30).
 - Sound for a check comes from a clip launched through the script interface, not from notes over USB MIDI: those stayed silent, the clip was
   recorded (2026-12-30).
+
+## For the requirements
+
+Decided by the assistant (2026-12-30), unless marked. The points above hold as well.
+
+- **D1 The check for seeing, operating and hearing comes before the safety copy.** So a run that cannot start leaves nothing on the MPC (as 038/D11).
+- **D2 The switches are read from `/data/Settings/MPC/MPC.settings` over SSH**, read only and only these names. Instead of finding out by trial: "Allow Remote Control" is not
+  visible in the protocol. The same reading before and after shows what a crash has switched off.
+- **D3 Screens are changed by script (`RequestModeChange`), not by touch.** Eight screens tried, 1 to 2 s each, an unknown name does nothing. By touch the way depends on
+  the screen that is open, and a tap once ended in the wrong one.
+- **D4 The assistant judges pictures; the test only collects them** with the question each has to answer. Instead of comparing pixels (user, build.md). They never count as
+  passed, or a run nobody has looked at would seem green.
+- **D5 If the MPC cannot be seen, operated or heard, no group runs**, also not those of 038 that need no screen. The intent says so (E5). Price: with Share Audio off there is no
+  test at all.
+- **D6 One list of allowed calls, checked by the script on the MPC**, not only on the laptop: a mistake there is what crashes the app. Follows from the user's rule to call only
+  what is proven.
+- **D7 The pass compares names and errors with a result kept in the repo**, not with the last run on the laptop: that one is lost with the worktree or an emptied folder.
+- **D8 Below -60 dBFS is silence.** Measured: digital silence without a clip, a peak of -9.3 dBFS with one, an end that faded within 0.23 s.
+- **D9 The crash case is tried only against the made-up MPC.** A real crash switches off all enhancements, and only the user can switch them on again.
+- **D10 A report after a crash changes nothing on the MPC**: the minidump is copied, not deleted.
