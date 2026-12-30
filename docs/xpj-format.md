@@ -129,6 +129,14 @@ loaded preset is in
 `program.plugin.plugin.presetName` (all plugin tracks of the 5 sample projects have it). `presetEdited` is next to it;
 its meaning is not verified. `category` there is only "Synth" or empty, not the preset's category.
 
+`program.plugin.plugin.programNumber` is the position of the preset among the `.xpl` files of the plugin, counted from 0
+(2026-12-29, az0x 5.0.18): the factory presets in name order, then those of the expansion, then those saved by the user.
+It is not the number in the file name. The category of a preset is in that file name, `NNN-Category-Name.xpl`. The folder
+of a plugin is `<manufacturerName> - <pluginFormatName> - <name>` without `:`, its files in `Presets/` under
+`/usr/share/Akai/Content/Synths/`, `/synths/Synths/`, `/nvme/Synths/` or `/media/<drive>/Synths/`; expansions in
+`/nvme/Plugin Expansions/<plugin>/Preset Banks/<bank>/`; presets of the user in `Plugin Presets/Instruments/<plugin>/`
+(`/nvme/MPC Documents` or a drive), named `<name>.xpl`. Not checked: the order with more than one bank.
+
 ### 4.1.1 Transposition and velocity scale ✅
 
 Three levels add up on the device (checked 2026-12-05 on a copy of Berlin-34): the track's `transposition`, the

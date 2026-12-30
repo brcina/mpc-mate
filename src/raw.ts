@@ -43,7 +43,7 @@ export interface RawProgram {
   padNoteMap?: { noteForPad?: Record<string, number> };
   /** `coarseTune`, `fineTune`: the program's tune (Program Edit), for all its pads. */
   drum?: { instruments?: RawInstrument[]; coarseTune?: number; fineTune?: number };
-  plugin?: { plugin?: { description?: RawPluginDescription; presetName?: string } };
+  plugin?: { plugin?: { description?: RawPluginDescription; programNumber?: number; presetName?: string } };
   samples?: RawSampleEntry[];
 }
 
@@ -87,6 +87,8 @@ export interface RawInstrument {
 export interface RawPluginDescription {
   name?: string;
   isInstrument?: boolean;
+  manufacturerName?: string;
+  pluginFormatName?: string;
 }
 
 export interface RawSequence {

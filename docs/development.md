@@ -41,6 +41,7 @@ mpc-mate/
 │  ├─ render.ts    text output (for assistants and the terminal)
 │  ├─ sound.ts     "Pad sound" block: lengths, trigger mode, mute groups
 │  ├─ samples.ts   sample files of a project: WAV headers, cache
+│  ├─ presets.ts   category of each instrument preset, from the file names on the MPC
 │  ├─ wav.ts       WAV header → rate and frames
 │  ├─ script.ts    what a built Lua device script must look like
 │  ├─ install.ts   install a built script on the MPC, remove it, restart the app

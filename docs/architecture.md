@@ -24,7 +24,7 @@ flowchart LR
   end
 
   mate <-- "USB MIDI (SysEx):<br/>request and answer,<br/>about 50 ms" --> script
-  mate -- "SSH, files only:<br/>read the .xpj,<br/>fetch the copy,<br/>install the script" --> mpc
+  mate -- "SSH, files only:<br/>read the .xpj,<br/>fetch the copy,<br/>list preset files,<br/>install the script" --> mpc
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
@@ -39,8 +39,8 @@ flowchart LR
 - **Request and answer** (what is selected, write a clip, save the copy, reload, ping) are small and go over USB MIDI
   as SysEx: about 50 ms instead of one to two seconds ([ADR 0012](adr/0012-commands-over-usb-midi-files-over-ssh.md)).
   The port is opened per command and locked; commands of one computer take turns.
-- **Files** go over SSH: the saved `.xpj`, the copy of the open project (so the notes), sample headers and the files of
-  the script on install. All SSH calls share one connection.
+- **Files** go over SSH: the saved `.xpj`, the copy of the open project (so the notes), sample headers, the names of the preset files
+  and the files of the script on install. All SSH calls share one connection.
 - **Without the cable** there are no commands and the tool says so. Reading saved projects over SSH still works.
 - **Without the script**, `mpc-mate` reads only what the MPC has saved (the `.xpj`), over SSH. That is version 1
   ([ADR 0001](adr/0001-read-xpj-over-ssh.md)).
@@ -50,22 +50,22 @@ flowchart LR
 
 The CLI and the MCP server are two entrances to the same functions.
 
-| CLI                        | MCP tool                       | USB MIDI (command to the script) | SSH (files)                   | Changes the MPC                     |
-| -------------------------- | ------------------------------ | -------------------------------- | ----------------------------- | ----------------------------------- |
-| `list`                     | –                              | –                                | find projects                 | no                                  |
-| `overview`                 | `get_overview`                 | `state`, then `save`             | find projects, fetch the copy | no                                  |
-| `sequence`, `material`     | `get_sequence`, `get_material` | `ping`, then `save`              | find projects, fetch the copy | no                                  |
-| `fetch`                    | –                              | `ping`, then `save`              | find projects, fetch the copy | no                                  |
-| the same with a project    | –                              | –                                | find projects, fetch the file | no                                  |
-| `state`                    | `get_current_state`            | `state`                          | –                             | no                                  |
-| `write`                    | `write_clip`                   | `write`                          | –                             | new clip in an empty slot           |
-| `take-back`                | `take_back_clip`               | `takeback`                       | –                             | removes that clip                   |
-| `ping`                     | –                              | `ping`                           | –                             | no                                  |
-| `script install`           | –                              | `ping`, then `reload`            | copy the script               | installs, loads it again            |
-| `script install --restart` | –                              | waits for `ready`                | copy the script, restart      | closes the open project             |
-| `script reload`            | –                              | `reload`                         | look for other scripts        | loads the script again              |
-| `script remove`            | –                              | –                                | delete the script             | removes it                          |
-| `script remove --restart`  | –                              | –                                | delete the script, restart    | removes it, closes the open project |
+| CLI                        | MCP tool                       | USB MIDI (command to the script) | SSH (files)                       | Changes the MPC                     |
+| -------------------------- | ------------------------------ | -------------------------------- | --------------------------------- | ----------------------------------- |
+| `list`                     | –                              | –                                | find projects                     | no                                  |
+| `overview`                 | `get_overview`                 | `state`, then `save`             | find projects, copy, preset names | no                                  |
+| `sequence`, `material`     | `get_sequence`, `get_material` | `ping`, then `save`              | find projects, copy, preset names | no                                  |
+| `fetch`                    | –                              | `ping`, then `save`              | find projects, fetch the copy     | no                                  |
+| the same with a project    | –                              | –                                | find projects, file, preset names | no                                  |
+| `state`                    | `get_current_state`            | `state`                          | –                                 | no                                  |
+| `write`                    | `write_clip`                   | `write`                          | –                                 | new clip in an empty slot           |
+| `take-back`                | `take_back_clip`               | `takeback`                       | –                                 | removes that clip                   |
+| `ping`                     | –                              | `ping`                           | –                                 | no                                  |
+| `script install`           | –                              | `ping`, then `reload`            | copy the script                   | installs, loads it again            |
+| `script install --restart` | –                              | waits for `ready`                | copy the script, restart          | closes the open project             |
+| `script reload`            | –                              | `reload`                         | look for other scripts            | loads the script again              |
+| `script remove`            | –                              | –                                | delete the script                 | removes it                          |
+| `script remove --restart`  | –                              | –                                | delete the script, restart        | removes it, closes the open project |
 
 With a copy younger than `copyMaxAgeSeconds`, reading takes no new one: no `save` and no fetch. A project that is named but
 open on the MPC is read like the open one.
@@ -114,7 +114,7 @@ flowchart LR
   the MPC at this moment. The file knows it as of the last save.
 - **Why notes need the file:** the API can add notes to a clip but does not give them back in a form the script can read.
 - **From neither:** the name of the open project comes from the settings file `CurrentProject`, the length of a sample from
-  its WAV header, both over SSH. Estimated key, chords and note lengths are worked out by `mpc-mate` (`theory.ts`).
+  its WAV header, the category of a preset from the name of its file on the MPC (`presets.ts`), all over SSH. Estimated key, chords and note lengths are worked out by `mpc-mate` (`theory.ts`).
 
 ## The modules on the computer
 
@@ -128,6 +128,7 @@ flowchart TB
   current["current.ts<br/>the open project"]
   parse["xpj.ts, parse.ts, model.ts<br/>file to song model"]
   source["source.ts<br/>which file, new copy or not"]
+  presets["presets.ts<br/>categories of the presets"]
   state["state.ts<br/>what is in front of you"]
   write["write.ts<br/>write, take back"]
   install["install.ts<br/>install, reload"]
@@ -143,6 +144,8 @@ flowchart TB
   cli --> install
   current --> parse
   current --> source
+  current --> presets
+  presets --> ssh
   source --> ssh
   source --> channel
   state --> channel
@@ -156,7 +159,7 @@ flowchart TB
 
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef device fill:#22c55e,stroke:#14532d,color:#000
-  class cli,views,current,parse,source,state,write,install,channel,midi,ssh ai
+  class cli,views,current,parse,source,presets,state,write,install,channel,midi,ssh ai
   class mpc device
 ```
 
@@ -190,7 +193,10 @@ sequenceDiagram
       F-->>M: copy.xpj and sample headers
     end
   end
-  Note over M: decode, parse, render
+  Note over M: decode, parse
+  M->>F: SSH: file names in the preset folders of its plugins
+  F-->>M: 005-Bass-Dim Dog.xpl, …
+  Note over M: find the categories, render
   M-->>A: overview as text
 ```
 

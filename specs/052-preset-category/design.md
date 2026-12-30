@@ -133,10 +133,10 @@ below the line `Source: …`, like the line for "not read". It is part of `prese
 
 ## Tasks
 
-- [ ] Read plugin description and `programNumber` (`raw.ts`, `parse.ts`, `model.ts`)
-- [ ] `presets.ts`: script and reading its output
-- [ ] `presets.ts`: finding the category, with collision and assumption
-- [ ] Connect in `current.ts` and `cli.ts`, lines for "not read" and for a collision
-- [ ] Output in `render.ts`
-- [ ] Instructions in `mcp.ts`
-- [ ] `docs/architecture.md`, `docs/xpj-format.md`, README if it shows the output
+- [x] Read plugin description and `programNumber` (`raw.ts`, `parse.ts`, `model.ts`)
+- [x] `presets.ts`: script and reading its output
+- [x] `presets.ts`: finding the category, with collision and assumption
+- [x] Connect in `current.ts` and `cli.ts`, lines for "not read" and for a collision
+- [x] Output in `render.ts`
+- [x] Instructions in `mcp.ts`
+- [x] `docs/architecture.md`, `docs/xpj-format.md`, README if it shows the output

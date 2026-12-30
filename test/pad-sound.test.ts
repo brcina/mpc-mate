@@ -114,8 +114,8 @@ test("017/D4: through the MCP tools, the headers are read once with the project 
   assert.ok(first.content[0]!.text.endsWith(`Pad sound:\n${KEYS}`), first.content[0]!.text);
   const callsAfterFirst = mpc.calls.length;
   await h.get_material({ scene: 1, tracks: ["TrapSoul"] });
-  // one discovery call more, no transfer and no header read
-  assert.equal(mpc.calls.length, callsAfterFirst + 1);
+  // one discovery call and the preset list (052/D1), no transfer and no header read
+  assert.equal(mpc.calls.length, callsAfterFirst + 2);
   assert.equal(mpc.calls.filter((c) => c.input?.startsWith("d='")).length, 1);
 });
 

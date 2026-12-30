@@ -350,6 +350,7 @@ test("016/D10, AC5, AC11: --pad and material --bars give the views' text; --pad 
   const withSamples = (path: string) => {
     const project = loadProject(path);
     project.sampleFiles = localSampleFiles(path, project.name!, wantedFiles(project));
+    project.presetNotice = "Preset categories not read: local file.";
     return project;
   };
   assert.equal(

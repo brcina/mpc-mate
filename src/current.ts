@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { FetchFailure } from "./errors.ts";
 import type { Project } from "./model.ts";
 import { parseProject } from "./parse.ts";
+import { loadPresetCategories } from "./presets.ts";
 import { loadSampleFiles } from "./samples.ts";
 import { resolveSource, type Deps, type ResolvedSource } from "./source.ts";
 import { decodeXpj } from "./xpj.ts";
@@ -64,6 +65,9 @@ async function readCurrentProject(deps: Deps, state: boolean): Promise<CurrentPr
     memo = { key, project };
   }
   // the memo keeps the parsed project; the sample files are looked up on every call (cache file: cheap, failures retried)
-  const sampleFiles = await loadSampleFiles(source, deps, memo.project);
-  return { project: { ...memo.project, sampleFiles }, line: source.line, ...(source.state && { state: source.state }) };
+  const [sampleFiles, project] = await Promise.all([
+    loadSampleFiles(source, deps, memo.project),
+    loadPresetCategories(source, deps, memo.project),
+  ]);
+  return { project: { ...project, sampleFiles }, line: source.line, ...(source.state && { state: source.state }) };
 }

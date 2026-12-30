@@ -150,7 +150,7 @@ test("parseProject: tracks, kinds, plugin, pads", () => {
 
   const bass = p.tracks[1]!;
   assert.equal(bass.mute, true);
-  assert.deepEqual(bass.plugin, { name: "Hype", preset: "Analog Thump" });
+  assert.deepEqual(bass.plugin, { name: "Hype", preset: "Analog Thump", maker: "AIR Music Technology" });
   assert.deepEqual(bass.pads, []);
 });
 

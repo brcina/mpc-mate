@@ -36,8 +36,11 @@ export const INSTRUCTIONS = [
     '(passing tones, blue notes), so ask when they look unintended. Take the register of a track from the "sounds" ' +
     'part of its range line (the range itself when there is none); where the "Pitch not read" line lists a track, ' +
     "ask whether the instrument shifts octaves before advising on register. " +
-    "A preset name hints at a track's role (bass, pad, lead) but does not " +
-    "prove it.",
+    'The "category" behind a preset name is what the MPC shows for it, and it says what the sound is (bass, pad, ' +
+    'lead), not the name. For "category unknown" say that it is unknown and do not guess from the name. For ' +
+    '"category User", a preset the user saved, add which category the name suggests and say that this is your guess ' +
+    '(none if the name suggests none). "probably …" after either names presets of the same name, pass it on as an ' +
+    'assumption. A line "Preset numbers do not fit the MPC" goes to the user once per conversation.',
   // How to answer
   'The first line of every result (after a READ-ONLY MODE notice or the "In front of you" line of the overview, if there is one) says where the data comes from and how old it is. If it is old, say so and suggest saving on the MPC. "copy of" is the state in the ' +
     'MPC\'s memory at that time, unsaved changes included. If a name in the "In front of you" line differs from the copy, the line is right: it is newer. When there is no copy, the result is only the reason, with the \"In front of you\" line if the script gave one: ' +

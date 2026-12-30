@@ -49,6 +49,7 @@ export interface FakeMpc {
 
 /** The call that reads the WAV headers of a sample folder (017). */
 export const isSamplesCall = (input?: string) => input?.startsWith("d='") ?? false;
+export const isPresetCall = (input?: string) => input?.startsWith("list() {") ?? false;
 
 /** The lines of 007 in the output of discovery: when `CurrentProject` was written, the clock, the script. */
 export const stateLine = (currentMtime: number, now: number, script = true, app = "start-1") =>
@@ -198,17 +199,19 @@ export const noMidi: OpenPort = async () => {
   throw new Error("this test must not open the USB MIDI port");
 };
 
-/** Fake `ssh`: discovery (`sh -s`) returns `discovery`, `cat '<path>'` returns `files[path]`, the sample header script returns `samples` (default: no folder). */
+/** Fake `ssh`: discovery (`sh -s`) returns `discovery`, `cat '<path>'` returns `files[path]`, the sample header script returns `samples` (default: no folder), the preset list returns `presets` (default: no folders). */
 export function fakeMpc(
   discovery: SshResult,
   files: Record<string, Buffer> = {},
   samples: SshResult = ok("NODIR\n"),
+  presets: SshResult = ok("END\n"),
 ): FakeMpc {
   const calls: FakeMpc["calls"] = [];
   const run: SshRunner = async (args, options) => {
     const input = options.input?.toString();
     calls.push({ args, ...(input !== undefined && { input }) });
     if (isSamplesCall(input)) return samples;
+    if (isPresetCall(input)) return presets;
     if (args.includes("sh")) return discovery;
     const cmd = args[args.length - 1]!;
     const m = /^cat '(.*)'$/.exec(cmd);

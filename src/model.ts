@@ -39,6 +39,8 @@ export interface Project {
   padPerformChromatic: boolean;
   /** Where the sample files (WAV headers) are looked up; every file is `missing` until the loader sets it. */
   sampleFiles: SampleFiles;
+  /** Said once below the source line: categories not read, or presets whose number did not fit. */
+  presetNotice?: string;
 }
 
 export interface PadPerform {
@@ -93,6 +95,14 @@ export interface PluginInfo {
   name: string;
   /** Name of the loaded preset; the sound may have been changed since. */
   preset?: string;
+  /** Manufacturer and format, as in the name of the plugin's folder on the MPC. */
+  maker?: string;
+  format?: string;
+  isInstrument?: boolean;
+  /** `programNumber`: the position of the preset among the files of the plugin. */
+  presetNumber?: number;
+  /** What the MPC has for the preset, as shown; only after a lookup. */
+  category?: string;
 }
 
 export interface Pad {
