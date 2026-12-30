@@ -1,6 +1,6 @@
 # 051 Design
 
-How [requirements.md](requirements.md) is built. **Status:** draft (waits for the rest of Q1: does the copy show a clip with a recording?)
+How [requirements.md](requirements.md) is built. **Status:** ready 2026-12-30
 
 ## Chosen way
 
@@ -148,8 +148,7 @@ track in the test project and `test/talk.ts`; both change the same files.
 
 **Unknown, to be tried on the MPC:**
 
-1. Is a clip with a recording in the copy, with its name (Q1, together with 045/T2)? Only a clip made with `CreateClip` on an audio track was seen there. If not, the overview has to take
-   these clips from the places of the script, if that names them. This changes stage 1 and possibly E1, so it is answered **before the build**.
+1. Answered: a clip with a recording is in the copy with its name (Q1, seen by the user, 2026-12-30).
 2. Does `InsertRows` put a scene above an existing one and move the clips down? So far it was only used at the end of the matrix. It concerns only how the test makes the move; it goes
    onto the list of calls of 065. If not, the test copies the clip with its name one scene down and deletes the old one.
 

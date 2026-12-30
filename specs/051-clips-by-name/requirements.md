@@ -25,7 +25,7 @@ Found out on the laptop on 2026-12-30, from the code and the sample projects. Wh
 
 | Expectation | Answer                                                                                                                                                                                                                                                                                 |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| E1          | Yes: the copy holds the names of scenes and clips, also of clips without notes (Berlin-35, scene 5, `Lead 2`). Clips on audio tracks: `unknown` (Q1).                                                                                                                                  |
+| E1          | Yes: the copy holds the names of scenes and clips, also of clips without notes (Berlin-35, scene 5, `Lead 2`). Clips on audio tracks: yes (Q1, seen by the user).                                                                                                                      |
 | E2          | Yes: a scene can be asked for by name today, a clip cannot yet.                                                                                                                                                                                                                        |
 | E3          | Yes: `SetClipName` works (008, 040). That the names are telling is a matter of the texts for the assistant.                                                                                                                                                                            |
 | E4          | Yes. It happens in real songs: Berlin-32 has seven clips named `Chorus` in two scenes. Two scenes with the same name in words: no sample has them.                                                                                                                                     |
@@ -33,13 +33,13 @@ Found out on the laptop on 2026-12-30, from the code and the sample projects. Wh
 
 ## Open questions
 
-- **Q1 Does the copy show clips on audio tracks, with their names?** (E1) `unknown`: no sample project has one. Needs the MPC, answered before the design
-  is finished.
+- **Q1 Does the copy show clips on audio tracks, with their names?** (E1) yes, see the answer at the end. No sample project has one.
   - _Trial:_ in the test project, an audio track with a named clip; save a copy, look in the clip matrix.
   - _Yes, if_ the scene holds an entry for that track with the name.
   - _If no:_ the script may still give place and name (T1). If it does not either, the overview says for such a track that its clips are not shown, and that
     goes to the user, as E1 says all.
     Partly answered on 2026-12-30: a clip made with `CreateClip` on an audio track is in the copy, with name and place (T1). A clip with a recording was not tried (045/T2).
+    **Answered: yes,** the user has seen it (2026-12-30); no further trial.
 - **Q2 Is it all right that a move the user makes is noticed up to 30 s late?** (E5) Answered by the user on 2026-12-30: only if the API has nothing
   faster. It has: the script reads the places directly (D15).
 
@@ -109,7 +109,7 @@ flowchart TD
 - Every scene with a clip or with a name of its own is listed with number and name, and below it every clip with track and name. Nothing is
   filtered, default names and names equal to the track included.
 - A clip in which no note plays is listed and marked. Why (empty, muted, outside the played range) is not said there.
-- A clip on an audio track is marked as a recording, not as one in which no note plays (D13; whether the copy shows it: Q1).
+- A clip on an audio track is marked as a recording, not as one in which no note plays (D13; the copy shows it, Q1).
 - A name of its own is one that is not only a figure. The other scenes take one line. What the overview says about scenes today (longest clip, same notes) stays.
 - What counts as song content does not change: only notes that play ([ADR 0003](../../docs/adr/0003-audible-notes-only.md)).
 
@@ -220,7 +220,7 @@ Names in the overview:
 - [ ] **AK3** Asked for by number or name, a scene with only such clips and an empty scene are found: the answer names the clips with their marks, or says that there is
       none. A number the MPC does not have is not found (E1, E2; D4) · `npm test`.
 - [ ] **AK4** A clip on an audio track is listed with its name and marked as a recording; asked for by name, the answer says so and gives its place (E1, E2; D4, D13) ·
-      e2e with a prepared clip; waits for Q1.
+      e2e with a prepared clip.
 
 Asking by name:
 
