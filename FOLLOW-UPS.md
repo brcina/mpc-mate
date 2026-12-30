@@ -336,10 +336,21 @@ is installed and removed by the CLI instead of copied by hand (seen in the devic
 
 ### A copy takes away the warning about unsaved changes
 
-After `mpc.project.Save` to another file the MPC loads a project without asking about unsaved changes
+Important, probably a bug: to be taken up as a spec of kind `bug`. After `mpc.project.Save` to another file the MPC loads a project without asking about unsaved changes
 ([038](specs/038-e2e-on-device/requirements.md), T9). That probably holds for every copy `mpc-mate` makes. Not tried: whether the MPC still asks
 when a song is opened by hand after a copy, and whether AutoSave still runs. If it does not ask, the user has to be told; the
 end-to-end test, too, says nothing when it stops after its safety copy (AI review of 038, 2026-12-29).
+
+### Device questions before "Ready"
+
+The [Definition of Ready](CONTRIBUTING.md#definition-of-ready) allows `unknown` only if the answer cannot change the design;
+otherwise it is checked on the MPC first. Reason: 038 settles three unknowns only in the build (user, 2026-12-29).
+
+### Rename the follow-ups to backlog, and the board folder to board
+
+`FOLLOW-UPS.md` is the backlog of the tool and becomes `BACKLOG.md`; `backlog/` holds the board and becomes `board/` (user,
+2026-12-30). Backlog.md allows another folder through `backlog.config.yml` (not tried); `tools/specs/board.ts` names `backlog/`
+itself. After 052, and while nobody else works on the board.
 
 ### Presets with a space at the end of the name
 

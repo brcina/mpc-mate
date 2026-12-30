@@ -176,6 +176,8 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 - [ ] [script install with source and target](FOLLOW-UPS.md#script-install-with-source-and-target)
 - [ ] [A copy takes away the warning about unsaved changes](FOLLOW-UPS.md#a-copy-takes-away-the-warning-about-unsaved-changes)
 - [ ] [Presets with a space at the end of the name](FOLLOW-UPS.md#presets-with-a-space-at-the-end-of-the-name)
+- [ ] [Device questions before "Ready"](FOLLOW-UPS.md#device-questions-before-ready)
+- [ ] [Rename the follow-ups to backlog, and the board folder to board](FOLLOW-UPS.md#rename-the-follow-ups-to-backlog-and-the-board-folder-to-board)
 
 ## Under observation
 
