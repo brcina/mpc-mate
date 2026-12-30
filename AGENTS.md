@@ -36,7 +36,7 @@ What to do depends on the phase:
   build). Create the branch `spec/NNN-…` from `main`, run the spec check with a small model, have a separate agent write the
   end-to-end checks and see them fail, then build until they pass (models: `docs/process/build.md`). A bug gets a failing test
   before its fix.
-- **Review:** AI review by a separate agent ("Review" in `docs/process/build.md`, also when it is per part or left out), findings into `review.md` on `main`, fix
+- **Review:** AI review by a separate agent ("Review" in `docs/process/build.md`, also when it is per stage or left out), findings into `review.md` on `main`, fix
   them, run the end-to-end test, write the proof for each expectation into "Outcome", decide whether the user has to read the
   code ("Is the code review needed?"). If not, do not ask: write down the reason and open the pull request. Otherwise start
   difit, and ask before opening the pull request. Comments from the reviews never go onto GitHub. Never merge.

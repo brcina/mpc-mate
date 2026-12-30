@@ -31,17 +31,23 @@ end-to-end test (first see whether the answer of the MPC can be recorded and pla
 gets a test that forces the order of events or repeats it many times; where no behaviour changes (typing errors, docs) no
 test is needed.
 
-Only the record of the build is written on the branch: ticked tasks, ticked criteria and "Outcome".
+Only the record of the build is written on the branch: ticked criteria and "Outcome".
 
-## Parts
+## Stages
 
-The design cuts a spec into parts that can be tested on their own (table "Parts" in `design.md`, user, 2026-12-30). A part is
-not a spec of its own: no files, card or pull request of its own.
+The design cuts a spec into stages that can be tested on their own (table "Stages" in `design.md`, user, 2026-12-30). A stage is
+not a spec of its own: no files or pull request of its own.
 
-- Each part names its files, the acceptance criteria it meets and the check that proves them (`npm run e2e`, or `npm test`
-  while the end-to-end test cannot check it). A part without a check of its own belongs to another one.
-- The parts are built in order, one commit each, with the tests green before the next one starts.
-- A small spec is one part. More than about five parts mean that the spec is too big.
+- Each stage names its files, the acceptance criteria it meets and the check that proves them (`npm run e2e`, or `npm test`
+  while the end-to-end test cannot check it). A stage without a check of its own belongs to another one.
+- The stages are built in order, one commit each, with the tests green before the next one starts.
+- A small spec is one stage. More than about five stages mean that the spec is too big.
+- With more than one stage, each gets a card below the card of the spec, made with the design:
+  `npm run backlog -- task create -p SPEC-051 "Hearing" --ac "AK14 sound from start to stop"`. It holds only what is needed to build
+  the stage: one line per criterion with its number, the files, the check and the places to read (`-d`). The text of the spec
+  is not copied: it is binding, and a copy goes stale.
+- The builder is given the card of the stage and reads the card of the spec for the whole picture. The builder takes the card of
+  the spec, never that of a stage. A stage is done when its commit is made: tick its criteria and move its card to "Done".
 
 ## Review
 
@@ -51,10 +57,10 @@ artificially small).
 
 1. `npm test`, `npm run typecheck`, `npm run format:check` and `npm run links` green: the same steps as the check on GitHub.
 2. AI review by a separate agent in a fresh context: it knows nothing of the conversation that wrote the code and
-   gets only the diff, `intent.md`, `requirements.md`, "Chosen way" and "Parts" of the design, and a short list of the
+   gets only the diff, `intent.md`, `requirements.md`, "Chosen way" and "Stages" of the design, and a short list of the
    standards that apply to this diff. It looks up ADRs, glossary and other places only where it needs them, and does not
    run the tests again (step 1). One review for the whole spec; if the diff has more than about 400 changed lines without
-   tests (a first guess), one review per [part](#parts), each in a fresh context with only its commits and criteria.
+   tests (a first guess), one review per [stage](#stages), each in a fresh context with only its commits and criteria.
    **No AI review** for a diff under about 50 changed lines without tests that writes nothing on the MPC, cannot delete
    data and touches no security, lock or open port; the reason goes into the process log and onto the card. It
    checks four things: does the code do what the spec asks, nothing missing, nothing extra; does it follow the
@@ -84,7 +90,7 @@ artificially small).
    goes on. Only a really large change, or one the user asks to see, gets another round in difit.
 
 6. Before the first push the assistant tidies up the branch: rebased onto `main` and squashed to a few commits, as a rule one
-   per spec, or one per part if it was built in parts. Review fixes go into the commit they belong to. The check is the same
+   per spec, or one per stage if it was built in stages. Review fixes go into the commit they belong to. The check is the same
    as for `main` ("Conventions"): the content is the same before and after. What the reviews found is in the
    [process log](#process-log) by then.
 

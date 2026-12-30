@@ -9,11 +9,13 @@ be redone later), what else was considered.
 
 ## Modules
 
-Which files, which responsibility.
+Which files, which responsibility. For each module: what it hides, and what has to change when the next case of the same kind
+is added.
 
 ## Interfaces and data
 
-Types, formats, commands on the device.
+Only what another part, the user or the MPC relies on, or what is costly to get wrong. Nothing the code says by itself: no
+types, signatures or steps of an algorithm. Measured values go into `research.md`. One `###` heading per stage.
 
 ## Errors
 
@@ -23,13 +25,11 @@ How failures are detected and passed on.
 
 What is tested how; what is faked.
 
-## Parts
+## Stages
 
-One line is enough for a small spec: one part. Otherwise, in the order they are built ("Parts" in `docs/process/build.md`):
+One line is enough for a small spec: one stage. Otherwise, in the order they are built ("Stages" in `docs/process/build.md`):
 
-| Part | Files | Criteria | Check that proves it |
-| ---- | ----- | -------- | -------------------- |
+| Stage | Files | Criteria | Check that proves it |
+| ----- | ----- | -------- | -------------------- |
 
-## Tasks
-
-- [ ] …
+Each stage gets a card below the card of the spec ([build.md](../../docs/process/build.md#stages)); there is no list of tasks here.

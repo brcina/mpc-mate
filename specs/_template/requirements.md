@@ -32,7 +32,7 @@ User-visible behaviour: commands, output examples, messages, configuration.
 
 Each with its expectation and how the end-to-end test checks it: start, action, expected result; or why it cannot.
 
-- [ ] … (E1) · e2e: …
+- [ ] **AK1** … (E1) · e2e: …
 
 ## Outcome
 

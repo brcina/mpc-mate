@@ -111,7 +111,7 @@ reports it as a short list (met or not), with the acceptance criteria and the no
 5. Every expectation (E1, E2, …) has at least one acceptance criterion, every criterion traces to a decision and says how
    the [end-to-end test](build.md#end-to-end-test) checks it, or why it cannot.
 6. `design.md` covers every criterion. Under "Chosen way" it says why this way is clean, not a hack, and what else was
-   considered.
+   considered. With more than one stage, each has its [card](build.md#stages).
 7. Questions about the device are checked on the device, or marked `unknown`.
 8. No conflict with other specs.
 
