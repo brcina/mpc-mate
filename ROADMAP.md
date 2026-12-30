@@ -120,6 +120,8 @@ Without a spec:
 - [ ] [Search the presets of the MPC](FOLLOW-UPS.md#search-the-presets-of-the-mpc)
 - [ ] [Category of effect presets](FOLLOW-UPS.md#category-of-effect-presets)
 - [ ] [History of project states](FOLLOW-UPS.md#history-of-project-states)
+- [ ] [Server at home, used from phone or tablet](FOLLOW-UPS.md#server-at-home-used-from-phone-or-tablet)
+- [ ] [Melody candidates from models that generate notes](FOLLOW-UPS.md#melody-candidates-from-models-that-generate-notes)
 - [ ] [Claude Desktop with the README config](FOLLOW-UPS.md#claude-desktop-with-the-readme-config)
 
 Gaps found in daily use:

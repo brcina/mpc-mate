@@ -59,6 +59,18 @@ assistant. No spec yet; removed from 003 as out of scope for v1 (003/D8, D10, 20
 Claude Desktop with the README config (absolute node path): connection and one question not tested yet.
 Moved out of v1.1 by the user (2026-12-11). (Device test of #3, 2026-11-30)
 
+### Server at home, used from phone or tablet
+
+`mpc-mate` runs around the clock at home and is used from a phone or tablet (user, 2026-12-20, a goal of the project, some day).
+Today `mpc-mate mcp` speaks stdio only, on the computer of the assistant. Needed: an HTTP transport, a login (the server can write
+to the MPC), a small computer that stays on in the Wi-Fi of the MPC, and a way there from outside.
+
+### Melody candidates from models that generate notes
+
+Models that generate notes propose melodies that fit the context of the project, the assistant sorts them (user, 2026-12-20,
+after 008). Two cheap tries first: does `project.Load` take a `.mid`, and is the output of MIDI-GPT or Text2midi good enough.
+The licence of MIDI-GPT is contradictory (MIT on GitHub, CC-BY-NC on Hugging Face), to be settled before it is used.
+
 ## Ideas with a spec folder
 
 From the time before ideas had to be approved first. When one is taken up: `npm run new-card -- <number>`, write `intent.md`, and take
