@@ -128,6 +128,29 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
 - **Because:** the name of a clip starts with the name of its track (D12).
 - **Consequence:** `SetTrackName` is not tried on the device yet, nor what depends on the name of a track.
 
+## Requirements (assistant, 2026-12-30)
+
+- **D16 The safety copy is made as in 038, in a folder of its own on the internal drive.** — _because_ that way is proven: a renamed copy showed under Places > Internal and opened
+  with its samples (user, 038/D9). Apart from the copies of the end-to-end test, or its runs would push out the user's. A copy the user has saved again is theirs and does not count as
+  one of the three (as 038/D13). Amends [ADR 0009](../../docs/adr/0009-read-the-open-project-from-a-copy.md): a copy may stay on the MPC.
+- **D17 A list that is refused leaves no safety copy.** — _because_ three refused lists in a row would push out the three copies that matter (D6).
+- **D18 All places in a list mean the state before the list; the tool chooses the order.** — _because_ deleting or inserting a scene moves the numbers of the ones below, and a list that has to
+  reckon with that goes wrong easily. Price: a list cannot use a place it frees itself, e.g. to swap two clips; that takes two lists.
+- **D19 The whole list is checked before the first step.** Instead of stopping at the first bad step. — _because_ half a tidied song is worse than none, and most mistakes can be seen beforehand.
+- **D20 What is compared is the content, not only the name.** A clip or scene in the list has to be as the assistant read it. — _because_ a name does not prove a place (051/D14; Berlin-32 has seven
+  clips named `Chorus`). A change elsewhere in the song does not stop the list, or E7 would get in the way for no reason.
+- **D21 The original of a moved clip goes only after the copy was read back and found equal.** — _because_ a script cannot read notes, so only a further copy of the project shows whether something was
+  lost. Price: one more save per list that moves. Lists without a move do not pay it.
+- **D22 A copied scene goes behind the last scene in use, unless the call names a place.** Instead of right behind its source. — _because_ then no scene gets another number. In use means: it has a clip or
+  a name of its own. A colour alone does not count: Tuzla 1 has one on its empty scene 5.
+- **D23 No command of its own for taking back.** The answer gives the old names, colours and places, and the assistant puts them back with another list. Settles D4: "only what is unchanged" is covered by
+  D20. `take_back_clip` stays as it is for a clip just written (008/D15).
+- **D24 A track does not get the name of another track.** — _because_ the project file points to tracks by name (SDK, project outline), and so do our commands.
+- **D25 At least 1 GB has to be free on the internal drive.** — _because_ the largest samples folder seen has 470 MB (007). The figure is an estimate and a setting. The check afterwards
+  that the copy is complete holds in any case.
+- **D26 The answer names what differs in the other scene.** If the scenes have tempos of their own that differ, a moved clip can play at another speed; the tool says so and does not refuse. — _because_ the
+  clip is the same, only its surroundings are not, and the user chose the place.
+
 ## Notes
 
 - Taking back by deleting and the free room on the SSD came from the follow-ups (2026-12-29), see [requirements](requirements.md#input-for-the-grill-phase).
