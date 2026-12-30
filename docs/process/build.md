@@ -219,25 +219,28 @@ Introduced with 041 (2026-12-26).
 
 ### Models
 
-Kept after a trial over three pull requests (2026-11-29): a reviewer that is a different and stronger
-model finds more than the same model reviewing itself (models favour their own output); a weaker reviewer adds
-little.
+The model is chosen when a conversation or agent starts. Never switch in the middle: the whole conversation is then read again
+at full price. No Haiku for a conversation, above 100,000 tokens it costs five times as much
+([063/D3](../../specs/063-cost-of-ai-work/decisions.md)).
 
-The numbers per spec are in the [process log](../process-log.md#reviews-before-041).
+| Task                                                              | Model  |
+| ----------------------------------------------------------------- | ------ |
+| Challenging an idea, grill                                        | Opus   |
+| Writing requirements (user, 2026-12-30)                           | Sonnet |
+| [Requirements review](spec.md#requirements-review), fresh context | Sonnet |
+| Design, hard bugs                                                 | Opus   |
+| Spec check before the build (`requirements.md`, `design.md`)      | Haiku  |
+| End-to-end checks, in a fresh context that does not build         | Sonnet |
+| Build                                                             | Sonnet |
+| Code review, fresh context                                        | Opus   |
+| Settling and fixing review findings (user, 2026-12-30)            | Sonnet |
+| Board, status, docs, Git, small fixes                             | Sonnet |
+| Research on how the MPC behaves, in an agent                      | Sonnet |
+| Other searching and summing up, in an agent                       | Haiku  |
 
-The review found real bugs the tests had missed in every pull request; the spec check is noisier but cheap to sort
-and catches contradictions between stacked specs before the build.
-
-- **Requirements review** after the research with Sonnet, in a fresh context ([spec phase](spec.md#requirements-review)).
-- **End-to-end checks** with Sonnet, in a fresh context that does not build.
-- **Spec check** before the build: a small model (Haiku) reads `requirements.md` and `design.md` and lists what is
-  unclear, no code. A weaker model fills fewer gaps with its own assumptions, so ambiguities surface.
-- **Build** with Sonnet.
-- **Review** with Opus, in a fresh context.
-- **Searching and summing up** (many files, web pages, long outputs) with Haiku, in an agent, so that only the answer enters the conversation.
-- **The conversation itself**, chosen when it starts: Opus for challenging an idea, the grill, design and hard bugs; Sonnet for the board,
-  status, docs, Git and small fixes. Never switch in the middle: the whole conversation is then read again at full price. No
-  Haiku here, above 100,000 tokens it costs five times as much ([063/D3](../../specs/063-cost-of-ai-work/decisions.md)).
+The spec check lists what is unclear: a weaker model fills fewer gaps with its own assumptions, so ambiguities surface. A
+code reviewer that is another and stronger model than the builder finds more (trial, 2026-11-29; numbers in the
+[process log](../process-log.md#reviews-before-041)).
 
 ### Merge rule
 
