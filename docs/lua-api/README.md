@@ -118,6 +118,10 @@ Two crashes at the same place have the same cause. Example: `ExportSequence()` w
 `ExportSong(path, 0, {})` both ended at `MPC+0x300fb38`, where the settings are read through a null pointer. So a table
 is as bad as no argument.
 
+On firmware 3.11.0.12 the MPC then shows "Your MPC recovered from ERROR" and has switched **all enhancements off**, also Enable
+Enhancements, Remote Screen and Unverified Controller Scripts. No script runs until they are switched on again by hand
+(mpc-mate 065, 2026-12-30).
+
 ## How the reference is made
 
 When the MPC app starts, it registers every function with Lua. In the program this is, in essence:

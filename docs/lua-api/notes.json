@@ -760,6 +760,16 @@
           "device": "MPC Live III",
           "firmware": "3.10.1.12",
           "sdk": "it triggers a clip and returns nothing."
+        },
+        {
+          "call": "TriggerClip(2, 1)",
+          "result": "Launched the first clip of the third track: columns count from 0, clips from row 1.",
+          "status": "ok",
+          "by": "mpc-mate",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-30",
+          "spec": "065"
         }
       ],
       "GetColumns": [
@@ -1317,6 +1327,20 @@
       "ReleaseAll": "Lets all pads go.",
       "Tap": "Taps a pad.",
       "Velocity": "Velocity of the pad."
+    },
+    "tests": {
+      "IsPressed": [
+        {
+          "call": "IsPressed(0)",
+          "result": "App crashes: pads count from 1 and the index is not checked. `Velocity` is built the same way (read from the program, not tried).",
+          "status": "crash",
+          "by": "mpc-mate",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2026-12-30",
+          "spec": "065"
+        }
+      ]
     }
   },
   "mpc.force.qlinks": {

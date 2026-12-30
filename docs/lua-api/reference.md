@@ -581,6 +581,7 @@ Tested:
 - `CopyRow`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
 - `CopyRow`: Copies the clips and the name of the row, unchanged, so two rows then have the same name. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 - ⚠️ **Differs:** `TriggerClip(1, 0)`: Returned `true` and switched the track to its arrangement: row 0 is not a clip. _(open-mpc FINDINGS 40, MPC Live III, 3.10.1.12)_ The SDK says: it triggers a clip and returns nothing.
+- `TriggerClip(2, 1)`: Launched the first clip of the third track: columns count from 0, clips from row 1. _(mpc-mate 065, MPC Live III, 3.11.0.12, 2026-12-30)_
 - ⚠️ **Differs:** `GetColumns`: Missed an added track once; not a reliable number of tracks. _(open-mpc FINDINGS 38, MPC Live III, 3.10.1.12)_ The SDK says: it gives the number of columns of the clip matrix.
 - `CreateClip(3, 3)`: Clip of four bars in the empty, selected slot. _(mpc-mate 007, MPC Live III, 3.10.1.12, 2026-12-12)_
 - `DeleteRow`: The rows below move up. One undo step. Undo brings row and clip back; if another row has the same name, the name comes back with `-1`. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
@@ -945,15 +946,19 @@ Tested:
 
 The pads of the Akai Force.
 
-| Name                                    | What it does                | Known from         |
-| --------------------------------------- | --------------------------- | ------------------ |
-| `IsPressed(pad: integer) → boolean`     | Whether the pad is held.    | seen, program, SDK |
-| `LastHitPad() → integer`                | Number of the pad hit last. | seen, program, SDK |
-| `Press(pad: integer, velocity: number)` | Presses and holds a pad.    | seen, program, SDK |
-| `Release(pad: integer)`                 | Lets a pad go.              | seen, program, SDK |
-| `ReleaseAll()`                          | Lets all pads go.           | seen, program, SDK |
-| `Tap(pad: integer)`                     | Taps a pad.                 | seen, program, SDK |
-| `Velocity(pad: integer) → number`       | Velocity of the pad.        | seen, program, SDK |
+| Name                                    | What it does                | Known from                 |
+| --------------------------------------- | --------------------------- | -------------------------- |
+| `IsPressed(pad: integer) → boolean`     | Whether the pad is held.    | seen, program, SDK, tested |
+| `LastHitPad() → integer`                | Number of the pad hit last. | seen, program, SDK         |
+| `Press(pad: integer, velocity: number)` | Presses and holds a pad.    | seen, program, SDK         |
+| `Release(pad: integer)`                 | Lets a pad go.              | seen, program, SDK         |
+| `ReleaseAll()`                          | Lets all pads go.           | seen, program, SDK         |
+| `Tap(pad: integer)`                     | Taps a pad.                 | seen, program, SDK         |
+| `Velocity(pad: integer) → number`       | Velocity of the pad.        | seen, program, SDK         |
+
+Tested:
+
+- 💥 **Crash:** `IsPressed(0)`: App crashes: pads count from 1 and the index is not checked. `Velocity` is built the same way (read from the program, not tried). _(mpc-mate 065, MPC Live III, 3.11.0.12, 2026-12-30)_
 
 ### `mpc.force.qlinks`
 
