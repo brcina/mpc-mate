@@ -20,7 +20,7 @@ None.
 
 ### Small
 
-All open.
+Fixed: 4. The others are open.
 
 1. **Some reasons do not say what to do.** The requirements ask for the reason and what to do. A closed port ends with `connect ECONNREFUSED`, a
    connection that breaks off with `the MPC closed it`, a missing answer with only `no hello from the MPC`, and missing picture or sound with only the time limit
@@ -32,6 +32,7 @@ All open.
    run never gets it. No place was found that prints it. Proposal: take the variable out of the environment that is passed on.
 4. **Three gaps in `npm test`.** Without the refilling of the low colour bits, and without the check whether the MPC knows the password, all 12 tests of `test/e2e-screen.test.ts`
    stay green (both tried in a copy). The row "port closed" of the table has no test, only the connection that breaks off.
+   **Fixed in `c08ddeb`: one test each for the colour bits, the unknown password and the closed port.**
 5. **`whole.ts` shows the output of the run with the wrong password before it searches it**, and without blanking out the right password as in the second run. If the
    variable were ignored one day, a password in the output would be on the screen before the check fails. Proposal: search first, then show.
 6. **An MPC without a password gets a misleading reason.** Such an MPC accepts every login, but its answer does not fit the password given, so the run ends with
@@ -62,12 +63,13 @@ None.
 
 ### Small
 
-All open.
+Fixed: 1, 4. The others are open.
 
 1. **The test of the changing entries only sees those that carry `changes`.** With `mpc.sequencer.Play`, `mpc.project.Save`, `mpc.project.Load` and `mpc.commandManager.Undo`
    added to the list without the mark, all 4 tests stay green (tried). Such an entry would also run in another project, and the pass of part 5 would call it by itself, as it calls
    everything without the mark. The requirements want that another one does not get in unnoticed. Today's list holds none. Proposal, to be done first: the test
    lets an entry without `changes` pass only if it is a property, its name starts with `Get`, `Is`, `Has` or `Can`, or it stands in a short list in the test.
+   **Fixed in `c08ddeb`: an entry without `changes` has to be a property, a `Get`, `Is`, `Has` or `Can`, or stand in a list in the test.**
 2. **A long text with an umlaut at the cut breaks the reading.** The script cuts values and errors after 160 bytes, also in the middle of a character. With 159 letters and an `ü` the answer
    ends in `%C3`, and `decodeURIComponent`, which `valueOf` in `run.ts` uses, throws `URI malformed` (tried with a made-up name). A cut value is also not marked as such.
    Proposal: cut at the end of a character and mark the cut.
@@ -75,6 +77,7 @@ All open.
    pass that is enough, for a check that wants the value it is not. Proposal: let `valueOf` fail with "a table cannot be read" until a check needs one.
 4. **Two gaps in the tests of the script.** If `is_test_project` also accepts more than four tracks, or if `call` looks at busy before the arguments, everything stays green
    (both tried). Proposal: one case with a fifth track, one with wrong arguments while something plays.
+   **Fixed in `c08ddeb`: both cases.**
 
 ### Dropped
 
@@ -97,15 +100,17 @@ None.
 
 ### Small
 
-All open.
+Fixed: 1, 2, 6. The others are open.
 
 1. **Several safety rules of operating have no test that notices when they are gone.** All tests of the end-to-end test stay green (each tried) if `type` no longer checks project and screen
    before the tap, or no longer before the keys; if `tidy` also taps in another project, never stops the playback, or does not close the keyboard; if a picture is taken on another screen
    than expected; if a character without a key is let through; if the codes of Esc and Backspace are wrong. The made-up MPC always reports `playing=no`, and no check types Esc or Backspace.
    The code itself is right in all of this, as far as reading shows. Proposal, to be done first: the table "no input is sent" also for `type`,
    and a few cases for `tidy` with an operator alone.
+   **Fixed in `c08ddeb`: `type` and the picture in the table, cases for `tidy` with an operator alone.**
 2. **That the picture of a failure comes before tidying up is not tested.** With `tidy` moved before the picture everything stays green (tried); the test only looks for the tap that closes the menu,
    although its comment says "after the picture". Proposal: compare the order, or the content of the picture.
+   **Fixed in `c08ddeb`: the picture has to be there when the menu is closed.**
 3. **A keyboard that opens after the 2 s stays open.** `type` then fails rightly without a key, but `tidy` does not know of the keyboard and taps three times on the place of `close` behind it. The menu stays open
    (tried with a made-up screen, keyboard after 2.2 s), so the run would end at the next loading instead of only the group failing. Whether the MPC is ever that slow is not known.
    Proposal: if a menu is still open after its button was tapped, tap `back` of the keyboard once; to be tried on the device.
@@ -115,6 +120,7 @@ All open.
    Proposal: read the state again after the wait, as `ready` does. Found by reading.
 6. **The check of the refused input takes any error as the refusal.** With an area that is not in the map the group Screen passes all the same (tried). Proposal: accept only the
    message with the expected and the found screen.
+   **Fixed in `c08ddeb`: the group Screen takes only the refusal that names the expected and the found screen.**
 7. **The picture of a failure does not say if it was still moving.** `failure` does not use what `still` answers (tried); the requirements want the report to say so for a picture taken at
    the limit. Proposal: the same "(still moving)" as for the other pictures.
 8. **Two leftovers.** `TRACK_NAMES` in `groups.ts` is not used anywhere, and the picture of an early end is called `ended-failure.png`, in the design `ended.png`.
@@ -141,20 +147,24 @@ None.
 
 ### Small
 
-All open.
+Fixed: 1, 2, 4, 5. The others are open.
 
 1. **The end is not compared with the stop.** `played` in `groups.ts` accepts any end, also one before the stop, and uses the time of the stop only in a message. Without its call of `stop` the
    group Sound stays green against the made-up MPC (tried), because the note is over by itself. On the MPC the clip repeats, so a stop without effect would probably be noticed there, but only
    because the second round reaches almost to the end of the recording. Proposal, to be done first: a note as long as the clip, and an end that lies after the stop and at most 0.5 s behind it.
+   **Fixed in `c08ddeb`: the last note of each clip reaches its end, the end has to lie between the stop and 0.5 s after it. Not yet run on the MPC.**
 2. **Without a tempo the check of the two notes always passes.** If `mpc.project.BPM` gives no value, the expected distance is `NaN` and the comparison never fails; with the second note moved
    by one beat as well the group still passed (tried). The function works today. Proposal: write the comparison the other way round, as the one of the velocity is, `!(… <= 0.05)`.
+   **Fixed in `c08ddeb`: the comparison is written the other way round.**
 3. **A second note 0.26 to 0.3 s after the first gives a start that is up to 45 ms late.** The design says that notes this close count as one. With notes 0.26 s apart `measure` finds the second at
    0.305 s (tried), because the rise is still seen for 50 ms after the note. No check plays notes that close. Proposal: let a rise count only in its first window.
 4. **Most conditions of the group Sound have no test that notices when they are gone.** Without silence before the launch, start within 0.5 s, end, distance of the notes and difference of the
    level all tests that were run stay green (tried, all five taken out together); only the silent clip is tested. The same goes for the two thresholds of a rise (-59 instead of -30 dBFS, 6 instead of 20 dB)
    and for ending the recording after a failed check. Proposal: a few cases with a made-up MPC that sounds too early, too late, on and on, or equally loud.
+   **Fixed in `c08ddeb`: cases for every condition, both thresholds and the end of the recording.**
 5. **The test "nothing plays on" does not show that.** It looks for a `stop` among the commands, but that one comes from the check itself, before it fails; with it taken out no other is sent (tried),
    since the made-up MPC always reports `playing=no`. On the MPC it was shown once, with the check broken on purpose. Proposal: together with the cases for `tidy` from part 3, finding 1.
+   **Fixed in `c08ddeb`: a launch that starts the playback and fails; the old test no longer says that nothing plays on.**
 6. **The limits of the measuring are missing in `docs/process/build.md`.** The design says that they are written there: notes closer than 0.3 s count as one, and the time from the launch to the start is only
    good to 0.5 s. Proposal: one sentence in the item "Sound".
 
@@ -180,13 +190,14 @@ None.
 
 ### Small
 
-All open.
+Fixed: 1. The others are open.
 
 1. **Several rules of the pass and of the crash report have no test that notices when they are gone.** The tests that were run stay green (each tried) if the group no longer compares project and settings file
    before and after the pass, no longer wants 1300 names, or does not look at how the unlisted function is refused; if the process number is not compared, the process is not looked at after a
    call without an answer or at the end of the run, or requests still go out after a crash; if the journal is read without the cursor, old minidumps count as new, a minidump is taken before its size
    is stable, or a switch that was off before is named as well. The code itself does all of this. Proposal, to be done first: a made-up MPC with an old minidump, a switch that was off and a
    journal that heeds the cursor, and a pass that changes the project or the settings.
+   **Fixed in `c08ddeb`: every rule named has a case.**
 2. **An old minidump that moves from `pending` to `completed` counts as new.** `crash.ts` compares whole paths, the design says names. With the made-up MPC the old file was fetched next to the new one, and
    if the new one was not there yet, only the old one, without a hint (tried). Whether the MPC moves old files at a restart is not known. Proposal: compare the names of the files.
 3. **If the process ends only some time after the call without an answer, the report names the wrong last call.** The run then goes on asking, and each request replaces the one before: with a process that
