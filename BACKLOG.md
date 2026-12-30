@@ -388,6 +388,7 @@ normal write with mpc-mate (not checked). Not part of 065.
 
 Measured in T2 of [056](specs/056-longer-clips/requirements.md#t2-how-many-notes-arrive-in-time-e1-d3) (2026-12-30): a write takes about 12 ms per note in
 the script; 256 notes took 1.5 s with a fresh undo history and 2.9 to 3.2 s with a full one. A write waits 5 s (`COMMAND_SECONDS`).
+In the trials of [066](specs/066-take-back-full-history/requirements.md#device-checks) it took 1.4 to 2.2 s with a full history.
 
 Occasion: it happens again, in a test run or in daily use.
 

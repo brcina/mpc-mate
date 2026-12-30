@@ -1,0 +1,508 @@
+# 066 device checks, 2026-12-30: MPC Live III, firmware 3.11.0.12, test project mpc-mate-test, trial script over USB MIDI
+
+Made with the trial script of 056 (specs/056-longer-clips/tools) and a command that calls single functions. All on the track Lead.
+Read a line as: call : result [n = NumCommands, u = CanUndo, r = CanRedo, clips in scene 1 to 5, tempo], read right after the call.
+"write <scene>,<notes>,<name>" is the write of mpc-mate. "undo,7" = 7 times Undo(), "to,505" = UndoToIndex(505),
+"scan,1,20" = Undo() one by one until the clip in scene 1 is gone, "delkept" = DeleteEvent of a note made before.
+
+## w1,2 scan,1,20 redo,20 sel,1;size
+write 1,2 ms=128 written slot=2,1 notes=2 events=2 selection=restored name=none steps=512-512
+10ms scan,1:gone-after-5[n=512 u=1 r=1 ----- bpm=130.0]
+59ms redo,20:[n=512 u=1 r=0 x---- bpm=130.0]
+66ms sel,1:nil[n=512 u=1 r=0 x---- bpm=130.0]
+   size:2[n=512 u=1 r=0 x---- bpm=130.0]
+## to,507 to,512 sel,1;size to,508 to,507
+15ms to,507:nil[n=512 u=1 r=1 ----- bpm=130.0]
+58ms to,512:nil[n=512 u=1 r=0 x---- bpm=130.0]
+43ms sel,1:nil[n=512 u=1 r=0 x---- bpm=130.0]
+   size:2[n=512 u=1 r=0 x---- bpm=130.0]
+68ms to,508:nil[n=512 u=1 r=1 x---- bpm=130.0]
+71ms to,507:nil[n=512 u=1 r=1 ----- bpm=130.0]
+## w1,2,Lead9 scan,1,20 to,512;sel,1;size to,506
+write 1,2,Lead9 ms=64 written slot=2,1 notes=2 events=2 selection=restored name=set steps=507-512
+46ms scan,1:gone-after-6[n=512 u=1 r=1 ----- bpm=130.0]
+59ms to,512:nil[n=512 u=1 r=0 x---- bpm=130.0]
+   sel,1:nil[n=512 u=1 r=0 x---- bpm=130.0]
+   size:2[n=512 u=1 r=0 x---- bpm=130.0]
+43ms to,506:nil[n=512 u=1 r=1 ----- bpm=130.0]
+## w1,10 to,499 to,512;sel,1;size bpm,131 to,499 to,512;sel,1;size to,498 to,512
+write 1,10 ms=158 written slot=2,1 notes=10 events=10 selection=restored name=none steps=506-512
+61ms to,499:nil[n=512 u=1 r=1 ----- bpm=130.0]
+59ms to,512:nil[n=512 u=1 r=0 x---- bpm=130.0]
+   sel,1:nil[n=512 u=1 r=0 x---- bpm=130.0]
+   size:10[n=512 u=1 r=0 x---- bpm=130.0]
+35ms bpm,131:nil[n=512 u=1 r=0 x---- bpm=131.0]
+56ms to,499:nil[n=512 u=1 r=1 x---- bpm=130.0]
+62ms to,512:nil[n=512 u=1 r=0 x---- bpm=130.0]
+   sel,1:nil[n=512 u=1 r=0 x---- bpm=131.0]
+   size:10[n=512 u=1 r=0 x---- bpm=131.0]
+48ms to,498:nil[n=512 u=1 r=1 ----- bpm=130.0]
+54ms to,512:nil[n=512 u=1 r=0 x---- bpm=130.0]
+### same length twice, does it add steps
+## delete,1 create,2;end,2,7680;end,2,7680;loopend,2,7680;loopend,2,7680 scan,2,20 to,512 delete,2
+17ms delete,1:nil[n=512 u=1 r=0 ----- bpm=131.0]
+83ms create,2:nil[n=512 u=1 r=0 -x--- bpm=131.0]
+   end,2:[n=512 u=1 r=0 -x--- bpm=131.0]
+   end,2:[n=512 u=1 r=0 -x--- bpm=131.0]
+   loopend,2:[n=512 u=1 r=0 -x--- bpm=131.0]
+   loopend,2:[n=512 u=1 r=0 -x--- bpm=131.0]
+63ms scan,2:gone-after-3[n=512 u=1 r=1 ----- bpm=131.0]
+53ms to,512:nil[n=512 u=1 r=0 -x--- bpm=131.0]
+58ms delete,2:nil[n=512 u=1 r=0 ----- bpm=131.0]
+### 256 notes
+## w1,256,Lead9 to,252 to,512 bpm,132 to,252 to,512 steps to,251
+write 1,256,Lead9 ms=1387 written slot=2,1 notes=256 events=256 selection=restored name=set steps=512-512
+242ms to,252:nil[n=512 u=1 r=1 ----- bpm=131.0]
+216ms to,512:nil[n=512 u=1 r=0 x---- bpm=131.0]
+24ms bpm,132:nil[n=512 u=1 r=0 x---- bpm=132.0]
+214ms to,252:nil[n=512 u=1 r=1 x---- bpm=131.0]
+266ms to,512:nil[n=512 u=1 r=0 x---- bpm=131.0]
+13ms steps:nil[n=512 u=1 r=0 x---- bpm=132.0]
+245ms to,251:nil[n=512 u=1 r=1 ----- bpm=131.0]
+### length equal to the default: how many steps
+## to,512 delete,1
+295ms to,512:nil[n=512 u=1 r=0 x---- bpm=131.0]
+31ms delete,1:nil[n=512 u=1 r=0 ----- bpm=132.0]
+## create,2;end,2,3840;loopend,2,3840;scan,2,10;to,512;delete,2
+67ms create,2:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+   end,2:[n=512 u=1 r=0 -x--- bpm=132.0]
+   loopend,2:[n=512 u=1 r=0 -x--- bpm=132.0]
+   scan,2:gone-after-3[n=512 u=1 r=1 ----- bpm=132.0]
+   to,512:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+   delete,2:nil[n=512 u=1 r=0 ----- bpm=132.0]
+## create,2;end,2,7680;loopend,2,7680;scan,2,10;to,512;delete,2
+56ms create,2:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+   end,2:[n=512 u=1 r=0 -x--- bpm=132.0]
+   loopend,2:[n=512 u=1 r=0 -x--- bpm=132.0]
+   scan,2:gone-after-3[n=512 u=1 r=1 ----- bpm=132.0]
+   to,512:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+   delete,2:nil[n=512 u=1 r=0 ----- bpm=132.0]
+## create,2;end,2,15360;loopend,2,15360;scan,2,10;to,512;delete,2
+67ms create,2:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+   end,2:[n=512 u=1 r=0 -x--- bpm=132.0]
+   loopend,2:[n=512 u=1 r=0 -x--- bpm=132.0]
+   scan,2:gone-after-3[n=512 u=1 r=1 ----- bpm=132.0]
+   to,512:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+   delete,2:nil[n=512 u=1 r=0 ----- bpm=132.0]
+## create,2;end,2,30720;loopend,2,30720;scan,2,10;to,512;delete,2
+85ms create,2:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+   end,2:[n=512 u=1 r=0 -x--- bpm=132.0]
+   loopend,2:[n=512 u=1 r=0 -x--- bpm=132.0]
+   scan,2:gone-after-3[n=512 u=1 r=1 ----- bpm=132.0]
+   to,512:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+   delete,2:nil[n=512 u=1 r=0 ----- bpm=132.0]
+### the same through write, 16 beats and then the count
+## w2,2 scan,2,10 to,512
+write 2,2 ms=99 written slot=2,2 notes=2 events=2 selection=restored name=none steps=512-512
+47ms scan,2:gone-after-5[n=512 u=1 r=1 ----- bpm=132.0]
+34ms to,512:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+### name set twice, name equal to the default name
+## create,3;name,3,A;name,3,A;scan,3,10;to,512;delete,3
+57ms create,3:nil[n=512 u=1 r=0 -xx-- bpm=132.0]
+   name,3:nil[n=512 u=1 r=0 -xx-- bpm=132.0]
+   name,3:nil[n=512 u=1 r=0 -xx-- bpm=132.0]
+   scan,3:gone-after-3[n=512 u=1 r=1 -x--- bpm=132.0]
+   to,512:nil[n=512 u=1 r=0 -xx-- bpm=132.0]
+   delete,3:nil[n=512 u=1 r=0 -x--- bpm=132.0]
+### Undo pressed, then another note by someone else: same count
+## w4,3 undo;sel,4;note,99,100;size to,506;to,512;sel,4;size
+write 4,3 ms=91 written slot=2,4 notes=3 events=3 selection=restored name=none steps=512-512
+87ms undo:[n=512 u=1 r=1 -x-x- bpm=132.0]
+   sel,4:nil[n=512 u=1 r=1 -x-x- bpm=132.0]
+   note,99:(long event string, cut)[n=512 u=1 r=0 -x-x- bpm=132.0]
+   size:3[n=512 u=1 r=0 -x-x- bpm=132.0]
+53ms to,506:nil[n=512 u=1 r=1 -x--- bpm=132.0]
+   to,512:nil[n=512 u=1 r=0 -x-x- bpm=132.0]
+   sel,4:nil[n=512 u=1 r=0 -x-x- bpm=132.0]
+   size:3[n=512 u=1 r=0 -x-x- bpm=132.0]
+### Undo pressed, then tempo
+## w5,3 undo;bpm,133 to,506;to,512;sel,5;size
+write 5,3 ms=80 written slot=2,5 notes=3 events=3 selection=restored name=none steps=512-512
+74ms undo:[n=512 u=1 r=1 -x-xx bpm=132.0]
+   bpm,133:nil[n=512 u=1 r=1 -x-xx bpm=133.0]
+62ms to,506:nil[n=512 u=1 r=1 -x-x- bpm=132.0]
+   to,512:nil[n=512 u=1 r=0 -x-xx bpm=132.0]
+   sel,5:nil[n=512 u=1 r=0 -x-xx bpm=133.0]
+   size:2[n=512 u=1 r=0 -x-xx bpm=133.0]
+## delete,1;delete,2;delete,3;delete,4;delete,5
+52ms delete,1:nil[n=512 u=1 r=0 -x-xx bpm=133.0]
+   delete,2:nil[n=512 u=1 r=0 ---xx bpm=133.0]
+   delete,3:nil[n=512 u=1 r=0 ---xx bpm=133.0]
+   delete,4:nil[n=512 u=1 r=0 ----x bpm=133.0]
+   delete,5:nil[n=512 u=1 r=0 ----- bpm=133.0]
+### default length: clip without a length, read from a copy
+## create,1
+45ms create,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+scene=1 track=Lead startPulses=0 endPulses=15360 loop=True loopStartPulses=0 loopEndPulses=15360 notes= count=0
+### name
+## getname,1;name,1,A;getname,1;undo;getname,1;redo;getname,1;delete,1
+84ms getname,1:Lead 1[n=512 u=1 r=0 x---- bpm=133.0]
+   name,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   getname,1:A[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+   getname,1:Lead 1[n=512 u=1 r=1 x---- bpm=133.0]
+   redo:[n=512 u=1 r=0 x---- bpm=133.0]
+   getname,1:A[n=512 u=1 r=0 x---- bpm=133.0]
+   delete,1:nil[n=512 u=1 r=0 ----- bpm=133.0]
+### copy
+## w1,2,Lead9 copyclip,1,2;name,2,B;scan,2,9;to,512;getname,2 delete,2;delete,1
+write 1,2,Lead9 ms=71 written slot=2,1 notes=2 events=2 selection=restored name=set steps=512-512
+69ms copyclip,1:nil[n=513 u=1 r=0 xx--- bpm=133.0]
+   name,2:nil[n=512 u=1 r=0 xx--- bpm=133.0]
+   scan,2:gone-after-2[n=512 u=1 r=1 x---- bpm=133.0]
+   to,512:nil[n=512 u=1 r=0 xx--- bpm=133.0]
+   getname,2:B[n=512 u=1 r=0 xx--- bpm=133.0]
+27ms delete,2:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   delete,1:nil[n=512 u=1 r=0 ----- bpm=133.0]
+### probe the last note with DeleteEvent: ours is there
+## create,1;end,1,7680;loopend,1,7680;sel,1;note,60,0;note,61,960;size delkept,61;size;undo;size delkept,61;size to,506;to,512;undo;sel,1;size
+120ms create,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   end,1:[n=512 u=1 r=0 x---- bpm=133.0]
+   loopend,1:[n=512 u=1 r=0 x---- bpm=133.0]
+   sel,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   note,60:ok[n=512 u=1 r=0 x---- bpm=133.0]
+   note,61:ok[n=512 u=1 r=0 x---- bpm=133.0]
+   size:2[n=512 u=1 r=0 x---- bpm=133.0]
+62ms delkept,61:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   size:1[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+   size:2[n=512 u=1 r=1 x---- bpm=133.0]
+50ms delkept,61:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   size:1[n=512 u=1 r=0 x---- bpm=133.0]
+69ms to,506:nil[n=512 u=1 r=1 ----- bpm=133.0]
+   to,512:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+   sel,1:nil[n=512 u=1 r=1 x---- bpm=133.0]
+   size:2[n=512 u=1 r=1 x---- bpm=133.0]
+### the same after Undo and another note
+## undo;note,70,1920;size delkept,61;size;steps sel,1;size
+53ms undo:[n=512 u=1 r=1 x---- bpm=133.0]
+   note,70:ok[n=511 u=1 r=0 x---- bpm=133.0]
+   size:2[n=511 u=1 r=0 x---- bpm=133.0]
+43ms delkept,61:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   size:2[n=512 u=1 r=0 x---- bpm=133.0]
+   steps:nil[n=512 u=1 r=0 x---- bpm=133.0]
+48ms sel,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   size:2[n=512 u=1 r=0 x---- bpm=133.0]
+### tidy
+## delete,1;bpm,130 steps
+78ms delete,1:nil[n=512 u=1 r=0 ----- bpm=133.0]
+   bpm,130:nil[n=512 u=1 r=0 ----- bpm=130.0]
+11ms steps:nil[n=512 u=1 r=0 ----- bpm=130.0]
+### other changes on top, back 7 steps and forward, saved copies compared
+control, nothing done: same
+## w1,3,Lead9 bpm,140;vol,0.5
+write 1,3,Lead9 ms=96 written slot=2,1 notes=3 events=3 selection=restored name=set steps=512-512
+62ms bpm,140:nil[n=512 u=1 r=0 x---- bpm=140.0]
+   vol,0.5:ok[n=512 u=1 r=0 x---- bpm=140.0]
+## to,505;to,512
+48ms to,505:nil[n=512 u=1 r=1 x---- bpm=130.0]
+   to,512:nil[n=512 u=1 r=0 x---- bpm=130.0]
+tempo, volume: same
+## delete,1
+42ms delete,1:nil[n=512 u=1 r=0 ----- bpm=140.0]
+## w1,3,Lead9 sel,1;note,80,100;vel,80,0.3
+write 1,3,Lead9 ms=106 written slot=2,1 notes=3 events=3 selection=restored name=set steps=512-512
+28ms sel,1:nil[n=512 u=1 r=0 x---- bpm=140.0]
+   note,80:ok[n=512 u=1 r=0 x---- bpm=140.0]
+   vel,80:ok[n=512 u=1 r=0 x---- bpm=140.0]
+## to,505;to,512
+79ms to,505:nil[n=512 u=1 r=1 x---- bpm=140.0]
+   to,512:nil[n=512 u=1 r=0 x---- bpm=140.0]
+note, velocity: same
+## delete,1
+47ms delete,1:nil[n=512 u=1 r=0 ----- bpm=140.0]
+## w1,3,Lead9 sel,1;auto,960,0.3
+write 1,3,Lead9 ms=110 written slot=2,1 notes=3 events=3 selection=restored name=set steps=512-512
+58ms sel,1:nil[n=512 u=1 r=0 x---- bpm=140.0]
+   auto,960:ok[n=512 u=1 r=0 x---- bpm=140.0]
+## to,505;to,512
+48ms to,505:nil[n=512 u=1 r=1 x---- bpm=140.0]
+   to,512:nil[n=512 u=1 r=0 x---- bpm=140.0]
+automation new: same
+## delete,1
+38ms delete,1:nil[n=512 u=1 r=0 ----- bpm=140.0]
+## w1,3,Lead9 sel,1;auto,960,0.3;auto,960,0.7
+write 1,3,Lead9 ms=109 written slot=2,1 notes=3 events=3 selection=restored name=set steps=512-512
+62ms sel,1:nil[n=512 u=1 r=0 x---- bpm=140.0]
+   auto,960:ok[n=512 u=1 r=0 x---- bpm=140.0]
+   auto,960:ok[n=512 u=1 r=0 x---- bpm=140.0]
+## to,505;to,512
+108ms to,505:nil[n=512 u=1 r=1 x---- bpm=140.0]
+   to,512:nil[n=512 u=1 r=0 x---- bpm=140.0]
+automation replaced: same
+## delete,1
+45ms delete,1:nil[n=512 u=1 r=0 ----- bpm=140.0]
+## w1,3,Lead9 color,3
+write 1,3,Lead9 ms=106 written slot=2,1 notes=3 events=3 selection=restored name=set steps=512-512
+54ms color,3:nil[n=512 u=1 r=0 x---- bpm=140.0]
+## to,505;to,512
+82ms to,505:nil[n=512 u=1 r=1 x---- bpm=140.0]
+   to,512:nil[n=512 u=1 r=0 x---- bpm=140.0]
+row colour: same
+## delete,1
+49ms delete,1:nil[n=512 u=1 r=0 ----- bpm=140.0]
+## w1,3,Lead9 insrow,2
+write 1,3,Lead9 ms=110 written slot=2,1 notes=3 events=3 selection=restored name=set steps=512-512
+70ms insrow,2:nil[n=512 u=1 r=0 x---- bpm=140.0]
+## to,505;to,512
+120ms to,505:nil[n=512 u=1 r=1 x---- bpm=140.0]
+   to,512:nil[n=512 u=1 r=0 x---- bpm=140.0]
+row inserted: 5 diff lines
+--- 
++++ 
+@@ -285726 +285726 @@
+-"optionalColour": 26367,
++"optionalColour": 7274751,
+## delete,1
+34ms delete,1:nil[n=512 u=1 r=0 ----- bpm=140.0]
+### undo the changes of the last trial, compare with the safety copy
+## undo,57
+150ms undo,57:[n=512 u=1 r=1 ----- bpm=130.0]
+20 diff lines
+--- 
++++ 
+@@ -234157 +234157 @@
+-"recordArm": true,
++"recordArm": false,
+@@ -236462 +236462 @@
+-"recordArm": false,
++"recordArm": true,
+@@ -272579 +272579 @@
+-"bpm": 130.0,
++"bpm": 133.0,
+@@ -285042 +285042 @@
+-"currentTrackIndex": 1,
++"currentTrackIndex": 2,
+@@ -285543 +285543 @@
+-"currentClipRow": 0,
++"currentClipRow": 1,
+@@ -285660 +285660 @@
+-"savedRecordDestination": 1,
++"savedRecordDestination": 0,
+### marker: after the write one more step (same name again), undone
+## w1,3,Lead9 name,1,Lead9;undo getname,1
+write 1,3,Lead9 ms=74 written slot=2,1 notes=3 events=3 selection=restored name=set steps=455-462
+55ms name,1:nil[n=463 u=1 r=0 x---- bpm=133.0]
+   undo:[n=463 u=1 r=1 x---- bpm=133.0]
+47ms getname,1:Lead9[n=463 u=1 r=1 x---- bpm=133.0]
+-- take back: 7 undos
+## undo,7
+42ms undo,7:[n=463 u=1 r=1 ----- bpm=133.0]
+clip matrix and rest against before the write: same
+-- change by someone else: bpm,140
+## w1,3,Lead9 name,1,Lead9;undo bpm,140 getname,1
+write 1,3,Lead9 ms=109 written slot=2,1 notes=3 events=3 selection=restored name=set steps=455-462
+58ms name,1:nil[n=463 u=1 r=0 x---- bpm=133.0]
+   undo:[n=463 u=1 r=1 x---- bpm=133.0]
+84ms bpm,140:nil[n=463 u=1 r=1 x---- bpm=140.0]
+49ms getname,1:Lead9[n=463 u=1 r=0 x---- bpm=140.0]
+## undo,8
+25ms undo,8:[n=463 u=1 r=1 ----- bpm=133.0]
+-- change by someone else: vol,0.5
+## w1,3,Lead9 name,1,Lead9;undo vol,0.5 getname,1
+write 1,3,Lead9 ms=101 written slot=2,1 notes=3 events=3 selection=restored name=set steps=455-462
+51ms name,1:nil[n=463 u=1 r=0 x---- bpm=133.0]
+   undo:[n=463 u=1 r=1 x---- bpm=133.0]
+40ms vol,0.5:ok[n=463 u=1 r=1 x---- bpm=133.0]
+69ms getname,1:Lead9[n=463 u=1 r=1 x---- bpm=133.0]
+## undo,8
+62ms undo,8:[n=463 u=1 r=1 x---- bpm=133.0]
+-- change by someone else: sel,1;note,80,100
+## w1,3,Lead9 name,1,Lead9;undo sel,1;note,80,100 getname,1
+write 1,3,Lead9 ms=50 refused occupied free=2,3,4,5,6,7,8
+92ms name,1:nil[n=455 u=1 r=0 x---- bpm=133.0]
+   undo:[n=455 u=1 r=1 x---- bpm=133.0]
+49ms sel,1:nil[n=455 u=1 r=1 x---- bpm=133.0]
+   note,80:ok[n=455 u=1 r=0 x---- bpm=133.0]
+43ms getname,1:Lead 1[n=455 u=1 r=0 x---- bpm=133.0]
+## undo,8
+65ms undo,8:[n=455 u=1 r=1 x---- bpm=133.0]
+-- change by someone else: sel,1;auto,960,0.3
+## w1,3,Lead9 name,1,Lead9;undo sel,1;auto,960,0.3 getname,1
+write 1,3,Lead9 ms=54 refused occupied free=2,3,4,5,6,7,8
+80ms name,1:nil[n=448 u=1 r=0 x---- bpm=133.0]
+   undo:[n=448 u=1 r=1 x---- bpm=133.0]
+49ms sel,1:nil[n=448 u=1 r=1 x---- bpm=133.0]
+   auto,960:ok[n=448 u=1 r=0 x---- bpm=133.0]
+42ms getname,1:Lead9[n=448 u=1 r=0 x---- bpm=133.0]
+## undo,8
+35ms undo,8:[n=448 u=1 r=1 x---- bpm=133.0]
+-- change by someone else: color,3
+## w1,3,Lead9 name,1,Lead9;undo color,3 getname,1
+write 1,3,Lead9 ms=74 refused occupied free=2,3,4,5,6,7,8
+76ms name,1:nil[n=441 u=1 r=0 x---- bpm=133.0]
+   undo:[n=441 u=1 r=1 x---- bpm=133.0]
+66ms color,3:nil[n=441 u=1 r=0 x---- bpm=133.0]
+34ms getname,1:Lead 1[n=441 u=1 r=0 x---- bpm=133.0]
+## undo,8
+67ms undo,8:[n=441 u=1 r=1 ---xx bpm=133.0]
+-- change by someone else: insrow,2
+## w1,3,Lead9 name,1,Lead9;undo insrow,2 getname,1
+write 1,3,Lead9 ms=104 written slot=2,1 notes=3 events=3 selection=restored name=set steps=433-440
+47ms name,1:nil[n=441 u=1 r=0 x--xx bpm=133.0]
+   undo:[n=441 u=1 r=1 x--xx bpm=133.0]
+71ms insrow,2:nil[n=441 u=1 r=0 x---x bpm=133.0]
+12ms getname,1:Lead9[n=441 u=1 r=0 x---x bpm=133.0]
+## undo,8
+56ms undo,8:[n=441 u=1 r=1 ---xx bpm=133.0]
+-- change by someone else: create,3
+## w1,3,Lead9 name,1,Lead9;undo create,3 getname,1
+write 1,3,Lead9 ms=105 written slot=2,1 notes=3 events=3 selection=restored name=set steps=433-440
+52ms name,1:nil[n=441 u=1 r=0 x--xx bpm=133.0]
+   undo:[n=441 u=1 r=1 x--xx bpm=133.0]
+64ms create,3:nil[n=441 u=1 r=0 x-xxx bpm=133.0]
+51ms getname,1:Lead9[n=441 u=1 r=0 x-xxx bpm=133.0]
+## undo,8
+79ms undo,8:[n=441 u=1 r=1 ---xx bpm=133.0]
+-- change by someone else: undo;bpm,140
+## w1,3,Lead9 name,1,Lead9;undo undo;bpm,140 getname,1
+write 1,3,Lead9 ms=58 written slot=2,1 notes=3 events=3 selection=restored name=set steps=433-440
+44ms name,1:nil[n=441 u=1 r=0 x--xx bpm=133.0]
+   undo:[n=441 u=1 r=1 x--xx bpm=133.0]
+53ms undo:[n=441 u=1 r=1 x--xx bpm=133.0]
+   bpm,140:nil[n=441 u=1 r=1 x--xx bpm=140.0]
+53ms getname,1:Lead 1[n=440 u=1 r=0 x--xx bpm=140.0]
+## undo,7
+24ms undo,7:[n=440 u=1 r=1 ---xx bpm=133.0]
+-- user presses Undo, then Redo, then Redo again
+## w1,3,Lead9 name,1,Lead9;undo undo;getname,1 redo;getname,1 redo;getname,1 undo,8
+write 1,3,Lead9 ms=79 written slot=2,1 notes=3 events=3 selection=restored name=set steps=433-440
+20ms name,1:nil[n=441 u=1 r=0 x--xx bpm=133.0]
+   undo:[n=441 u=1 r=1 x--xx bpm=133.0]
+41ms undo:[n=441 u=1 r=1 x--xx bpm=133.0]
+   getname,1:Lead 1[n=441 u=1 r=1 x--xx bpm=133.0]
+77ms redo:[n=441 u=1 r=1 x--xx bpm=133.0]
+   getname,1:Lead9[n=441 u=1 r=1 x--xx bpm=133.0]
+49ms redo:[n=441 u=1 r=0 x--xx bpm=133.0]
+   getname,1:Lead9[n=441 u=1 r=0 x--xx bpm=133.0]
+50ms undo,8:[n=441 u=1 r=1 ---xx bpm=133.0]
+-- 256 notes
+## w1,256,Lead9 name,1,Lead9;undo undo,260
+write 1,256,Lead9 ms=1246 written slot=2,1 notes=256 events=256 selection=restored name=set steps=433-512
+59ms name,1:nil[n=512 u=1 r=0 x--xx bpm=133.0]
+   undo:[n=512 u=1 r=1 x--xx bpm=133.0]
+231ms undo,260:[n=512 u=1 r=1 ---xx bpm=133.0]
+all against before: 377 diff lines
+--- 
++++ 
+@@ -285502 +285502,211 @@
+-"clips": [],
++"clips": [
++{
++"key": "Lead",
++"value": {
++"version": 3,
++"launchQuantisation": 0,
++"startPulses": 0,
++"endPulses": 15360,
++"loopStartPulses": 0,
++"loopEndPulses": 15360,
++"loop": true,
++"legato": false,
++"launch": 0,
++"name": "Lead 4",
++"colour": 0,
++"eventList": {
++"length": 9223372036854775807,
++"events": [
++{
++"version": 2,
++"time": 0,
++"type": 3,
++"channel": 0,
++"selected": false,
++"muted": false,
++"invented": false,
++"note": {
++"version": 1,
++"note": 36,
++"velocity": 0.800000011920929,
++"length": 480,
++"probability": 100,
++"ratchet": 1,
++"articulation": 197,
++"modifierValue0": 0.5,
++"modifierActiveState0": false,
+### marker with a full history (filled first with two writes of 256 notes)
+25ms delete,4:nil[n=252 u=1 r=0 ----x bpm=133.0]
+   delete,5:nil[n=253 u=1 r=0 ----- bpm=133.0]
+write 1,256,Lead9 ms=1252 written slot=2,1 notes=256 events=256 selection=restored name=set steps=253-512
+57ms delete,1:nil[n=512 u=1 r=0 ----- bpm=133.0]
+write 1,256,Lead9 ms=1476 written slot=2,1 notes=256 events=256 selection=restored name=set steps=512-512
+57ms delete,1:nil[n=512 u=1 r=0 ----- bpm=133.0]
+47ms steps:nil[n=512 u=1 r=0 ----- bpm=133.0]
+write 1,3,Lead9 ms=127 written slot=2,1 notes=3 events=3 selection=restored name=set steps=512-512
+83ms name,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+30ms steps:nil[n=512 u=1 r=1 x---- bpm=133.0]
+82ms undo,7:[n=512 u=1 r=1 ----- bpm=133.0]
+write 1,3,Lead9 ms=122 written slot=2,1 notes=3 events=3 selection=restored name=set steps=504-511
+51ms name,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+35ms bpm,140:nil[n=512 u=1 r=1 x---- bpm=140.0]
+46ms steps:nil[n=512 u=1 r=0 x---- bpm=140.0]
+74ms undo,8:[n=512 u=1 r=1 ----- bpm=133.0]
+write 1,3,Lead9 ms=119 written slot=2,1 notes=3 events=3 selection=restored name=set steps=504-511
+28ms name,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+71ms insrow,2:nil[n=512 u=1 r=0 x---- bpm=133.0]
+31ms steps:nil[n=512 u=1 r=0 x---- bpm=133.0]
+99ms undo,8:[n=512 u=1 r=1 ----- bpm=133.0]
+write 1,3,Lead9 ms=118 written slot=2,1 notes=3 events=3 selection=restored name=set steps=504-511
+43ms name,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+53ms create,3:nil[n=512 u=1 r=0 x-x-- bpm=133.0]
+45ms steps:nil[n=512 u=1 r=0 x-x-- bpm=133.0]
+49ms undo,8:[n=512 u=1 r=1 ----- bpm=133.0]
+write 1,3,Lead9 ms=120 written slot=2,1 notes=3 events=3 selection=restored name=set steps=504-511
+47ms name,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+47ms color,3:nil[n=512 u=1 r=0 x---- bpm=133.0]
+41ms steps:nil[n=512 u=1 r=0 x---- bpm=133.0]
+76ms undo,8:[n=512 u=1 r=1 ----- bpm=133.0]
+write 1,3,Lead9 ms=131 written slot=2,1 notes=3 events=3 selection=restored name=set steps=504-511
+71ms name,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+36ms undo:[n=512 u=1 r=1 x---- bpm=133.0]
+   bpm,140:nil[n=512 u=1 r=1 x---- bpm=140.0]
+74ms getname,1:Lead 1[n=511 u=1 r=0 x---- bpm=140.0]
+40ms undo,7:[n=511 u=1 r=1 ----- bpm=133.0]
+write 1,3,Lead9 ms=136 written slot=2,1 notes=3 events=3 selection=restored name=set steps=504-511
+61ms name,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+25ms undo:[n=512 u=1 r=1 x---- bpm=133.0]
+   getname,1:Lead 1[n=512 u=1 r=1 x---- bpm=133.0]
+35ms redo:[n=512 u=1 r=1 x---- bpm=133.0]
+   getname,1:Lead9[n=512 u=1 r=1 x---- bpm=133.0]
+72ms undo,7:[n=512 u=1 r=1 ----- bpm=133.0]
+write 1,256,Lead9 ms=2207 written slot=2,1 notes=256 events=256 selection=restored name=set steps=504-512
+42ms name,1:nil[n=512 u=1 r=0 x---- bpm=133.0]
+   undo:[n=512 u=1 r=1 x---- bpm=133.0]
+41ms steps:nil[n=512 u=1 r=1 x---- bpm=133.0]
+234ms undo,260:[n=512 u=1 r=1 ----- bpm=133.0]
+108ms delete,1:nil[n=512 u=1 r=1 ----- bpm=133.0]
+   delete,2:nil[n=512 u=1 r=1 ----- bpm=133.0]
+   delete,3:nil[n=512 u=1 r=1 ----- bpm=133.0]
+   delete,4:nil[n=512 u=1 r=1 ----- bpm=133.0]
+   delete,5:nil[n=512 u=1 r=1 ----- bpm=133.0]
+   bpm,130:nil[n=512 u=1 r=1 ----- bpm=130.0]
+52ms steps:nil[n=252 u=1 r=0 ----- bpm=130.0]
+against the safety copy: 17 diff lines
+--- 
++++ 
+@@ -234157 +234157 @@
+-"recordArm": true,
++"recordArm": false,
+@@ -236462 +236462 @@
+-"recordArm": false,
++"recordArm": true,
+@@ -285042 +285042 @@
+-"currentTrackIndex": 1,
++"currentTrackIndex": 2,
+@@ -285543 +285543 @@
+-"currentClipRow": 0,
++"currentClipRow": 1,
+@@ -285660 +285660 @@
+-"savedRecordDestination": 1,
++"savedRecordDestination": 0,
