@@ -122,6 +122,8 @@ The project file points to tracks by name: clips, the state of playback and the 
 
 - _Trial:_ in T1 to T6 `mpc.commandManager.NumCommands()` is noted before and after each call.
 - _Good, if_ each call adds exactly one, and a change by hand adds one as well. Otherwise the number each call adds is what the tool expects.
+- _Note from [066](../066-take-back-full-history/decisions.md) (2026-12-30):_ with a full history the number stays at 512 and shows no change by the user. What shows it there is a step
+  waiting for Redo (066/D2). After each write of 066 such a step is waiting, so `CanRedo()` is true then without an Undo by the user. To be settled in the design of 045.
 
 **Known already:** a safety copy under another name opens on the MPC (038). Not checked: how long saving takes for songs above 169 MB of samples (4.3 s there).
 
