@@ -65,7 +65,12 @@ Everything up to the user's review happens on the branch. The pull request is op
 so it is not a place for work in progress. One pull request per spec, covering one coherent end-to-end function (not
 artificially small).
 
+### Checks
+
 1. `npm test`, `npm run typecheck`, `npm run format:check` and `npm run links` green: the same steps as the check on GitHub.
+
+### AI review
+
 2. AI review by a separate agent in a fresh context: it knows nothing of the conversation that wrote the code and
    gets only the diff, `intent.md`, `requirements.md`, "Chosen way" and "Stages" of the design, and a short list of the
    standards that apply to this diff. It looks up ADRs, glossary and other places only where it needs them, and does not
@@ -85,6 +90,9 @@ artificially small).
    never a review of a review fix. The commit message says which kind it was. The full review (step 2) runs again only
    after a larger change that is not a review fix. The assistant starts these on its own. Small findings that do not
    block the merge go into [BACKLOG.md](../../BACKLOG.md), with a title line in `ROADMAP.md`.
+
+### Code review
+
 5. If the code review is [needed](#is-the-code-review-needed), the user reviews the code locally with [difit](https://github.com/yoshiko-pg/difit) and hands the comments to the
    AI assistant, which fixes them on the branch. The review shows code only: the spec is ready before the build, so
    `specs/` and `ROADMAP.md` are left out. The assistant can start difit itself in the background: closing the browser
@@ -99,6 +107,8 @@ artificially small).
    What was settled about a comment is not shown to the user again: the assistant makes the change, runs the checks and
    goes on. Only a really large change, or one the user asks to see, gets another round in difit.
 
+### Squash and pull request
+
 6. Before the first push the assistant tidies up the branch: rebased onto `main` and squashed to a few commits, as a rule one
    per spec, or one per stage if it was built in stages. Review fixes go into the commit they belong to. The check is the same
    as for `main` ("Conventions"): the content is the same before and after. What the reviews found is in the
@@ -112,6 +122,8 @@ artificially small).
    template `.github/pull_request_template.md` gives the sections (what changes, side effects, expectations, decisions the user
    would notice, tested, left out), so that the user sees at the merge what they accept.
    The review has already happened; the pull request is the gate (`test`) and the summary with a number to point to.
+
+### Check and merge
 
 7. `test` runs on the pull request. If it fails, the fix goes onto the branch and the user looks at that difference
    in difit.
