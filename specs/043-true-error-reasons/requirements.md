@@ -26,6 +26,37 @@ misleads. Wanted:
 Open: does one track whose name cannot be read stop every write, or only a write whose track was not found (proposal)? A
 change of its own, not part of 041 (user, 2026-12-26). Afterwards repeat on the device: writing, refusals, take back.
 
+### Where the reason is wrong today
+
+Read in the code on `main`, 2026-12-30; not tried on the MPC.
+
+| What happens                                                       | What the user is told                           | Where                          |
+| ------------------------------------------------------------------ | ----------------------------------------------- | ------------------------------ |
+| Playing or recording cannot be read                                | a dialog or menu is open                        | `busy`                         |
+| The list of tracks, or the name of the track, cannot be read       | no such track                                   | `track_named`                  |
+| The type of the track cannot be read                               | not a plugin track                              | `write_clip`                   |
+| The slot cannot be read                                            | it holds a clip                                 | `write_clip`                   |
+| The clip to copy cannot be read                                    | there is no clip to copy                        | `write_clip`                   |
+| The number of scenes or the history cannot be read before a write  | request malformed or history not readable       | `write_clip`                   |
+| History, slot or notes cannot be read before taking back           | the history changed                             | `take_back`                    |
+| The clip cannot be selected before taking back                     | look at the matrix, though nothing was changed  | `take_back`                    |
+| Saving the copy fails, and the script sends the reason of the MPC  | saving failed, ask again; the reason is dropped | `takeCopy` in `src/channel.ts` |
+| Saving takes longer than allowed                                   | saving failed                                   | `takeCopy`                     |
+| Another project was loaded meanwhile (007/D9)                      | saving failed                                   | `parseCopy`, `src/source.ts`   |
+| Fetching the copy fails over SSH, or the copy is cut or unreadable | saving failed; the `stderr` is dropped          | `parseCopy`, `src/source.ts`   |
+
+Whether anything was changed (E3) is missing in the messages for an unknown track or scene, a slot that is taken, a wrong type of track, a
+missing clip to copy, and a refused take back (`describeRefusal` in `src/messages.ts`).
+
+### To find out on the MPC
+
+Not tried: the MPC was in use by the build of 048.
+
+- **T1 What does `Save` do when the drive is full?** The SDK only promises true or false, no reason. Either it returns false, raises an error, or
+  returns true and leaves a cut file. Until then a full drive can only be told by looking at the free room over SSH, which
+  [045](../045-tidy-clips-and-scenes/decisions.md)/D25 needs too. Open: how to try it without filling the user's drive.
+- **T2 What does `Save` do when its folder is missing or cannot be written to?**
+
 ## Requirements
 
 _Open: outcome of the grill phase._
