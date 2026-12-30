@@ -99,3 +99,28 @@ together with what to do then.
 
 The script that counts, the saved numbers and the measurements are **not part of this repo**: they read the local logs of one computer.
 Who has no `tools/cost.py` in the folder of the board has no count.
+
+## Models
+
+The model is chosen when a conversation or agent starts. Never switch in the middle: the whole conversation is then read again
+at full price. No Haiku for a conversation, above 100,000 tokens it costs five times as much
+([063/D3](../../specs/063-cost-of-ai-work/decisions.md)).
+
+| Task                                                              | Model  |
+| ----------------------------------------------------------------- | ------ |
+| Challenging an idea, grill                                        | Opus   |
+| Writing requirements (user, 2026-12-30)                           | Sonnet |
+| [Requirements review](spec.md#requirements-review), fresh context | Opus   |
+| Design, hard bugs                                                 | Opus   |
+| Spec check before the build (`requirements.md`, `design.md`)      | Haiku  |
+| End-to-end checks, in a fresh context that does not build         | Sonnet |
+| Build                                                             | Sonnet |
+| Code review, fresh context                                        | Opus   |
+| Settling and fixing review findings (user, 2026-12-30)            | Sonnet |
+| Board, status, docs, Git, small fixes                             | Sonnet |
+| Research on how the MPC behaves, in an agent                      | Sonnet |
+| Other searching and summing up, in an agent                       | Haiku  |
+
+The spec check lists what is unclear: a weaker model fills fewer gaps with its own assumptions, so ambiguities surface. A
+code reviewer that is another and stronger model than the builder finds more (trial, 2026-11-29; numbers in the
+[process log](../process-log.md#reviews-before-041)).

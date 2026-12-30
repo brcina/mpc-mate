@@ -21,7 +21,7 @@ Read only the sections of your task: search the heading, then read up to the nex
 | AI review                      | [checks](docs/process/build.md#checks), [AI review](docs/process/build.md#ai-review), [findings](docs/process/build.md#findings-of-the-ai-review)                                    |
 | Code review by the user        | [code review](docs/process/build.md#code-review), [is it needed?](docs/process/build.md#is-the-code-review-needed)                                                                   |
 | Squash, pull request, merge    | [squash and pull request](docs/process/build.md#squash-and-pull-request), [check and merge](docs/process/build.md#check-and-merge), [process log](docs/process/build.md#process-log) |
-| Model for a task               | [models](docs/process/build.md#models)                                                                                                                                               |
+| Model for a task               | [models](docs/process/board.md#models)                                                                                                                                               |
 | On the MPC                     | [working without asking](docs/process/spec.md#working-on-the-mpc-without-asking)                                                                                                     |
 
 ## Starting a task
