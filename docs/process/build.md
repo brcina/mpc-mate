@@ -4,7 +4,7 @@ Part of the workflow of `mpc-mate`; the overview is in [CONTRIBUTING.md](../../C
 
 ## From Ready to the pull request
 
-The assistant works on its own: branch, spec check, end-to-end checks, build, end-to-end test, AI review, fixing findings,
+The assistant works on its own: branch, end-to-end checks, spec review, build, end-to-end test, AI review, fixing findings,
 pull request. No word of the user starts the build, and it asks only in the [exceptions](spec.md#when-the-user-is-asked).
 Each step is its own commit (checks, build, review fixes), so the history shows what changed.
 
@@ -15,14 +15,14 @@ If the definition is not met, the card goes back to the column where something i
 build of that spec. The build branch is called `spec/NNN-short-title`, each build has a git worktree of its own
 (`npm install` there first).
 
-**The end-to-end checks come before the code.** A separate agent writes them from `requirements.md` and `design.md` alone;
+**The end-to-end checks come before the code.** A separate agent writes them from `requirements.md` alone;
 they then run on the MPC [before any code is written](#end-to-end-test) and must fail: this proves that they check what
 the spec asks to implement (user, 2026-12-30). The build starts with unit tests (`npm test`, made-up MPC) that fail. A code
 change is proven by `npm test`; in the stages the end-to-end groups of the changed parts run on the MPC, and before the pull
 request [all of them](#end-to-end-test). The builder does not change a check to make it
 pass: if it thinks one is wrong, it says why in `decisions.md`. A test that never failed proves nothing.
 
-**Spec documents change on `main` only**, in commits of their own, never together with code. When the spec check, the
+**Spec documents change on `main` only**, in commits of their own, never together with code. When the spec review, the
 build, a review or the test shows that requirements or design are wrong or incomplete, change them on `main`, rebase the
 branch and go on. A change the user would notice against the approved intent changes the intent first, which needs a new
 approval.

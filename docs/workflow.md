@@ -14,10 +14,11 @@ The user takes part at the start and at the end. The spec is written on `main`, 
 
 flowchart TB
   intent{{"Intent: grill,<br/>user approves intent.md"}} --> res["Research:<br/>can it be done?"]
-  res --> req["Requirements<br/>and review"]
+  res --> req["Requirements"]
   req --> design["Design"]
   design --> checks["End-to-end checks,<br/>they fail first"]
-  checks --> code["Build until<br/>they pass"]
+  checks --> sr["Spec review"]
+  sr --> code["Build until<br/>they pass"]
   code --> air["AI review"]
   air --> e2e["End-to-end test<br/>on the MPC"]
   e2e --> merge{{"User merges"}}
@@ -143,9 +144,10 @@ summary with a number to point to.
 ```mermaid
 
 flowchart TB
-  go["Take the top card<br/>in E2E checks"] --> check["Spec check by a small AI model:<br/>what is unclear?"]
-  check --> e2ec["A separate agent writes<br/>the end-to-end checks,<br/>they fail on the MPC"]
-  e2ec --> code["Code and tests,<br/>part by part"]
+  go["Take the top card<br/>in E2E checks"] --> e2ec["A separate agent writes<br/>the end-to-end checks,<br/>they fail on the MPC"]
+  e2ec --> sr["Spec review by a second AI:<br/>intent, requirements,<br/>design, checks"]
+  sr -- "important findings:<br/>fix spec or checks" --> sr
+  sr --> code["Code and tests,<br/>part by part"]
   code --> air["Review by a second AI,<br/>per part if large,<br/>none if tiny and harmless"]
   air --> e2e["npm run e2e on the MPC"]
   e2e -- "something is wrong" --> fix["Fix on the branch"]
@@ -166,7 +168,7 @@ flowchart TB
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   class difit,merge user
-  class go,check,e2ec,code,air,e2e,fix,fix2,need,log,tidy,pr,ci ai
+  class go,e2ec,sr,code,air,e2e,fix,fix2,need,log,tidy,pr,ci ai
   class done result
 ```
 
@@ -204,11 +206,11 @@ One card per open spec, in the column of the step that comes next. Orange column
 flowchart LR
   subgraph s["SPEC PHASE"]
     direction LR
-    i["Intent"] --> r["Requirements"] --> rr["AI requirements<br/>review"] --> d["Design"]
+    i["Intent"] --> r["Requirements"] --> d["Design"]
   end
   subgraph b["BUILD PHASE"]
     direction LR
-    y["E2E checks"] --> c["Build"] --> e["E2E"] --> a["AI review"] --> v["Code review"] --> p["Pull request"] --> x(["Done"])
+    y["E2E checks"] --> sr["Spec review"] --> c["Build"] --> e["E2E"] --> a["AI review"] --> v["Code review"] --> p["Pull request"] --> x(["Done"])
     a -. "error" .-> c
   end
   s -- "an agent takes<br/>the top card" --> b
@@ -217,7 +219,7 @@ flowchart LR
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   class i,v,p user
-  class r,rr,d,y,c,a ai
+  class r,d,y,sr,c,a ai
   class x result
 ```
 

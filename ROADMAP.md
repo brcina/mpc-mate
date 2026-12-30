@@ -13,38 +13,39 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 ### Intent
 
 - [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · improvement · waits for 029
-- [ ] [066 Take back full history](specs/066-take-back-full-history/) · bug
-
-### Requirements
-
-- [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
 - [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
 - [ ] [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · improvement
 - [ ] [043 True error reasons](specs/043-true-error-reasons/) · improvement
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · improvement
-- [ ] [050 Write automation](specs/050-write-automation/) · feature · waits for 062
-- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · feature · waits for 055
 - [ ] [054 Sound analysis tools](specs/054-sound-analysis-tools/) · research
-- [ ] [055 Plugin database](specs/055-plugin-database/) · feature
 - [ ] [057 Misleading output](specs/057-misleading-output/) · improvement
 - [ ] [058 All tracks at a glance](specs/058-all-tracks-at-a-glance/) · improvement
-- [ ] [060 Read the mix](specs/060-read-mix/) · feature
-- [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
 
-### AI requirements review
+### Requirements
 
-- [ ] [056 Longer clips](specs/056-longer-clips/) · improvement
+- [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
+- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 048, 051
+- [ ] [050 Write automation](specs/050-write-automation/) · feature · waits for 062
+- [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · feature · waits for 055
+- [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 
 ### Design
 
-- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature
+- [ ] [055 Plugin database](specs/055-plugin-database/) · feature · waits for 048
+- [ ] [066 Take back full history](specs/066-take-back-full-history/) · bug · waits for 048, 056
+- [ ] [067 Tempo of the sequence](specs/067-tempo-of-the-sequence/) · improvement
+- [ ] [060 Read the mix](specs/060-read-mix/) · feature · waits for 048
 
 ### E2E checks
 
-- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement · waits for 048
+- [ ] [056 Longer clips](specs/056-longer-clips/) · improvement · waits for 048
+
+### Code review
+
+- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
 
 <!-- /board -->
 

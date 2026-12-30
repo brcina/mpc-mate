@@ -38,19 +38,19 @@ it is moved; `npm run card-links` sets them for all cards.
 
 ### The columns
 
-| Column                 | What has to be done                                            | Who                | The card moves on when                                                                                           | Details                                                                                            |
-| ---------------------- | -------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Intent                 | Grill, write `intent.md`, read it                              | user and assistant | the user has approved it                                                                                         | [Challenging an idea](spec.md#challenging-an-idea), [approving](spec.md#approving-the-intent)      |
-| Requirements           | Research, write the requirements                               | assistant          | every expectation can be met and has its criteria                                                                | [Research](spec.md#research), [writing specs](spec.md#writing-specs)                               |
-| AI requirements review | Review by a separate agent, settle the findings                | assistant          | the real findings are settled                                                                                    | [Requirements review](spec.md#requirements-review)                                                 |
-| Design                 | Write `design.md`                                              | assistant          | the Definition of Ready is met                                                                                   | [Definition of Ready](spec.md#definition-of-ready), [stages](build.md#stages)                      |
-| E2E checks             | Free to build: take the top card, write the checks, run them   | assistant          | every acceptance criterion has a check or a reason why none can exist, and the new checks have failed on the MPC | [From Ready to the pull request](build.md#from-ready-to-the-pull-request)                          |
-| Build                  | Code and tests, per stage its end-to-end groups                | assistant          | the tasks are ticked off, the tests and the end-to-end test pass                                                 | [From Ready](build.md#from-ready-to-the-pull-request), [end-to-end test](build.md#end-to-end-test) |
-| E2E                    | The checks that failed in "E2E checks" run again               | assistant          | they pass                                                                                                        | [End-to-end test](build.md#end-to-end-test)                                                        |
-| AI review              | Review by a separate agent, fix the findings                   | assistant          | the real findings are settled and `npm test` passes                                                              | [Review](build.md#review), [findings](build.md#findings-of-the-ai-review)                          |
-| Code review            | Read the code, if [needed](build.md#is-the-code-review-needed) | user               | the comments are settled, or the reason for leaving it out is written down                                       | [Is it needed?](build.md#is-the-code-review-needed)                                                |
-| Pull request           | Check on GitHub, merge                                         | user               | it is merged                                                                                                     | [Review](build.md#review), steps 6 to 8; [process log](build.md#process-log)                       |
-| Done                   | `npm run roadmap`, then take the card off                      | assistant          | –                                                                                                                | –                                                                                                  |
+| Column       | What has to be done                                            | Who                | The card moves on when                                                                                           | Details                                                                                            |
+| ------------ | -------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Intent       | Grill, write `intent.md`, read it                              | user and assistant | the user has approved it                                                                                         | [Challenging an idea](spec.md#challenging-an-idea), [approving](spec.md#approving-the-intent)      |
+| Requirements | Research, write the requirements                               | assistant          | every expectation can be met and has its criteria                                                                | [Research](spec.md#research), [writing specs](spec.md#writing-specs)                               |
+| Design       | Write `design.md`                                              | assistant          | the Definition of Ready is met                                                                                   | [Definition of Ready](spec.md#definition-of-ready), [stages](build.md#stages)                      |
+| E2E checks   | Free to build: take the top card, write the checks, run them   | assistant          | every acceptance criterion has a check or a reason why none can exist, and the new checks have failed on the MPC | [From Ready to the pull request](build.md#from-ready-to-the-pull-request)                          |
+| Spec review  | Review by a separate agent, settle the findings                | assistant          | no important finding is open                                                                                     | [Spec review](spec.md#spec-review)                                                                 |
+| Build        | Code and tests, per stage its end-to-end groups                | assistant          | the tasks are ticked off, the tests and the end-to-end test pass                                                 | [From Ready](build.md#from-ready-to-the-pull-request), [end-to-end test](build.md#end-to-end-test) |
+| E2E          | The checks that failed in "E2E checks" run again               | assistant          | they pass                                                                                                        | [End-to-end test](build.md#end-to-end-test)                                                        |
+| AI review    | Review by a separate agent, fix the findings                   | assistant          | the real findings are settled and `npm test` passes                                                              | [Review](build.md#review), [findings](build.md#findings-of-the-ai-review)                          |
+| Code review  | Read the code, if [needed](build.md#is-the-code-review-needed) | user               | the comments are settled, or the reason for leaving it out is written down                                       | [Is it needed?](build.md#is-the-code-review-needed)                                                |
+| Pull request | Check on GitHub, merge                                         | user               | it is merged                                                                                                     | [Review](build.md#review), steps 6 to 8; [process log](build.md#process-log)                       |
+| Done         | `npm run roadmap`, then take the card off                      | assistant          | –                                                                                                                | –                                                                                                  |
 
 A small spec may skip the design, and a research that is already answered takes one line.
 
@@ -106,21 +106,21 @@ The model is chosen when a conversation or agent starts. Never switch in the mid
 at full price. No Haiku for a conversation, above 100,000 tokens it costs five times as much
 ([063/D3](../../specs/063-cost-of-ai-work/decisions.md)).
 
-| Task                                                              | Model  |
-| ----------------------------------------------------------------- | ------ |
-| Challenging an idea, grill                                        | Opus   |
-| Writing requirements (user, 2026-12-30)                           | Sonnet |
-| [Requirements review](spec.md#requirements-review), fresh context | Opus   |
-| Design, hard bugs                                                 | Opus   |
-| Spec check before the build (`requirements.md`, `design.md`)      | Haiku  |
-| End-to-end checks, in a fresh context that does not build         | Sonnet |
-| Build                                                             | Sonnet |
-| Code review, fresh context                                        | Opus   |
-| Settling and fixing review findings (user, 2026-12-30)            | Sonnet |
-| Board, status, docs, Git, small fixes                             | Sonnet |
-| Research on how the MPC behaves, in an agent                      | Sonnet |
-| Other searching and summing up, in an agent                       | Haiku  |
+| Task                                                      | Model  |
+| --------------------------------------------------------- | ------ |
+| Challenging an idea, grill                                | Opus   |
+| Writing requirements (user, 2026-12-30)                   | Sonnet |
+| [Spec review](spec.md#spec-review), fresh context         | Opus   |
+| Design (user, 2026-12-31)                                 | Sonnet |
+| Hard bugs                                                 | Opus   |
+| End-to-end checks, in a fresh context that does not build | Sonnet |
+| Build                                                     | Sonnet |
+| Code review, fresh context                                | Opus   |
+| Settling and fixing review findings (user, 2026-12-30)    | Sonnet |
+| Board, status, docs, Git, small fixes                     | Sonnet |
+| Research on how the MPC behaves, in an agent              | Sonnet |
+| Other searching and summing up, in an agent               | Haiku  |
 
-The spec check lists what is unclear: a weaker model fills fewer gaps with its own assumptions, so ambiguities surface. A
+A
 code reviewer that is another and stronger model than the builder finds more (trial, 2026-11-29; numbers in the
 [process log](../process-log.md#reviews-before-041)).

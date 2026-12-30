@@ -109,14 +109,13 @@ reports it as a short list (met or not), with the acceptance criteria and the no
 2. The [research](#research) says for every expectation that it can be met.
 3. Every open question is decided. "We do not need this" is a decision: it goes into the spec as a non-goal or a follow-up
    and does not hold the spec back.
-4. The requirements review has run and its findings are sorted (real or noise, real ones settled).
-5. Every expectation (E1, E2, …) has at least one acceptance criterion, every criterion traces to a decision and says how
+4. Every expectation (E1, E2, …) has at least one acceptance criterion, every criterion traces to a decision and says how
    the [end-to-end test](build.md#end-to-end-test) checks it, or why it cannot.
-6. `design.md` covers every criterion. Under "Chosen way" it says why this way is clean, not a hack, and what else was
+5. `design.md` covers every criterion. Under "Chosen way" it says why this way is clean, not a hack, and what else was
    considered. With more than one stage, each has its [card](build.md#stages).
-7. Questions about the device are checked on the device, or marked `unknown`. A question whose answer could change the way
+6. Questions about the device are checked on the device, or marked `unknown`. A question whose answer could change the way
    or an expectation is checked before the design and is never `unknown` (user, 2026-12-30).
-8. No conflict with other specs.
+7. No conflict with other specs.
 
 ## Research
 
@@ -186,19 +185,25 @@ What a spec does not resolve is marked in the output (`length unknown`, `trigger
 guessed, and gets a [follow-up](../../BACKLOG.md). A missing field reads as "nothing there"; a marked one lets the
 assistant say it does not know. Introduced with 017 (2026-12-06).
 
-## Requirements review
+## Spec review
 
-Before the design, a separate agent reviews `requirements.md` in a fresh context (Opus). It gets only the intent, the
-spec, the specs it touches, the findings of the research, the file format, the current code and the sample projects. It asks
-first whether every expectation of the intent is covered and can be tested, and whether something was made up that the
-intent does not ask for. Then it looks for contradictions (inside the spec, with other specs, with today's behaviour), gaps,
-criteria whose test would not prove them, wrong facts, and implementation detail. It changes nothing. The assistant sorts the
-findings into real and noise, decides what needs a decision, and records the count in the commit message.
+After the end-to-end checks and before the build, a separate agent reviews the whole spec in a fresh context (Opus). It gets
+only `intent.md`, `requirements.md`, `design.md`, the new end-to-end checks with the result of their first run, and the places
+in the code and in other specs that it looks up itself. It asks, in this order:
 
-It may also look up every earlier decision (all specs and ADRs) and checks the new ones against them. It searches for the
-topics of the spec instead of reading everything. A later spec can change an earlier decision, the latest one holds.
+1. **Way:** is the chosen way clean, not a hack, or is there a better one?
+2. **Complete:** is every expectation of the intent covered, and nothing made up?
+3. **Testable:** does every criterion have a check that would prove it, and did that check fail for the right reason?
+4. **No repetition:** every statement stands in one place; `design.md` does not repeat the requirements.
+5. **Short:** the [lengths](#writing-specs); no measured values, no research, nothing the code will say by itself.
+6. **No contradiction:** inside the spec, with other specs, with today's behaviour.
 
-Introduced with 015 (2026-12-05): 20 findings, 17 real, on a spec that had just been grilled together.
+It changes nothing. The assistant sorts the findings like those of the [AI review](build.md#findings-of-the-ai-review) and
+records the count in the commit message. Important ones are settled and the spec is reviewed again; small ones are corrected
+without a new review. If something important is still found in the third round, the user decides.
+
+It replaces the requirements review and the spec check (user, 2026-12-31). After three specs, check whether it had to
+overturn the way or found large gaps in the requirements; if so, design or the requirements review comes back.
 
 ## Writing specs
 
