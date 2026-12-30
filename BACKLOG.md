@@ -369,6 +369,21 @@ Some preset files have a space before `.xpl` (`0154-Keys-Crystal Breath .xpl`, m
 the name with that space. If not, mpc-mate reports such a preset as not found. To check: load it on the MPC, save, read `presetName` in the
 file. (AI review of 052, 2026-12-30)
 
+### A write sometimes gets no answer in time
+
+Seen twice in the end-to-end runs of 065 (2026-12-30): the write of 256 notes got no answer within `answerSeconds` (2 s). The script had written the clip and
+answered 0.5 s after it took the request, but it took it about 2 s after the answer before; the next two runs took 1.5 s and 1.2 s. Cause unknown. May also hit a
+normal write with mpc-mate (not checked). Not part of 065.
+
+Occasion: it happens again, in a test run or in daily use.
+
+### Split the run of the end-to-end test
+
+`tested()` in `tools/e2e/run.ts` is one function of about 260 lines (on the branch of 065). A new group is one entry in `GROUPS`, but a new ability of the groups
+(pictures, sound, the pass) had to be wired in there. It should be possible to change one step of the run without reading all of it.
+
+Occasion: the next spec that changes the end-to-end test.
+
 ## Under observation
 
 ### Touchscreen lag
