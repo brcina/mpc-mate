@@ -90,6 +90,27 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
   copy may already be gone (D6).
 - **Consequence:** the safety copy is the only protection against a misunderstanding, so there is still no change without it.
 
+## D11 "Tidy up" alone only names clips
+
+- **Decided:** without further words the assistant only names clips that the user has not named. Names the user chose stay. Moving,
+  copying, colouring and deleting happen on the user's word (user, 2026-12-30). Narrows D10.
+- **Instead of:** moving and copying by its own judgement.
+- **Because:** where a clip belongs is a musical decision. The user wants the assistant to have the tools.
+
+## D12 The part comes from the scene or from the user
+
+- **Decided:** a clip is named after its track and its part, e.g. `Bass Chorus`. The part is the name of the scene or what the user says;
+  without both the clip is left and the assistant says so (user, 2026-12-30).
+- **Instead of:** guessing the part from the notes.
+- **Because:** a guessed name sounds sure and can be wrong, then the user does not find the part.
+
+## D13 Colours belong to this spec
+
+- **Decided:** the assistant can set the colour of a scene and of a track (user, 2026-12-30).
+- **Instead of:** a colour per clip: a script cannot set it (SDK, `ui-assets/docs/colours.md`). Painting it over Live Control shows it on
+  the screen only and is a hack.
+- **Consequence:** `SetRowColour` and `SetTrackColour` are not tried on the device yet.
+
 ## Notes
 
 - Taking back by deleting and the free room on the SSD came from the follow-ups (2026-12-29), see [requirements](requirements.md#input-for-the-grill-phase).
