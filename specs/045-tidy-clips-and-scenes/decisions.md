@@ -111,6 +111,21 @@ decided, what else was possible, why this one. Newest at the bottom. Older specs
   the screen only and is a hack.
 - **Consequence:** `SetRowColour` and `SetTrackColour` are not tried on the device yet.
 
+## D14 How to tidy up is the assistant's part, not the tool's
+
+- **Decided:** the tool gives abilities and protection. What is named how, which names stay and when something is moved or deleted is
+  decided by the assistant in the conversation; D11 and D12 are hints to it, what the user says counts more (user, 2026-12-30).
+- **Instead of:** the rules as fixed behaviour of the tool.
+- **Because:** they would be rigid, and the tool cannot tell whether the user typed a name or what the user said.
+- **Consequence:** those rules are not guaranteed. The safety copy (D3) covers a mistake.
+
+## D15 Tracks can be renamed
+
+- **Decided:** renaming tracks belongs to this spec (user, 2026-12-30).
+- **Instead of:** leaving names of tracks out.
+- **Because:** the name of a clip starts with the name of its track (D12).
+- **Consequence:** `SetTrackName` is not tried on the device yet, nor what depends on the name of a track.
+
 ## Notes
 
 - Taking back by deleting and the free room on the SSD came from the follow-ups (2026-12-29), see [requirements](requirements.md#input-for-the-grill-phase).
