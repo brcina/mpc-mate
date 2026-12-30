@@ -4,7 +4,7 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
 decided, what else was possible, why this one. Newest at the bottom. By the assistant, 2026-12-30, after trials on the
 MPC ([requirements.md](requirements.md#device-checks)), except D9: by the user.
 
-**In force:** D4 (as changed by D9), D8 to D13. D1 to D3 and D5 to D7 belong to the way with Undo and are replaced.
+**In force:** D4 (as changed by D9), D8 to D10 (D10 as changed by D16 and D17), D12 to D18. D1 to D3 and D5 to D7 belong to the way with Undo and are replaced; D11 is replaced by D15.
 
 ## D1 Taking back undoes the steps of the write, counted by the script
 
@@ -106,6 +106,8 @@ Decided by the user, 2026-12-30, with the new E2. Proposed from code and earlier
 
 ## D10 What "changed" means
 
+_Changed by D16 (everything the copy shows is compared) and D17 (what a copy is compared with)._
+
 - **Decided:** the clip counts as changed if anything the copy shows of it differs from what was written: name, length, loop, notes with place, length and velocity, automation. What the MPC adds or
   rounds by itself while writing is no change (G1). A clip made as a copy is compared with its original as it is now plus the added notes; if the original was changed or removed since, the clip stays, with a
   reason of its own.
@@ -115,6 +117,8 @@ Decided by the user, 2026-12-30, with the new E2. Proposed from code and earlier
   side: a clip too many.
 
 ## D11 The clip is looked for where it is now
+
+_Replaced by D15: looking everywhere could delete a clip that was not written last._
 
 - **Decided:** other changes can move the clip: an inserted or deleted scene, a moved track. So it is looked for on its track, found by the name of the track and, if that name is gone, by its old place. The clip
   at the old place counts first. If the one there is not as written, or none is there, exactly one other clip of the track that is as written is taken. If there are several, nothing is deleted. The answer
@@ -135,3 +139,51 @@ Decided by the user, 2026-12-30, with the new E2. Proposed from code and earlier
 - **Decided:** a write into an occupied slot says that the clip there is the last one written if place, name and number of notes fit. It does not promise that it can be taken back. Changes 008/D21.
 - **Instead of:** comparing the whole clip there too.
 - **Because:** the hint is there so that a repeated command after a lost answer is understood. It deletes nothing, and a whole comparison needs a copy.
+
+## D14 Not after another project was opened
+
+From the requirements review, by the assistant, 2026-12-30, like D15 to D18.
+
+- **Decided:** if the MPC has written `CurrentProject` since the write, nothing is taken back, with a reason of its own. The time is read with the fresh copy, on the clock of the MPC, as 007/D9 does it.
+- **Instead of:** comparing the name of the project: the script cannot read it, and a write uses no SSH. Or relying on the comparison of the clip alone.
+- **Because:** `Load` does not end the script (038, 007), so its record of the write lives on. An older version of the song can hold the same clip on the same track, and it would be deleted there.
+- **Consequence:** the MPC writes the file also at the first save of a new project and at "Save As" (003/D2). After these the clip stays too, though nothing was changed: it cannot be told from an opened project. Whether a plain save
+  writes it is not known (G5). If it does, this is decided anew, as saving must not stop the taking back.
+
+## D15 The clip is looked for elsewhere only if scenes or tracks have moved
+
+- **Decided:** the track is found by its name. If that name is gone, its old place counts, but only if there are as many tracks as after the write.
+  - **As many scenes as after the write:** only the old scene counts. If the clip is not there, nothing is deleted; the answer names the scenes that hold an equal clip.
+  - **Another number of scenes:** the clip is taken where it is now, if exactly one clip of the track is as written and the track holds as many clips as right after the write. Otherwise nothing is deleted.
+- **Instead of:** D11, the old place first and then any other. Two gaps: (a) the same beat written twice and the second one deleted by hand, then the first would go; (b) the user copies our clip and changes the one in the old
+  place, then the unchanged copy would go and nobody would be told. And with a scene inserted above two equal clips, the old place holds the first one.
+- **Because:** the clip has no mark of its own; place and content are all there is. The numbers of scenes, tracks and clips cost the script nothing.
+- **Consequence:** whoever inserts a scene **and** makes or deletes a clip on the same track has to delete ours by hand. The same after moving our clip to another scene. A clip too many, as E2 wants it.
+- **Limit:** changes that cancel out in number (one scene inserted and one deleted; with another number of scenes, one clip deleted and one made) are not seen as such. Something wrong can go then only if it equals the clip written last in
+  everything, its name included.
+
+## D16 Everything the copy shows of the clip is compared
+
+- **Decided:** all fields of the clip and of its events, as they stand in the file, also those the tool does not know. Left out are only `selected` and what the MPC adds or rounds by itself (G1), each named in the design. Changes D10.
+- **Instead of:** the list in D10 (name, length, loop, notes with place, length and velocity, automation).
+- **Because:** the list misses mute, probability, ratchet, the settings of a note (tuning, pan, level …), loop on or off, the start of the clip, and the value and place of an automation point. Each can be work of the user. The model of
+  the tool drops some of them and only counts automation, so it is not enough for this.
+- **Consequence:** a field that a later firmware adds or fills by itself makes taking back refuse, not delete.
+
+## D17 A copied clip is compared with its original as it is now or as it was before the write
+
+- **Decided:** the clip is as written if it equals an original plus the added notes, apart from the name, and has as many events as the script counted after the write. As the original counts any clip that is now on the track it was copied from, and
+  the clip in the original's place in the last copy of the project read before the write (048/D13). What is needed of that copy is kept with the record (D18), as a later copy replaces it. Changes D10.
+- **Instead of:** only the original as it is now, in its old place: then work on the original stops the taking back, and so does an inserted scene. Or a fresh copy at each write: needs SSH (048).
+- **Because:** E2: other changes do not stop it. The copy is already on the computer, so writing costs nothing more. Before a variation the assistant has usually read the song. An older or wrong copy does no harm: the clip does not
+  fit it, and it stays.
+- **Consequence:** the clip stays only if the original was changed or removed since **and** no copy from before the write shows it as it was then.
+- **Limit:** if the original was changed between that copy and the write, and the user then makes exactly the opposite change in the copy, with the same number of events, it counts as unchanged.
+
+## D18 What was written is noted before it is sent
+
+- **Decided:** the tool notes what it is about to write before sending it, and keeps the note of the write before. If the write is refused or fails, the new note is dropped; if it is confirmed, the old one is. If no answer comes, both
+  stay. Which write was the last is said by the script when taking back; the tool compares with the note of exactly that one. If it has none, it cannot be told (D4).
+- **Instead of:** noting it after the answer: a write whose answer was late could not be taken back, which works today, though D13 says that the clip is ours.
+- **Because:** the script knows what was carried out, the tool knows the content. The command line and the assistant share the notes, as they share the copies.
+- **Consequence:** a clip written from another computer is not taken back.
