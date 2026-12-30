@@ -29,8 +29,8 @@ flowchart LR
   still gives the own tempo with Gbl (T2). The script cannot read the position of Seq/Gbl; the project file has it (`masterTempoEnabled`).
 - **E3** Can be met. The command `state` only reads and also answers while the MPC plays (009/D1, D3). One more value is one more reading; about 20 readings
   and 256 slots took 9 to 13 ms (009). Not measured: whether the values are right while it plays (T3).
-- **The overview** has everything in the copy and calculates the right tempo (`effectiveBpm`), but writes it behind the name of the project without
-  saying whose it is.
+- **The overview** takes the tempo from the copy (`effectiveBpm`), but writes it behind the name of the project without saying whose it is. It does not
+  read tempo changes inside a sequence.
 
 ### Trials on the MPC, planned
 
@@ -45,7 +45,8 @@ two values are equal. Each trial reads `project.BPM`, `sequencer.GetBPM()` and `
 | T4    | A tempo change inside the sequence (150, from bar 2 on 75), played            | not known                                                      | decides whether D3 has to name this case                                                   |
 | T5    | Start a scene with a tempo of its own (100), with Seq and with Gbl            | Seq: 100; Gbl: 120 (user guide)                                | as T4                                                                                      |
 
-T1 to T3 have to be answered before the spec is Ready. T4 and T5 do not hold it back: D3 is worded so that it is true either way.
+T1 to T3 have to be answered before the spec is Ready. For the waiting sequence of T3, the tables then get a case with its criterion, or T3 shows that there
+is none (D9). T4 and T5 do not hold it back: D3 is worded so that it is true either way.
 
 ## Open questions
 
@@ -70,13 +71,14 @@ is not (009/D5).
 
 **Overview**, from the copy (D5)
 
-| Case                                                     | First line                                                                     |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| All sequences play at the same tempo, which is their own | as today: `Project Berlin-35 · 180 BPM · …`                                    |
-| Seq, and the sequences differ                            | `Project Berlin-35 · 180 BPM (selected sequence) · …`                          |
-| Gbl, and the selected sequence is set to another tempo   | `Project Berlin-35 · 118 BPM (global tempo, selected sequence set to 180) · …` |
+| Case                                                   | First line                                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Seq, and the sequences differ                          | `Project Berlin-35 · 180 BPM (selected sequence) · …`                          |
+| Gbl, and the selected sequence is set to another tempo | `Project Berlin-35 · 118 BPM (global tempo, selected sequence set to 180) · …` |
+| Otherwise (D5)                                         | as today: `Project Berlin-35 · 180 BPM · …`                                    |
 
-The lines of the sequences stay as they are: a tempo that differs from the first line stands there already.
+"Otherwise" is: with Seq all sequences have the same tempo; with Gbl the selected sequence is set to the global tempo itself, also if another one is set
+to something else (it does not sound, D5). The lines of the sequences stay as they are.
 
 **Non-goals**
 
@@ -84,6 +86,7 @@ The lines of the sequences stay as they are: a tempo that differs from the first
 - Saying why the tempos differ, in the live answer: the script cannot read Seq/Gbl (D3).
 - Naming a global tempo that is not used (D4).
 - The name or number of the selected sequence while the MPC plays (009/D5).
+- Tempo changes inside a sequence, in the overview: it names the tempo of the sequence, not what sounds from the change on (D5).
 - Tempo from outside (MIDI clock, Ableton Link) and the steps of the song mode: not tried, no claim is made.
 
 ## Acceptance criteria
@@ -101,8 +104,8 @@ The lines of the sequences stay as they are: a tempo that differs from the first
 - [ ] **AK7** If one of the two values is missing or no number, the texts of the table come, and the missing one is never replaced by the other (E1, E2; D6) · `npm test` with made-up lines: the MPC cannot
       be made to leave a value out.
 - [ ] **AK8** 130 and 130.001 count as the same tempo, 130 and 130.01 do not (E2; D7) · `npm test`: calculation only.
-- [ ] **AK9** The first line of the overview reads as in its table, in all three cases (E2; D5) · e2e: Seq and Gbl with the project of the test; `npm test`: the case in which nothing differs, with the sample projects.
-- [ ] **AK10** The description of `get_current_state`, the usage and the glossary name the tempo of the selected sequence and say what it means when the two differ; "project tempo" is no longer in
+- [ ] **AK9** The first line of the overview reads as in its table, in all three cases (E2; D5) · e2e: Seq and Gbl with the project of the test; `npm test`: the cases of "Otherwise", with the sample projects, among them Gbl with the selected sequence at the global tempo and another one at a different tempo.
+- [ ] **AK10** The description of `get_current_state`, the usage, `docs/script.md` and the glossary (row "Tempo") name the tempo of the selected sequence and say what it means when the two differ; "project tempo" is no longer in
       them (E2; D8) · `npm test`: texts only.
 
 ## Outcome

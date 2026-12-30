@@ -35,16 +35,21 @@ Not from the talk before the intent, but looked at when the requirements were wr
 
 ## D4 A global tempo that is not used is not named
 
-- **Decided:** with Seq the assistant does not mention the global tempo, neither live nor in the overview. "The tempo of the project" in E2 is therefore the global tempo while it is switched on.
+- **Decided:** with Seq the assistant does not mention the global tempo, neither live nor in the overview. "The tempo of the project" in E2 is therefore the tempo the project runs at, `project.BPM`.
 - **Instead of:** "the sequence plays at 130, the global tempo is 118".
-- **Because:** nobody hears it, and every sample project has the same unused 118 in it: the hint would come for each song and mean nothing. The script cannot read it either.
+- **Because:** the motivation of the intent uses "the tempo of the project" for the one tempo the assistant learns from the MPC today, which is `project.BPM`;
+  so E2 applies when the selected sequence is set to another one than that. Its concern is that this "may not be what I hear", and an unused global tempo
+  is heard by nobody. Every sample project has the same unused 118 in it: the hint would come for each song and mean nothing. The script cannot read it
+  either (no such call found in the SDK). E2 could also be read as "the global tempo, used or not": the Ready report names this decision.
 
 ## D5 The overview follows the same rule
 
-- **Decided:** the first line says whose tempo it is, if the sequences differ or the global tempo overrides the selected one. Otherwise it stays as it is.
+- **Decided:** the first line says whose tempo it is, if with Seq the sequences differ, or the global tempo overrides the selected one. Otherwise it stays as it
+  is, also with Gbl when only a sequence that is not selected is set to another tempo. Tempo changes inside a sequence are not looked at.
 - **Instead of:** only the live answer.
 - **Because:** the overview is what the assistant reads first, and there the tempo stands behind the name of the project: E2 would fail in the place that matters most. The copy has all values, so here the cause is
-  named. Tempos of other sequences are not added, they are there already.
+  named. Tempos of other sequences are not added: with Seq their lines show them, with Gbl they do not sound (intent, "Not included"). The copy is not read
+  for tempo changes: the intent is about the tempo of the sequence, not about its course.
 
 ## D6 What cannot be read is named as unknown
 
@@ -60,6 +65,12 @@ Not from the talk before the intent, but looked at when the requirements were wr
 
 - **Decided:** tool description, usage and glossary say that every sequence has its own tempo and that the global tempo or a tempo change can override it.
 - **Because:** the answer itself stays short, and the assistant can explain it when asked.
+
+## D9 While another sequence waits, the tempo that plays is that of the one that sounds
+
+- **Decided:** what is said as playing is never the value of the waiting sequence. Which text this needs is settled after T3, before Ready.
+- **Because:** if `currentSequence` is already the waiting one, the text of D3 would name a cause (global tempo or a tempo change) that is not the cause.
+  Not measured, so no text is made up now.
 
 ## Found so far
 
