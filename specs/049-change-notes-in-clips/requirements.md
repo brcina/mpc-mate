@@ -1,8 +1,7 @@
 # 049 Change notes in clips
 
 **Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md) (pads and track types),
-[051](../051-clips-by-name/requirements.md) (a clip by name), [065](../065-e2e-screenshot/requirements.md) (the end-to-end test uses the Undo button),
-[066](../066-take-back-full-history/requirements.md) (undoing own steps) · **Design:** [design.md](design.md)
+[051](../051-clips-by-name/requirements.md) (a clip by name) · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -18,11 +17,13 @@ numbers.
 - **E2** Everything about the notes can change: leave out, add, loudness, length, timing, pitch or pad, ratchet, probability, the settings per
   note, and the length and loop of the clip.
 - **E3** What I did not ask to change stays, automation included. Exception: own level and own pan of a note come together, and I am told.
-- **E4** One Undo on the MPC takes the change back.
-- **E5** My original is on the laptop before anything changes, the last three per clip, and I can have it back. If it cannot be kept, nothing
-  changes.
-- **E6** If I changed the clip in the meantime, my work is not overwritten, and I am told.
+- **E5** My original is on the laptop before anything changes, the last three per clip. If it cannot be kept, nothing changes. "Take that back"
+  brings it back; if I have changed the clip myself since, only after I am told and agree. I am told that the Undo button is not a reliable way back.
+- **E6** If I changed the clip in the meantime, my work is not overwritten, and I am told. Exception: the moment before the load (D39).
 - **E7** It works on every kind of track that holds notes.
+- **E8** If the result is not as intended, I am told what is different, and I decide whether it is taken back.
+
+E4 (one Undo on the MPC) is dropped (D37).
 
 ## Can it be met?
 
@@ -33,27 +34,16 @@ Source, if not named otherwise: device test in [decisions.md](decisions.md) (MPC
 | E1          | Yes. No question is a matter of the texts for the assistant (D14).                                                                           |
 | E2          | Yes for the notes and for start, end and loop range. Loop on/off: `unknown` (Q3). Which slice a value of Sample Slice stands for: `unknown`. |
 | E3          | Yes for notes and for automation made by a script. Automation recorded by hand: `unknown` (Q2).                                              |
-| E4          | Yes for the load alone, loop included. If anything has to be set after it: `unknown`, probably no (Q1).                                      |
 | E5          | Yes for the notes and automation, also into an empty slot; there not colour and launch settings (D28).                                       |
-| E6          | Yes, with one known gap (D20).                                                                                                               |
+| E6          | Yes, with the accepted gap (D39).                                                                                                            |
 | E7          | Yes: drum, keygroup, plugin, MIDI and CV tried. CV of type Drum: `unknown` (Q4).                                                             |
+| E8          | Yes: the copy after the load shows the whole clip (D23, D40).                                                                                |
 
 ## Open questions
 
-Q1 to Q4 need the MPC and are not tried yet. The design holds for every answer ([Open](design.md#open)); it is ready only when they are answered, as the answer can change the intent.
+Q2 to Q4 need the MPC and are not tried yet. The design holds for every answer ([Open](design.md#open)); it is ready only when they are answered, as the answer can change the intent.
 
-- **Q1 Is one Undo enough when the tool has to set something after the load?** (E4) `unknown`, probably no: `SetClipEnd` and `SetClipLoopEnd` were an undo
-  step each (008, device checks), `SetClipName` as well (040/Q8). Loading sets the loop length to the end of the last note, hidden ones included, rounded up
-  to a bar. This concerns changes of velocity alone, too: in Berlin-28, 32, 34 and 35 the loop of 12 of 59 scene clips with notes would be another one after
-  the load (Berlin-28 scene 2: 57 bars instead of 4).
-  - _Trial 1:_ a clip whose loop is longer than its last note, and one with notes behind the loop end; load, set the loop end, press Undo once, save a copy. The same
-    with start and end.
-  - _Trial 2:_ load an original into an empty slot, set end, loop and name, press Undo once: is the slot empty again?
-  - _Yes, if_ everything is as before. _No, if_ only the last setting is taken back.
-  - _Since then (2026-12-30):_ 066 has counted `SetClipEnd` and `SetClipLoopEnd` on the MPC as one step each, also when the value is the same. With the one step of the load, the answer is
-    nearly certain no; what remains to be tried is whether there is another way. The design found none.
-  - _If no:_ look for a way in which the load is the last step or needs no setting afterwards. If there is none, E4 cannot be met as approved for these clips,
-    and that goes to the user.
+- **Q1 Is one Undo enough when the tool has to set something after the load?** No longer asked: E4 is dropped (D37).
 - **Q2 Does automation recorded by hand arrive unchanged?** (E3) `unknown`.
   - _Trial 1, without the user:_ load a clip of a sample project from its own events and compare. They hold thousands of events of pad pressure (131) and of 132
     and 133 that are not marked `invented`, so presumably recorded while playing.
@@ -61,7 +51,7 @@ Q1 to Q4 need the MPC and are not tried yet. The design holds for every answer (
   - _If no:_ a clip with such automation is refused, with the reason, and that goes to the user.
 - **Q3 Can the loop of a clip be switched on and off?** (E2) `unknown`. The Lua API has functions for start, end, loop start and loop end of a clip, none for loop
   on/off (`SetLoop` is the loop of the sequence).
-  - _Trial:_ look for a way that keeps E4. Also: does a clip with its loop off stay so after a load, and does a new one in an empty slot have it on?
+  - _Trial:_ look for a way. Also: does a clip with its loop off stay so after a load, and does a new one in an empty slot have it on?
   - _If no:_ switching is left out and refused with the reason, and that goes to the user, as E2 names the loop. If a load switches the loop on, a clip with its
     loop off is refused as well.
 - **Q4 Does it work on a CV track of type Drum?** (E7) `unknown`: the type of the CV track tried is not recorded.
@@ -87,13 +77,12 @@ flowchart TD
   E -- no --> X
   E -- yes --> F{Original kept on the laptop?}
   F -- no --> X
-  F -- yes --> G{Still unchanged on the MPC?}
-  G -- no --> K{This clip still the same<br/>in one more copy?}
-  K -- yes --> H
-  K -- no --> X
+  F -- yes --> G{Same name and number<br/>of events on the MPC?}
+  G -- no --> X
   G -- yes --> H[Load the changed clip]
-  H --> I[Fresh copy, compare]
-  I --> J[Say what changed]
+  H --> I{Fresh copy: as intended?}
+  I -- yes --> J[Say what changed]
+  I -- no --> K[Say what is different,<br/>leave it as it is]
 ```
 
 ### Which clip (D10, D16)
@@ -173,26 +162,26 @@ change hands back (D20).
 - The originals can be listed (song, track, scene, clip name, time, number of notes) and one of them brought back, by default the newest of the open song. An
   original from an earlier version of the song (`Berlin-35`, now `Berlin-36`) can be named.
 - A project never saved has no name. Its originals are listed as "unsaved project" with their time, and are brought back only when named, not by default (D21).
-- Bringing back is a change like any other: the state before is kept first, one Undo takes it back. It also works if the slot is empty by now.
-- What the clip is now is not compared with an earlier reading, as it is meant to be replaced; the check right before the load holds (E6, D26).
-- If the clip in that place has another name than the original, it is refused and both names are given, unless the call names the place as the target.
-- If the clip in that place is not as the tool left it, the answer says so.
+- "Take that back" is done with the kept original, not with Undo, also after other work (D25, D37). `take_back_clip` stays for clips the tool has written (008/D15).
+- Bringing back is a change like any other: the state before is kept first, so it can be taken back in the same way. It also works if the slot is empty by now.
+- **The clip is not as the tool left it** (changed by the user, or another clip in that place): nothing is loaded. The answer says so, with the name of the clip there and the mark of
+  its state. When the user agrees, the call is repeated with that mark (D38).
+- If the clip already is as the original, e.g. because the user has pressed Undo, nothing is loaded and the answer says so.
+- Every answer after a change or after bringing back says that the Undo button on the MPC is not a reliable way back, and what is: telling the assistant (D37).
 - Into an empty slot, colour, launch settings and the values kept per clip (`perClipParameterValues`) do not come back. If the original had other values than a new clip,
   the answer names them (D28).
-- "Take that back" is done with the kept original, also after other work. `take_back_clip` stays for clips the tool has written (008/D15).
 
 ### Changed in the meantime (D20)
 
 - **Since the assistant read the clip:** the clip in the fresh copy is compared with the mark. Different: refused, the assistant reads again.
-- **Between copy and load:** the script checks right before the load. If something was changed, the tool takes one more copy; if the clip is still the same,
-  it goes on, otherwise it refuses.
-- Another song, or another track in that place: refused.
+- **Between copy and load:** right before the load the script compares the name of the clip and the number of its events with those at the copy. Different: refused. Any other change in
+  these about two seconds is not noticed (D39).
+- Another song, or another track in that place, since the clip was read: refused.
 
-### After the load (D23)
+### After the load (D23, D40)
 
 A fresh copy is compared with what was intended, all of the clip. A setting per note that was set in this call may differ by one step of the MPC (1/127), all
-else not at all. If it differs, the tool goes back to the state before the load, provided nothing else has
-happened since, and says so. Otherwise it leaves everything, names the difference and the kept original.
+else not at all. If it differs, everything stays as it is; the answer names the difference, the kept original and the mark of the present state, so that "take that back" works at once.
 
 ### What the user sees
 
@@ -201,10 +190,12 @@ Wording and syntax are for the design.
 ```text
 $ mpc-mate change --track Hats --scene 2 changes.json
 Changed: Hats, scene 2, clip "Hats Verse". 9 of 32 notes left out, 23 velocities (58 to 104), 23 starts moved by up to 12 ms. Original kept (14:32).
+To take it back, bring the original back; Undo on the MPC is not reliable for this.
 Changed: … 4 notes have their own level; their pan is now the centre, even if the pad is panned elsewhere. Original kept (14:32).
 Changed: … Loop 4 bars instead of 2. 11 notes behind the old end play now. Original kept (14:32).
 Nothing changed: no note fits (pad A05, bar 3).
 Not changed: the clip was changed since it was read. Read it again.
+Changed, but not as intended: 3 automation events are missing. Nothing was taken back. Original kept (14:32). State now: 91c27f3a.
 Not changed: the original could not be kept on the laptop (disk full).
 Not changed: the MPC is playing. Stop playback and ask again.
 Not changed: Vocals is an audio track, it holds recordings, not notes.
@@ -212,10 +203,11 @@ Not changed: Vocals is an audio track, it holds recordings, not notes.
 $ mpc-mate originals --track Hats --scene 2
 $ mpc-mate restore --track Hats --scene 2
 Brought back: Hats, scene 2, as of 14:32 (32 notes). The version before is kept (14:51).
+Not brought back: the clip "Hats Verse" there is not as it was left at 14:32. State now: 5be0417d. Give it to replace the clip all the same.
 ```
 
 - MCP: tools of their own for changing, listing and bringing back. Changing and bringing back are marked as writing. Their descriptions say: change without
-  asking, afterwards say briefly what changed, delete nothing (D14).
+  asking, afterwards say briefly what changed, delete nothing (D14); ask the user before replacing a clip that is not as the tool left it (D38).
 - The instructions of the server and [usage](../../docs/usage.md) no longer say that clips of the user are never changed.
 
 **Non-goals**
@@ -233,7 +225,7 @@ Brought back: Hats, scene 2, as of 14:32 (32 notes). The version before is kept 
 ## Acceptance criteria
 
 End-to-end test on the MPC (`e2e`), in the test project of 048, compared by copies saved before and after. "All else equal" means: every event and field of the
-clip that was not asked for, and all other clips. Every criterion with Undo taps the Undo button on the screen (065) once.
+clip that was not asked for, and all other clips.
 
 Changing:
 
@@ -259,20 +251,18 @@ Changing:
 - [ ] Reading a clip shows all that can be changed (E2; D17) · `npm test` with a copy that has all of it, automation of track, program and pad each alone
       included; the reading itself is part of every e2e change.
 
-Undo:
-
-- [ ] After one Undo events, start, end, loop and name are as before: after changed notes, after a changed length, and after bringing back an original (E4; D2) · e2e;
-      waits for Q1.
-
 The original:
 
+- [ ] Right after a change of notes, and right after a change of length and loop, "take that back" brings back events, start, end, loop and name as before (E5; D25, D37) · e2e.
+- [ ] The answers after a change and after bringing back say that Undo on the MPC is not reliable, and what to do instead (E5; D37) · `npm test`: texts only.
 - [ ] After a change, a further change and a save, the original is brought back and is equal to the first copy, automation and loop included (E5; D4, D21) · e2e.
 - [ ] It also comes back into the slot after the clip was deleted (E5; D21) · e2e: the test deletes its own clip.
 - [ ] After four different changes three originals are left, the oldest is gone; those of another clip are untouched; an equal state is not kept twice (E5; D11, D22) · `npm test`: files on
       the laptop only, the MPC has no part in it.
 - [ ] Changed from A to B, A brought back, changed to C: bringing back without naming one gives A, not B (E5; D22) · `npm test`, for the same reason.
-- [ ] Another clip name in that place: refused with both names, and done when the place is named; a clip changed since the tool left it is replaced, kept, and the answer says so
-      (E5, E6; D26) · e2e.
+- [ ] A note added after the change: bringing back is refused, the note is still there; with the mark from the answer it is done, and the state with the note is kept (E5, E6; D38) · e2e.
+- [ ] Another clip in that place is refused in the same way, also with the same name; a clip that already is as the original is not loaded again (E5, E6; D38) · `npm test` with a made-up MPC: the
+      same comparison as above.
 - [ ] Two songs of the same name in different folders do not share originals; one of an unsaved project comes back only when named (E5; D21) · `npm test`: other projects would have to be
       opened on the MPC.
 - [ ] Brought back into an empty slot, the answer names a colour or launch setting that is missing (E5; D28) · `npm test` with a copy: the script cannot set them on the MPC.
@@ -282,10 +272,11 @@ The original:
 Changed in the meantime:
 
 - [ ] A note added after reading: the change is refused, the note is still there (E6; D20) · e2e.
-- [ ] A change between copy and load: the clip itself, refused; another clip, goes on after one more copy (E6; D20) · `npm test` with a made-up MPC, the moment cannot be hit on the real one.
+- [ ] Between copy and load: another number of events or another name in the clip, refused; a change of another clip does not stop it (E6; D39) · `npm test` with a made-up MPC, the moment cannot be
+      hit on the real one.
 - [ ] Another song open, or another track in that place: refused (E6; D20) · `npm test` with a made-up MPC: the test does not open other songs or move tracks.
-- [ ] A result that differs from the intention is taken back and reported; if something else happened since, nothing is taken back; a set value off by up to 1/127 is no
-      difference, an untouched one is (E3, E6; D23) · `npm test` with a made-up MPC: the real one does not load wrongly on demand.
+- [ ] A result that differs from the intention stays, is reported with the difference and the mark, and can be taken back with it; a set value off by up to 1/127 is no difference, an untouched one
+      is (E3, E8; D23, D40) · `npm test` with a made-up MPC: the real one does not load wrongly on demand.
 
 Refusals and texts:
 

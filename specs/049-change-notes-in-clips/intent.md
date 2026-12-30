@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-- [x] Approved by the user (2026-12-30)
+- [ ] Approved by the user
 
 ## Motivation
 
@@ -19,11 +19,18 @@ recorded.
 - **E3** What I did not ask to change stays as it was, automation included. One exception: a note that gets its own level
   also gets its own pan. If it had none, that is the centre, even if the pad is panned elsewhere, and the assistant says so. The other way round, a note that gets its own pan
   also gets a level of its own, 100 % if it had none.
-- **E4** One Undo on the MPC takes the change back.
-- **E5** My original is kept on the laptop before anything changes, the last three per clip, and I can have it back later. If it
-  cannot be kept, nothing changes.
-- **E6** If I have changed the clip while the assistant was working on it, it does not overwrite my work and says so.
+- **E5** My original is kept on the laptop before anything changes, the last three per clip. If it cannot be kept, nothing
+  changes. When I say "take that back", the assistant brings the original back, right away or later. If I have changed the
+  clip myself since then, it tells me first and replaces it only when I say so. After a change it reminds me that the Undo
+  button on the MPC is not a reliable way back.
+- **E6** If I have changed the clip while the assistant was working on it, it does not overwrite my work and says so. One
+  exception: in the last two seconds or so before the new version is loaded, it only notices if the number of notes or the
+  name of the clip is different. Anything else I change in that moment is lost.
 - **E7** It works on every kind of track that holds notes.
+- **E8** If the clip is not as intended after the change, the assistant says what is different. It does not take the change back
+  by itself; I decide.
+
+E4 (one Undo on the MPC takes the change back) was dropped by the user on 2026-12-30; the other numbers stay.
 
 ## Not included
 
