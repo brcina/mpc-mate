@@ -13,7 +13,7 @@ without an MPC). Protocol: SDK, `features/protocols/screen-sharing/`.
 - **E3 Hear: yes.** With Share Audio on, the stream arrives without gaps (44,100 Hz, stereo, 16 bit). The clip on `Lead`, launched with
   `mpc.clipMatrix.TriggerClip(2, 1)`: before it digital silence, while it played a peak of -9.3 dBFS, after the stop 0.23 s of fading, then
   silence again; the user heard it too. Notes over USB MIDI (ports 1 and 2) stay silent, cause unknown: a check plays a clip instead.
-- **E4 Picture of a failure: yes, except after a crash of the app** (below). Then the error report takes its place (user); E4 still has to say so.
+- **E4 Picture of a failure: yes, except after a crash of the app** (below). Then the error report takes its place (user, in the intent).
 - **E5 Say why it does not start:** seen so far: port 7447 closed, wrong password, no audio offered (Share Audio off), a dialog open, Controller
   Mode (the drives are then at the computer, no script and no port 7447). "Allow Remote Control" off cannot be seen in the protocol (SDK).
 - **E7, E8 Script interface: yes for reading.** 1303 of 1308 functions exist and all 89 properties; missing are the four of `mpc.filesystem` and
@@ -45,6 +45,23 @@ without an MPC). Protocol: SDK, `features/protocols/screen-sharing/`.
 - The switches lie in `/data/Settings/MPC/MPC.settings` as `Enhancements.<name>`, 0 or 1, also `RemoteScreenAllowControl` and `RemoteScreenShareAudio`.
   The passwords lie in the same file in plain text: read only the names needed.
 - `Pads` in the bar at the top switches the real pads between 4x4 and 8x8: not a harmless tap.
+
+## Second round
+
+2026-12-30, after the requirements review, same device and firmware, only the test project. Trial code: local tag `archive/065-e2e-screenshot-2`.
+
+- **A pass changes nothing:** two copies in a row, the pass (241 reads and calls), a third copy: all three files have the same checksum. `MPC.settings` as well.
+- **Start of a clip:** out of standstill it does not wait for the bar. 7 launches: sound 0.06 to 0.19 s after the call.
+- **Two notes in one recording** (`Lead`, beats 1 and 3, 131 BPM): 0.912 to 0.917 s apart in 4 recordings, 0.916 expected. The first note still sounds at about -50 dBFS when the second comes, so a start
+  is a rise and not the end of silence: a 5 ms window over -30 dBFS, 20 dB above the loudest from 100 to 50 ms before.
+- **Velocity 120 against 20:** `Lead` -3.3 and -4.3 against -22.4 and -25.2 dBFS; `Lead 2` about 10 dB.
+- **`DrmSynth` is silent with C1** (note 36), cause unknown. What was heard after its launch was `Lead`: a launch also starts the clips of other tracks that were stopped before.
+- **`MPC.settings` is written at once:** its time is that of the last reload, which switches Unverified Controller Scripts off and on. Switching by hand was not tried.
+- **Closing menus:** `Mode Select` by the menu button (60, 52), `Track Edit` by Cancel (746, 770), `Track Settings` by the X (1152, 90). Esc did not close `Track Edit`.
+- **Taps:** one tap had no effect, cause unknown; afterwards 16 of 16 did, in 8 connections.
+- The minidump of the crash lies in `completed`; `pending` is the other place.
+
+MPC afterwards: trial script removed, test project open and not saved, with trial clips in scenes 6 to 8; the next run of the test loads it fresh.
 
 ## Not tried
 

@@ -101,11 +101,13 @@ Functions are called with a dot: `mpc.project.Save(path)`.
 - **Saving.** `mpc.controlSurface.save.Press()` opens the save dialog like the button does, and confirming it writes
   over the project. `mpc.project.Save(filepath)` writes the current state to a second file instead and leaves the open
   project alone. It overwrites without asking, so never give it the path of a project that matters.
+- **Launching a clip also starts stopped clips of other tracks again.** After `StopAllClips` and `mpc.sequencer.Stop`, `TriggerClip` on one track
+  brought back the clip another track had played before (mpc-mate 065, firmware 3.11.0.12, 2026-12-30).
 - **Velocities** are 0 to 1 in `SetNoteVelocity` and `CreateNoteEvent`, and 0 to 127 in MIDI functions.
 
 ## After a crash
 
-The app restarts by itself and leaves a minidump in `/data/sentry/.sentry-db/pending/`. It tells the cause better than
+The app restarts by itself and leaves a minidump in `/data/sentry/.sentry-db/pending/`, later in `completed/`. It tells the cause better than
 another try:
 
 1. Copy the `.dmp` file. It contains memory of the app, possibly with project names, so it must not
