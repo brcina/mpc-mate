@@ -16,10 +16,8 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 
 ### Requirements
 
-- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature
-- [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
-- [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
+- [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
 - [ ] [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · improvement
 - [ ] [043 True error reasons](specs/043-true-error-reasons/) · improvement
@@ -35,17 +33,21 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
 
+### AI requirements review
+
+- [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
+
 ### Design
 
-- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
+- [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature
 
 ### E2E checks
 
+- [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement · waits for 065
+
+### Build
+
 - [ ] [065 E2e screenshot](specs/065-e2e-screenshot/) · improvement
-
-### AI review
-
-- [ ] [052 Preset category](specs/052-preset-category/) · improvement
 
 <!-- /board -->
 
@@ -56,6 +58,7 @@ tried on the device one after the other.
 
 <!-- finished -->
 
+- [x] [052 Preset category](specs/052-preset-category/) (2026-12-30)
 - [x] [038 End-to-end tests on the device](specs/038-e2e-on-device/) (2026-12-29)
 - [x] [040 Research: open questions about the Lua API](specs/040-lua-api-probe/) (2026-12-29)
 - [x] [063 Cost of AI work](specs/063-cost-of-ai-work/) (2026-12-29)
