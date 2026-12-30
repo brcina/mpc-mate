@@ -260,7 +260,7 @@ test("035/D4: a write is one request with the notes: no copy, no SSH call", asyn
     t.commands()[0]!.text,
     /cmd = "write", protocol = 4, track = "Lead", row = 3, pulses = 7680, name = "Lead idea", notes = \{ \{ 60, 0, 0\.78/,
   );
-  assert.equal(t.commands()[0]!.timeoutMs, 2000);
+  assert.equal(t.commands()[0]!.timeoutMs, 5000);
 });
 
 test("035: the name that the MPC refuses is said with the reason of the MPC", async () => {

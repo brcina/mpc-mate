@@ -448,6 +448,9 @@ export function luaValue(v: unknown): string {
   throw new Error("cannot be written as Lua");
 }
 
+/** The MPC has taken 2.1 s to write 256 notes; a write or take-back waits at least this long. */
+const COMMAND_SECONDS = 5;
+
 /**
  * Sends a command that changes the MPC and waits for the answer. `fields` are added to the request. Nothing is repeated
  * here: a command that was sent may have run, whatever came back, so no answer in time is `late`.
@@ -460,7 +463,7 @@ export async function sendCommand(
 ): Promise<CommandAnswer> {
   let got: Exchange;
   try {
-    got = await exchange(port, config, cmd, fields);
+    got = await exchange(port, config, cmd, fields, Math.max(config.answerSeconds, COMMAND_SECONDS));
   } catch (err) {
     // the cable went while the request was on its way: the script may have got it
     if (err instanceof FetchFailure && err.error.kind === "noCable") return { kind: "failed", reason: "late" };

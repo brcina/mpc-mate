@@ -216,6 +216,19 @@ test("035: the SSH call after `saved` that fails is a failed save", async () => 
   assert.equal(midi.state.closed, 1);
 });
 
+test("065: writing and taking back wait longer than other commands, at least 5 s", async () => {
+  const { channel, midi } = deps(() => "written slot=1,1 notes=256 events=256 selection=restored name=none steps=0");
+  for (const [answerSeconds, waited] of [
+    [2, 5_000],
+    [8, 8_000],
+  ] as const)
+    for (const cmd of ["write", "takeback"] as const) {
+      const config = { ...DEFAULT_CONFIG, answerSeconds };
+      await withPort(channel.midi, config, (port) => sendCommand(port, config, cmd, {}));
+      assert.equal(midi.requests.at(-1)!.timeoutMs, waited, `${cmd}, answerSeconds ${answerSeconds}`);
+    }
+});
+
 test("008/D9, D17: a write request reaches the script as written, the answer comes back", async () => {
   const { channel, midi } = deps(
     () => "written slot=3,2 notes=1 events=1 selection=restored name=set steps=1-3 length=unknown",
@@ -248,7 +261,7 @@ test("008/D9, D17: a write request reaches the script as written, the answer com
   );
   assert.doesNotMatch(text, /skipped/);
   assert.deepEqual(midi.requests[0]!.fields.notes, [[60, 0, 0.5, 240]]);
-  assert.equal(midi.requests[0]!.timeoutMs, 2000);
+  assert.equal(midi.requests[0]!.timeoutMs, 5000);
 });
 
 test("008/D17: a command without an answer, cut, or on a cable that went away is late, not lost; one too large is refused", async () => {
