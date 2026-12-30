@@ -7,6 +7,7 @@ What a second AI found in the code. The kinds are explained in "Findings of the 
 | 2026-12-30 | Opus  | part 1, connecting and starting (`b589101`, from `b2b030a` only `whole.ts` and `run.ts`) | 0         | 7     | 3       | 0      |
 | 2026-12-30 | Opus  | part 2, script and list of calls (`be23efd`)                                             | 0         | 4     | 3       | 0      |
 | 2026-12-30 | Opus  | part 3, seeing and operating (`6c1ae28`, from `b2b030a` only the group Screen)           | 0         | 8     | 4       | 0      |
+| 2026-12-30 | Opus  | part 4, hearing (`7e09d52`, from `b2b030a` only the group Sound)                         | 0         | 6     | 4       | 0      |
 
 ## Part 1: connecting and starting
 
@@ -123,6 +124,45 @@ All open.
 - **A tap on a menu that opens slowly would fail, because the look comes only once.** The wait for a still picture lies before it, and the group has passed on the device; no case is known.
 - **The drag check is content with any lower volume.** The criterion asks for no more, and the third picture is there for the clear difference.
 - **The operation is called `ask` in the code and `picture` in the design.** A matter of taste; `docs/process/build.md` uses the name of the code.
+
+### Missed
+
+None so far.
+
+## Part 4: hearing
+
+Compared with the state of the branch at `8692ba2`; part 5 did not change `sound.ts`, `operate.ts` and `groups.ts`. The measuring was tried with made-up signals, and for the gaps in the tests
+single lines were changed in a copy, where `test/e2e-sound.test.ts` and one run of all groups from `test/e2e-operate.test.ts` were run. Nothing was run on the MPC.
+
+### Important
+
+None.
+
+### Small
+
+All open.
+
+1. **The end is not compared with the stop.** `played` in `groups.ts` accepts any end, also one before the stop, and uses the time of the stop only in a message. Without its call of `stop` the
+   group Sound stays green against the made-up MPC (tried), because the note is over by itself. On the MPC the clip repeats, so a stop without effect would probably be noticed there, but only
+   because the second round reaches almost to the end of the recording. Proposal, to be done first: a note as long as the clip, and an end that lies after the stop and at most 0.5 s behind it.
+2. **Without a tempo the check of the two notes always passes.** If `mpc.project.BPM` gives no value, the expected distance is `NaN` and the comparison never fails; with the second note moved
+   by one beat as well the group still passed (tried). The function works today. Proposal: write the comparison the other way round, as the one of the velocity is, `!(… <= 0.05)`.
+3. **A second note 0.26 to 0.3 s after the first gives a start that is up to 45 ms late.** The design says that notes this close count as one. With notes 0.26 s apart `measure` finds the second at
+   0.305 s (tried), because the rise is still seen for 50 ms after the note. No check plays notes that close. Proposal: let a rise count only in its first window.
+4. **Most conditions of the group Sound have no test that notices when they are gone.** Without silence before the launch, start within 0.5 s, end, distance of the notes and difference of the
+   level all tests that were run stay green (tried, all five taken out together); only the silent clip is tested. The same goes for the two thresholds of a rise (-59 instead of -30 dBFS, 6 instead of 20 dB)
+   and for ending the recording after a failed check. Proposal: a few cases with a made-up MPC that sounds too early, too late, on and on, or equally loud.
+5. **The test "nothing plays on" does not show that.** It looks for a `stop` among the commands, but that one comes from the check itself, before it fails; with it taken out no other is sent (tried),
+   since the made-up MPC always reports `playing=no`. On the MPC it was shown once, with the check broken on purpose. Proposal: together with the cases for `tidy` from part 3, finding 1.
+6. **The limits of the measuring are missing in `docs/process/build.md`.** The design says that they are written there: notes closer than 0.3 s count as one, and the time from the launch to the start is only
+   good to 0.5 s. Proposal: one sentence in the item "Sound".
+
+### Dropped
+
+- **A sound from the first block on has a start at 0, although the design asks for 100 ms of silence before a start.** Named as a deviation in "Outcome", and it is what makes "no silence before the launch" visible.
+- **If the stream stopped without a new block, no gap would be counted.** Gaps are told from the positions of the blocks; no such case is known, and a connection that breaks off is noticed.
+- **A second note below -30 dBFS into the fading of the first is not found.** The threshold is measured and stands in the design; the notes of the check are louder.
+- **`Heard` is declared in `groups.ts` and not in `sound.ts` as in the design.** A matter of taste; the other types of the checks are there too.
 
 ### Missed
 
