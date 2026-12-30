@@ -1,4 +1,4 @@
-# Follow-ups
+# Backlog
 
 Everything that has no spec of its own: ideas, small fixes, untested cases, open device questions. Each entry names where it came from. The order and the titles are in [ROADMAP.md](ROADMAP.md); the text is here.
 
@@ -345,12 +345,6 @@ end-to-end test, too, says nothing when it stops after its safety copy (AI revie
 
 The [Definition of Ready](CONTRIBUTING.md#definition-of-ready) allows `unknown` only if the answer cannot change the design;
 otherwise it is checked on the MPC first. Reason: 038 settles three unknowns only in the build (user, 2026-12-29).
-
-### Rename the follow-ups to backlog, and the board folder to board
-
-`FOLLOW-UPS.md` is the backlog of the tool and becomes `BACKLOG.md`; `backlog/` holds the board and becomes `board/` (user,
-2026-12-30). Backlog.md allows another folder through `backlog.config.yml` (not tried); `tools/specs/board.ts` names `backlog/`
-itself. After 052, and while nobody else works on the board.
 
 ### Presets with a space at the end of the name
 

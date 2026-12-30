@@ -1,7 +1,7 @@
 # Roadmap
 
 What is planned, where each spec stands and what is finished. What an entry is about is in its spec
-([`intent.md`](specs/README.md) in the folder); entries without a spec on the board are in [FOLLOW-UPS.md](FOLLOW-UPS.md).
+([`intent.md`](specs/README.md) in the folder); entries without a spec on the board are in [BACKLOG.md](BACKLOG.md).
 
 ## Open specs
 
@@ -101,38 +101,38 @@ Not on the board until they are taken up.
 
 With a spec folder from earlier:
 
-- [ ] [001 Secure SSH access](FOLLOW-UPS.md#001-secure-ssh-access) · before the next trip
-- [ ] [010 Mixdown analysis (v4)](FOLLOW-UPS.md#010-mixdown-analysis-v4)
-- [ ] [011 Performance on the device](FOLLOW-UPS.md#011-performance-on-the-device)
-- [ ] [013 Content-based naming of clips and scenes](FOLLOW-UPS.md#013-content-based-naming-of-clips-and-scenes)
-- [ ] [014 Shared notation for ideas](FOLLOW-UPS.md#014-shared-notation-for-ideas)
-- [ ] [018 Song notes for the assistant](FOLLOW-UPS.md#018-song-notes-for-the-assistant)
-- [ ] [031 Load test: our changes do not disturb the MPC](FOLLOW-UPS.md#031-load-test-our-changes-do-not-disturb-the-mpc) · on hold until the setup of the user suits it (2026-12-26)
-- [ ] [033 Copy without samples](FOLLOW-UPS.md#033-copy-without-samples)
-- [ ] [034 Write sequences](FOLLOW-UPS.md#034-write-sequences)
-- [ ] [036 Release versions](FOLLOW-UPS.md#036-release-versions) · parked until someone else wants to use the tool (2026-12-26)
-- [ ] [038 End-to-end tests on the device](FOLLOW-UPS.md#038-end-to-end-tests-on-the-device)
+- [ ] [001 Secure SSH access](BACKLOG.md#001-secure-ssh-access) · before the next trip
+- [ ] [010 Mixdown analysis (v4)](BACKLOG.md#010-mixdown-analysis-v4)
+- [ ] [011 Performance on the device](BACKLOG.md#011-performance-on-the-device)
+- [ ] [013 Content-based naming of clips and scenes](BACKLOG.md#013-content-based-naming-of-clips-and-scenes)
+- [ ] [014 Shared notation for ideas](BACKLOG.md#014-shared-notation-for-ideas)
+- [ ] [018 Song notes for the assistant](BACKLOG.md#018-song-notes-for-the-assistant)
+- [ ] [031 Load test: our changes do not disturb the MPC](BACKLOG.md#031-load-test-our-changes-do-not-disturb-the-mpc) · on hold until the setup of the user suits it (2026-12-26)
+- [ ] [033 Copy without samples](BACKLOG.md#033-copy-without-samples)
+- [ ] [034 Write sequences](BACKLOG.md#034-write-sequences)
+- [ ] [036 Release versions](BACKLOG.md#036-release-versions) · parked until someone else wants to use the tool (2026-12-26)
+- [ ] [038 End-to-end tests on the device](BACKLOG.md#038-end-to-end-tests-on-the-device)
 
 Without a spec:
 
-- [ ] [Watch for new MPC versions automatically](FOLLOW-UPS.md#watch-for-new-mpc-versions-automatically)
-- [ ] [Raspberry Pi next to the MPC](FOLLOW-UPS.md#raspberry-pi-next-to-the-mpc)
-- [ ] [Search the presets of the MPC](FOLLOW-UPS.md#search-the-presets-of-the-mpc)
-- [ ] [Category of effect presets](FOLLOW-UPS.md#category-of-effect-presets)
-- [ ] [History of project states](FOLLOW-UPS.md#history-of-project-states)
-- [ ] [Server at home, used from phone or tablet](FOLLOW-UPS.md#server-at-home-used-from-phone-or-tablet)
-- [ ] [Melody candidates from models that generate notes](FOLLOW-UPS.md#melody-candidates-from-models-that-generate-notes)
-- [ ] [Claude Desktop with the README config](FOLLOW-UPS.md#claude-desktop-with-the-readme-config)
+- [ ] [Watch for new MPC versions automatically](BACKLOG.md#watch-for-new-mpc-versions-automatically)
+- [ ] [Raspberry Pi next to the MPC](BACKLOG.md#raspberry-pi-next-to-the-mpc)
+- [ ] [Search the presets of the MPC](BACKLOG.md#search-the-presets-of-the-mpc)
+- [ ] [Category of effect presets](BACKLOG.md#category-of-effect-presets)
+- [ ] [History of project states](BACKLOG.md#history-of-project-states)
+- [ ] [Server at home, used from phone or tablet](BACKLOG.md#server-at-home-used-from-phone-or-tablet)
+- [ ] [Melody candidates from models that generate notes](BACKLOG.md#melody-candidates-from-models-that-generate-notes)
+- [ ] [Claude Desktop with the README config](BACKLOG.md#claude-desktop-with-the-readme-config)
 
 Gaps found in daily use:
 
-- [ ] [Operate the screen of the MPC over the network](FOLLOW-UPS.md#operate-the-screen-of-the-mpc-over-the-network)
-- [ ] [Two processes writing the same copy](FOLLOW-UPS.md#two-processes-writing-the-same-copy)
+- [ ] [Operate the screen of the MPC over the network](BACKLOG.md#operate-the-screen-of-the-mpc-over-the-network)
+- [ ] [Two processes writing the same copy](BACKLOG.md#two-processes-writing-the-same-copy)
 
 ## Follow-ups
 
 Small fixes and untested cases found along the way, done together later. Each names where it came from. Text in
-[FOLLOW-UPS.md](FOLLOW-UPS.md). New entries go under "Unsorted".
+[BACKLOG.md](BACKLOG.md). New entries go under "Unsorted".
 
 ### A · Cleanup fixes (no device)
 
@@ -146,60 +146,59 @@ Texts and repeats done in [024](specs/024-assistant-interface/). The rest is now
 
 Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in the device session
 [022](specs/022-device-questions/) and built in [023](specs/023-device-findings/); the settled points are under
-"Settled" in [FOLLOW-UPS.md](FOLLOW-UPS.md#settled). Still open:
+"Settled" in [BACKLOG.md](BACKLOG.md#settled). Still open:
 
-- [ ] [16 Levels](FOLLOW-UPS.md#16-levels)
-- [ ] [Scale bug reported to Akai](FOLLOW-UPS.md#scale-bug-reported-to-akai)
+- [ ] [16 Levels](BACKLOG.md#16-levels)
+- [ ] [Scale bug reported to Akai](BACKLOG.md#scale-bug-reported-to-akai)
 
 ### Unsorted
 
-- [ ] [Save and current project through the Lua API](FOLLOW-UPS.md#save-and-current-project-through-the-lua-api)
-- [ ] [When the user reads the code, and when not](FOLLOW-UPS.md#when-the-user-reads-the-code-and-when-not)
-- [ ] [Smaller reviews: split a spec into parts that are reviewed one by one](FOLLOW-UPS.md#smaller-reviews-split-a-spec-into-parts-that-are-reviewed-one-by-one)
-- [ ] [Split src/source.ts](FOLLOW-UPS.md#split-srcsourcets)
-- [ ] [Gather the texts of the tool in one place](FOLLOW-UPS.md#gather-the-texts-of-the-tool-in-one-place)
-- [ ] [Launchers](FOLLOW-UPS.md#launchers)
-- [ ] [SDK: a clip with its own time signature](FOLLOW-UPS.md#sdk-a-clip-with-its-own-time-signature)
-- [ ] [SDK: hidden backup folder while the MPC saves](FOLLOW-UPS.md#sdk-hidden-backup-folder-while-the-mpc-saves)
-- [ ] [SDK: sliceInfo End is exclusive](FOLLOW-UPS.md#sdk-sliceinfo-end-is-exclusive)
-- [ ] [hoistLegends finds grids by their line text](FOLLOW-UPS.md#hoistlegends-finds-grids-by-their-line-text)
-- [ ] [Chop slice with End not after Start](FOLLOW-UPS.md#chop-slice-with-end-not-after-start)
-- [ ] [Chop slices on the device: manual test 3 of 021](FOLLOW-UPS.md#chop-slices-on-the-device-manual-test-3-of-021)
-- [ ] [Note Off pad cut at the loop end](FOLLOW-UPS.md#note-off-pad-cut-at-the-loop-end)
-- [ ] [Notes past the end of a clip with loop off](FOLLOW-UPS.md#notes-past-the-end-of-a-clip-with-loop-off)
-- [ ] [Ratchets on a note cut at the loop end](FOLLOW-UPS.md#ratchets-on-a-note-cut-at-the-loop-end)
-- [ ] [Scales not saved one by one in 022](FOLLOW-UPS.md#scales-not-saved-one-by-one-in-022)
-- [ ] [script install restart: what it does not notice](FOLLOW-UPS.md#script-install-restart-what-it-does-not-notice)
-- [ ] [Formatter for the Lua code](FOLLOW-UPS.md#formatter-for-the-lua-code)
-- [ ] [A card taken again without a note can be released by the hook](FOLLOW-UPS.md#a-card-taken-again-without-a-note-can-be-released-by-the-hook)
-- [ ] [A fresh session for every approval](FOLLOW-UPS.md#a-fresh-session-for-every-approval)
-- [ ] [script install with source and target](FOLLOW-UPS.md#script-install-with-source-and-target)
-- [ ] [A copy takes away the warning about unsaved changes](FOLLOW-UPS.md#a-copy-takes-away-the-warning-about-unsaved-changes)
-- [ ] [Presets with a space at the end of the name](FOLLOW-UPS.md#presets-with-a-space-at-the-end-of-the-name)
-- [ ] [Device questions before "Ready"](FOLLOW-UPS.md#device-questions-before-ready)
-- [ ] [Rename the follow-ups to backlog, and the board folder to board](FOLLOW-UPS.md#rename-the-follow-ups-to-backlog-and-the-board-folder-to-board)
+- [ ] [Save and current project through the Lua API](BACKLOG.md#save-and-current-project-through-the-lua-api)
+- [ ] [When the user reads the code, and when not](BACKLOG.md#when-the-user-reads-the-code-and-when-not)
+- [ ] [Smaller reviews: split a spec into parts that are reviewed one by one](BACKLOG.md#smaller-reviews-split-a-spec-into-parts-that-are-reviewed-one-by-one)
+- [ ] [Split src/source.ts](BACKLOG.md#split-srcsourcets)
+- [ ] [Gather the texts of the tool in one place](BACKLOG.md#gather-the-texts-of-the-tool-in-one-place)
+- [ ] [Launchers](BACKLOG.md#launchers)
+- [ ] [SDK: a clip with its own time signature](BACKLOG.md#sdk-a-clip-with-its-own-time-signature)
+- [ ] [SDK: hidden backup folder while the MPC saves](BACKLOG.md#sdk-hidden-backup-folder-while-the-mpc-saves)
+- [ ] [SDK: sliceInfo End is exclusive](BACKLOG.md#sdk-sliceinfo-end-is-exclusive)
+- [ ] [hoistLegends finds grids by their line text](BACKLOG.md#hoistlegends-finds-grids-by-their-line-text)
+- [ ] [Chop slice with End not after Start](BACKLOG.md#chop-slice-with-end-not-after-start)
+- [ ] [Chop slices on the device: manual test 3 of 021](BACKLOG.md#chop-slices-on-the-device-manual-test-3-of-021)
+- [ ] [Note Off pad cut at the loop end](BACKLOG.md#note-off-pad-cut-at-the-loop-end)
+- [ ] [Notes past the end of a clip with loop off](BACKLOG.md#notes-past-the-end-of-a-clip-with-loop-off)
+- [ ] [Ratchets on a note cut at the loop end](BACKLOG.md#ratchets-on-a-note-cut-at-the-loop-end)
+- [ ] [Scales not saved one by one in 022](BACKLOG.md#scales-not-saved-one-by-one-in-022)
+- [ ] [script install restart: what it does not notice](BACKLOG.md#script-install-restart-what-it-does-not-notice)
+- [ ] [Formatter for the Lua code](BACKLOG.md#formatter-for-the-lua-code)
+- [ ] [A card taken again without a note can be released by the hook](BACKLOG.md#a-card-taken-again-without-a-note-can-be-released-by-the-hook)
+- [ ] [A fresh session for every approval](BACKLOG.md#a-fresh-session-for-every-approval)
+- [ ] [script install with source and target](BACKLOG.md#script-install-with-source-and-target)
+- [ ] [A copy takes away the warning about unsaved changes](BACKLOG.md#a-copy-takes-away-the-warning-about-unsaved-changes)
+- [ ] [Presets with a space at the end of the name](BACKLOG.md#presets-with-a-space-at-the-end-of-the-name)
+- [ ] [Device questions before "Ready"](BACKLOG.md#device-questions-before-ready)
 
 ## Under observation
 
 Not settled by a single test: watched during normal use and tested on purpose. An entry leaves the list with a finding
 (→ Follow-ups or a spec) or when it is ruled out.
 
-- [ ] [Touchscreen lag](FOLLOW-UPS.md#touchscreen-lag)
-- [ ] [Clip ranges shown as unknown](FOLLOW-UPS.md#clip-ranges-shown-as-unknown)
-- [ ] [list with a second external drive](FOLLOW-UPS.md#list-with-a-second-external-drive)
+- [ ] [Touchscreen lag](BACKLOG.md#touchscreen-lag)
+- [ ] [Clip ranges shown as unknown](BACKLOG.md#clip-ranges-shown-as-unknown)
+- [ ] [list with a second external drive](BACKLOG.md#list-with-a-second-external-drive)
 
 ## Radar
 
-Things for some day, without a task: [Radar](FOLLOW-UPS.md#radar) in the follow-ups.
+Things for some day, without a task: [Radar](BACKLOG.md#radar) in the follow-ups.
 
 ## Settled follow-ups
 
-- [x] [Notes across a range boundary](FOLLOW-UPS.md#notes-across-a-range-boundary)
-- [x] [Scales the MPC does not save](FOLLOW-UPS.md#scales-the-mpc-does-not-save)
-- [x] [Note Off with Pad Loop](FOLLOW-UPS.md#note-off-with-pad-loop)
-- [x] [Polyphony 1](FOLLOW-UPS.md#polyphony-1)
-- [x] [Official SDK compared with our docs](FOLLOW-UPS.md#official-sdk-compared-with-our-docs)
-- [x] [Two tracks with the same name](FOLLOW-UPS.md#two-tracks-with-the-same-name)
-- [x] [After the update to 3.11](FOLLOW-UPS.md#after-the-update-to-311)
-- [x] [030 Own list of Lua names](FOLLOW-UPS.md#030-own-list-of-lua-names) · dropped, D2 of 064
-- [x] [Lua reference still lists the names of 3.10](FOLLOW-UPS.md#lua-reference-still-lists-the-names-of-310) · Done with 064
+- [x] [Notes across a range boundary](BACKLOG.md#notes-across-a-range-boundary)
+- [x] [Scales the MPC does not save](BACKLOG.md#scales-the-mpc-does-not-save)
+- [x] [Note Off with Pad Loop](BACKLOG.md#note-off-with-pad-loop)
+- [x] [Polyphony 1](BACKLOG.md#polyphony-1)
+- [x] [Official SDK compared with our docs](BACKLOG.md#official-sdk-compared-with-our-docs)
+- [x] [Two tracks with the same name](BACKLOG.md#two-tracks-with-the-same-name)
+- [x] [After the update to 3.11](BACKLOG.md#after-the-update-to-311)
+- [x] [030 Own list of Lua names](BACKLOG.md#030-own-list-of-lua-names) · dropped, D2 of 064
+- [x] [Lua reference still lists the names of 3.10](BACKLOG.md#lua-reference-still-lists-the-names-of-310) · Done with 064

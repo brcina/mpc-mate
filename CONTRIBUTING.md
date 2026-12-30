@@ -33,7 +33,7 @@ It has two halves:
 
 | Phase            | What happens                                                                                                                                                                                                                                                                                                                                                                                                                                      | Where    | Result                                                    |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| **Idea**         | A line in `FOLLOW-UPS.md`, no card.                                                                                                                                                                                                                                                                                                                                                                                                               | `main`   | –                                                         |
+| **Idea**         | A line in `BACKLOG.md`, no card.                                                                                                                                                                                                                                                                                                                                                                                                                  | `main`   | –                                                         |
 | **Intent**       | The idea is taken up: `npm run new-spec -- short-title` (add `bug`, `improvement` or `research` if it is not a feature) creates `specs/NNN-short-title/` from the template with the next free number (never reused) and puts its card on [the board](#the-board). The assistant [challenges the idea](#challenging-an-idea) and writes `intent.md`; the user reads the file and [approves it](#approving-the-intent), or parks or drops the idea. | `main`   | `intent.md`, a card                                       |
 | **Requirements** | Grill phase against `intent.md`: work through the open questions until nothing essential is left open. Then the requirements review (below). The user may [read and edit](#editing-a-spec); the spec is then checked against the [Definition of Ready](#definition-of-ready).                                                                                                                                                                     | `main`   | `requirements.md`: what and why                           |
 | **Design**       | Derive the technical plan and the [manual test](#manual-test) from the finished requirements. The user may [read and edit](#editing-a-spec).                                                                                                                                                                                                                                                                                                      | `main`   | `design.md`: how, ending with the tasks; `manual-test.md` |
@@ -163,7 +163,7 @@ The result is a verdict by the user:
 **Kinds.** Every spec has a kind in `intent.md`: _feature_ and _improvement_ are challenged as above; _research_ names
 its question and when it is answered ([Research](#research)). A **bug whose aim is obvious** is not challenged: its
 `intent.md` has three short parts (_Now_, _Expected_, _Must stay_, from the template `intent-bug.md`) and, once
-the user has approved it, goes to requirements. A bug that is small and not urgent is not a spec but a line in [FOLLOW-UPS.md](FOLLOW-UPS.md), like
+the user has approved it, goes to requirements. A bug that is small and not urgent is not a spec but a line in [BACKLOG.md](BACKLOG.md), like
 anything else parked on the side; several of them may later be collected in one spec, as in
 [020](specs/020-cleanup-v1.1/).
 
@@ -298,7 +298,7 @@ groups and trigger modes, the device showed that warp did not act as the manual 
 ### Unknown stays visible
 
 What a spec does not resolve is marked in the output (`length unknown`, `trigger mode 5 unknown`), not left out or
-guessed, and gets a [follow-up](FOLLOW-UPS.md). A missing field reads as "nothing there"; a marked one lets the
+guessed, and gets a [follow-up](BACKLOG.md). A missing field reads as "nothing there"; a marked one lets the
 assistant say it does not know. Introduced with 017 (2026-12-06).
 
 ### Requirements review
@@ -357,7 +357,7 @@ artificially small).
    standards; is it built the clean way the design chose, or did a hack slip in during the build. The last one is only the safety net, the way itself is settled in the
    design. A finding that claims a bug comes with proof: a failing test or the steps that show it. Without proof it is a guess,
    which is checked first and not fixed on suspicion. Findings are fixed on the branch or answered, and each is
-   written down in `review.md` ([below](#findings-of-the-ai-review)); deferred ones go into [FOLLOW-UPS.md](FOLLOW-UPS.md), with a title line under "Follow-ups" in `ROADMAP.md`.
+   written down in `review.md` ([below](#findings-of-the-ai-review)); deferred ones go into [BACKLOG.md](BACKLOG.md), with a title line under "Follow-ups" in `ROADMAP.md`.
 3. If the build changes the script or the writing to the MPC, the [end-to-end test](#end-to-end-test) on the device, right before the
    manual test. Then the manual test along `specs/NNN-title/manual-test.md` (see [below](#manual-test)).
 4. No second AI review after the review fixes, as a rule: the tests and step 1 are enough. One short review of a fix
@@ -365,7 +365,7 @@ artificially small).
    security, a lock or an open port, data loss, or a write to the device. Not for every fix that changes logic, and
    never a review of a review fix. The commit message says which kind it was. The full review (step 2) runs again only
    after a larger change that is not a review fix. The assistant starts these on its own. Small findings that do not
-   block the merge go into [FOLLOW-UPS.md](FOLLOW-UPS.md), with a title line in `ROADMAP.md`.
+   block the merge go into [BACKLOG.md](BACKLOG.md), with a title line in `ROADMAP.md`.
 5. If the code review is [needed](#is-the-code-review-needed), the user reviews the code locally with [difit](https://github.com/yoshiko-pg/difit) and hands the comments to the
    AI assistant, which fixes them on the branch. The review shows code only: the spec is ready before the build, so
    `specs/` and `ROADMAP.md` are left out. The assistant can start difit itself in the background: closing the browser
@@ -518,7 +518,7 @@ Local branches without a pull request are rebased and merged with `--ff-only`, w
 | ------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Board        | outside the repo, see [The board](#the-board) | One card per open spec: column, order, who works on it. The only place for status.                                                                                                               |
 | Roadmap      | [ROADMAP.md](ROADMAP.md)                      | The open specs, made from the board; finished specs; titles of the follow-ups.                                                                                                                   |
-| Follow-ups   | [FOLLOW-UPS.md](FOLLOW-UPS.md)                | Text of everything without a spec: ideas, small fixes, untested cases. The titles are in the roadmap.                                                                                            |
+| Follow-ups   | [BACKLOG.md](BACKLOG.md)                      | Text of everything without a spec: ideas, small fixes, untested cases. The titles are in the roadmap.                                                                                            |
 | Intent       | `specs/NNN-title/intent.md`                   | _Why_, for the person: one page without technical terms. Motivation, the result in two sentences, what is not included, effort (small, medium, large). The name is our own, not from a standard. |
 | Requirements | `specs/NNN-title/requirements.md`             | _What and why_: goal, non-goals, user-visible behaviour, acceptance criteria. No implementation.                                                                                                 |
 | Decisions    | `specs/NNN-title/decisions.md`                | Decisions of this spec with reasons (D1, D2, …, never renumbered). Specs before 040 keep them in `requirements.md`.                                                                              |

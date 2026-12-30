@@ -18,7 +18,7 @@
 - **D2 Ten columns, one per step** (user, 2026-12-29): Intent, Requirements, Design, Ready, Build, AI review, Manual test,
   Code review, Pull request, Done. A card lies in the column of the step that comes next. One board, not one for specs and one
   for the build: a card cannot move between two projects.
-- **D3 A mere idea has no card** (user, 2026-12-29): it stays in `FOLLOW-UPS.md` until we take it up; then it gets a number, a
+- **D3 A mere idea has no card** (user, 2026-12-29): it stays in `BACKLOG.md` until we take it up; then it gets a number, a
   spec folder and a card in "Intent".
 - **D4 `ROADMAP.md` is made from the board** (user, 2026-12-29): so that others can read what is planned and where it stands.
   A command writes the open specs with their column into it; nobody edits that part by hand, and nothing is read back from it. The list

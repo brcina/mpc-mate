@@ -28,7 +28,7 @@ All settled on the branch.
 ## Dropped
 
 1. Some preset files have a space at the end of the name (`0154-Keys-Crystal Breath .xpl`). If the project stores the name without it, the preset
-   would be reported as not found. No proof: no sample project uses such a preset. It is a [follow-up](../../FOLLOW-UPS.md#presets-with-a-space-at-the-end-of-the-name).
+   would be reported as not found. No proof: no sample project uses such a preset. It is a [follow-up](../../BACKLOG.md#presets-with-a-space-at-the-end-of-the-name).
 2. For a plugin without a folder on the MPC the line asks "new expansion?", which is not the reason there. This is what the design says, and the
    preset is rightly named as not found.
 

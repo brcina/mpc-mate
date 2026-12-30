@@ -113,7 +113,7 @@ A new spec gets its card in "Intent" from `npm run new-spec`; `npm run new-card 
 
 - The 23 open specs with an `intent.md` get a card (D6): 029, 040, 042 to 062, with today's order, but 029, 040 and 062 first: 029 is next (user, 2026-12-29), others wait for 040 and 062. 047 lies in "Intent", 046
   where it is at that time, the others in "Requirements".
-- 001, 010, 011, 013, 014, 018, 030, 031, 033, 034, 036 and 038 have no `intent.md`: they become entries in `FOLLOW-UPS.md` and keep their
+- 001, 010, 011, 013, 014, 018, 030, 031, 033, 034, 036 and 038 have no `intent.md`: they become entries in `BACKLOG.md` and keep their
   number and folder.
 - Remarks in today's lines that neither the card nor the overview holds ("needs Q10 of 040", "the settings first") are moved into the spec
   concerned. Nothing is dropped without being named.
