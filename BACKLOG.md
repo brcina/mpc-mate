@@ -159,6 +159,11 @@ step, no free clicking. Risks: a firmware update moves buttons, a wrong tap chan
 same time. Less tapping: `SelectRow` and `mpc.engineMode.RequestModeChange("Row Settings")` should open the window with the name field
 by Lua (popup name from the SDK, not tried). First a trial: screenshot, then rename one scene in a throwaway project.
 
+### SMB file server of the MPC
+
+The MPC has a file server of its own (Preferences > Enhancements, `SMBShare`, with a password; off on the test device). Hint of the
+user, 2026-12-30. Not tried. Possibly a way to the files for users without SSH; for us SSH does the same already.
+
 ### Two processes writing the same copy
 
 Two processes writing the same local copy at once can leave the `.xpj` of one beside the metadata of the other
