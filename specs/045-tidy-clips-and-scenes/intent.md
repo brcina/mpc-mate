@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-- [ ] Approved by the user
+- [x] Approved by the user (2026-12-30)
 
 _Comes before 042._
 
