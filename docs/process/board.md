@@ -70,6 +70,20 @@ A small spec may skip the design, and a research that is already answered takes 
   user drags it out of E2E checks.
 - Change cards only with `npm run backlog` or in the browser, never a copy of the files.
 - There is only one MPC: one agent at a time uses it.
+- One conversation per card at a time: whoever hands out work does not start a second one for a card that is being worked on.
+
+### Handover and log
+
+What the next conversation needs and what happened are written in two places (user, 2026-12-30).
+
+- **Handover:** the notes of the card, replaced each time, not appended
+  (`npm run backlog -- task edit 62 --notes $'State: …\nNext: …\nWaits for: …'`). Three lines that are understood without
+  the log. An open question for the user belongs in them. A decision or a hint for a later step goes into the spec file
+  that step reads, not onto the card.
+- **Log:** `log/062.md` in the folder of the board, only appended, each entry with its date: what was done, the findings
+  of a review in full, what went wrong. Nobody reads it to go on with the work, except the one who works in the findings;
+  it is there to look back and improve the workflow. No new comments on the card.
+- A card with comments and no notes dates from before this rule: its last comment is the handover.
 
 A parked or dropped spec loses its card (`task archive 62`); if it is parked, its title goes back to the follow-ups, and
 `task restore 62` brings the card back when it is taken up again. The part of `ROADMAP.md`

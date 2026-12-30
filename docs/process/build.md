@@ -148,7 +148,7 @@ Saving could be the cause when a decision was lost with a new conversation, a pl
 
 Without proof a finding is never important. The file is committed on `main` like the rest of the spec, before the card moves to
 Code review, so that the card can link to it. The numbers and the important findings, in one
-sentence each, go onto the card as a comment (`npm run backlog -- task edit 62 --comment "…" --author claude`), not into the conversation; the
+sentence each, go into the [log of the card](board.md#handover-and-log), not into the conversation; the
 file is not opened for the user. The assistant asks in the conversation only if a fix changes behaviour or architecture. The user can ask to see a
 finding: the assistant then runs its test without and with the fix. The file is public: neutral summaries only, like the process log.
 

@@ -22,8 +22,7 @@ not the whole process.
   or from the board or another overview. It also puts the card on the board. An idea without a spec has no number and no card, it is a line in `BACKLOG.md`.
 - **After the approved intent work and decide alone** ([when the user is asked](docs/process/spec.md#when-the-user-is-asked)).
 - **Each step ends on the board:** move the card to the column of the next step. Before each new step look whether the user has moved it.
-  Before a hold or a `/clear`, write what comes next and what it waits for as a comment on the card
-  (`npm run backlog -- task edit <number> --comment "…" --author claude`).
+  Before a hold or a `/clear`, write the [handover](docs/process/board.md#handover-and-log).
 
 ## Reading only what is needed
 

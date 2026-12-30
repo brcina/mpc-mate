@@ -114,7 +114,8 @@ reports it as a short list (met or not), with the acceptance criteria and the no
    the [end-to-end test](build.md#end-to-end-test) checks it, or why it cannot.
 6. `design.md` covers every criterion. Under "Chosen way" it says why this way is clean, not a hack, and what else was
    considered. With more than one stage, each has its [card](build.md#stages).
-7. Questions about the device are checked on the device, or marked `unknown`.
+7. Questions about the device are checked on the device, or marked `unknown`. A question whose answer could change the way
+   or an expectation is checked before the design and is never `unknown` (user, 2026-12-30).
 8. No conflict with other specs.
 
 ## Research
