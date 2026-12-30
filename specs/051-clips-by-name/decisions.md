@@ -63,3 +63,14 @@
   told while the MPC plays. — _because_ the user accepts the 30 s only if the API has nothing faster, and it has: a request takes about 50 ms (ADR 0012) and
   saves nothing, while a new copy for each look-up disturbs (047). The price is one more command in the script. Not measured yet for the whole matrix and for
   scene names (T1, T2); a bad result means more copies, not other expectations.
+
+## Design phase (assistant, 2026-12-30)
+
+- **D16 Without the USB cable a young copy is no longer used for the overview, a scene or a clip.** Changes 035 for `material`: until now a copy younger than 30 s
+  needed no cable. The arrangement of a sequence still does not need one. — _because_ without the script nobody knows whether the places still hold (D15).
+- **D17 A clip asked for by name gives its places in every case in which the MPC refuses a copy**: while it plays, records or shows a dialog. — _because_ the
+  script can read them in all three, and the user is in the same situation. The requirements only ask for playing.
+- **D18 A change is noted on this computer, the copy is not deleted.** — _because_ 048 reads the last copy for the pads of a drum kit, however old it is, and because
+  the command line and the assistant are two programs that share the copy.
+- **D19 The protocol stays 4.** An older script does not know the new question; the tool then takes a new copy each time. — _because_ of the same reason as in 048: with 5 the
+  old script would refuse even the safety copy of `npm run e2e`.

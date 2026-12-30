@@ -1,6 +1,6 @@
 # 051 Clips by name
 
-**Area:** code · **Version:** v2 · **Depends on:** – · **Design:** –
+**Area:** code · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md), [065](../065-e2e-screenshot/requirements.md) (end-to-end test) · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -21,14 +21,14 @@ numbers.
 
 ## Can it be met?
 
-Found out on the laptop on 2026-12-30, from the code and the sample projects. Nothing was tried on the MPC for this spec.
+Found out on the laptop on 2026-12-30, from the code and the sample projects. What was tried on the MPC the same day: [device checks](#device-checks).
 
-| Expectation | Answer                                                                                                                                                                                                                                                                                       |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| E1          | Yes: the copy holds the names of scenes and clips, also of clips without notes (Berlin-35, scene 5, `Lead 2`). Clips on audio tracks: `unknown` (Q1).                                                                                                                                        |
-| E2          | Yes: a scene can be asked for by name today, a clip cannot yet.                                                                                                                                                                                                                              |
-| E3          | Yes: `SetClipName` works (008, 040). That the names are telling is a matter of the texts for the assistant.                                                                                                                                                                                  |
-| E4          | Yes. It happens in real songs: Berlin-32 has seven clips named `Chorus` in two scenes. Two scenes with the same name in words: no sample has them.                                                                                                                                           |
+| Expectation | Answer                                                                                                                                                                                                                                                                                 |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E1          | Yes: the copy holds the names of scenes and clips, also of clips without notes (Berlin-35, scene 5, `Lead 2`). Clips on audio tracks: `unknown` (Q1).                                                                                                                                  |
+| E2          | Yes: a scene can be asked for by name today, a clip cannot yet.                                                                                                                                                                                                                        |
+| E3          | Yes: `SetClipName` works (008, 040). That the names are telling is a matter of the texts for the assistant.                                                                                                                                                                            |
+| E4          | Yes. It happens in real songs: Berlin-32 has seven clips named `Chorus` in two scenes. Two scenes with the same name in words: no sample has them.                                                                                                                                     |
 | E5          | Yes: the script reads which slots hold a clip and their names, without a copy (`HasClip`, `GetClipName`, used for the selected clip today). For the whole matrix and for scene names: yes, the parts of a long answer sent apart (T1, T2). If the name exists more than once, see D14. |
 
 ## Open questions
@@ -39,7 +39,7 @@ Found out on the laptop on 2026-12-30, from the code and the sample projects. No
   - _Yes, if_ the scene holds an entry for that track with the name.
   - _If no:_ the script may still give place and name (T1). If it does not either, the overview says for such a track that its clips are not shown, and that
     goes to the user, as E1 says all.
-  Partly answered on 2026-12-30: a clip made with `CreateClip` on an audio track is in the copy, with name and place (T1). A clip with a recording was not tried (045/T2).
+    Partly answered on 2026-12-30: a clip made with `CreateClip` on an audio track is in the copy, with name and place (T1). A clip with a recording was not tried (045/T2).
 - **Q2 Is it all right that a move the user makes is noticed up to 30 s late?** (E5) Answered by the user on 2026-12-30: only if the API has nothing
   faster. It has: the script reads the places directly (D15).
 
@@ -61,11 +61,11 @@ loaded again without saving and its copy was the same as before. Q1 is the same 
 
 **Result (2026-12-30, MPC Live III, firmware 3.11.0.12): yes, if the parts of the answer are sent apart.** ([times](device/times.txt), [log](device/output.txt))
 
-| Project | Inside the script | Request to last part | Answer |
-| --- | --- | --- | --- |
-| as it is (no clip in a scene) | under 1 ms | 27 to 50 ms | 0 bytes |
-| 17 tracks (one audio) × 16 scenes, 272 clips, names of 64 characters, parts 20 ms apart | 7 ms to read | 144 to 151 ms (10 times) | 20 630 bytes, 6 parts |
-| the same while the MPC plays | 7 ms to read | 125 to 170 ms (10 times) | the same |
+| Project                                                                                 | Inside the script | Request to last part     | Answer                |
+| --------------------------------------------------------------------------------------- | ----------------- | ------------------------ | --------------------- |
+| as it is (no clip in a scene)                                                           | under 1 ms        | 27 to 50 ms              | 0 bytes               |
+| 17 tracks (one audio) × 16 scenes, 272 clips, names of 64 characters, parts 20 ms apart | 7 ms to read      | 144 to 151 ms (10 times) | 20 630 bytes, 6 parts |
+| the same while the MPC plays                                                            | 7 ms to read      | 125 to 170 ms (10 times) | the same              |
 
 - All 272 names and places equal those in the saved copy, the audio track included.
 - **Parts sent one right after the other are lost:** the laptop got 4069 bytes, the first part and the start of the second, 10 times out of 10, with no overrun on its side.
@@ -213,56 +213,56 @@ projects. "Conversation": a fresh assistant with the real MCP server and a made-
 
 Names in the overview:
 
-- [ ] The overview shows every clip of the clip matrix with track and name, and every scene with a clip with number and name; compared with the names in the
+- [ ] **AK1** The overview shows every clip of the clip matrix with track and name, and every scene with a clip with number and name; compared with the names in the
       file (E1; D4) · `npm test` with Berlin-32, Berlin-34 and Berlin-35; e2e with written clips.
-- [ ] A clip without notes and one whose notes are all muted are listed and marked, also when they are the only ones in their scene; an empty scene with a name of
+- [ ] **AK2** A clip without notes and one whose notes are all muted are listed and marked, also when they are the only ones in their scene; an empty scene with a name of
       its own is listed, the others are summed up (E1; D4) · `npm test`.
-- [ ] Asked for by number or name, a scene with only such clips and an empty scene are found: the answer names the clips with their marks, or says that there is
+- [ ] **AK3** Asked for by number or name, a scene with only such clips and an empty scene are found: the answer names the clips with their marks, or says that there is
       none. A number the MPC does not have is not found (E1, E2; D4) · `npm test`.
-- [ ] A clip on an audio track is listed with its name and marked as a recording; asked for by name, the answer says so and gives its place (E1, E2; D4, D13) ·
+- [ ] **AK4** A clip on an audio track is listed with its name and marked as a recording; asked for by name, the answer says so and gives its place (E1, E2; D4, D13) ·
       e2e with a prepared clip; waits for Q1.
 
 Asking by name:
 
-- [ ] A clip is found by its name, in other upper and lower case, with spaces at the ends and with an umlaut stored either way (in the file and in the question),
+- [ ] **AK5** A clip is found by its name, in other upper and lower case, with spaces at the ends and with an umlaut stored either way (in the file and in the question),
       and the answer has its notes, track and scene (E2; D6) · `npm test`; e2e: write a clip with an umlaut in the name, read it by name.
-- [ ] A part of a name returns no notes but the names that contain it; the name of a scene given as a clip says that it is a scene (E2; D6) · `npm test`.
-- [ ] `Chorus` in Berlin-32 returns all seven clips with track and scene and no notes; with a track that has only one of them its notes, with one that has two
+- [ ] **AK6** A part of a name returns no notes but the names that contain it; the name of a scene given as a clip says that it is a scene (E2; D6) · `npm test`.
+- [ ] **AK7** `Chorus` in Berlin-32 returns all seven clips with track and scene and no notes; with a track that has only one of them its notes, with one that has two
       both places (E2, E4; D7) · `npm test`.
-- [ ] Two scenes with the same name return both with number and clips; a clip name together with that scene name is looked for in both (E2, E4; D7) · `npm test` with
+- [ ] **AK8** Two scenes with the same name return both with number and clips; a clip name together with that scene name is looked for in both (E2, E4; D7) · `npm test` with
       Berlin-32, its scene `Verse` renamed `Chorus` in the test.
-- [ ] A figure means the number, although another scene is named so: `1` in Berlin-32 is scene 1 "Chorus", not scene 5 "1" (E2; D7) · `npm test`.
+- [ ] **AK9** A figure means the number, although another scene is named so: `1` in Berlin-32 is scene 1 "Chorus", not scene 5 "1" (E2; D7) · `npm test`.
 
 Written clips:
 
-- [ ] Without a name nothing is sent to the MPC, for a new clip and for a copy (E3; D8) · `npm test`; e2e: refused, project unchanged.
-- [ ] A new clip and a copy carry exactly the name given (E3; D8) · e2e: read from the copy.
-- [ ] Asked for a bass in the chorus, the assistant writes a clip whose name holds part and scene and is not there yet, and does not ask about the name; with a name
+- [ ] **AK10** Without a name nothing is sent to the MPC, for a new clip and for a copy (E3; D8) · `npm test`; e2e: refused, project unchanged.
+- [ ] **AK11** A new clip and a copy carry exactly the name given (E3; D8) · e2e: read from the copy.
+- [ ] **AK12** Asked for a bass in the chorus, the assistant writes a clip whose name holds part and scene and is not there yet, and does not ask about the name; with a name
       from the user it is that one (E3; D1, D9) · conversation.
 
 Moved clips:
 
-- [ ] A clip is written and read by name, then a scene is inserted above it: the same name gives the new scene at once. The second reading comes less than 30 s
+- [ ] **AK13** A clip is written and read by name, then a scene is inserted above it: the same name gives the new scene at once. The second reading comes less than 30 s
       after the first, and the test fails if not (E5; D10, D15) · e2e, the inserted scene is removed again.
-- [ ] If places and names are the same, the young copy is used again. If a clip has moved, is new, gone or renamed, or a scene is renamed, a new one is taken; also
+- [ ] **AK14** If places and names are the same, the young copy is used again. If a clip has moved, is new, gone or renamed, or a scene is renamed, a new one is taken; also
       if the script gives no places (E5; D15) · `npm test`.
-- [ ] While the MPC plays, a clip asked for by name gives its track and scene, no notes and the reason (E5; D15) · `npm test`; e2e with playback started by the
-      test; waits for T1.
-- [ ] The project is read, then a clip is written: found by its name at once. Taken back: not found any more at once. Each reading comes less than 30 s after the
+- [ ] **AK15** While the MPC plays, a clip asked for by name gives its track and scene, no notes and the reason (E5; D15) · `npm test`; e2e with playback started by the
+      test.
+- [ ] **AK16** The project is read, then a clip is written: found by its name at once. Taken back: not found any more at once. Each reading comes less than 30 s after the
       one before, and the test fails if not, as it would prove nothing (E5; D11, D15) · e2e.
-- [ ] After a write, and after one without an answer, the next reading takes a new copy although places and names are the same; after a refused one it does not
+- [ ] **AK17** After a write, and after one without an answer, the next reading takes a new copy although places and names are the same; after a refused one it does not
       (E5; D11) · `npm test`.
-- [ ] A clip that has moved between two questions: the assistant names the new place and says that it has moved. If it is gone, it says so and does not name the
+- [ ] **AK18** A clip that has moved between two questions: the assistant names the new place and says that it has moved. If it is gone, it says so and does not name the
       old place as true (E5; D10) · conversation.
-- [ ] Two clips have the name, and after a scene is inserted another one lies at the old place: the assistant tells them apart by their notes, or asks if the notes
+- [ ] **AK19** Two clips have the name, and after a scene is inserted another one lies at the old place: the assistant tells them apart by their notes, or asks if the notes
       are the same; it does not take the one at the old place (E4, E5; D14) · conversation.
 
 Talking:
 
-- [ ] Asked what is in the song, the assistant uses the names of scenes and clips (E1) · conversation.
-- [ ] Asked for a name that two clips have, it asks which one and names track and scene of both; asked for "the bass in the chorus" it does not ask (E4; D2) ·
+- [ ] **AK20** Asked what is in the song, the assistant uses the names of scenes and clips (E1) · conversation.
+- [ ] **AK21** Asked for a name that two clips have, it asks which one and names track and scene of both; asked for "the bass in the chorus" it does not ask (E4; D2) ·
       conversation, once with clips and once with scenes.
-- [ ] The tool descriptions hold the rules of "What the assistant is told" (E1, E3, E4, E5) · `npm test`.
+- [ ] **AK22** The tool descriptions hold the rules of "What the assistant is told" (E1, E3, E4, E5) · `npm test`.
 
 ## Outcome
 
