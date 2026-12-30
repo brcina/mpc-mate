@@ -8,65 +8,65 @@ Colours in all diagrams: **orange** is the user, **blue** is the AI assistant, *
 
 ## 1. Bird's-eye view
 
-First the text, then the code. The spec is written on `main`, only the build gets a branch and a pull request.
+The user takes part at the start and at the end. The spec is written on `main`, only the build gets a branch and a pull request.
 
 ```mermaid
+
 flowchart TB
-  subgraph spec["SPEC PHASE · on main, no pull request"]
-    direction LR
-    idea["Intent:<br/>challenge the idea,<br/>write intent.md"] --> okidea{{"User approves<br/>intent.md,<br/>parks or drops"}}
-    okidea --> req["Requirements<br/>what and why"]
-    req --> design["Design and<br/>manual test"]
-    design --> ready(["Ready:<br/>Definition of Ready met"])
-  end
-  subgraph build["BUILD PHASE · on a branch, one pull request"]
-    direction LR
-    go["Agent takes the<br/>top card in Ready"] --> code["Code, tests,<br/>AI review"]
-    code --> test{{"User tests<br/>by hand"}}
-    test --> review{{"User reviews<br/>the code, if needed"}}
-    review --> merge{{"User<br/>merges"}}
-    merge --> done(["Done"])
-  end
-  spec --> build
+  intent{{"Intent: grill,<br/>user approves intent.md"}} --> res["Research:<br/>can it be done?"]
+  res --> req["Requirements<br/>and review"]
+  req --> design["Design"]
+  design --> checks["End-to-end checks,<br/>they fail first"]
+  checks --> code["Build until<br/>they pass"]
+  code --> air["AI review"]
+  air --> e2e["End-to-end test<br/>on the MPC"]
+  e2e --> merge{{"User merges"}}
+  merge --> done(["Done"])
+  res -. "not possible<br/>as wanted" .-> intent
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
-  class okidea,test,review,merge user
-  class idea,req,design,go,code ai
-  class ready,done result
+  class intent,merge user
+  class res,req,design,checks,code,air,e2e ai
+  class done result
 ```
 
-A spec in "Ready" is free to build. The user says once that work goes on, and agents take the cards from the top; no "build it" for each spec.
+The assistant asks in between only if an expectation cannot be met or only in another way, or if songs, the MPC or rights
+are at risk or something is hard to take back ([spec.md](process/spec.md#when-the-user-is-asked)).
 
 ### Three levels
 
 Each file is one level of abstraction below the one before. The user approves the top one.
 
 ```mermaid
+
 flowchart TB
   i["intent.md<br/>What do we want,<br/>what do we expect?<br/>no technical terms"] --> r["requirements.md<br/>What exactly does it do,<br/>in every case?"]
   r --> d["design.md<br/>How is it built?"]
-  r -- "every expectation<br/>is tried" --> m["manual-test.md"]
+  r -- "every expectation<br/>is checked" --> m["end-to-end test"]
   r -. "an expectation<br/>cannot be met" .-> i
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
+  classDef result fill:#22c55e,stroke:#14532d,color:#000
   class i user
   class r,d,m ai
 ```
 
-## 2. Spec phase: reading and editing a text
+## 2. Spec phase: reading a text, only on wish
 
-The same round for `requirements.md` and then for `design.md` with `manual-test.md`, as often as the user wants to read them. Neither needs an approval: the spec is ready when the [Definition of Ready](../CONTRIBUTING.md#definition-of-ready) is met, and may then be built without asking again. The user has to read only "Chosen way" in `design.md`, and only if there are new parts, a new dependency, a new data format, another way of talking to the MPC or an ADR. `intent.md` is different: the user reads and approves it before anything else is written from it, after the [idea is challenged](#2a-intent-from-the-idea-to-the-approved-page).
+Requirements and design are not handed over. The user can ask for any of them; then this round runs
+([spec.md](process/spec.md#editing-a-spec)).
 
 ```mermaid
+
 flowchart TB
-  write["Write the file,<br/>commit on main,<br/>open it in the editor"] --> read["Read and edit.<br/>Questions as a line with > ?"]
+  write["Commit the file,<br/>open it in the editor"] --> read["Read and edit.<br/>Questions as a line with > ?"]
   read --> ok{"More to change?"}
   ok -- "yes" --> work["Read the changes,<br/>answer every > ? line,<br/>commit"]
   work --> read
-  ok -- "no" --> next(["Next column<br/>on the board"])
+  ok -- "no" --> next(["Work goes on"])
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
@@ -76,14 +76,11 @@ flowchart TB
   class next result
 ```
 
-Before the user reads the requirements, both go through the open questions together (grill phase), and a second AI
-looks for contradictions and gaps.
-
 ## 2a. Intent: from the idea to the approved page
 
-Every idea is challenged first, with five questions ([CONTRIBUTING.md](../CONTRIBUTING.md#challenging-an-idea)). A bug whose
+Every idea is challenged first, with five questions ([spec.md](process/spec.md#challenging-an-idea)). A bug whose
 aim is obvious skips that: three short parts are enough. In both cases the user approves the page, as everything else is written
-from it. What is small and not urgent is parked.
+from it. The challenge goes on as a grill about everything the user would notice. What is small and not urgent is parked.
 
 ```mermaid
 flowchart TB
@@ -94,7 +91,7 @@ flowchart TB
   ch --> intent["Write intent.md,<br/>commit, open it"]
   intent --> ok{"User reads intent.md:<br/>approve, change,<br/>park or drop?"}
   ok -- "change" --> intent
-  ok -- "ticks the box" --> req(["Requirements<br/>grill phase"])
+  ok -- "ticks the box" --> req(["Research,<br/>requirements"])
   ok -- "park" --> parked(["parked<br/>reason in intent.md"])
   ok -- "drop" --> dropped(["dropped<br/>reason stays"])
   bug --> intent
@@ -109,80 +106,72 @@ flowchart TB
   class park,parked,dropped side
 ```
 
-## 3. Research: the optional side trip
+## 3. Research: can it be done?
 
-Only if a question cannot be settled by thinking. It can start from the requirements or from the design, and it always
-comes back with an answer.
+The step after the approved intent, done by the assistant alone. What is already known takes one line.
 
 ```mermaid
+
 flowchart TB
-  q["Open question in the spec"] --> doc["1. Manuals and web"]
+  q["Each expectation"] --> doc["1. SDK, manuals, web"]
   doc --> a1{"Answered?"}
   a1 -- "no" --> lap["2. Trial on the laptop"]
   lap --> a2{"Answered?"}
-  a2 -- "no" --> dev["3. Trial on the MPC,<br/>agreed with the user"]
-  a1 -- "yes" --> ans(["Answer with date<br/>goes into the spec on main"])
-  a2 -- "yes" --> ans
-  dev --> ans
-  lap -.-> trial["Trial code<br/>on research/NNN:<br/>keep useful scripts,<br/>delete the branch"]
-  dev -.-> trial
+  a2 -- "no" --> dev["3. Trial on the MPC,<br/>in the test project"]
+  a1 -- "yes" --> can{"Can it be met<br/>as wanted?"}
+  a2 -- "yes" --> can
+  dev --> can
+  can -- "yes" --> ans(["Answer with source<br/>in the spec"])
+  can -- "no, or only<br/>in another way" --> user{{"Back to the user:<br/>change, park or drop"}}
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
-  classDef side fill:#9ca3af,stroke:#374151,color:#000
-  class dev user
-  class q,doc,lap,a1,a2 ai
+  class user user
+  class q,doc,lap,dev,a1,a2,can ai
   class ans result
-  class trial side
 ```
 
-"It does not work" is an answer too. Research ends with the answer, without a pull request; the list of what belongs to
-that is in [CONTRIBUTING.md](../CONTRIBUTING.md#research). If several specs wait for it, the research gets a spec of its own, which ends here.
+"It does not work" is an answer too. Research ends without a pull request; the list of what belongs to that is in
+[spec.md](process/spec.md#research). If several specs wait for it, the research gets a spec of its own, which ends here.
 
-## 4. Build phase: from "Ready" to the merge
+## 4. Build phase: from "E2E checks" to the merge
 
 The pull request is not a place for review: that has happened before. It is the gate (check `test`) and the written
 summary with a number to point to.
 
-The assistant works alone until the manual test. It asks only if something would be written on the MPC, or if the spec
-has to change in something the user would notice: spec changes are committed on `main`, never on the branch.
-
 ```mermaid
+
 flowchart TB
-  go["Take the top card in Ready"] --> check["Spec check by a small AI model:<br/>what is unclear?"]
-  check --> code["Code and tests"]
-  check -. "spec wrong or incomplete" .-> back["Spec changed on main,<br/>user approves what they would notice"]
-  hand -. "spec wrong or incomplete" .-> back
-  back -.-> code
-  code --> air["Review by a second AI,<br/>fix the findings"]
-  air --> e2e["npm run e2e on the MPC,<br/>if script or writing changed"]
-  e2e --> hand["Test by hand<br/>along manual-test.md"]
-  hand -- "something is wrong" --> fix["Fix on the branch"]
-  fix --> hand
-  hand -- "all fine" --> need["AI decides:<br/>code review needed?"]
-  need -- "yes" --> difit["Code review in difit"]
+  go["Take the top card<br/>in E2E checks"] --> check["Spec check by a small AI model:<br/>what is unclear?"]
+  check --> e2ec["A separate agent writes<br/>the end-to-end checks,<br/>they fail"]
+  e2ec --> code["Code and tests,<br/>part by part"]
+  code --> air["Review by a second AI,<br/>per part if large,<br/>none if tiny and harmless"]
+  air --> e2e["npm run e2e on the MPC"]
+  e2e -- "something is wrong" --> fix["Fix on the branch"]
+  fix --> e2e
+  e2e -- "all passed" --> need["AI decides:<br/>code review needed?"]
+  need -- "yes" --> difit{{"Code review in difit"}}
   need -- "no, reason<br/>written down" --> log
   difit -- "comments" --> fix2["Work in the comments"]
   fix2 --> difit
   difit -- "all fine" --> log["Entry in the process log:<br/>what did each step bring?"]
   log --> tidy["Rebase and squash<br/>to a few commits"]
-  tidy --> push["Push the branch"]
-  push --> pr["Open the pull request<br/>(asks first only after<br/>a code review)"]
-  pr --> ci["Gate: check test on GitHub<br/>(the review is already done)"]
-  ci --> merge["Rebase and merge"]
+  tidy --> pr["Push, open the pull request<br/>(asks first only after<br/>a code review)"]
+  pr --> ci["Gate: check test on GitHub"]
+  ci --> merge{{"User: rebase and merge"}}
   merge --> done(["Done, on main"])
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
-  class go,hand,difit,merge user
-  class check,code,air,e2e,fix,fix2,need,log,tidy,push,pr,ci,back ai
+  class difit,merge user
+  class go,check,e2ec,code,air,e2e,fix,fix2,need,log,tidy,pr,ci ai
   class done result
 ```
 
-The assistant asks whether the MPC is free before each run of the [end-to-end test](../CONTRIBUTING.md#end-to-end-test). It runs
-again before the pull request if the code has changed since.
+The [end-to-end test](process/build.md#end-to-end-test) runs without asking. It runs again before the pull request if the
+code has changed since.
 
 After every three specs the [process log](process-log.md) is read together: at most one change to the workflow, with its reason.
 
@@ -193,13 +182,14 @@ Text goes straight onto `main`. The branch with trial code is deleted when the q
 ```mermaid
 gitGraph
   commit id: "Idea"
-  commit id: "Requirements"
+  commit id: "Intent"
   branch "research/NNN"
   commit id: "Trial code"
   checkout main
-  commit id: "Answer in the spec"
+  commit id: "Requirements"
   commit id: "Design: Ready"
   branch "spec/NNN"
+  commit id: "Failing checks"
   commit id: "Code + tests"
   commit id: "Review fixes"
   checkout main
@@ -214,26 +204,26 @@ One card per open spec, in the column of the step that comes next. Orange column
 flowchart LR
   subgraph s["SPEC PHASE"]
     direction LR
-    i["Intent"] --> r["Requirements"] --> d["Design"] --> y["Ready"]
+    i["Intent"] --> r["Requirements"] --> rr["AI requirements<br/>review"] --> d["Design"]
   end
   subgraph b["BUILD PHASE"]
     direction LR
-    c["Build"] --> a["AI review"] --> m["Manual test"] --> v["Code review"] --> p["Pull request"] --> x(["Done"])
-    m -. "error" .-> c
+    y["E2E checks"] --> c["Build"] --> a["AI review<br/>and e2e test"] --> v["Code review"] --> p["Pull request"] --> x(["Done"])
+    a -. "error" .-> c
   end
   s -- "an agent takes<br/>the top card" --> b
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
-  class i,r,m,v,p user
-  class d,y,c,a ai
+  class i,v,p user
+  class r,rr,d,y,c,a ai
   class x result
 ```
 
 The board lies outside the repo, so there is one state for everybody and not one per branch.
 
-What a step costs is counted from the card: who held it, and in which column it lay ([CONTRIBUTING.md](../CONTRIBUTING.md#cost-of-a-step)).
+What a step costs is counted from the card: who held it, and in which column it lay ([board.md](process/board.md#cost-of-a-step)).
 
 ```mermaid
 flowchart LR
@@ -274,6 +264,5 @@ flowchart LR
 | What is this about, in plain words? | `specs/NNN-title/intent.md`                                                                     |
 | What do we build, and why?          | `specs/NNN-title/requirements.md`                                                               |
 | How is it built?                    | `specs/NNN-title/design.md`                                                                     |
-| What do I have to try out?          | `specs/NNN-title/manual-test.md`                                                                |
 | What are the exact rules?           | [CONTRIBUTING.md](../CONTRIBUTING.md#workflow)                                                  |
 | Why do we work like this?           | [ADR 0007](adr/0007-spec-driven-workflow.md), [ADR 0008](adr/0008-spec-on-main-pr-for-build.md) |

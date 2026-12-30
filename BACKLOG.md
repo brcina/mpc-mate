@@ -71,6 +71,21 @@ Models that generate notes propose melodies that fit the context of the project,
 after 008). Two cheap tries first: does `project.Load` take a `.mid`, and is the output of MIDI-GPT or Text2midi good enough.
 The licence of MIDI-GPT is contradictory (MIT on GitHub, CC-BY-NC on Hugging Face), to be settled before it is used.
 
+## End-to-end test
+
+Improvements to our own test framework (`npm run e2e`), collected in one place (user, 2026-12-30).
+
+### Screenshots for the new workflow
+
+The workflow of 2026-12-30 replaces the manual test by the end-to-end test ([build.md](docs/process/build.md#end-to-end-test)).
+Missing: screenshots in `npm run e2e` (screen sharing of the SDK, tried in 038). Decided to be the first spec under the new workflow (user, 2026-12-30).
+
+### A way of checking for every criterion
+
+Every acceptance criterion names how it is checked, the requirements review looks at it again, what `npm run e2e` cannot do
+yet is built first ([build.md](docs/process/build.md#end-to-end-test)). Today the test covers install, writing, copying, refusing and taking back; reading,
+output, network and sound are missing (review of the workflow and user, 2026-12-30).
+
 ## Ideas with a spec folder
 
 From the time before ideas had to be approved first. When one is taken up: `npm run new-card -- <number>`, write `intent.md`, and take
@@ -203,31 +218,6 @@ Also from there: a card archived and restored by the same conversation keeps its
 takes several cards and fails on one notes none; an earlier step that grows by a few cents is compared again with today's average and can
 raise a late alert.
 
-### Smaller reviews: split a spec into parts that are reviewed one by one
-
-Wanted (user, 2026-12-25, in the review of 035): no more reviews of this size, they are hard to follow. 035 came as one
-branch of 43 files, about 3400 lines added and 1500 removed, although parts of it stand alone. The faster SSH (shared
-connection, time limits: `ssh.ts`, `config.ts`) was even a commit of its own, 5 files and under 200 lines, and needed
-nothing of the rest. Settled with the user (2026-12-25), to be tried on the next spec:
-
-1. Before the build the assistant shows the **parts**: a few lines with files and order. A small spec is one part, and all
-   stays as it is today. More than about 5 parts mean that the spec is too big.
-2. Per part: build, tests green, AI review of this part only, then difit for the user. The comments are worked in before the
-   next part starts.
-3. At the end one hand test, a short diff with the fixes from it, and **one pull request per spec**. A part that all others
-   stand on is tried on the MPC at once (in 035: the USB MIDI port).
-
-What only works together stays one part. Aim: a review in one sitting, as a first guess up to about 400 changed lines
-without tests. 035 could have been: faster SSH; `midi.ts`; commands over MIDI with the script; writing by track name.
-
-**First with the user in every step, later automated** (user, 2026-12-25): the user reviews each part at first; stage by
-stage an AI takes over. To know when a stage is ready, write down per part what the user found and the AI review did not
-(ideas of the assistant, still open: hand over a stage when several parts in a row show nothing new; keep the user for
-the cut of the parts, for code that writes on the MPC, and for the merge).
-
-First try: the next spec with more than one part; 041 is a single part. Then change `CONTRIBUTING.md` (Review),
-`docs/workflow.md` and the template of `design.md`.
-
 ### Split src/source.ts
 
 `src/source.ts` holds more than its name says: `resolveSource` (where the project comes from: a local file, a
@@ -343,7 +333,7 @@ end-to-end test, too, says nothing when it stops after its safety copy (AI revie
 
 ### Device questions before "Ready"
 
-The [Definition of Ready](CONTRIBUTING.md#definition-of-ready) allows `unknown` only if the answer cannot change the design;
+The [Definition of Ready](docs/process/spec.md#definition-of-ready) allows `unknown` only if the answer cannot change the design;
 otherwise it is checked on the MPC first. Reason: 038 settles three unknowns only in the build (user, 2026-12-29).
 
 ### Presets with a space at the end of the name

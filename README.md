@@ -32,7 +32,7 @@ On macOS and Windows only saved projects can be read. SSH only moves files.
 
 Two reasons. The tool itself: talking about a song with an assistant that knows what is in it. And the way it is made:
 the project is also an experiment with AI-assisted programming, in particular spec-driven development. Every feature
-starts as a written spec (requirements, design, manual test), an AI assistant builds it against that spec, and a
+starts as a written spec (intent, requirements, design), an AI assistant builds it against that spec, and a
 human reviews and decides. The workflow is described in [CONTRIBUTING.md](CONTRIBUTING.md) and
 [docs/workflow.md](docs/workflow.md); the decisions are in [docs/adr/](docs/adr/README.md), and every spec in
 [specs/](specs/README.md) stays as the record of why things are the way they are.

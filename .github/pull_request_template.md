@@ -8,9 +8,17 @@
 
 <!-- Install steps, changed behaviour, anything the user of the tool would notice. Delete if none. -->
 
+## Expectations
+
+<!-- One line per expectation of the intent (E1, E2, …): the check or screenshot that proves it, or "not verified" and why. -->
+
+## Decisions you would notice
+
+<!-- What was decided after the approved intent and changes what a user of the tool sees. "None" if none. -->
+
 ## Tested
 
-<!-- Automated checks, and what was tried on the device (firmware version, result in manual-test.md). Name what was not tried. -->
+<!-- Automated checks, firmware version, the tested commit and the result lines of the end-to-end test. Name what was not tried. -->
 
 ## Left out
 

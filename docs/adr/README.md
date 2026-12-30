@@ -1,7 +1,7 @@
 # Architecture Decision Records (ADR)
 
 Decisions that outlive a single piece of work, one file each. How ADRs are written:
-[CONTRIBUTING.md](../../CONTRIBUTING.md#adrs).
+[spec.md](../process/spec.md#adrs).
 
 | ADR                                                   | Decision                                                                           | Status                                                 |
 | ----------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------ |

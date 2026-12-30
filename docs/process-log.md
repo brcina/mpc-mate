@@ -2,7 +2,7 @@
 
 What each step of the [workflow](../CONTRIBUTING.md#workflow) brings, one entry per spec, so that the workflow gets better
 with facts: which step needs the user, which one can an AI do alone, which one finds nothing. The rules for writing and
-reading it are in [CONTRIBUTING.md](../CONTRIBUTING.md#process-log).
+reading it are in [build.md](process/build.md#process-log).
 
 The table of a step has one row per column of the board, "Intent" to "Pull request", with what the step brought next to what it cost:
 dollars at fixed list prices and the number of runs of agents, printed by `tools/cost.py log NNN` ([063](../specs/063-cost-of-ai-work/)).
@@ -25,6 +25,7 @@ row of their step. Steps after the entry was written are added on `main` after t
 | 2026-12-20 | Ideas are challenged first, Definition of Ready                                                                                         | settle whether something is worth it before it is specified        |
 | 2026-12-26 | Process log; rules for the repo stand in the repo; branches are squashed before the pull request                                        | decide with facts; many small commits made history hard to read    |
 | 2026-12-29 | State of the specs on a board; a spec in Ready is built without a "build it" of its own; the AI decides whether a code review is needed | two agents could take the same spec; ready specs waited for a word |
+| 2026-12-30 | The user only at intent and merge; end-to-end test instead of the manual test, its checks written first                                 | too much time between idea and merge                               |
 
 The first look at the log is due after three specs, counted from 041.
 
@@ -152,7 +153,7 @@ No spec: 42% of $57.96 since 2026-12-29.
 
 ## What the AI review finds
 
-Important, small, dropped and missed are explained in [CONTRIBUTING.md](../CONTRIBUTING.md#findings-of-the-ai-review). Missed ones are added
+Important, small, dropped and missed are explained in [build.md](process/build.md#findings-of-the-ai-review). Missed ones are added
 when they come up, also after the merge.
 
 | Spec | Review of              | Important | Small | Dropped | Missed                          |

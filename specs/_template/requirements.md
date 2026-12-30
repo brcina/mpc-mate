@@ -6,10 +6,9 @@
 
 What should work afterwards, and why does it matter?
 
-## Expectations
+## Research
 
-The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no. The acceptance criteria and
-the manual test refer to the numbers.
+For each expectation of [intent.md](intent.md): can it be met, and the source.
 
 - **E1** …
 
@@ -19,7 +18,7 @@ the manual test refer to the numbers.
 
 ## Requirements
 
-_Outcome of the grill phase. What and why, no implementation._
+_What and why, no implementation._
 
 Decisions, with reasons: [decisions.md](decisions.md).
 
@@ -31,8 +30,10 @@ User-visible behaviour: commands, output examples, messages, configuration.
 
 ## Acceptance criteria
 
-- [ ] …
+Each with its expectation and how the end-to-end test checks it: start, action, expected result; or why it cannot.
+
+- [ ] … (E1) · e2e: …
 
 ## Outcome
 
-_After the build: findings, deviations._
+_After the build: for each expectation the proof or "not verified", findings, deviations._

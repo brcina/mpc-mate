@@ -30,9 +30,9 @@ type Linked = { references: string[]; revision: string };
 /** The files of a spec that a card links to, and from which column on: the results of the finished steps, intent and decisions always. */
 const LINKED = [
   { from: "Intent", files: ["intent.md", "decisions.md"] },
-  { from: "Design", files: ["requirements.md"] },
-  { from: "Ready", files: ["design.md", "manual-test.md"] },
-  { from: "Manual test", files: ["review.md"] },
+  { from: "AI requirements review", files: ["requirements.md"] },
+  { from: "E2E checks", files: ["design.md", "manual-test.md"] },
+  { from: "Code review", files: ["review.md"] },
 ];
 
 /** The main working folder, the same from every worktree. Specs are written there, on `main`. */

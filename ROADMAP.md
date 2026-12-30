@@ -5,8 +5,8 @@ What is planned, where each spec stands and what is finished. What an entry is a
 
 ## Open specs
 
-Made from the [board](CONTRIBUTING.md#the-board), as of the last update. A spec is listed under the step that comes next, the first
-one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.md#the-board).
+Made from the [board](docs/process/board.md#the-board), as of the last update. A spec is listed under the step that comes next, the first
+one in a list has priority. What the steps mean: [board.md](docs/process/board.md#the-board).
 
 <!-- board: made with "npm run roadmap", do not edit by hand -->
 
@@ -17,10 +17,10 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 ### Requirements
 
 - [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature
-- [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement
-- [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
+- [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
+- [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
 - [ ] [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · improvement
 - [ ] [043 True error reasons](specs/043-true-error-reasons/) · improvement
 - [ ] [044 Ping diagnosis](specs/044-ping-diagnosis/) · improvement
@@ -34,12 +34,13 @@ one in a list has priority. What the steps mean: [CONTRIBUTING.md](CONTRIBUTING.
 - [ ] [060 Read the mix](specs/060-read-mix/) · feature
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
+- [ ] [065 E2e screenshot](specs/065-e2e-screenshot/) · improvement
 
 ### Design
 
 - [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
 
-### Manual test
+### AI review
 
 - [ ] [052 Preset category](specs/052-preset-category/) · improvement
 
@@ -155,7 +156,6 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 
 - [ ] [Save and current project through the Lua API](BACKLOG.md#save-and-current-project-through-the-lua-api)
 - [ ] [When the user reads the code, and when not](BACKLOG.md#when-the-user-reads-the-code-and-when-not)
-- [ ] [Smaller reviews: split a spec into parts that are reviewed one by one](BACKLOG.md#smaller-reviews-split-a-spec-into-parts-that-are-reviewed-one-by-one)
 - [ ] [Split src/source.ts](BACKLOG.md#split-srcsourcets)
 - [ ] [Gather the texts of the tool in one place](BACKLOG.md#gather-the-texts-of-the-tool-in-one-place)
 - [ ] [Launchers](BACKLOG.md#launchers)

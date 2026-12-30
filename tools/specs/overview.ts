@@ -2,11 +2,11 @@
 export const COLUMNS = [
   "Intent",
   "Requirements",
+  "AI requirements review",
   "Design",
-  "Ready",
+  "E2E checks",
   "Build",
   "AI review",
-  "Manual test",
   "Code review",
   "Pull request",
   "Done",

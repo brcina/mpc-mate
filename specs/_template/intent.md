@@ -4,19 +4,21 @@
 
 - [ ] Approved by the user
 
-One page for the person, no technical terms. The assistant writes it from two or three sentences of the user and
-challenges the idea first (questions in [CONTRIBUTING.md](../../CONTRIBUTING.md#challenging-an-idea)); the user
-ticks the box above before the grill phase. What is decided and how it is built goes into
-[requirements.md](requirements.md), not here. The state is on the board.
+One page for the person, no technical terms. The assistant writes it after it has challenged the idea and grilled the user
+(questions in [spec.md](../../docs/process/spec.md#challenging-an-idea)); the user ticks the box above. This is the only step
+with the user before the merge. What is decided and how it is built goes into [requirements.md](requirements.md), not here.
+The state is on the board.
 
 ## Motivation
 
 Why do we want this? What bothers us today, or what do we want to have? One paragraph, in everyday words.
 
-## Result
+## Expectations
 
-What do we expect when this is done? Two sentences in everyday words, no list and no details: those go into
-[requirements.md](requirements.md) as expectations.
+What we expect when this is done, in everyday words, one point each. Each can be answered with yes or no. An expectation that
+the end-to-end test cannot check is marked "(not verified)".
+
+- **E1** …
 
 ## Not included
 

@@ -1,0 +1,211 @@
+# The build phase
+
+Part of the workflow of `mpc-mate`; the overview is in [CONTRIBUTING.md](../../CONTRIBUTING.md#workflow).
+
+## From Ready to the pull request
+
+The assistant works on its own: branch, spec check, end-to-end checks, build, AI review, fixing findings, end-to-end test,
+pull request. No word of the user starts the build, and it asks only in the [exceptions](spec.md#when-the-user-is-asked).
+Each step is its own commit (checks, build, review fixes), so the history shows what changed.
+
+**The end-to-end checks come before the code.** A separate agent writes them from `requirements.md` and `design.md` alone;
+they are run once and have to fail. Then the build goes on until they pass. The builder does not change a check to make it
+pass: if it thinks one is wrong, it says why in `decisions.md`. A check that never failed proves nothing.
+
+**Spec documents change on `main` only**, in commits of their own, never together with code. When the spec check, the
+build, a review or the test shows that requirements or design are wrong or incomplete, change them on `main`, rebase the
+branch and go on. A change the user would notice against the approved intent changes the intent first, which needs a new
+approval.
+
+**A hack is not built silently.** If the clean way of the design turns out not to work, or only a workaround would, the build of that spec
+stops and the assistant asks the user, with what the workaround would cost later. If the user accepts it, it goes into `decisions.md` with the reason.
+
+**A bug gets a test first**, in a spec as well as for a small fix or a finding of a review:
+
+1. Write a test that shows the bug and see it fail, for the right reason. Without a failing test the cause is usually not understood yet.
+2. Fix the cause until the test passes. The commit message or the outcome says that it failed before.
+3. The test stays.
+
+Exceptions, each with its reason in the spec or the commit message: a bug that shows only on the MPC becomes a check of the
+end-to-end test (first see whether the answer of the MPC can be recorded and played back in a test); a bug that comes and goes
+gets a test that forces the order of events or repeats it many times; where no behaviour changes (typing errors, docs) no
+test is needed.
+
+Only the record of the build is written on the branch: ticked tasks, ticked criteria and "Outcome".
+
+## Parts
+
+The design cuts a spec into parts that can be tested on their own (table "Parts" in `design.md`, user, 2026-12-30). A part is
+not a spec of its own: no files, card or pull request of its own.
+
+- Each part names its files, the acceptance criteria it meets and the check that proves them (`npm run e2e`, or `npm test`
+  while the end-to-end test cannot check it). A part without a check of its own belongs to another one.
+- The parts are built in order, one commit each, with the tests green before the next one starts.
+- A small spec is one part. More than about five parts mean that the spec is too big.
+
+## Review
+
+Everything up to the user's review happens on the branch. The pull request is opened last, when the work is finished,
+so it is not a place for work in progress. One pull request per spec, covering one coherent end-to-end function (not
+artificially small).
+
+1. `npm test`, `npm run typecheck`, `npm run format:check` and `npm run links` green: the same steps as the check on GitHub.
+2. AI review by a separate agent in a fresh context: it knows nothing of the conversation that wrote the code and
+   gets only the diff, `intent.md`, `requirements.md`, "Chosen way" and "Parts" of the design, and a short list of the
+   standards that apply to this diff. It looks up ADRs, glossary and other places only where it needs them, and does not
+   run the tests again (step 1). One review for the whole spec; if the diff has more than about 400 changed lines without
+   tests (a first guess), one review per [part](#parts), each in a fresh context with only its commits and criteria.
+   **No AI review** for a diff under about 50 changed lines without tests that writes nothing on the MPC, cannot delete
+   data and touches no security, lock or open port; the reason goes into the process log and onto the card. It
+   checks four things: does the code do what the spec asks, nothing missing, nothing extra; does it follow the
+   standards; is it built the clean way the design chose, or did a hack slip in during the build. The last one is only the safety net, the way itself is settled in the
+   design. The fourth: has every expectation an end-to-end check, and would it fail if the expectation were not met. A finding that claims a bug comes with proof: a failing test or the steps that show it. Without proof it is a guess,
+   which is checked first and not fixed on suspicion. Findings are fixed on the branch or answered, and each is
+   written down in `review.md` ([below](#findings-of-the-ai-review)); deferred ones go into [BACKLOG.md](../../BACKLOG.md), with a title line under "Follow-ups" in `ROADMAP.md`.
+3. The [end-to-end test](#end-to-end-test) on the device.
+4. No second AI review after the review fixes, as a rule: the tests and step 1 are enough. One short review of a fix
+   commit alone, by a separate agent as in step 2, only when the fix touches something that is costly to get wrong:
+   security, a lock or an open port, data loss, or a write to the device. Not for every fix that changes logic, and
+   never a review of a review fix. The commit message says which kind it was. The full review (step 2) runs again only
+   after a larger change that is not a review fix. The assistant starts these on its own. Small findings that do not
+   block the merge go into [BACKLOG.md](../../BACKLOG.md), with a title line in `ROADMAP.md`.
+5. If the code review is [needed](#is-the-code-review-needed), the user reviews the code locally with [difit](https://github.com/yoshiko-pg/difit) and hands the comments to the
+   AI assistant, which fixes them on the branch. The review shows code only: the spec is ready before the build, so
+   `specs/` and `ROADMAP.md` are left out. The assistant can start difit itself in the background: closing the browser
+   tab ends difit, which then prints all comments for the assistant. Started by hand, "Copy All Prompt" copies them. No
+   review comments on GitHub: the repo is public.
+
+   ```sh
+   git diff main...spec/NNN-name -- . ':!specs' ':!ROADMAP.md' | difit    # the whole branch
+   git diff <commit> spec/NNN-name -- . ':!specs' ':!ROADMAP.md' | difit  # only what changed since a commit
+   ```
+
+   What was settled about a comment is not shown to the user again: the assistant makes the change, runs the checks and
+   goes on. Only a really large change, or one the user asks to see, gets another round in difit.
+
+6. Before the first push the assistant tidies up the branch: rebased onto `main` and squashed to a few commits, as a rule one
+   per spec, or one per part if it was built in parts. Review fixes go into the commit they belong to. The check is the same
+   as for `main` ("Conventions"): the content is the same before and after. What the reviews found is in the
+   [process log](#process-log) by then.
+
+   Pull request, after asking the user; if the code review was left out, the assistant pushes the branch and opens it without asking. Only when the end-to-end test has passed and every acceptance
+   criterion is ticked, or named as not verified with the reason. If the code has changed since the
+   [end-to-end test](#end-to-end-test), it runs again first. The same commit round fills in "Outcome"
+   and the entry in the [process log](#process-log).
+   Description: what it delivers in one sentence and the link to the spec; no checklist, no review findings. The
+   template `.github/pull_request_template.md` gives the sections (what changes, side effects, expectations, decisions the user
+   would notice, tested, left out), so that the user sees at the merge what they accept.
+   The review has already happened; the pull request is the gate (`test`) and the summary with a number to point to.
+
+7. `test` runs on the pull request. If it fails, the fix goes onto the branch and the user looks at that difference
+   in difit.
+8. The user merges, with **Rebase and merge**: the commits of the pull request land on `main` as they are. An AI assistant
+   never merges.
+
+Work without a spec (docs, tooling) takes the same steps; the end-to-end test is left out where nothing can be tried.
+
+### Is the code review needed?
+
+The assistant decides after the end-to-end test and does not ask. The user reads the code when it
+
+- can damage music or the MPC, concerns access or rights, or is hard to take back,
+- is the first of a new pattern, or differs from the design,
+- is not covered by tests and the end-to-end test,
+- or when the assistant has doubts.
+
+Otherwise the code review is left out: the assistant writes the reason into the process log and in one sentence onto the card, moves the card on and
+opens the pull request. The user can still read the code there, and the merge stays with the user.
+
+### Findings of the AI review
+
+`specs/NNN-title/review.md` (template: `specs/_template/review.md`) lets the user follow a finding without reading code, and shows over time
+whether the review is worth it. The assistant sorts the findings:
+
+| Kind      | Meaning                                                     | What is written down                                                         |
+| --------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| important | Would have caused trouble in use, and there is proof        | How to see it, what happens, what should happen, what it leads to, the proof |
+| small     | True, but hardly matters: wording, docs, a gap in a test    | One sentence                                                                 |
+| dropped   | Wrong, or a matter of taste                                 | One sentence and the reason                                                  |
+| missed    | Found later, although it could be seen in the code reviewed | One sentence, who found it, and whether saving could be the cause            |
+
+Saving could be the cause when a decision was lost with a new conversation, a place was not read, or a weaker model did the work
+([063/D9](../../specs/063-cost-of-ai-work/decisions.md)); the assistant judges this, the user can object.
+
+Without proof a finding is never important. The file is committed on `main` like the rest of the spec, before the card moves to
+Code review, so that the card can link to it. The numbers and the important findings, in one
+sentence each, go onto the card as a comment (`npm run backlog -- task edit 62 --comment "…" --author claude`), not into the conversation; the
+file is not opened for the user. The assistant asks in the conversation only if a fix changes behaviour or architecture. The user can ask to see a
+finding: the assistant then runs its test without and with the fix. The file is public: neutral summaries only, like the process log.
+
+### End-to-end test
+
+`npm run e2e` checks on the real MPC, without anything being pressed on it, whether the expectations are met
+([038](../../specs/038-e2e-on-device/)). It takes the place of a test by hand (user, 2026-12-30). `npm test` does not start it.
+
+- **When:** first the new checks, which have to fail; then after the AI review, and again before the pull request if the code
+  has changed since.
+- **Who:** the assistant, [without asking](spec.md#working-on-the-mpc-without-asking). The user can start it by hand at any time.
+- **What it does on the MPC:** it first saves a safety copy of the open project to `Internal > mpc-mate-safety`, then loads
+  its own test project, which stays open at the end. The tested script stays installed; the report names it.
+- **New behaviour:** every spec adds its checks. Today the test covers install, writing, copying, refusing and taking back.
+- **The test cannot check it yet:** when an expectation needs it, the framework is extended first and then the spec goes on
+  (user, 2026-12-30). This is part of the spec, in commits of its own, before its checks are written. "Not verified" is left
+  for what no extension could check, such as a sound or the feel of a control, with the reason.
+- **The screen:** what is shown on the MPC is checked with a screenshot (screen sharing of the SDK), which the assistant reads
+  itself, without comparing pixels. Not built yet: until then it is not verified.
+- **Outcome:** for each expectation the check or screenshot that proves it, or "not verified" and why. Never reported as met
+  without one of the two. The assistant writes it into "Outcome" of `requirements.md`, with the date, and ticks the criteria.
+
+### Manual test
+
+There is none for a new spec. Specs that had a `manual-test.md` before 2026-12-30 finish with it: the user and the assistant
+go through it together, and the file is not changed while testing.
+
+### Process log
+
+The workflow is meant to get better all the time, with facts instead of impressions. [docs/process-log.md](../process-log.md)
+holds one entry per spec: what each step brought and cost, and who found what, in which step, and where it could have been
+found earlier.
+
+- **Writing:** the assistant, once per spec, right before the pull request, briefly. It takes the findings from
+  `review.md`, the commit messages, the outcome and `decisions.md` and examines nothing again. What comes up after the merge is added on `main`.
+- **AI review:** the numbers from `review.md` go into the table [What the AI review finds](../process-log.md#what-the-ai-review-finds). Important
+  findings and few missed ones speak for the review, not many findings.
+- **Reading:** after every three specs the assistant goes through the log with the user and proposes at most one change to
+  the workflow. The change and its reason go into the log, the rule into this file. If two such looks change nothing, the
+  log is dropped.
+- **Public:** entries are neutral summaries. Comments of the user in their own words, their time and anything personal stay out.
+
+Introduced with 041 (2026-12-26).
+
+### Models
+
+Kept after a trial over three pull requests (2026-11-29): a reviewer that is a different and stronger
+model finds more than the same model reviewing itself (models favour their own output); a weaker reviewer adds
+little.
+
+The numbers per spec are in the [process log](../process-log.md#reviews-before-041).
+
+The review found real bugs the tests had missed in every pull request; the spec check is noisier but cheap to sort
+and catches contradictions between stacked specs before the build.
+
+- **Requirements review** after the research with Sonnet, in a fresh context ([spec phase](spec.md#requirements-review)).
+- **End-to-end checks** with Sonnet, in a fresh context that does not build.
+- **Spec check** before the build: a small model (Haiku) reads `requirements.md` and `design.md` and lists what is
+  unclear, no code. A weaker model fills fewer gaps with its own assumptions, so ambiguities surface.
+- **Build** with Sonnet.
+- **Review** with Opus, in a fresh context.
+- **Searching and summing up** (many files, web pages, long outputs) with Haiku, in an agent, so that only the answer enters the conversation.
+- **The conversation itself**, chosen when it starts: Opus for challenging an idea, the grill, design and hard bugs; Sonnet for the board,
+  status, docs, Git and small fixes. Never switch in the middle: the whole conversation is then read again at full price. No
+  Haiku here, above 100,000 tokens it costs five times as much ([063/D3](../../specs/063-cost-of-ai-work/decisions.md)).
+
+### Merge rule
+
+GitHub ruleset on `main`: no force pushes, no deletion. Direct pushes are allowed (one-person project, changed
+2026-12-11). Code goes through a pull request, one per spec, merged only when the check `test` (type check, tests,
+Markdown format) is green. Everything without code (specs until they are ready, roadmap, docs) goes straight to `main`; `test` runs on
+every push to `main` as well, so a red check shows up there. Whether the end-to-end test is done is not checked by GitHub:
+step 6 is the safeguard.
+
+Local branches without a pull request are rebased and merged with `--ff-only`, without a merge commit.

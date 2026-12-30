@@ -3,7 +3,7 @@
 **Area:** device (MPC restart needed) · **Version:** v2 · **Depends on:** [005](../005-script-signing/requirements.md),
 [025](../025-script-build/requirements.md) · **Design:** –
 
-> **Research, not a build** ([CONTRIBUTING.md](../../CONTRIBUTING.md#research)): it ends with an answer and a
+> **Research, not a build** ([spec.md](../../docs/process/spec.md#research)): it ends with an answer and a
 > recommendation for 007 to 009. Of the scripts named here, `tools/save` (run 5) and `tools/dump` are kept for
 > 007 and 030; `tools/stage1` and `tools/stage2` were dropped.
 >

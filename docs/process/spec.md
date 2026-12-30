@@ -1,0 +1,215 @@
+# The spec phase
+
+Part of the workflow of `mpc-mate`; the overview is in [CONTRIBUTING.md](../../CONTRIBUTING.md#workflow).
+
+The user takes part in one step, the [intent](#approving-the-intent). After it the assistant works alone up to the pull
+request and decides what is open. It comes back to the user [only as an exception](#when-the-user-is-asked)
+(user, 2026-12-30).
+
+## Challenging an idea
+
+The Intent phase is not a form to fill in. The assistant first reads the code and the SDK, so that it does not ask what it
+can find out itself, and says at once what cannot be done. Then it argues with the user before anything is written down.
+The answers go in short into `decisions.md` ("Challenge"), what the user wants and expects into `intent.md`:
+
+1. **Why?** What is missing or wanted, in everyday words?
+2. **What do we gain?** What is different afterwards for the user?
+3. **Is there another clean way that costs less?** Something that exists already, a smaller step, a setting? Clean means: it solves the cause,
+   fits the architecture and need not be redone later. A hack is not a cheaper way, its cost only comes later. If only a hack is
+   cheaper, the assistant says so and names what it would cost later.
+4. **What if we do nothing?** What does it cost, and how soon?
+5. **Is it worth it, and does it fit?** Effort against gain, and conflicts with other specs.
+
+The result is a verdict by the user:
+
+| Verdict  | Meaning                                                                                                      |
+| -------- | ------------------------------------------------------------------------------------------------------------ |
+| approved | `intent.md` read and approved by the user; the card moves to Requirements                                    |
+| parked   | Good, but not now; the reason is in `intent.md`, the card is taken off the board                             |
+| dropped  | Not worth it; the folder stays as a record, with the reason, so it is not asked again; the card is taken off |
+
+**Grill.** In the same conversation the assistant asks until it knows what should happen in every case the user would
+notice ("what if the MPC is off?"). It asks only what the user can decide, in plain words, not how it is built. This is the
+last time the user is asked, so what is left open here the assistant decides.
+
+**Kinds.** Every spec has a kind in `intent.md`: _feature_ and _improvement_ are challenged as above; _research_ names
+its question and when it is answered ([Research](#research)). A **bug whose aim is obvious** is not challenged: its
+`intent.md` has three short parts (_Now_, _Expected_, _Must stay_, from the template `intent-bug.md`) and, once
+the user has approved it, goes to requirements. A bug that is small and not urgent is not a spec but a line in [BACKLOG.md](../../BACKLOG.md), like
+anything else parked on the side; several of them may later be collected in one spec, as in
+[020](../../specs/020-cleanup-v1.1/).
+
+## Three levels
+
+Each file goes one level of abstraction down and follows from the one above (user, 2026-12-29):
+
+| File              | Question                                | Written for                       | Example (045)                                                                             |
+| ----------------- | --------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| `intent.md`       | What do we want, what do we expect?     | The user, without technical terms | "My song is tidy again, and nothing of my music is lost."                                 |
+| `requirements.md` | What exactly does it do, in every case? | Who builds and who tests it       | "Before the first change there is a safety copy; if saving it fails, nothing is changed." |
+| `design.md`       | How is it built?                        | Who builds it                     | Modules, commands to the script, file names                                               |
+
+The intent is where user and assistant agree on what is wanted. If a lower level shows that an expectation cannot be met or
+has to change, the intent is changed first and approved again.
+
+## When the user is asked
+
+After the approval of the intent the assistant asks only if
+
+- an expectation cannot be met, or only in another way (a workaround included),
+- songs, the MPC or access rights are at risk, or something is hard to take back. A change to a song after a safety copy does not count as such.
+
+Everything else it decides itself and writes into `decisions.md`, with the reason. Before that it looks at what was decided
+before (the decisions of all specs, in `decisions.md` or `requirements.md`, and the ADRs): much can be derived from it, and
+the decision names what it follows or changes (user, 2026-12-30). When the spec is Ready it names the
+decisions the user would notice in a short list, without waiting for an answer.
+
+## Approving the intent
+
+The user reads and approves every `intent.md`, also the short one of a bug, before anything else is written from it: requirements,
+design, test and code all follow from this page. The assistant commits the file, opens it for the user and waits.
+The page says in everyday words what we want (motivation), what we expect (numbered expectations E1, E2, …) and what is not
+included. It stays one page: technical choices go into `decisions.md`. An expectation that nobody but the user could check
+(a sound, the feel of a control) is marked there as not verified by the test.
+A yes in the conversation to single points is not the approval; the user has to have seen the finished page.
+
+**The box.** Every `intent.md` has the line `- [ ] Approved by the user` below its kind. The user ticks it in the editor and saves; that is the
+approval. The assistant ticks it only when the user clearly approves the page in the conversation; closing the file is no
+approval (user, 2026-12-30). It then adds the date, commits, and moves the card to Requirements. Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
+If the intent changes later in something the user would notice, the assistant removes the tick, says what has changed, and the user
+approves it again. Specs that were done before 2026-12-29 have no box.
+
+An intent approved before 2026-12-30 without numbered expectations does not hold: the user was still to be asked in later
+steps then. Before such a spec goes on, the card goes back to Intent, the assistant grills and the user approves the page
+again. Not for a spec whose requirements are written and reviewed (user, 2026-12-30).
+
+Introduced on 2026-12-29: the intent of 045 had been marked as confirmed, and requirements were written from it, before the
+user had read it.
+
+## Editing a spec
+
+Requirements and design are not handed over: the assistant writes them, commits them on `main` and goes on. The user can
+ask for any file at any time, and then it goes back and forth:
+
+1. The assistant commits the file and opens it for the user. The commit comes first, so that `git diff` shows exactly what
+   the user changes afterwards.
+2. The user edits the text directly, in any language. A question or note that is not text for the spec gets a line of
+   its own that starts with `> ?`.
+3. When the user says they are finished, the assistant reads the diff, answers every `> ?` line, works the result into
+   the text in English, removes the line and commits. The repo is public, so a `> ?` line is never committed.
+
+## Definition of Ready
+
+A spec is ready when all of this is true. Nobody looks at it before the build, so the assistant checks it strictly and
+reports it as a short list (met or not), with the acceptance criteria and the non-goals, when it moves the card to E2E checks:
+
+1. `intent.md` is approved by the user (box ticked).
+2. The [research](#research) says for every expectation that it can be met.
+3. Every open question is decided. "We do not need this" is a decision: it goes into the spec as a non-goal or a follow-up
+   and does not hold the spec back.
+4. The requirements review has run and its findings are sorted (real or noise, real ones settled).
+5. Every expectation (E1, E2, …) has at least one acceptance criterion, every criterion traces to a decision and says how
+   the [end-to-end test](build.md#end-to-end-test) checks it, or why it cannot.
+6. `design.md` covers every criterion. Under "Chosen way" it says why this way is clean, not a hack, and what else was
+   considered.
+7. Questions about the device are checked on the device, or marked `unknown`.
+8. No conflict with other specs.
+
+## Research
+
+The step after the approved intent: can every expectation be met, and can it be checked? The assistant does it alone, on
+the laptop and on the device. Elsewhere this is called a spike.
+
+For each expectation the answer goes into `requirements.md` with its source. What is already known (an earlier spec, the
+SDK) takes one line. "Not at all" or "only in another way" goes back to the user, who changes, parks or drops the intent.
+
+A question that thinking and reading cannot settle, also one that comes up later, is tried out:
+
+1. **The question first.** `requirements.md` says what should be found out, and how the answer will be recognised.
+2. **The cheapest source first:** the official SDK (`../refs/mpc-sdk`), then manuals and the web, then a trial on the laptop,
+   the device last.
+3. **Trial code lives on a branch `research/NNN-short-title`**, not on `main`.
+4. **Raw output is saved off the device right away.** The journal of the MPC does not survive a restart; the API dump of
+   006 was lost that way. What may be public goes into
+   the spec folder on `main`, not only on the branch; the rest stays in a local, ignored folder.
+
+**Research is finished when the question is answered, not when code works.** "It does not work" is an answer too. It ends
+without a pull request, with these steps:
+
+- [ ] The answer is in the spec on `main`, with date, firmware and how it was found out. What matters beyond the spec is
+      in the document it belongs to ([docs/research.md](../research.md), the file format, the Lua API reference).
+- [ ] What was not tried is named, and is an open question in the spec that needs it.
+- [ ] If other specs wait for the answer: a recommendation for them, and their texts are adjusted.
+- [ ] The device is as it was before: scripts removed, checked. Test files left on it are listed for the user.
+- [ ] The few scripts that will be used again are in `specs/NNN-short-title/tools/`, with a `README.md`: what each
+      does, what it is kept for, how to run and remove it. They stay trial code: what becomes
+      part of the tool is made again in the build, with tests and review.
+- [ ] The branch gets the local tag `archive/NNN-short-title` (with `-2` if taken) and is deleted with its worktree, without asking:
+      the tag keeps every commit.
+- [ ] The card of a research with a spec of its own is in "Done".
+
+Then the spec goes on where it stopped. If several specs wait for the same answer, the research gets
+a spec of its own, without design and build (example: [006](../../specs/006-probe-exporter-save/requirements.md)).
+
+## Working on the MPC without asking
+
+Research and end-to-end test run on the user's MPC without asking each time (user, 2026-12-30).
+
+| Without asking                                      | Only when the user says so                      |
+| --------------------------------------------------- | ----------------------------------------------- |
+| Read over SSH                                       | Delete clips, scenes or anything else in a song |
+| Save a safety copy of the open project              | Delete files not made by a test                 |
+| Load, change and save the test project              | Restart the app or the MPC                      |
+| Install own trial and test scripts, and remove them |                                                 |
+| Change the open song, after the safety copy         |                                                 |
+
+Changing a song without asking: user, 2026-12-30. Trials and tests still use the test project, not a song. Project files are never changed
+over SSH ([ADR 0001](../adr/0001-read-xpj-over-ssh.md)).
+
+Before anything is written, the assistant looks: the MPC answers, does not play or record, no dialog is open. Otherwise it
+waits and tries again. The safety copy comes first. If it fails, nothing is changed. Afterwards the assistant says in one sentence what it did and where the copy is.
+
+Behaviour that matters (what a setting does, how values combine, what is shown where) is checked on the device when the
+documentation leaves it open or contradicts itself. The file only shows what is stored, not how the MPC applies it: use values
+that can be told apart (3 and 12, not 3 and 3), and always find out which stored value means which setting. The official SDK
+(`../refs/mpc-sdk`, it describes MPC 3.11) and the official user guide come first, then other books and the web, each answer
+with its source. A check that is left out is marked as not checked.
+
+Introduced with 015 (2026-12-05): a conclusion drawn from one save was wrong; the device showed two levels that add up.
+
+## Unknown stays visible
+
+What a spec does not resolve is marked in the output (`length unknown`, `trigger mode 5 unknown`), not left out or
+guessed, and gets a [follow-up](../../BACKLOG.md). A missing field reads as "nothing there"; a marked one lets the
+assistant say it does not know. Introduced with 017 (2026-12-06).
+
+## Requirements review
+
+Before the design, a separate agent reviews `requirements.md` in a fresh context (Sonnet). It gets only the intent, the
+spec, the specs it touches, the findings of the research, the file format, the current code and the sample projects. It asks
+first whether every expectation of the intent is covered and can be tested, and whether something was made up that the
+intent does not ask for. Then it looks for contradictions (inside the spec, with other specs, with today's behaviour), gaps,
+criteria whose test would not prove them, wrong facts, and implementation detail. It changes nothing. The assistant sorts the
+findings into real and noise, decides what needs a decision, and records the count in the commit message.
+
+It may also look up every earlier decision (all specs and ADRs) and checks the new ones against them. It searches for the
+topics of the spec instead of reading everything. A later spec can change an earlier decision, the latest one holds.
+
+Introduced with 015 (2026-12-05): 20 findings, 17 real, on a spec that had just been grilled together.
+
+## Writing specs
+
+- Decisions are numbered `D1`, `D2` … and referred to as `003/D2` from designs, tests and other specs, not from code
+  comments.
+- Every decision says _why_. Decisions that outlive the spec become an ADR; the spec links it (`→ ADR 0004`).
+  New terms go into the glossary.
+- Concrete rather than prose: syntax, output examples, messages, acceptance criteria. Tests refer to the decision or
+  criterion they check.
+- A spec is a snapshot of one piece of work. A later spec that changes earlier behaviour says so ("changes 003/D9").
+  The current behaviour of the whole tool is described by the README, `--help` and the tests.
+
+## ADRs
+
+- Format after Michael Nygard: Status · Context · Decision · Consequences. Template: `docs/adr/_template.md`.
+- File name `NNNN-short-title.md`; numbers are never reused.
+- Status `Proposed` → `Accepted` → possibly `Superseded by NNNN`. Old ADRs are superseded, not deleted.

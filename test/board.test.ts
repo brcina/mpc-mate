@@ -299,7 +299,7 @@ test("a moved card links to the results of its finished steps", async (t) => {
     "manual-test.md",
     "https://example.com",
   ]);
-  ok("backlog", "task", "edit", "1", "-s", "Manual test");
+  ok("backlog", "task", "edit", "1", "-s", "Code review");
   await linksBecome("1", [
     "intent.md",
     "decisions.md",
