@@ -222,10 +222,11 @@ Pixels of 1280 × 800. An area is a rectangle, tapped in its middle unless it na
 - `show(mode)`: `RequestModeChange`, wait until `state` names the screen (3 s), then until the picture is still.
 - Before every input: `state` has to say `project=yes` and the expected screen and menu. Otherwise nothing is sent and the check fails with both, expected and found.
 - `type(field, text)`: tap on the field, then the area `keyboard` has to have changed in at least a fifth of its pixels within 2 s; otherwise no key is sent. Then the keys, 50 ms apart, then `enter`, or the key Esc if the check asks for it
-  (`type(field, text, "esc")`), which does not close the keyboard; `\b` in the text is Backspace. A character that has no key is refused before the tap.
+  (`type(field, text, "esc")`), which does not close the keyboard, and no further tap, drag or typing is taken while it is open; `\b` in the text is Backspace. A character that has no key is refused before the tap.
 - `picture(area, question)`: waits for a still picture, saves it at half size as `<group>-<name>.png`, enters it for the report. Taken at the limit: "(still moving)" behind the name.
 - `tidy()`, after every group, also of 038, and before the save of a failed one: `state`; if something plays, `stop`; if the keyboard was opened and not closed by the test, `back`; if a menu is open, the
-  area of the map that closes it, and `state` once more. A menu without an entry stays open; the look before the next loading then ends the run (038/D8). It opens a connection only if a menu
+  area of the map that closes it, and `state` once more, each tap with the state read after the wait for the still picture. A menu that stays after its button although the keyboard
+  was not seen to open in time gets one `back`. A menu without an entry stays open; the look before the next loading then ends the run (038/D8). It opens a connection only if a menu
   has to be closed.
 
 ### Sound (`sound.ts`)
