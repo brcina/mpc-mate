@@ -39,7 +39,19 @@
 - **D10 Finding a moved clip means looking it up again by its name.** The tools remember no places; the assistant looks up before it names a place from
   earlier in the conversation or uses it for a write. — _because_ the assistant knows the old place from the conversation, and the
   copy shows the new one.
-- **D11 A copy from before the tool's own write or take back is not used again.** Changes 007/D5. — _because_ otherwise a clip just written is
+- **D11 A copy from before a command of the tool that changes the project is not used again**, also when the outcome of the command is unknown.
+  Changes 007/D5. Today these are write and take back; it holds for later ones too (045, 049). — _because_ otherwise a clip just written is
   "not found" for up to 30 s. For changes the user makes the 30 s stay: a new copy each time disturbs more (047).
-- **D12 No check of the name in the script when a clip is copied.** `copyOf` keeps track and scene. — _because_ the look-up of D10 comes right before it,
-  a wrong copy lands in an empty slot and can be taken back, and the script stays as it is.
+- **D12 No check of the name in the script when a clip is copied.** `copyOf` keeps track and scene. — _because_ a wrong copy lands in an empty slot
+  and can be taken back, and the script stays as it is. The look-up of D10 comes before it, but can rest on a copy up to 30 s old, so it does not
+  rule out a wrong copy (Q2).
+
+## Requirements review (assistant, 2026-12-30)
+
+8 findings, all real. Two led to a decision, one to a question for the user (Q2 in the requirements).
+
+- **D13 A clip on an audio track is marked as a recording**, not as one in which no note plays. Asked for by name, it gives its place and says that it
+  holds no notes. — _because_ "no note plays" reads as silent, and the recording is heard.
+- **D14 A name that exists more than once does not prove a place.** The assistant compares what it knows of the clip, else it asks; a scene without a
+  name of its own is found by its clips. No mark is kept per clip. — _because_ after a move another clip with the same name can lie at the old place,
+  and the copy holds nothing else that tells copies apart.
