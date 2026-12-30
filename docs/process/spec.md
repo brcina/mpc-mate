@@ -188,7 +188,7 @@ assistant say it does not know. Introduced with 017 (2026-12-06).
 
 ## Requirements review
 
-Before the design, a separate agent reviews `requirements.md` in a fresh context (Sonnet). It gets only the intent, the
+Before the design, a separate agent reviews `requirements.md` in a fresh context (Opus). It gets only the intent, the
 spec, the specs it touches, the findings of the research, the file format, the current code and the sample projects. It asks
 first whether every expectation of the intent is covered and can be tested, and whether something was made up that the
 intent does not ask for. Then it looks for contradictions (inside the spec, with other specs, with today's behaviour), gaps,

@@ -227,7 +227,7 @@ at full price. No Haiku for a conversation, above 100,000 tokens it costs five t
 | ----------------------------------------------------------------- | ------ |
 | Challenging an idea, grill                                        | Opus   |
 | Writing requirements (user, 2026-12-30)                           | Sonnet |
-| [Requirements review](spec.md#requirements-review), fresh context | Sonnet |
+| [Requirements review](spec.md#requirements-review), fresh context | Opus   |
 | Design, hard bugs                                                 | Opus   |
 | Spec check before the build (`requirements.md`, `design.md`)      | Haiku  |
 | End-to-end checks, in a fresh context that does not build         | Sonnet |
