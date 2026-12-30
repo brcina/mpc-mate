@@ -15,7 +15,7 @@ Found when the requirements were to be written. Nothing here is decided. Read in
 - **Seeing that something changed no longer needs this spec.** The number of undo steps tells it, tried on 3.11.0.12
   ([040](../040-lua-api-probe/requirements.md), Q4). It includes undone steps, so an Undo alone does not show.
   [047](../047-reading-undisturbed/intent.md) can save only after a change with that, without waiting for the answer here.
-- **Changing notes no longer needs the bridge:** [049](../049-change-notes-in-clips/design.md) does it through a file that the MPC loads.
+- **Changing notes no longer needs the bridge:** [049](../049-change-notes-in-clips/requirements.md) does it through a file that the MPC loads.
 - **What is left:** the newest notes while the music plays, and no blocked screen after a change (about 1 s for 47 MB,
   [007](../007-message-channel-to-script/requirements.md)).
 - **The bridge could hardly be used even if it works:** [ADR 0004](../../docs/adr/0004-write-only-to-new-clips.md) forbids patching the

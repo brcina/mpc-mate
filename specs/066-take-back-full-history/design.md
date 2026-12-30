@@ -236,7 +236,7 @@ flowchart LR
 
 - **[048](../048-write-on-every-track-type/design.md)** brings the last copy, the second request and the test project with eight tracks.
 - **[056](../056-longer-clips/design.md)** raises the protocol to 5 and the number of beats. No conflict in what they do.
-- **[049](../049-change-notes-in-clips/design.md)** plans `clip-state.ts` with the same knowledge of the raw form (what only the screen changes). Whoever is built second uses what is there instead of a second list. To be adjusted there: its sentence that the
+- **[049](../049-change-notes-in-clips/requirements.md)** plans `clip-state.ts` with the same knowledge of the raw form (what only the screen changes). Whoever is built second uses what is there instead of a second list. To be adjusted there: its sentence that the
   record of a write is void after a `load`. With D9 it stays; if the `load` went into our clip, the comparison refuses.
 - **[051](../051-clips-by-name/design.md)** sets a note "something was changed" before each command that changes the project. If it is there first, `takeback` sets it too.
 

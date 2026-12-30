@@ -32,7 +32,7 @@ file of another type might replace the open project or crash the MPC, not checke
 then nothing waited for it, now [049](../049-change-notes-in-clips/intent.md) does.
 
 - **Q6** Does `project.Load` take a `.mpcpattern` or a `.mid`? The SDK describes loading them by the file browser only.
-  ([Follow-up](../049-change-notes-in-clips/requirements.md#sdk-does-projectload-take-mpcpattern-or-mid))
+  ([Follow-up](../049-change-notes-in-clips/decisions.md#device-test))
 
 For [045](../045-tidy-clips-and-scenes/requirements.md) (2026-12-29), these change the project, only in a throwaway project and with a
 separate yes of the user:
