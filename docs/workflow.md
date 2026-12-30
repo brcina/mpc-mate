@@ -88,7 +88,7 @@ from it. What is small and not urgent is parked.
 ```mermaid
 flowchart TB
   find["Finding or idea"] --> kind{"What is it?"}
-  kind -- "small, not urgent" --> park["Line in FOLLOW-UPS.md,<br/>title in the roadmap"]
+  kind -- "small, not urgent" --> park["Line in BACKLOG.md,<br/>title in the roadmap"]
   kind -- "bug, aim obvious" --> bug["intent.md short:<br/>now, expected, must stay"]
   kind -- "feature, improvement,<br/>research" --> ch["Challenge:<br/>why, gain,<br/>another clean way that costs less,<br/>doing nothing, worth"]
   ch --> intent["Write intent.md,<br/>commit, open it"]

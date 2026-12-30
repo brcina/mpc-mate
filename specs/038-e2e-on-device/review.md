@@ -63,7 +63,7 @@ What a second AI found in the code. The kinds are explained in "Findings of the 
 - The second reload did not compare the identifier of the script. Fixed.
 - Closing the terminal or `kill` ended the test without cleaning up. Fixed, without a test of its own.
 - If a run stops after the safety copy, the MPC may no longer warn about unsaved changes of the song, and the report does not say so. Not
-  tried by hand; it concerns every copy of `mpc-mate` ([FOLLOW-UPS](../../FOLLOW-UPS.md#a-copy-takes-away-the-warning-about-unsaved-changes)).
+  tried by hand; it concerns every copy of `mpc-mate` ([BACKLOG](../../BACKLOG.md#a-copy-takes-away-the-warning-about-unsaved-changes)).
 - Fixes: no project file was kept if the project could not be saved after a failure. The last one fetched is kept again, and the report says so.
 - Fixes: the report claimed that the script was on the MPC when copying it had failed. It says "perhaps" now.
 - Fixes: one new check in a test proved nothing. Taken out.

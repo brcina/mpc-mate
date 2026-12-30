@@ -98,7 +98,7 @@ test("D7, D4: a board made from the roadmap gives the same roadmap; a moved card
 test("D7: an existing board is not changed", (t) => {
   const { root, board, run, ok } = project(t);
   ok("board", board);
-  const config = readFileSync(join(board, "backlog/config.yml"), "utf8");
+  const config = readFileSync(join(board, "backlog.config.yml"), "utf8");
   const again = run("board", join(root, "../other"));
   assert.equal(again.status, 1);
   assert.match(again.stderr, /already has a board/);
@@ -108,7 +108,7 @@ test("D7: an existing board is not changed", (t) => {
   const same = run("board", board);
   assert.equal(same.status, 1);
   assert.match(same.stderr, /already has a board/);
-  assert.equal(readFileSync(join(board, "backlog/config.yml"), "utf8"), config);
+  assert.equal(readFileSync(join(board, "backlog.config.yml"), "utf8"), config);
 });
 
 test("D4: without a board or without a spec folder the roadmap stays as it is", (t) => {

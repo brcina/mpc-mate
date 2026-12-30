@@ -56,6 +56,6 @@ completely before the first file is written.
 
 - [x] `overview.ts` with tests
 - [x] `board.ts` and the three commands with tests
-- [x] `ROADMAP.md`: marks, the 23 open specs; ideas without an intent into `FOLLOW-UPS.md`
+- [x] `ROADMAP.md`: marks, the 23 open specs; ideas without an intent into `BACKLOG.md`
 - [x] Rules: `AGENTS.md`, `CONTRIBUTING.md`, `docs/workflow.md`, `GLOSSARY.md`, `specs/README.md`, templates, output of `new-spec`, ADR 0013
 - [x] Make the real board, check it against the old roadmap

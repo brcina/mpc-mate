@@ -66,7 +66,7 @@ export function boardFolder(root: string): string {
 }
 
 function hasBoard(folder: string): boolean {
-  return existsSync(join(folder, "backlog/config.yml"));
+  return existsSync(join(folder, "backlog.config.yml"));
 }
 
 /** The path of a spec: a worktree may be older than the spec, and a new spec may exist only in the worktree. */
@@ -126,7 +126,7 @@ export function createBoard(root: string, folder: string, cards: Card[]): void {
   const file = settingFile(root);
   const known = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as { folder: string }).folder : undefined;
   if (known !== undefined && hasBoard(known)) throw new Error(`this project already has a board in ${known}`);
-  if (existsSync(join(folder, "backlog"))) throw new Error(`${folder} already has a board, nothing was changed`);
+  if (existsSync(join(folder, "board"))) throw new Error(`${folder} already has a board, nothing was changed`);
   for (const project of [dirname(file), resolve(root)])
     if (!relative(project, folder).startsWith("..")) throw new Error(`the board has to lie outside of ${project}`);
   for (const card of cards) specFolder(root, card.number);
@@ -136,8 +136,8 @@ export function createBoard(root: string, folder: string, cards: Card[]): void {
   const aside = mkdtempSync(join(folder, ".board-"));
   try {
     const options = ["--defaults", "--no-git", "--no-agent-instructions", "--auto-open-browser", "false"];
-    backlog(aside, "init", "mpc-mate", ...options, "--task-prefix", "spec", "--zero-padded-ids", "3");
-    const config = join(aside, "backlog/config.yml");
+    backlog(aside, "init", "mpc-mate", ...options, "--task-prefix", "spec", "--zero-padded-ids", "3", "--backlog-dir", "board");
+    const config = join(aside, "backlog.config.yml");
     const lines = readFileSync(config, "utf8")
       .split("\n")
       .filter((line) => !/^(statuses|default_status|types):/.test(line) && line !== "");
@@ -149,10 +149,10 @@ export function createBoard(root: string, folder: string, cards: Card[]): void {
       `onStatusChange: ${JSON.stringify(`node "${join(dirname(file), "tools/card-links.ts")}"`)}`,
     );
     writeFileSync(config, `${lines.join("\n")}\n`);
-    cards.forEach((card, index) => writeCard(root, join(aside, "backlog"), folder, card, (index + 1) * 1000));
+    cards.forEach((card, index) => writeCard(root, join(aside, "board"), folder, card, (index + 1) * 1000));
     if (renderOverview(readCards(root, aside)) !== renderOverview(cards))
       throw new Error("Backlog.md reads the new cards differently from how they were written; no board was made");
-    renameSync(join(aside, "backlog"), join(folder, "backlog"));
+    for (const name of ["board", "backlog.config.yml"]) renameSync(join(aside, name), join(folder, name));
   } finally {
     rmSync(aside, { recursive: true, force: true });
   }
@@ -162,7 +162,7 @@ export function createBoard(root: string, folder: string, cards: Card[]): void {
 /** The numbers of all cards, also of those taken off the board. */
 export function cardNumbers(board: string): string[] {
   return ["tasks", "completed", "archive/tasks"]
-    .map((name) => join(board, "backlog", name))
+    .map((name) => join(board, "board", name))
     .flatMap((path) => (existsSync(path) ? readdirSync(path) : []))
     .flatMap((name) => /^spec-(\d+) /i.exec(name)?.[1] ?? []);
 }
@@ -177,7 +177,7 @@ export function addCard(root: string, board: string, number: string, title: stri
   const { tasks } = JSON.parse(backlog(board, "task", "list", "--json")) as { tasks: Task[] };
   const last = Math.max(0, ...tasks.map((task) => task.ordinal ?? 0));
   const card = { number, title, folder: specFolder(root, number), column: "Intent", kind, waitsFor: [] };
-  writeCard(root, join(board, "backlog"), board, card, last + 1000);
+  writeCard(root, join(board, "board"), board, card, last + 1000);
 }
 
 /** The files a card in this column links to, as paths from the board; only those that exist. */

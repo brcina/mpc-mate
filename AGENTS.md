@@ -16,7 +16,7 @@ applies as well, if present; for anything about this repo, this file and `CONTRI
 What to do depends on the phase:
 
 - **New spec:** `npm run new-spec -- short-title` (add `bug`, `improvement` or `research` if it is not a feature), never look for the next number by hand
-  or from the board or another overview. It also puts the card on the board. An idea without a spec has no number and no card, it is a line in `FOLLOW-UPS.md`.
+  or from the board or another overview. It also puts the card on the board. An idea without a spec has no number and no card, it is a line in `BACKLOG.md`.
 - **Intent:** first challenge the idea with the user ("Challenging an idea" in `CONTRIBUTING.md`: why, gain, another clean way that costs less,
   doing nothing, worth) and write `intent.md`; commit it, open it and wait: the user reads and approves the file (ticks its box), or parks or drops the idea.
   Nothing is written from it before ("Approving the intent" in `CONTRIBUTING.md`). A bug with an obvious aim gets the
