@@ -41,7 +41,7 @@ Laptop only, 2026-12-30: eight saved projects in `test/fixtures`, the SDK, the U
 ## Open questions
 
 All for the MPC, planned, not run, in the test project, each with a picture of the Track Mixer or Pad Mixer and a saved copy. "Otherwise" says what holds if
-one stays open. Answered before the design is finished. None is for the user, and only Q1 and Q2 can stop an expectation.
+one stays open. Answered before the design is finished. None is for the user; only Q1, Q2 and Q6 can stop an expectation.
 
 - **Q1 Does the formula fit, and how is pan written?** Set the fader to 0, 0.1, 0.25, 0.5, 0.9 and 1, pan to 0, 0.12, 0.5039, 0.62 and 1, read the screen; the same for one pad, a
   submix and `Out 1/2`. _Answered when_ every value from the formula is within 0.01 dB of the screen and the text for pan is known. _Otherwise_ a formula that fits
