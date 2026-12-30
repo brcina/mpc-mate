@@ -5,6 +5,7 @@ What a second AI found in the code. The kinds are explained in "Findings of the 
 | Date       | Model | Reviewed                                                                                 | Important | Small | Dropped | Missed |
 | ---------- | ----- | ---------------------------------------------------------------------------------------- | --------- | ----- | ------- | ------ |
 | 2026-12-30 | Opus  | part 1, connecting and starting (`b589101`, from `b2b030a` only `whole.ts` and `run.ts`) | 0         | 7     | 3       | 0      |
+| 2026-12-30 | Opus  | part 2, script and list of calls (`be23efd`)                                             | 0         | 4     | 3       | 0      |
 
 ## Part 1: connecting and starting
 
@@ -42,6 +43,41 @@ All open.
   plays or records, and before loading the open project is compared again. What remains is a copy under the name of the project before, and the order is the one of the design.
 - **A connection closed before the hello does not count as a refused login.** In which form the MPC refuses during its block is unknown, and the design says so.
 - **Comments name decisions such as `065/D11`, although code should not refer to the docs.** The code of 038 does the same throughout; not a matter of this part.
+
+### Missed
+
+None so far.
+
+## Part 2: script and list of calls
+
+Compared with the state of the branch at `8692ba2`; the later parts did not change `mpce2e.lua` and `calls.json`. For the gaps in the tests, single lines were changed in a
+copy and only `test/e2e-calls.test.ts` was run there; nothing was run on the MPC.
+
+### Important
+
+None.
+
+### Small
+
+All open.
+
+1. **The test of the changing entries only sees those that carry `changes`.** With `mpc.sequencer.Play`, `mpc.project.Save`, `mpc.project.Load` and `mpc.commandManager.Undo`
+   added to the list without the mark, all 4 tests stay green (tried). Such an entry would also run in another project, and the pass of part 5 would call it by itself, as it calls
+   everything without the mark. The requirements want that another one does not get in unnoticed. Today's list holds none. Proposal, to be done first: the test
+   lets an entry without `changes` pass only if it is a property, its name starts with `Get`, `Is`, `Has` or `Can`, or it stands in a short list in the test.
+2. **A long text with an umlaut at the cut breaks the reading.** The script cuts values and errors after 160 bytes, also in the middle of a character. With 159 letters and an `ü` the answer
+   ends in `%C3`, and `decodeURIComponent`, which `valueOf` in `run.ts` uses, throws `URI malformed` (tried with a made-up name). A cut value is also not marked as such.
+   Proposal: cut at the end of a character and mark the cut.
+3. **Values that are tables arrive only as an address.** `call` answers `ok table:table: 0x…`, for lists such as `GetSampleNames` `ok userdata:…`, and `valueOf` hands that on as a text. For the
+   pass that is enough, for a check that wants the value it is not. Proposal: let `valueOf` fail with "a table cannot be read" until a check needs one.
+4. **Two gaps in the tests of the script.** If `is_test_project` also accepts more than four tracks, or if `call` looks at busy before the arguments, everything stays green
+   (both tried). Proposal: one case with a fifth track, one with wrong arguments while something plays.
+
+### Dropped
+
+- **`call` reads nothing while something plays, so `mpc.sequencer.IsPlaying` can never say yes.** Decided that way; `state` tells whether something plays.
+- **`stop` leaves out `mpc.sequencer.Stop` if `StopAllClips` gives an error.** No such error is known, and the answer names it, so the check fails visibly.
+- **Not every pair of values of `HasClip` and `TriggerClip` was tried.** The requirements ask for the two ends of each range; for `TriggerClip` rows 1 and 6 are found in the research.
 
 ### Missed
 
