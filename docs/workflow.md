@@ -170,8 +170,8 @@ flowchart TB
   class done result
 ```
 
-The [end-to-end test](process/build.md#end-to-end-test) runs without asking. It runs again before the pull request if the
-code has changed since.
+The [end-to-end test](process/build.md#end-to-end-test) runs once, after the user's yes, with the groups that
+check the spec.
 
 After every three specs the [process log](process-log.md) is read together: at most one change to the workflow, with its reason.
 

@@ -156,6 +156,10 @@ finding: the assistant then runs its test without and with the fix. The file is 
 `npm run e2e` checks on the real MPC, without anything being pressed on it, whether the expectations are met
 ([038](../../specs/038-e2e-on-device/)). It takes the place of a test by hand (user, 2026-12-30). `npm test` does not start it.
 
+- **What runs:** only the groups that check this spec (user, 2026-12-30):
+  `npm run e2e -- --only "Screen,Take back"`, Install runs with them. These are the groups the spec adds or changes and
+  those named in its "Stages". That a change breaks something another group checks is then not noticed: the risk is
+  accepted. The whole test runs when the user asks for it.
 - **When:** once per spec, at the end of the build (user, 2026-12-30). Not after a code change, not after review fixes and
   not again before the pull request: `npm test` covers those. No second run for review fixes either, also not for one that
   writes on the MPC: the risk that something breaks is accepted (user, 2026-12-30). Any other further run is an exception,
@@ -167,8 +171,6 @@ finding: the assistant then runs its test without and with the fix. The file is 
   wrong password, the password in the output, the pictures and a clean `git status`.
 - **What it does on the MPC:** it first saves a safety copy of the open project to `Internal > mpc-mate-safety`, then loads
   its own test project, which stays open at the end. The tested script stays installed; the report names it.
-- **While building a check:** `npm run e2e -- --only "Screen,Take back"` runs Install and the named groups. It is not the
-  run of the spec, which is always the whole one.
 - **New behaviour:** every spec adds its checks ([how to write one](../../tools/e2e/README.md)). Today the test covers install, writing, copying, refusing, taking back, the
   screen, sound and the script interface ([065](../../specs/065-e2e-screenshot/)).
 - **The test cannot check it yet:** when an expectation needs it, the framework is extended first and then the spec goes on

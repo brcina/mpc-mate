@@ -12,7 +12,7 @@ throwing: `fail("what was expected, what was found")`.
 A new group also goes into `GROUPS` of `test/e2e.test.ts`. If it needs something the made-up MPC cannot do yet, extend
 `test/e2e-mpc.ts`; `npm test` runs all groups against it.
 
-While you build it, run only yours: `npm run e2e -- --only <name in GROUPS>`.
+Run only the groups of your spec, while building and at its end: `npm run e2e -- --only <name in GROUPS>`.
 
 ## Reading and comparing values
 

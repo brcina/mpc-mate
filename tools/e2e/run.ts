@@ -434,7 +434,7 @@ async function tested(r: Run): Promise<0 | 1 | 2> {
   o.out(
     `${{ no: "Not installed", perhaps: "Perhaps installed", yes: "Tested" }[installed]}: script ${o.script.buildId}, ${o.source}`,
   );
-  if (o.only) o.out(`Partial run, only Install and ${o.only.join(", ")}: not the end-to-end run of a spec`);
+  if (o.only) o.out(`Partial run, only Install and ${o.only.join(", ")}`);
   o.out("");
   for (const g of results) o.out(groupLine(g));
   o.out("");
