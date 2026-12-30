@@ -90,6 +90,7 @@ Not written: Vocals is an audio track, it holds recordings, not notes.
 
 - `write_clip`, the instructions of the MCP server and [usage](../../docs/usage.md) no longer say "plugin tracks only". They tell the assistant to give
   pads on a drum track, to look up which sound lies on which pad before it suggests a beat, and to name pads and sounds to the user.
+- The overview names for each drum kit its pads with their sounds in one line, so that the assistant can suggest a beat on a kit without clips (E2).
 - The overview says of a CV track of type Drum that it is one, so that the assistant knows to give pads (D12).
 - Where the notes of a drum kit are shown with their pads, those of a CV track of type Drum are as well, by its map and without a sound (D14).
 

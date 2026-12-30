@@ -147,6 +147,7 @@ Silent pads are named once each, in pad order.
 ### Reading a CV track of type Drum (D12, D14)
 
 - `program.type` 5 with `program.cv.isDrumProgram` true; the map is `program.padNoteMap.noteForPad`, as on a drum track.
+- Overview, every drum kit with sounds: a second line `Pads: A01 Kick, A02 Snare, …` (`padList`), so the sounds are seen without any clip.
 - Overview: `CV, type Drum`; a Melodic one stays `CV`. Its clips are shown in the drum grid, rows `A01`, or `A01 / A05` if both have the same note. No block "Pad sound".
 - As `isDrumTrack` it no longer counts for key and transposition, like a drum kit (D17).
 
