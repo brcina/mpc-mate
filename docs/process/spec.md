@@ -77,7 +77,9 @@ A yes in the conversation to single points is not the approval; the user has to 
 approval. The assistant ticks it only when the user clearly approves the page in the conversation; closing the file is no
 approval (user, 2026-12-30). It then adds the date, commits, and moves the card to Requirements. Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
 If the intent changes later in something the user would notice, the assistant removes the tick, says what has changed, and the user
-approves it again. Specs that were done before 2026-12-29 have no box.
+approves it again. Not when the change comes out of a discussion with the user: what the user decided there is approved, the
+box stays ticked, and the assistant adds the date of the change (user, 2026-12-30). What the assistant added on its own, without
+the user's decision, still needs the approval. Specs that were done before 2026-12-29 have no box.
 
 An intent approved before 2026-12-30 without numbered expectations does not hold: the user was still to be asked in later
 steps then. Before such a spec goes on, the card goes back to Intent, the assistant grills and the user approves the page
