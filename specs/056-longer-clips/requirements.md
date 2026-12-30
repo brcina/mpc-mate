@@ -71,8 +71,10 @@ matters in use. Not looked at: the screen and playback; lengths above 40 000 bea
 - **The tool waits 5 s for a write,** not 2 s (`COMMAND_SECONDS` in `src/channel.ts`); T2 was planned with 2 s. With half of 5 s the result is the same: 256
   notes took up to 3.2 s.
 - **A request of 1024 notes is above the 16 384 bytes** the tool sends (`MAX_REQUEST_BYTES`). The trial client had a higher limit.
-- **Seen on the side, not part of this spec:** with a full history `take_back` fails (`refused failed reason=still-there`, twice, after a write of 2 notes).
-  Noted in [BACKLOG.md](../../BACKLOG.md), with the times.
+- **Seen on the side, not part of this spec:** with a full history `take_back` fails (`refused failed reason=still-there`, twice, after a write of 2 notes):
+  `NumCommands()` stays at 512, so the position before a write equals the one after it and `UndoToIndex` does nothing. By the code, not tried: the check
+  "nothing happened since" compares the same two numbers and then cannot see other changes. It is [066](../066-take-back-full-history/intent.md); the times are
+  in [BACKLOG.md](../../BACKLOG.md).
 
 ## Requirements
 

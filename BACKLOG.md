@@ -391,15 +391,6 @@ the script; 256 notes took 1.5 s with a fresh undo history and 2.9 to 3.2 s with
 
 Occasion: it happens again, in a test run or in daily use.
 
-### `take_back` fails once the undo history is full
-
-Seen on the device in the checks of 056 (2026-12-30, firmware 3.11.0.12): with 512 steps in the history, `take_back` answers `refused failed
-reason=still-there` and the clip stays. The history ends there, `NumCommands()` stays at 512, so the position before a write equals the one after it and
-`UndoToIndex` does nothing. A write of 256 notes adds about 260 steps, so two writes fill it. Seen with a trial copy of the script (same code for this).
-The roll back of a failed write uses the same positions and then only deletes the clip (not tried).
-
-Occasion: before the next change to `take_back`, or when it fails in daily use.
-
 ### Split the run of the end-to-end test
 
 `tested()` in `tools/e2e/run.ts` is one function of about 260 lines. A new group is one entry in `GROUPS`, but a new ability of the groups

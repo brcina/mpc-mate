@@ -13,11 +13,11 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 ### Intent
 
 - [ ] [047 Reading undisturbed](specs/047-reading-undisturbed/) · improvement · waits for 029
+- [ ] [066 Take back full history](specs/066-take-back-full-history/) · bug
 
 ### Requirements
 
 - [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
-- [ ] [056 Longer clips](specs/056-longer-clips/) · improvement
 - [ ] [062 Permissions](specs/062-permissions/) · feature
 - [ ] [029 Read notes from the running app, without the project file](specs/029-read-notes-from-app/) · research
 - [ ] [042 Key of tuned pads](specs/042-key-of-tuned-pads/) · improvement
@@ -32,6 +32,10 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 - [ ] [060 Read the mix](specs/060-read-mix/) · feature
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
 - [ ] [059 Find the MPC's address](specs/059-find-mpc-address/) · improvement
+
+### AI requirements review
+
+- [ ] [056 Longer clips](specs/056-longer-clips/) · improvement
 
 ### Design
 
