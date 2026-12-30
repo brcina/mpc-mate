@@ -239,6 +239,16 @@ test("a spec is written in the main folder: a worktree gets no card for a spec o
   assert.equal(existsSync(join(tree, "specs/005-there")), false);
 });
 
+test("a sub-card of a stage does not reach the roadmap or the links", (t) => {
+  const { board, ok, roadmap } = project(t);
+  ok("board", board);
+  ok("backlog", "task", "create", "-p", "SPEC-001", "Stage 1");
+  assert.match(ok("roadmap"), /up to date/);
+  assert.equal(roadmap(), ROADMAP);
+  ok("card-links");
+  ok("card-links", "SPEC-001.01");
+});
+
 test("a faulty card does not stop the links of the others", (t) => {
   const { root, board, ok } = project(t);
   ok("board", board);

@@ -92,7 +92,8 @@ function specFolder(root: string, number: string): string {
 export function readCards(root: string, board: string, only?: string): Card[] {
   const { tasks } = JSON.parse(backlog(board, "task", "list", "--json")) as { tasks: Task[] };
   const position = (task: Task) => task.ordinal ?? Infinity;
-  const wanted = tasks.filter((task) => only === undefined || specNumber(task.id) === only);
+  const specs = tasks.filter((task) => !isSubCard(task.id));
+  const wanted = specs.filter((task) => only === undefined || specNumber(task.id) === only);
   const sorted = wanted.toSorted(
     (a, b) =>
       COLUMNS.indexOf(a.status) - COLUMNS.indexOf(b.status) ||
@@ -113,6 +114,11 @@ export function readCards(root: string, board: string, only?: string): Card[] {
       waitsFor: task.dependencies.map(specNumber),
     };
   });
+}
+
+/** The card of a stage (`SPEC-051.01`): it belongs to the card of its spec and is not an entry of its own. */
+function isSubCard(id: string): boolean {
+  return /^SPEC-\d+\.\d+$/i.test(id);
 }
 
 export function specNumber(id: string): string {
@@ -192,6 +198,7 @@ function cardLinks(root: string, board: string, folder: string, column: string):
 
 /** Gives a card, or all of them, the links that belong to its column. Links to anything else stay. */
 export function updateLinks(root: string, board: string, id?: string): void {
+  if (id !== undefined && isSubCard(id)) return;
   const specs = `${relative(resolve(board), join(mainFolder(root), "specs"))}/`;
   for (const card of readCards(root, board, id === undefined ? undefined : specNumber(id))) {
     const { task } = JSON.parse(backlog(board, "task", "view", card.number, "--json")) as { task: Linked };
