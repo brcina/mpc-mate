@@ -17,8 +17,8 @@ waits for the user. From the old text: E1 and the first sentence of E3. New prop
 
 - **Also while the MPC plays, records or shows a dialog** (E2): the state is answered then already (009/D3), the overview is refused. This is
   where the list helps most.
-- **No fitting track, or two with the same name** (E3): the script writes to the first track of that name it finds (`track_named` in
-  `src/mpc/mpcmate.lua`), so a list with a name in it twice must lead to a question.
+- **No fitting track** (E3): the assistant asks. Two tracks cannot have the same name on the MPC (user, 2026-12-30), so that case
+  needs no handling.
 - **Nothing left out silently** (E4): follows 009/D3, what cannot be read is named as unknown.
 
 Found by reading, nothing tried on the MPC:
