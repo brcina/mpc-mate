@@ -71,30 +71,53 @@ Not looked up: Preset categories not read: the MPC does not answer.
 
 ## Acceptance criteria
 
-- [ ] (E1) "Dim Dog" of Homage is shown with the category Bass: in the track list, in the short form and in the head of a clip.
-- [ ] (E1) Two presets of one plugin with the same name and different categories each get their own ("Spit Bass" of Jura, 84 and 133).
-- [ ] (E1) A preset of an expansion gets its category ("Stratosphere" of the Jura expansion, 563).
-- [ ] (E1) After a new expansion the next view shows the categories of its presets, without a restart or a command.
-- [ ] (E1) Categories are shown as written in the file name: `BASS`, `Icicle-Lead`, `Preview`.
-- [ ] (E1) A preset changed in the song (`presetEdited`) is shown with the category of the preset.
-- [ ] (E2) "Epic Upright" of Homage is shown with `category unknown`.
-- [ ] (E1) If number and name do not fit together and the name exists once in the plugin, the category of that preset is shown; if it is one
+- [x] (E1) "Dim Dog" of Homage is shown with the category Bass: in the track list, in the short form and in the head of a clip.
+- [x] (E1) Two presets of one plugin with the same name and different categories each get their own ("Spit Bass" of Jura, 84 and 133).
+- [x] (E1) A preset of an expansion gets its category ("Stratosphere" of the Jura expansion, 563).
+- [x] (E1) After a new expansion the next view shows the categories of its presets, without a restart or a command.
+- [x] (E1) Categories are shown as written in the file name: `BASS`, `Icicle-Lead`, `Preview`.
+- [x] (E1) A preset changed in the song (`presetEdited`) is shown with the category of the preset.
+- [x] (E2) "Epic Upright" of Homage is shown with `category unknown`.
+- [x] (E1) If number and name do not fit together and the name exists once in the plugin, the category of that preset is shown; if it is one
       of the user, `category User`.
-- [ ] (E2) If the name exists several times then, `category unknown, probably …` names their categories; if it does not exist, `category unknown`.
-- [ ] (E1) A collision is named in one line: found again, not clear or not found, each with preset and plugin. Without a collision there is no
+- [x] (E2) If the name exists several times then, `category unknown, probably …` names their categories; if it does not exist, `category unknown`.
+- [x] (E1) A collision is named in one line: found again, not clear or not found, each with preset and plugin. Without a collision there is no
       such line. The instructions tell the assistant to pass it on once.
-- [ ] (E2) "Epic Upright", found by number and name but without a category, gets no assumption.
-- [ ] (E3) A preset of the user with the name of a factory preset ("Spit Bass" of Jura, 631) is shown with `category User, probably Bass
+- [x] (E2) "Epic Upright", found by number and name but without a category, gets no assumption.
+- [x] (E3) A preset of the user with the name of a factory preset ("Spit Bass" of Jura, 631) is shown with `category User, probably Bass
 Thump or Bass Bright (same name)`.
-- [ ] (E2) The instructions for the assistant forbid guessing a category from the name for `category unknown`.
-- [ ] (E3) The instructions tell it to add a guess from the name for `category User`, marked as such: "My Warm Bass" is "User, probably a bass".
-- [ ] (E1) If the preset folders cannot be read, the song is shown with the reason and without `category unknown`.
-- [ ] (E1) A local `.xpj` is shown with the line for a local file, without contacting the MPC.
-- [ ] Effects and the live state are shown as before.
+- [x] (E2) The instructions for the assistant forbid guessing a category from the name for `category unknown`.
+- [x] (E3) The instructions tell it to add a guess from the name for `category User`, marked as such: "My Warm Bass" is "User, probably a bass".
+- [x] (E1) If the preset folders cannot be read, the song is shown with the reason and without `category unknown`.
+- [x] (E1) A local `.xpj` is shown with the line for a local file, without contacting the MPC.
+- [x] Effects and the live state are shown as before.
 
 ## Outcome
 
-_After the build: findings, deviations._
+2026-12-30, branch rebased onto `main`: tests (610), type check, format and links green. `npm run e2e` with script `55287b46`: all 5 groups
+ok. It has no check of its own for categories, so they were tried once by hand-written calls of the branch code against the preset folders of
+the MPC, with names and numbers from saved projects and the device test ("real run" below), and with `overview` of the open test project.
+
+| Expectation | Proof                                                                                                                                                                                                                                                                                                                    |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| E1          | Real run: "Dim Dog" Bass (also edited) in the track list, the short form and the head of a clip; "Spit Bass" 84 Bass Thump, 133 Bass Bright; "Behave" Arp Poly, "Stratosphere" Pads Soft; `LEAD`, `KEYS` as written. All presets of the saved projects found by number and name. `overview` on the MPC shows them.       |
+| E1          | Collision, real run: wrong number for "Stratosphere" found again by its name, with the one line; none without a collision. Local file: its line, no category. MPC not reachable: its line. Tests only: folders cannot be read; a new expansion at the next view (nothing is kept, `052/D1, D4`); effects and live state. |
+| E2          | Real run: "Epic Upright" `category unknown` without an assumption; several of a name `unknown, probably …`; none `unknown`. Instructions: test `052/D5, D7, D9`.                                                                                                                                                         |
+| E3          | Real run: an empty file "Spit Bass.xpl" among the presets of the user (made and removed by the run) gives `User, probably Bass Thump or Bass Bright (same name)`. The guess from the name is up to the assistant, instructions only (test).                                                                              |
+
+**Manual test left out** (user, 2026-12-30): [manual-test.md](manual-test.md) was not gone through.
+
+Not verified, therefore:
+
+- that the screen of the MPC shows the same category (only "Dim Dog" and "Epic Upright" were seen by the user in the grill phase; the
+  screenshot is not built);
+- how the screen writes `Icicle-…`;
+- how the assistant words the answers in a conversation (the instructions are covered by tests only).
+
+**Code review left out:** the lookup only reads on the MPC, nothing is hard to take back, and it is covered by tests and the run on the
+device.
+
+The criteria are ticked on the proofs above. No deviation from the design.
 
 ## Input for the grill phase
 

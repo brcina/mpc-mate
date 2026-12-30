@@ -12,7 +12,7 @@ export interface DeviceRoots {
   /** Links from drive labels to devices. */
   byLabel: string;
 }
-const DEVICE_ROOTS: DeviceRoots = {
+export const DEVICE_ROOTS: DeviceRoots = {
   media: "/media",
   nvme: "/nvme",
   currentProject: "/data/Settings/MPC/CurrentProject",

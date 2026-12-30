@@ -21,6 +21,7 @@ import {
   type Clip,
   type Note,
   type PadPerform,
+  type PluginInfo,
   type Project,
   type Scene,
   type Sequence,
@@ -101,9 +102,16 @@ function ts(seq?: Sequence): TimeSignature {
   return seq?.timeSignatures[0] ?? DEFAULT_TIME_SIGNATURE;
 }
 
+/** `preset "Dim Dog"`, with the category if it was looked up. */
+function presetText(plugin: PluginInfo, separator: string): string {
+  if (!plugin.preset) return "";
+  const category = plugin.category === undefined ? "" : `${separator}category ${plugin.category}`;
+  return `preset "${plugin.preset}"${category}`;
+}
+
 function trackDescription(t: Track): string {
   if (t.plugin) {
-    const preset = t.plugin.preset ? ` · preset "${t.plugin.preset}"` : "";
+    const preset = t.plugin.preset ? ` · ${presetText(t.plugin, " · ")}` : "";
     return `Plugin ${t.plugin.name}${preset}`;
   }
   if (t.kind === "drum") return `Drum kit, ${t.pads.length} pads`;
@@ -151,7 +159,7 @@ function signed(n: number): string {
 }
 
 function trackTag(t: Track, seq?: Sequence): string {
-  const preset = t.plugin?.preset ? `preset "${t.plugin.preset}"` : "";
+  const preset = t.plugin ? presetText(t.plugin, ", ") : "";
   const what = isDrumTrack(t) ? "drums" : (t.plugin?.name ?? t.programName);
   const shift = pitchShift(t, seq).semitones;
   const parts = [

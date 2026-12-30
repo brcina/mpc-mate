@@ -7,6 +7,7 @@ import { decodeXpj, type XpjFile } from "./xpj.ts";
 import type {
   RawClip,
   RawInstrument,
+  RawPluginDescription,
   RawProgram,
   RawProject,
   RawSampleEntry,
@@ -28,6 +29,7 @@ import {
   type Locator,
   type Note,
   type Pad,
+  type PluginInfo,
   type PadPerform,
   type Project,
   type SampleInfo,
@@ -106,6 +108,18 @@ function parseScene(raw: RawScene, number: number, indexByName: Map<string, numb
   ];
 }
 
+function parsePlugin(desc: RawPluginDescription, name: string, program: RawProgram): PluginInfo {
+  const state = program.plugin?.plugin;
+  return {
+    name,
+    preset: state?.presetName || undefined,
+    ...(desc.manufacturerName && { maker: desc.manufacturerName }),
+    ...(desc.pluginFormatName && { format: desc.pluginFormatName }),
+    ...(desc.isInstrument && { isInstrument: true }),
+    ...(state?.programNumber !== undefined && { presetNumber: state.programNumber }),
+  };
+}
+
 function parseTrack(raw: RawTrack, index: number, projectSamples: ReadonlyMap<string, RawSampleEntry>): Track {
   const program: RawProgram = raw.program ?? {};
   const programType = program.type ?? -1;
@@ -125,7 +139,7 @@ function parseTrack(raw: RawTrack, index: number, projectSamples: ReadonlyMap<st
     transposition: raw.transposition ?? 0,
     keygroupTranspose: kind === "keygroup" ? (program.keygroup?.transpose ?? 0) : 0,
     velocityScale: raw.velocityScale ?? 1,
-    plugin: desc?.name ? { name: desc.name, preset: program.plugin?.plugin?.presetName || undefined } : undefined,
+    plugin: desc?.name ? parsePlugin(desc, desc.name, program) : undefined,
     pads,
     samples: trackSamples(program, pads, projectSamples),
   };

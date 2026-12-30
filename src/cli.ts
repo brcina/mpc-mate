@@ -20,6 +20,7 @@ import { startMcpServer } from "./mcp.ts";
 import { takeBackClip, writeClip, type NoteInput } from "./write.ts";
 import { loadSourceProject } from "./current.ts";
 import { stateText, readCurrentState } from "./state.ts";
+import { loadPresetCategories } from "./presets.ts";
 import { loadSampleFiles } from "./samples.ts";
 import { cliHelp, describeError } from "./messages.ts";
 import { ping, PROTOCOL, withPort } from "./channel.ts";
@@ -138,9 +139,12 @@ async function loadSong(sourceArg: string | undefined, deps: Deps, options: { st
     throw err;
   }
   try {
-    const project = loadSourceProject(source);
-    project.sampleFiles = await loadSampleFiles(source, deps, project);
-    return { source, project };
+    const parsed = loadSourceProject(source);
+    const [sampleFiles, project] = await Promise.all([
+      loadSampleFiles(source, deps, parsed),
+      loadPresetCategories(source, deps, parsed),
+    ]);
+    return { source, project: { ...project, sampleFiles } };
   } catch (err) {
     if (err instanceof FetchFailure) throw describe(err.error);
     throw err;

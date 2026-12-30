@@ -86,8 +86,13 @@ function focusFor(track: Track, refs: string[]): PadFocus | { notFound: string }
   return { track, ...sel };
 }
 
+/** The line about the preset categories goes on top, right below the source line. */
+function view(project: Project, text: string): ViewResult {
+  return { text: project.presetNotice ? `${project.presetNotice}\n${text}` : text };
+}
+
 export function overviewText(project: Project): ViewResult {
-  return { text: renderOverview(project) };
+  return view(project, renderOverview(project));
 }
 
 export function sequenceText(project: Project, args: SequenceArgs = {}): ViewResult {
@@ -120,7 +125,7 @@ export function sequenceText(project: Project, args: SequenceArgs = {}): ViewRes
     if ("notFound" in f) return f;
     focus = f;
   }
-  return { text: renderSequence(project, seq, sel, tracks, { steps: args.steps, ...(focus && { focus }) }) };
+  return view(project, renderSequence(project, seq, sel, tracks, { steps: args.steps, ...(focus && { focus }) }));
 }
 
 export function materialText(project: Project, args: MaterialArgs): ViewResult {
@@ -151,7 +156,6 @@ export function materialText(project: Project, args: MaterialArgs): ViewResult {
     if ("notFound" in f) return f;
     focus = f;
   }
-  return {
-    text: renderMaterial(project, scene, tracks, { steps: args.steps, ...(bars && { bars }), ...(focus && { focus }) }),
-  };
+  const shown = { steps: args.steps, ...(bars && { bars }), ...(focus && { focus }) };
+  return view(project, renderMaterial(project, scene, tracks, shown));
 }

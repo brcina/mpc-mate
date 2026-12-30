@@ -151,6 +151,33 @@ No spec: 42% of $57.96 since 2026-12-29.
 | 5   | A fix kept the wrong copies one run later                                 | short review | AI review | broken by a fix | review fix                             |
 | 6   | A copy the user had saved again could be deleted                          | short review | AI review | data loss       | first AI review                        |
 
+## 052 Preset category (2026-12-30)
+
+The category of each instrument preset is read from the names of the preset files on the MPC.
+[Requirements](../specs/052-preset-category/requirements.md)
+
+| Step         | Who      | Result                                                                                       | Cost                      |
+| ------------ | -------- | -------------------------------------------------------------------------------------------- | ------------------------- |
+| Intent       | user, AI | approved, changed twice and approved again                                                   | not measured              |
+| Requirements | user, AI | D1 to D9, device tests; requirements review 13 findings, 12 real                             | $7.06, 1 run (incomplete) |
+| Design       | AI, user | design and manual test                                                                       | $1.88                     |
+| E2E checks   | AI       | no new check: `npm run e2e` cannot check categories                                          | $0.17, 1 run              |
+| Build        | AI       | spec check no open question; code and tests                                                  | $0.70                     |
+| AI review    | Opus     | build: no important and 4 small findings, all fixed; 2 dropped                               | $1.79, 1 run              |
+| Manual test  | user     | left out by the user                                                                         | not measured              |
+| Code review  | AI       | left out: only reads on the MPC, easy to take back, covered by tests and a run on the device | –                         |
+| Pull request | user     | –                                                                                            | –                         |
+
+No spec: 46% of $110.37 since 2026-12-29.
+
+| #   | Finding                                                                 | Found by   | Step         | Kind          | Could have been found in               |
+| --- | ----------------------------------------------------------------------- | ---------- | ------------ | ------------- | -------------------------------------- |
+| 1   | Homage has categories, against the older statement that it has none     | AI, on MPC | Requirements | wrong doc     | intent: look at the preset folders     |
+| 2   | A hyphen in the name of a user's preset was read as a category          | AI review  | AI review    | wrong output  | build: a test with a hyphen            |
+| 3   | The instructions explained `probably …` only for one of its two cases   | AI review  | AI review    | docs          | build: hold the text against D7 and D8 |
+| 4   | Five behaviours could be broken without a test of the spec noticing     | AI review  | AI review    | gap in a test | build: break each behaviour once       |
+| 5   | The new module was missing in two diagrams although the task was ticked | AI review  | AI review    | docs          | build                                  |
+
 ## What the AI review finds
 
 Important, small, dropped and missed are explained in [build.md](process/build.md#findings-of-the-ai-review). Missed ones are added
@@ -163,6 +190,7 @@ when they come up, also after the merge.
 | 064  | the build              | 2         | 7     | 0       | 0                               |
 | 038  | the build              | 3         | 7     | 0       | 0                               |
 | 038  | the changes since then | 2         | 3     | 0       | 0                               |
+| 052  | the build              | 0         | 4     | 2       | 0                               |
 
 `?`: 12 real findings, not sorted by weight at the time.
 
