@@ -4,7 +4,7 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
 decided, what else was possible, why this one. Newest at the bottom. By the assistant, 2026-12-30, after trials on the
 MPC ([requirements.md](requirements.md#device-checks)), except D9: by the user.
 
-**In force:** D4 (as changed by D9), D8 to D10 (D10 as changed by D16 and D17), D12 to D18. D1 to D3 and D5 to D7 belong to the way with Undo and are replaced; D11 is replaced by D15.
+**In force:** D4 (as changed by D9), D8 to D10 (D10 as changed by D16 and D17), D12 to D23 (D14 and D16 as completed by D20 to D22). D1 to D3 and D5 to D7 belong to the way with Undo and are replaced; D11 is replaced by D15.
 
 ## D1 Taking back undoes the steps of the write, counted by the script
 
@@ -73,7 +73,7 @@ _Replaced by D9: no mark is needed._
   written. Taking back would have undone the first change, which is the user's. That is against E2. The number of steps shows it only while the history is not full.
 - **Consequence:** in exactly that case one step that the user has undone is redone and undone again for a moment, before the refusal. The state is the one before, and the step still waits for
   Redo. Whoever presses Redo directly after a write gets a space at the end of the clip's name. One change that was undone again is refused as well: its new step has removed ours.
-- **Not checked yet:** whether the MPC keeps the space ([design, Q1](design.md#device-questions)).
+- **Not checked yet:** whether the MPC keeps the space (Q1 of the former design; no longer needed).
 
 ## D7 After a failed write the one before it is not taken back any more
 
@@ -187,3 +187,39 @@ From the requirements review, by the assistant, 2026-12-30, like D15 to D18.
 - **Instead of:** noting it after the answer: a write whose answer was late could not be taken back, which works today, though D13 says that the clip is ours.
 - **Because:** the script knows what was carried out, the tool knows the content. The command line and the assistant share the notes, as they share the copies.
 - **Consequence:** a clip written from another computer is not taken back.
+
+## D19 When it cannot be told, the answer does not say more than is known
+
+From the design, by the assistant, 2026-12-30, like D20 to D23.
+
+- **Decided:** "was changed since" for a copy only if its original is seen to be the same as before the write. Otherwise the answer says that copy and original do not fit any more and that one of the two was changed. After inserted or
+  deleted scenes, if no clip of the track is as written, the answer says that too.
+- **Instead of:** "that clip was changed or removed since" whenever the copy does not fit.
+- **Because:** without a copy of the project from before the write, a changed copy and a changed original look the same. The sentence would blame the original though the user has worked on the copy.
+
+## D20 The setting shown as selected is no change
+
+- **Decided:** besides `selected`, `selectedModifierType` of a note is left out of the comparison. Completes D16.
+- **Instead of:** comparing it.
+- **Because:** it only holds which setting of the note the screen shows. Looking at a note is no work on it. 049 leaves the same two out of its mark.
+
+## D21 The automation points the MPC adds are counted, not compared
+
+- **Decided:** track automation 132 and 133 with the value 0.5, at place 0 or at a note of the same number, is left out of the comparison on both sides. That none is missing or added is seen by the number of events, which the script compares
+  with the one right after the write. Any other value, place or number of a note is a change. Completes D16.
+- **Instead of:** working out exactly which points have to be there.
+- **Because:** the MPC adds two per drum note and two more at the start if none is there, and with equal notes at one place it has once removed them (040). A rule for that would be guessed, and a wrong one refuses clips nobody has changed. The
+  number in the script counts these points too (040: one drum note away from the start, 5 events, in the file the same 5).
+
+## D22 The time of a write comes from the clock of the MPC
+
+- **Decided:** the script notes `dev.timer.Now()` at the start of the write. Nothing is taken back if `CurrentProject` was written in the same second or later. Completes D14.
+- **Instead of:** counting back on the clock of this computer, as 007/D9 does it for a copy.
+- **Because:** hours can lie between write and taking back, with the computer asleep or its clock set. Both times are now from one clock.
+
+## D23 The protocol goes up by one
+
+- **Decided:** 6, after the 5 of 056.
+- **Instead of:** keeping the number, as only taking back changes.
+- **Because:** the answer to a write loses the undo steps. An assistant still running with the old tool would write the clip and report "script is outdated"; so it is refused before anything is written.
+- **Price:** the script has to be installed again before anything works, as with 056.

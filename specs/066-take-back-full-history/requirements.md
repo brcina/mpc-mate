@@ -1,6 +1,6 @@
 # 066 Take back full history
 
-**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md), [056](../056-longer-clips/requirements.md) (same script, D8) · **Design:** [design.md](design.md) (outdated, D9)
+**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md), [056](../056-longer-clips/requirements.md) (same script, D8) · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -27,12 +27,12 @@ Read in `src/mpc/mpcmate.lua`, seen on the MPC in [056, T2](../056-longer-clips/
 ## Research
 
 - **E1** Yes. `DeleteClip` removes a clip whatever the history holds: done several times at 512 steps ([raw output](device/output.txt)), one undo step (008).
-- **E2** Yes, by comparing: a copy of the project holds the notes, name, length, loop and automation of every clip. Open is how exactly a written clip comes back in it (G1). The script alone cannot tell: it can
+- **E2** Yes, by comparing: a copy of the project holds the notes, name, length, loop and automation of every clip. How a written clip comes back in it is known for plugin and drum tracks (G1). The script alone cannot tell: it can
   count notes, not read them.
 
 ## Open questions
 
-For the MPC, all in the test project, in one sitting. **Not run:** the MPC is used by the build of 048. They have to be answered before "Ready".
+For the MPC, all in the test project, in one sitting. **Not run:** the MPC is used by the build of 048. They have to be answered before "Ready". What each answer changes: [design](design.md#open-on-the-mpc).
 
 | No.    | Question                                                                            | How                                                                                                                                                           | Good, if                                                                                                                                                                                         | Otherwise                                                                    |
 | ------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
@@ -41,6 +41,16 @@ For the MPC, all in the test project, in one sitting. **Not run:** the MPC is us
 | **G3** | Does one Undo bring the deleted clip back as a whole, also at 512?                  | Delete, `Undo`, save, compare with the copy before                                                                                                            | the same                                                                                                                                                                                         | the answer to the user does not promise it                                   |
 | **G4** | Where is the clip after a scene was inserted above it or a track before it deleted? | Write, insert a scene above, save; delete a track before it, save                                                                                             | the clip is as written, one scene further down; the track is found by its name                                                                                                                   | D15 is decided anew                                                          |
 | **G5** | When does the MPC write `CurrentProject`?                                           | Note its time; save by hand, load the same project, load another one, "Save As", new project; look after each                                                 | written by each except the plain save                                                                                                                                                            | D14 is decided anew                                                          |
+
+**Known already**, read on 2026-12-30 in files saved earlier by the MPC (firmware 3.11.0.12), nothing new was tried:
+
+- **G1, plugin tracks:** clips the tool wrote in trials of 035, by their names (64 and 256 notes, a copy with one note added). All fields the tool does not set have one fixed value in every note and clip. The velocity is the one sent, stored as a
+  32-bit number. No automation. The copy differs from its original only in its name and the added note.
+- **G1, drum track:** notes written by script in 040. The same fixed values, and per note the points 132 and 133 (0.5) at its place. If no note is at the start, two more there, marked `invented`. For two equal notes at
+  one place the points were missing (their history is not known in full).
+- **G1, open:** keygroup, MIDI and CV; velocities other than 90, 100, 110 and 127; overlapping notes; equal notes on a drum track; a song that is not in 4/4 (each clip carries a time signature, all files here have 4/4).
+- **G5:** `Save` by script does not touch `CurrentProject`, loading writes it ([007](../007-message-channel-to-script/requirements.md)); "Save As" and the first save write it ([003](../003-cli-fetch-list/requirements.md)). Open: the plain
+  save by hand.
 
 ## Device checks
 
@@ -98,16 +108,16 @@ Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D15, D17 and 
 
 **Answers.** The commands and the parameters stay.
 
-| Case                   | Text                                                                                                                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| taken back             | "Taken back: the clip written last (track Lead, scene 3) is deleted, everything else is as it was. Undo on the MPC brings it back." The last sentence only if G3 is good                         |
-| clip changed           | "Not taken back: the clip written last (track Lead, scene 3) was changed since. It stays; delete it by hand if it is not needed."                                                                |
-| original changed       | "Not taken back: the clip written last is a copy of track Lead, scene 1, and that clip was changed or removed since, so it cannot be told whether the copy was changed. It stays."               |
-| gone                   | "Not taken back: the clip written last is not in its place any more (track Lead, scene 3)." If there are equal ones: "Equal clips lie in scenes 4 and 6; delete the right one by hand."          |
-| not clear which        | "Not taken back: scenes were inserted or deleted since, and it is not clear which clip on track Lead was written last (scenes 4, 6). Delete the right one by hand."                              |
-| other project          | "Not taken back: since the write a project was opened, or this one was saved under a new name, so it cannot be told whether the clip is the one written. Delete it by hand if it is not needed." |
-| cannot be told         | "Not taken back: it cannot be told whether the clip was changed (…). It stays." With the cause in the brackets                                                                                   |
-| nothing, state, failed | as today                                                                                                                                                                                         |
+| Case                   | Text                                                                                                                                                                                                                                            |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| taken back             | "Taken back: the clip written last (track Lead, scene 3) is deleted, everything else is as it was. Undo on the MPC brings it back." The last sentence only if G3 is good                                                                        |
+| clip changed           | "Not taken back: the clip written last (track Lead, scene 3) was changed since. It stays; delete it by hand if it is not needed."                                                                                                               |
+| original changed       | "Not taken back: the clip written last (track Lead, scene 3) is a copy of track Lead, scene 1, and the two do not fit any more: one of them was changed or removed since, and it cannot be told which. It stays." (D19)                         |
+| gone                   | "Not taken back: the clip written last is not in its place any more (track Lead, scene 3)." If there are equal ones: "Equal clips lie in scenes 4 and 6; delete the right one by hand."                                                         |
+| not clear which        | "Not taken back: scenes were inserted or deleted since, and it is not clear which clip on track Lead was written last (scenes 4, 6). Delete the right one by hand." If there is none: "… and no clip on track Lead is as it was written." (D19) |
+| other project          | "Not taken back: since the write a project was opened, or this one was saved under a new name, so it cannot be told whether the clip is the one written. Delete it by hand if it is not needed."                                                |
+| cannot be told         | "Not taken back: it cannot be told whether the clip was changed (…). It stays." With the cause in the brackets                                                                                                                                  |
+| nothing, state, failed | as today                                                                                                                                                                                                                                        |
 
 - The description of `take_back_clip` and the instructions for the assistant no longer say "if nothing else happened since".
 - The [Lua reference](../../docs/lua-api/reference.md) gets the limit of 512 steps, T6 to T8 and the answers to G1 to G5; [usage](../../docs/usage.md),
@@ -144,7 +154,7 @@ with the code of today.
 - [ ] **AK5** Write, then change one thing of the clip, take back: refused with "was changed since", nothing changed. Once each for: a note added, a note deleted and another one added (same number), another name, another
       length (E2; D16) · e2e.
 - [ ] **AK6** The clip in the copy differs in one thing: a note moved by one pulse, its velocity by one step the MPC can store, its length, mute, probability, ratchet or one of its settings (pan, tuning); start, loop, loop on or off; an automation
-      point more, fewer, moved or with another value; a field the tool does not know. Each counts as changed; `selected`, the rounding and the points from G1 do not (E2; D16) · `npm test` with changed copies, as the script cannot
+      point more, fewer, moved or with another value; a field the tool does not know. Each counts as changed, a point of G1 more or fewer by the number of events in the script; `selected`, the setting shown as selected and the rounding do not (E2; D16, D20, D21) · `npm test` with changed copies, as the script cannot
       make all of these edits.
 - [ ] **AK7** Full history; write with a name, Undo once, take back: refused, nothing changed. Then Redo once, take back: only the clip is gone (E1, E2; D16) · e2e.
 - [ ] **AK8** A copy of a clip with notes added, one of them on a note of the original, once on a drum track and once on another one: only the copy is gone, the original is still there (E1, E2; D17) · e2e.

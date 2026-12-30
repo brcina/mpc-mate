@@ -1,175 +1,250 @@
 # 066 Design
 
-How [requirements.md](requirements.md) is built. **Status:** outdated since 2026-12-30, not to be built
-
-> **Outdated.** This page describes the way with Undo, a count of steps and a mark. The user has decided that the clip is deleted instead ([D9](decisions.md#d9-take-back-by-deleting-the-clip-without-undo)). It is written anew after the
-> requirements review. Not valid any more: the chosen way, `undo_ours`, `leave_mark` and `not_last`, Q1 to Q3 (replaced by [G1 to G4](requirements.md#open-questions)), and the numbers of the criteria (AK1 to AK20 were
-> replaced by new ones). Also wrong below: 049 does not use `undo_ours` or the mark any more (049/D42) and does not wait for 066.
+How [requirements.md](requirements.md) is built. **Status:** written on 2026-12-30 for the way by deleting ([D9](decisions.md#d9-take-back-by-deleting-the-clip-without-undo)), after its requirements review. Not Ready: G1 to G5 are
+[open on the MPC](#open-on-the-mpc). Built on the state of 048 and 056.
 
 ## Chosen way
 
-The script counts its own steps and leaves a mark in the undo history: one more step, undone again, that can be told from every other one. Taking back first looks
-whether the mark is still the next thing to redo. Only then the history stands exactly where the write left it.
+The tool notes what it writes. Taking back compares the clip in a fresh copy with that note, and only then has the script delete it.
 
 ```mermaid
 flowchart TB
   subgraph W["Write"]
-    make["Clip, length, notes, name:<br/>count each step"] --> mark["Leave the mark: set the name<br/>with a space at the end, Undo"]
-    mark --> rec["Record: slot, steps,<br/>notes, name"]
+    note["Note on this computer:<br/>what will be written, its id"] --> make["Clip, length, notes, name"]
+    make --> rec["Record in the script: id, time, track,<br/>scene, name, number of events"]
   end
-  rec -. "later" .-> known
-  subgraph T["Take back"]
-    known{"Steps and<br/>mark known?"} -- yes --> cheap{"Something to redo?<br/>Clip, name, notes<br/>as written?"}
-    cheap -- yes --> look["Redo one step,<br/>read the name"]
-    look --> ours{"Our mark?"}
-    ours -- yes --> undo["Undo the mark and the steps,<br/>stop when the clip is gone"]
-    undo --> done["Taken back"]
+  rec -. "later" .-> last
+  subgraph T["Take back: one call, the port is held"]
+    last["last: which write was it?"] --> copy["Fresh copy over SSH"]
+    copy --> song{"Same project,<br/>note there?"}
+    song -- yes --> place{"Where is<br/>the clip now?"}
+    place -- found --> same{"As in the note?"}
+    same -- yes --> guard{"Name, number of events,<br/>scenes still the same?"}
+    guard -- yes --> del["DeleteClip"]
   end
-  known -- no --> tell["Refused:<br/>cannot be told"]
-  cheap -- no --> changed["Refused:<br/>history changed"]
-  ours -- "no: Undo that step again" --> changed
+  song -- no --> stays["The clip stays,<br/>with the reason"]
+  place -- "no, or not clear" --> stays
+  same -- no --> stays
+  guard -- no --> stays
 
+  classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef device fill:#22c55e,stroke:#14532d,color:#000
   classDef side fill:#9ca3af,stroke:#374151,color:#000
-  class make,mark,rec,known,cheap,look,ours,undo,done device
-  class tell,changed side
+  class note,copy,song,place,same ai
+  class make,rec,last,guard,del device
+  class stays side
 ```
 
-**Why this way is clean:** it asks the history itself where it stands instead of concluding it from a number that stops at 512. One function answers "is our write
-still the last thing?" for taking back and for "it is ours" in a refused write. The position in the history (`NumCommands`, `UndoToIndex`) is no longer used at all.
+Blue is the tool, green the script.
+
+**Why this way is clean:** each side says only what it knows. The script knows which write was carried out last and what is on the matrix now; the tool knows the content and can read notes. Nothing is concluded from
+the undo history any more, so `NumCommands`, `CanRedo` and `UndoToIndex` leave the script. The only call that changes something can hit nothing but the clip that was compared.
 
 **Considered:**
 
-- Only `CanRedo()`, as D2 said first: wrong after two changes and one Undo ([D6](decisions.md#d6-the-step-waiting-for-redo-has-to-be-recognisable)).
-- `CanRedo()` together with `NumCommands()`: sees that case only below 512 steps.
-- A mark other than the name (end of the clip, colour): changes how the clip sounds or looks when the user presses Redo.
-- `UndoToIndex` with the counted steps: needs the number, which can be one too high right after a step (T6). `Undo()` one by one was tried with 260 steps, 0.23 s.
+- The script saves the copy itself when asked to take back, and the tool answers in the same request: the script cannot wait for the tool, a request has one answer.
+- Keeping what was written in the script and sending it back: the tool would not need notes on disk, but an answer of 256 notes and a copied clip with its automation are too large, and the script cannot read a copied clip at all.
+- Comparing with the model of the tool (`model.ts`): drops the settings of a note and only counts automation (D16).
+- Comparing a hash of the clip read right after the write: needs a copy and SSH at each write (048 rules it out).
+- Leaving the sample headers out of the fresh copy: saves little, as the time goes into the save on the MPC; one more variant of the fetch.
 
 ## Modules
 
-| File                                                | Change                                                                                                                  |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `src/mpc/mpcmate.lua`                               | counting, mark, take back, see below                                                                                    |
-| `src/channel.ts`, `src/errors.ts`                   | the reason `cannot-tell`; `takeBack` gets `why: "unknown"`                                                              |
-| `src/write.ts`, `src/messages.ts`                   | the three texts of the requirements; "or could not read the history" goes from the text for `invalid`                   |
-| `tools/e2e/calls.json`, `tools/e2e/groups.ts`       | calls for the checks, group "Take back full history"                                                                    |
-| `docs/lua-api/reference.md`                         | limit of 512, T6 to T8, answers to Q1 to Q3                                                                             |
-| `docs/usage.md`, `docs/architecture.md`, `docs/adr` | how taking back works; the picture "Writing a clip"; ADR 0010: way back and the gap "Undo once, then one change" closed |
+| File                                                | Change                                                                                                                                                                                 |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/written.ts`                                    | new. The notes of writes on this computer: add, drop, confirm, find. Hides folder and form                                                                                             |
+| `src/as-written.ts`                                 | new. Only calculates: is this raw clip as noted, and which clip of a copy is it. Hides the raw form and what the MPC adds by itself. If a firmware changes that, only this file does   |
+| `src/take-back.ts`                                  | new. The way in the picture with its refusals; `takeBackClip` moves here from `write.ts`                                                                                               |
+| `src/write.ts`                                      | an id per request; the note before sending, dropped or confirmed after the answer                                                                                                      |
+| `src/channel.ts`                                    | `PROTOCOL` 6; the request `last`; `sendCommand` takes the id; the part of `takeCopy` after the ping becomes a function for a port that is already open; the undo steps leave `written` |
+| `src/current.ts`                                    | the raw last copy, next to `lastCopy`                                                                                                                                                  |
+| `src/mpc/mpcmate.lua`                               | see below                                                                                                                                                                              |
+| `src/errors.ts`, `messages.ts`                      | the refusals and texts of the requirements; "or could not read the history" goes from the text for `invalid`                                                                           |
+| `src/mcp.ts`                                        | description of `take_back_clip`, one sentence of the instructions                                                                                                                      |
+| `tools/e2e/`, `test/`                               | see [Testing](#testing)                                                                                                                                                                |
+| `docs/lua-api/reference.md`, `docs/xpj-format.md`   | limit of 512, T6 to T8, G1 to G5; the events of a written note                                                                                                                         |
+| `docs/usage.md`, `docs/architecture.md`, `docs/adr` | the way; table of commands and the picture of the script (`last`); ADR 0010                                                                                                            |
 
 ### In the script
 
-| Function     | What it does                                                                                                                                               |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `make_clip`  | raises `state.steps` by one after each call that came back without an error: clip or copy, end, loop end, each note. The part about a pending Redo goes    |
-| `undo_ours`  | new. `(column, row, count)`: `Undo()` at most `count` times, stops as soon as the slot is empty or a call fails                                            |
-| `leave_mark` | new. After the name. Returns the name as the MPC gives it, or nil if the mark is not there for certain                                                     |
-| `not_last`   | new. nil if our write is the last thing in the history, otherwise `cannot-tell` or `history-changed`. Leaves history and selection as they were            |
-| `roll_back`  | `undo_ours` with the count, then `DeleteClip` if the clip is still there, as today                                                                         |
-| `take_back`  | busy, record there, `not_last`, then `undo_ours` with one step more: the mark is redone first, so that it is undone with the rest                          |
-| `write_clip` | name only if it differs from the one the clip has; "ours" asks `not_last`; marks the record of the write before as passed (D7) directly before `make_clip` |
+| Function     | What it does                                                                                                                                                                                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `make_clip`  | clip or copy, length, notes. All about steps and a pending Redo goes                                                                                                                                                     |
+| `roll_back`  | `DeleteClip` if the slot holds a clip, nothing else (D12)                                                                                                                                                                |
+| `write_clip` | after the name it reads the name back and makes the record. Until then the old record stays, so a failed or refused write leaves it (D12, D18)                                                                           |
+| `as_counted` | new. `(column, row)`: has the slot a clip with the name and the number of events of the record? Selects it, puts the selection back. For "it is ours" in a refused write (D13) and as the last check before the deletion |
+| `track_now`  | new. The present name of a noted track: the name if it is still there; else the one in its old column, if there are as many tracks as then; else nil (D15)                                                               |
+| `last_write` | new, answers `last`. Changes nothing. Refused while the MPC is busy, so no copy is tried then                                                                                                                            |
+| `take_back`  | see the request below: id, track, scenes, `as_counted`, then `DeleteClip`; the slot has to be empty afterwards. Then the record goes                                                                                     |
+| `steps`      | goes                                                                                                                                                                                                                     |
 
-`steps()` goes.
-
-**Record:** `{ column, row, steps, events, name, passed }`. `steps` is nil if they are not known for certain or the mark is missing.
-
-**`leave_mark`**, in this order:
-
-1. Read name and number of notes. Not readable: nil.
-2. Set the name with a space at the end and read it. If it does not come back exactly so: nil, and the name is set back if it is now another one.
-3. `Undo()`. The mark is there if the name and the number of notes are as in 1 and `CanRedo()` is true.
-4. If not: if the name still has the space, it is set back. If something else is gone, the Undo took a step of the write: `Redo()` (D4). Nil in both cases.
-
-**`not_last`**, in this order: `passed` → `history-changed`; no `steps` → `cannot-tell`; `CanRedo()` or the name not readable → `cannot-tell`; nothing to redo, no clip, other
-name → `history-changed`; select the clip, other number of notes → `history-changed`; `Redo()`, read the name, `Undo()`. Name with the space: ours. Otherwise
-`history-changed`. The selection is put back in every case.
-
-**Counting one too many does no harm:** `undo_ours` stops when the slot is empty, and that is so exactly after the first step of the write is undone. The case is
-a call that comes back without an error and did nothing.
+**Record:** `{ id, at, track, column, row, tracks, scenes, clips, name, events, from }`. `at` is `dev.timer.Now()` at the start of the write (D22), `clips` the number of clips on the track right after it, `from` track and column of
+the original. What cannot be read is nil; then taking back is refused with "cannot be told" (D4).
 
 ## Interfaces and data
 
-- The commands stay, and so does the protocol number: no parameter changes. A new tool with an old script behaves as today. An old tool with a new script reads
-  `cannot-tell` as "script is outdated"; both come from the same install.
-- `written … steps=<count>`, or `steps=?`, instead of `steps=<before>-<after>`. Only for the journal, the tool does not read it.
-- `takeback` → `refused cannot-tell`.
+### Requests to the script
+
+| Request    | Fields                            | Answer                                                                                                                       |
+| ---------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `write`    | as today; its id is noted         | as today, without `steps=`                                                                                                   |
+| `last`     | none                              | `last write=<id> at=<seconds> row=3 scenes=8,9 clips=2 name=… events=16 track=… source=…`; or `refused nothing-to-take-back` |
+| `takeback` | `write`, `track`, `row`, `scenes` | `taken-back slot=…`; `refused changed`; `refused failed reason=…`                                                            |
+
+- `scenes=<then>,<now>`; `track` and `source` are the present names; names percent-encoded; `?` for what is not known.
+- `takeback` finds the column by the name of the track, so a track moved in the last second does no harm. Another number of scenes than the tool has seen, another id, name or number of events: `changed`, nothing is touched.
+- **The protocol goes to 6** (D23). For the end-to-end run the script of the branch is installed once before it, the way [056](../056-longer-clips/design.md) describes for 5.
+
+### The note of a write
+
+One file per write, `writes/<id>.json` in the cache folder, written like the copies (own temporary name, then renamed):
+
+```jsonc
+{
+  "id": "…",
+  "track": "Lead",
+  "scene": 3,
+  "pulses": 7680, // not for a copy
+  "notes": [[60, 0, 0.7874, 240]], // as sent
+  "copyOf": { "track": "Lead", "scene": 1, "clip": {} }, // clip: the raw original from the last copy, if there is one
+}
+```
+
+| When                                          | What happens to the notes |
+| --------------------------------------------- | ------------------------- |
+| before each request goes out, port held       | the new one is added      |
+| `refused`, also `failed`                      | the new one is dropped    |
+| `written`                                     | all others are dropped    |
+| no answer, cut, or one that is not understood | all stay                  |
+| taken back                                    | all are dropped           |
+
+- A write refused for its type is sent again with other note numbers ([048](../048-write-on-every-track-type/design.md)). That is a request and a note of its own.
+- The port is held by one program at a time, so the command line and the assistant do not get in each other's way.
+- If the note cannot be written (disk full), the clip is written all the same; taking back says "cannot be told". A write must not fail because of it.
+- The raw original is read before the port is opened, and only for a copy. Without a copy on this computer it is left out.
+
+### When is the clip as written?
+
+Compared are the raw JSON values of the copy, all fields. Four rules:
+
+1. **Left out on both sides:** `selected` and the setting shown as selected (`selectedModifierType`, D20), in every event; the order of the events; the **companions** (D21): automation 132 or 133 with the value 0.5, at
+   place 0 or at a note of the same number.
+2. **Name and number of events** are those of the script's record. The name in the copy is compared with the record, the number by the script right before it deletes. So a missing or an additional companion is seen as well.
+3. **A new clip** equals the template of a fresh clip with the noted length as `endPulses` and `loopEndPulses`; its events are exactly the noted notes, each the template of a fresh note with place, number, length and
+   velocity. The velocity is the one sent, as a 32-bit number (`Math.fround`).
+4. **A copy** equals an original in all fields but the name; its events are those of the original plus the noted notes. An original is any clip now on the source track, or the one in the note (D17).
+
+The two templates are constants with **all** fields, taken from files the MPC has written (G1). A field that is missing or not in the template counts as changed (D16).
+
+### Which clip is it?
+
+```mermaid
+flowchart TB
+  project{"CurrentProject written<br/>since the write?"} -- yes --> other["other project"]
+  project -- no --> track{"Track there?"}
+  track -- no --> gone["gone"]
+  track -- yes --> scenes{"As many scenes<br/>as then?"}
+  scenes -- yes --> old{"Clip in the<br/>old scene?"}
+  old -- no --> gone2["gone, names<br/>equal clips"]
+  old -- yes --> fits{"As written?"}
+  fits -- yes --> found["this one"]
+  fits -- no --> changed["changed, or for a copy<br/>does not fit"]
+  scenes -- no --> one{"Exactly one as written, and<br/>as many clips as then?"}
+  one -- yes --> found
+  one -- no --> unclear["not clear which"]
+
+  classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
+  classDef side fill:#9ca3af,stroke:#374151,color:#000
+  class project,track,scenes,old,fits,one,found ai
+  class other,gone,gone2,changed,unclear side
+```
+
+- Number of scenes: from the script (then and now). Clips of the track: from the copy, by the name of the track.
+- **A copy that does not fit:** if the clip now in the place of the original equals the one in the note, the original has not changed, so the copy has: "was changed since". Otherwise it cannot be told which of the two (D19).
 
 ## Errors
 
-| Case                                                           | Answer                                                                                                                        |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| the name of the write cannot be set                            | written, name failed; taking back later: cannot be told (AK18)                                                                |
-| the mark cannot be left                                        | written; taking back later: cannot be told (AK11)                                                                             |
-| `Redo()` or `Undo()` raises an error while looking at the mark | refused `failed` with the error of the MPC; nothing of the write is undone                                                    |
-| `Undo()` raises an error in the middle of taking back          | refused `failed` with the error, "look at the matrix", as today                                                               |
-| a write fails                                                  | own steps undone, a clip that is still there is deleted; the write before cannot be taken back any more: history changed (D7) |
+| Case                                                                                                | Answer                                                                                      |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| plays, records, dialog, read-only, no cable, port busy, script outdated                             | as today; also if it comes up only at the save                                              |
+| no note for the id; name, number of events or time not known; time of `CurrentProject` not readable | "cannot be told" with the cause; the first three without taking a copy                      |
+| saving fails, SSH does not answer or refuses, the copy cannot be read                               | "cannot be told" with the cause, and the hint that belongs to it today (host, key, network) |
+| `takeback` answers `changed`                                                                        | "was changed since"                                                                         |
+| `DeleteClip` raises an error or the clip is still there                                             | refused `failed`, "look at the matrix", as today; record and note stay                      |
+| no answer to `takeback`                                                                             | `late`, as today; the note stays, the script knows whether it was done                      |
+| no answer to `last`                                                                                 | "Not done: script does not answer": nothing was changed                                     |
 
 ## Testing
 
-**`npm test`, failing first** (`test/lua/mpcmate_test.lua`): the made-up MPC gets a history that ends at 512 steps and drops the oldest one, `Undo`, `Redo`, `GetClipName`, a default name
-per slot, and a name that takes part in Undo (today it does not). A switch makes `SetClipName` drop spaces at the end, and one makes `NumCommands` one too high right after a step.
+**`npm test`, failing first.** AK1 and AK3 fail with the code of today, in the made-up MPC and on the device.
 
-- AK11, AK12, AK18, AK20 only here. AK1, AK3, AK4, AK6, AK7, AK9, AK13 to AK17, AK19 here as well, before the MPC.
-- Two changes and one Undo, below 512 steps and at 512.
-- A `CreateClip` that does nothing: the last step of the user stays.
-- `test/write.test.ts`, `test/channel.test.ts`: `cannot-tell` and the three texts.
+| File                             | What it shows                                                                                                                                                                                             |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `test/as-written.test.ts`        | AK6: a written clip, then one field changed at a time, by a loop over **all** fields of the clip and of a note, so none is forgotten; an unknown field; the rules 1 to 4. AK4, AK21 to AK25 for the place |
+| `test/written.test.ts`           | the table of the notes; a folder that cannot be written                                                                                                                                                   |
+| `test/take-back.test.ts`         | AK15 (no `takeback` is sent), AK16, AK27, the project (AK26), all texts                                                                                                                                   |
+| `test/lua/mpcmate_test.lua`      | the made-up MPC gets a history that ends at 512, a default name and `GetClipName`. AK17, AK18 (no `Undo` is called, the record stays), AK23, the hint (AK19), `last` and the refusals of `takeback`       |
+| `test/e2e.test.ts`, `e2e-mpc.ts` | the group fails for a script that deletes without looking, one that always deletes in the old place, and one that also changes something else                                                             |
 
-**End-to-end**, group "Take back full history" behind "Take back" (which stays, AK8 is added there). The changes "by someone else" are entries of `calls.json` with
-`changes`, so only in the test project: `mpc.commandManager.Undo`, `.Redo`, `mpc.clipMatrix.InsertRows` (2, 1), `mpc.clipMatrix.SelectClip` and
-`mpc.clipMatrix.selectedClip.events.CreateNoteEvent` with fixed values, `mpc.project.BPM` stays with `change`. `NumCommands` and `GetClipName` are read.
+The clips for `as-written` come from a file saved by the MPC in the sitting for G1, not from what the test makes up itself.
 
-| Part, in this order                         | Criteria                                    |
-| ------------------------------------------- | ------------------------------------------- |
-| history not full                            | AK6, AK7, AK8, AK15                         |
-| one write of 256 notes, then filling to 512 | AK3                                         |
-| history full, `NumCommands()` is 512        | AK1, AK2, AK4, AK5, AK9, AK13 to AK17, AK19 |
-| in each part                                | AK10                                        |
+**End-to-end:** group "Take back" is rebuilt, "Taking back after a change by someone else" is no refusal any more.
 
-- "As before" compares the whole decoded file, not only `clipsOf`; the first difference is named.
-- `test/e2e-mpc.ts` learns the same calls, and `test/e2e.test.ts` shows that the group fails for a script that undoes one step too many, one too few, and one that looks only at `CanRedo()`.
+| Part, in this order                                | Criteria                    |
+| -------------------------------------------------- | --------------------------- |
+| history not full                                   | AK3, AK5, AK8 to AK13, AK20 |
+| scenes and tracks moved, each from a fresh load    | AK4, AK21, AK22, AK24, AK25 |
+| two writes of 256 notes, `NumCommands()` is 512    | AK1, AK2, AK7, AK19         |
+| in each part                                       | AK14                        |
+| last: the second file, then the test project again | AK26                        |
 
-## Device questions
+- **"Only the clip is gone"**: both files decoded, the clip taken out of the first, then compared as a whole; the first difference is named with its path.
+- **Changes by someone else** are entries of `calls.json` with `changes`, so only in the test project: `Undo`, `Redo`, `InsertRows`, `DeleteRow`, `DeleteTrack`, `SelectClip`, `CreateClip`, `CopyClip`, `DeleteClip`, `SetClipName`, `SetClipEnd`,
+  `selectedClip.events.CreateNoteEvent`, with fixed arguments. Tempo stays with `change`.
+- **After `DeleteTrack`** it is not the test project any more for the test script, which then refuses to save. The guard stays; both files of this check are taken through the script of mpc-mate, then the test project is loaded again.
+- **Second file (AK26):** one new command of the test script, `second`: saves the test project under a fixed name in its own folder and loads that. The file is removed with the folder at the end.
 
-Not run: the MPC is used by the build of 048. All in the test project, without the end-to-end test. The trial script is not kept; its commands are at the top of
-[device/output.txt](device/output.txt), the frame to build it from is [056/tools](../056-longer-clips/tools/).
+## Open on the MPC
 
-| No.    | Question                                                          | How                                                                                                                                                                            | Good, if                                                                          | Otherwise                                                                                                     |
-| ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Q1** | Does a name keep a space at its end?                              | Write; set the name with the space, `GetClipName`; `Undo`, read; in the next request `Redo`, read, `Undo`, read. For a name of 4 and of 64 characters and for the default name | the space is read each time after setting and after `Redo`, and gone after `Undo` | another ending, the first that holds: a no-break space, a full stop. If none holds, D6 has to be decided anew |
-| **Q2** | Does looking at a step of the user leave everything as it is?     | Write, tempo, insert a scene, `Undo`, save a copy; `Redo`, `Undo`, save a copy                                                                                                 | both copies are the same, `CanRedo()` is true                                     | the difference goes into the requirements as a limit                                                          |
-| **Q3** | How long do 260 times `Undo` take with `HasClip` before each one? | Write 256 notes with a name, take the time                                                                                                                                     | under 1 s                                                                         | `HasClip` only before the last steps                                                                          |
+Not run: the MPC is used by the build of 048. One sitting in the test project. What files already on this computer say is in the [requirements](requirements.md#open-questions); the rest changes this:
 
-Q1 decides whether the way works, so the spec is not Ready before it. Q2 and Q3 are asked in the same sitting.
+| No.    | Assumed here                                                                                     | If it is so                                                 | If not                                                                                                                                                                                                                |
+| ------ | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **G1** | The templates of the plugin track hold on keygroup, MIDI and CV; only drum notes have companions | the templates become constants                              | A fixed difference per type: a template per type. A value that depends on the project (time signature, colour): calculated from it. No rule: left out in `as-written.ts` and named as a limit. Only this file changes |
+| **G2** | `DeleteClip` changes nothing else                                                                | as designed                                                 | Something of the MPC only (selection, view): put back by the script or left out in the test and named. Something of the user: **the way is decided anew**, the design does not hold                                   |
+| **G3** | One Undo brings the clip back, also at 512                                                       | the answer ends with "Undo on the MPC brings it back"       | That sentence goes, also in usage and ADR 0010. Nothing else                                                                                                                                                          |
+| **G4** | An inserted scene moves the clip down one row, a deleted track changes only the column           | as designed                                                 | "Which clip is it?" and D15 anew; the script's `track_now` as well. If `DeleteTrack` cannot be called, AK22 for the track becomes `npm test`                                                                          |
+| **G5** | A plain save by hand does not write `CurrentProject`                                             | as designed; the limits after "Save As" and first save hold | Saving must not stop the taking back: the path in `CurrentProject` is compared instead of its time. The write has no SSH, so the path comes from the last copy of the song; without one "cannot be told". D14 anew    |
+
+G2 and G5 decide about the way, G1 and G4 about one file each, G3 about one sentence. So the spec is not Ready before they are answered.
 
 ## Order with other specs
 
-`mpcmate.lua` is changed by all three; only one of them at a time runs its end-to-end test on the MPC.
+`mpcmate.lua` is changed by all of them, so one at a time.
 
 ```mermaid
 flowchart LR
-  s048["048<br/>track types<br/>(in the build)"] --> s056["056<br/>longer clips<br/>(Ready)"] --> s066["066<br/>take back"] --> s049["049<br/>change notes"]
+  s048["048<br/>track types<br/>(in the build)"] --> s056["056<br/>longer clips"] --> s066["066<br/>take back"]
+  s066 -. "either order" .- s049["049<br/>change notes"]
+  s066 -. "either order" .- s051["051<br/>clips by name"]
 
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef side fill:#9ca3af,stroke:#374151,color:#000
   class s066 ai
-  class s048,s056,s049 side
+  class s048,s056,s049,s051 side
 ```
 
-- **[048](../048-write-on-every-track-type/design.md) first:** it is being built, changes the checks in `write_clip`, and brings the test project with eight tracks and the
-  comparison of lengths. 066 starts from the end of `write_clip`; no conflict in what they do.
-- **[056](../056-longer-clips/design.md) second:** it is Ready, 066 waits for Q1. It raises the protocol to 5. After its end-to-end run a branch with protocol 4 does not reach the script on the
-  MPC, so 066 starts its branch from `main` after 056 is merged. Different functions: limits there, history here.
-- **[049](../049-change-notes-in-clips/design.md) after 066:** it uses `undo_ours` and the mark. Its text "Anything since the mark?" still relies on `CanRedo()` alone and has the gap of D6; to be
-  adjusted there.
-- **[045](../045-tidy-clips-and-scenes/requirements.md):** the note at its T7 holds, with D6 instead of D2.
+- **[048](../048-write-on-every-track-type/design.md)** brings the last copy, the second request and the test project with eight tracks.
+- **[056](../056-longer-clips/design.md)** raises the protocol to 5 and the number of beats. No conflict in what they do.
+- **[049](../049-change-notes-in-clips/design.md)** plans `clip-state.ts` with the same knowledge of the raw form (what only the screen changes). Whoever is built second uses what is there instead of a second list. To be adjusted there: its sentence that the
+  record of a write is void after a `load`. With D9 it stays; if the `load` went into our clip, the comparison refuses.
+- **[051](../051-clips-by-name/design.md)** sets a note "something was changed" before each command that changes the project. If it is there first, `takeback` sets it too.
 
 ## Stages
 
-One stage: all files above, AK1 to AK20.
+| Stage           | Files                                                                                    | Criteria                             | Check                     |
+| --------------- | ---------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------- |
+| **1** New clips | all above; a copied clip is refused with "cannot be told" until stage 2                  | AK1 to AK7, AK10 to AK24, AK26, AK27 | `npm test`, `npm run e2e` |
+| **2** Copies    | `as-written.ts` (rule 4), `written.ts` and `write.ts` (raw original), `current.ts`, docs | AK8, AK9, AK25                       | `npm test`, `npm run e2e` |
 
-- [ ] Q1 to Q3 on the MPC, answers here and in the Lua reference
-- [ ] Entries of `calls.json`, the group, the made-up MPC of the end-to-end test
-- [ ] Made-up MPC of the unit tests with the limit of 512; failing tests
-- [ ] Script: counting, `undo_ours`, `leave_mark`, `not_last`, record
-- [ ] Tool: reason and texts
-- [ ] Docs, ADR 0010, architecture picture
-- [ ] End-to-end run, after the user's yes
+The end-to-end test runs once, after stage 2 and the user's yes.
