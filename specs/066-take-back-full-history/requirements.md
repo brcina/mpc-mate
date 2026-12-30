@@ -1,6 +1,6 @@
 # 066 Take back full history
 
-**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md), [056](../056-longer-clips/requirements.md) (same script, D8) · **Design:** [design.md](design.md)
+**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md), [056](../056-longer-clips/requirements.md) (same script, D8) · **Design:** [design.md](design.md) (outdated, D9)
 
 ## Goal
 
@@ -11,7 +11,7 @@
 From [intent.md](intent.md).
 
 - **E1** I can take back the last write, however much was done in the project before.
-- **E2** If something else was changed since that write, nothing is taken back and I am told, as today. My own work is never removed or undone with it.
+- **E2** If the clip itself was changed since, it stays and I am told. My other changes stay and do not stop it.
 
 ## Cause
 
@@ -26,20 +26,24 @@ Read in `src/mpc/mpcmate.lua`, seen on the MPC in [056, T2](../056-longer-clips/
 
 ## Research
 
-On the MPC, 2026-12-30 ([Device checks](#device-checks)).
-
-- **E1** Yes. The steps of a write can be counted, and undoing that many removes exactly the clip, also with a full history. The largest
-  write has 260 steps, about half of the history, so it always fits.
-- **E2** Yes, for everything that makes an undo step, if the MPC keeps a space at the end of a name (D6, open: [Q1](design.md#device-questions)). What makes none cannot be seen, as today; it is not undone either, as Undo does not know it.
+- **E1** Yes. `DeleteClip` removes a clip whatever the history holds: done several times at 512 steps ([raw output](device/output.txt)), one undo step (008).
+- **E2** Yes, by comparing: a copy of the project holds the notes, name, length, loop and automation of every clip. Open is how exactly a written clip comes back in it (G1). The script alone cannot tell: it can
+  count notes, not read them.
 
 ## Open questions
 
-Whether the MPC keeps a space at the end of a name decides whether the way of D6 works: [design, Q1](design.md#device-questions). Not tried, and not needed for the design: how many steps a call makes that raises an error (no call did; such steps are not counted, D1, D5), and changes made by hand on the MPC (all were made by script; that changes by hand make steps too is known from
-[040](../040-lua-api-probe/requirements.md), Q4).
+For the MPC, all in the test project, in one sitting. **Not run:** the MPC is used by the build of 048. They have to be answered before "Ready".
+
+| No.    | Question                                                                | How                                                                                                                                                           | Good, if                                                                                  | Otherwise                                                                    |
+| ------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **G1** | How does a written clip stand in the copy?                              | Write notes with all kinds of velocity, places and lengths, equal and overlapping ones; the same on a copy, one note on a note of the original. Save, compare | what differs follows a rule: velocity rounded, automation points 132 and 133 per new note | what follows no rule is left out of the comparison and becomes a named limit |
+| **G2** | Does `DeleteClip` remove only the clip, also when it is selected?       | Copy of the project, delete, copy again; once selected, once not. As [045, T6](../045-tidy-clips-and-scenes/requirements.md)                                  | the copies differ only in this clip                                                       | what else changes goes into the requirements, or the way is decided anew     |
+| **G3** | Does one Undo bring the deleted clip back as a whole, also at 512?      | Delete, `Undo`, save, compare with the copy before                                                                                                            | the same                                                                                  | the answer to the user does not promise it                                   |
+| **G4** | Where is the clip after a scene was inserted above it or a track moved? | Write, insert a scene above, save; move the track, save                                                                                                       | the clip is as written, one scene further down; the track is found by its name            | D11 is decided anew                                                          |
 
 ## Device checks
 
-MPC Live III, firmware 3.11.0.12, test project, trial script; [raw output](device/output.txt).
+MPC Live III, firmware 3.11.0.12, test project, trial script; [raw output](device/output.txt). Tried for the way with Undo (D1 to D7), which D9 has replaced. The facts hold.
 
 | No. | Question                                                             | Answer                                                                                                                                                                                                                                      |
 | --- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -63,72 +67,92 @@ MPC Live III, firmware 3.11.0.12, test project, trial script; [raw output](devic
 
 ## Requirements
 
-Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D15 and, for the way back, 008/D17.
+Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D15, D17 and D21.
 
-- The last write can be taken back whatever the number of undo steps before it, also if the history got full during the write (D1).
-- Exactly the steps of the write are undone. The rest of the project, the user's clips included, is as before the write (D1).
-- Refused, with the reason "the history changed since the write …", and the MPC is afterwards as it was, if since the write
-  - something was changed that makes an undo step, also if it was undone again, all of it or a part (D2, D6);
-  - Undo was pressed and not redone, also if something else was changed after it (D2, D3). After Undo and Redo the clip is as written, and it is taken back;
-  - Redo was pressed once more than Undo, so that nothing is left to redo (D2, consequence);
-  - the clip was removed or is not as written (D3).
-- Nothing of the user is undone for it. Only after several changes of which the last was undone, that one step is redone and undone again for a moment (D6).
-- A write that fails after it has begun to change something ends the taking back of the one before: "history changed", as today (D7).
-- If it cannot be told whether something was changed, or the steps of the write are not known for certain, it is refused too, with a reason of its own (D1, D4).
-- Equal and overlapping notes and a write without a name are taken back like any other write (D1, D2).
-- A name the clip already has is not set again; the answer is the same as for a name that was set (D3).
-- As today: one request; refused after a restart of the app and while the MPC plays, records or shows a dialog; the selection is put back.
-- A second request after a successful one says that there is nothing to take back.
-- A write that fails leaves no clip and undoes no step of the user, also with a full history (D5).
-- A write into the slot of our last clip says that it is ours only if it can still be taken back (008/D21), also with a full history.
-- The commands and the parameters stay. Three answers change, the others stay:
-  - taken back: "Taken back: the clip written last is gone, everything else is as before the write. Redo on the MPC brings it back." (With a full history the history
-    is not as before: its oldest steps are gone.)
-  - history changed: "(Undo, Redo or another change)" instead of "(Undo or another change)";
-  - new, for D4: "Not taken back: it cannot be told whether something else was changed since the write. Delete the clip by hand."
-- The [Lua reference](../../docs/lua-api/reference.md) gets the limit of 512 steps and T6 to T8,
-  [usage](../../docs/usage.md) and [ADR 0010](../../docs/adr/0010-write-clips-through-the-script.md) are adjusted where they describe the way.
+**Taking back**
+
+- The clip written last is deleted if it is as it was written. The number of undo steps, before or since, does not matter (D9).
+- Whether it is, is seen in a copy of the project taken after the request, never in an older one (D9). Compared are name, length, loop, notes and automation (D10).
+- All other changes since the write stay and do not stop it: other clips, tempo, scenes, tracks, sounds, also Undo and Redo as long as the clip is as written (D9).
+- If other changes have moved the clip, it is found in its new place (D11).
+- It works for every write: with and without a name, with a name that could not be set, with equal and overlapping notes, for a copy with added notes.
+- It works in a later call of the command line and after a restart of the assistant, as today. After a restart of the MPC app there is nothing to take back, as today.
+- As today: one request; refused while the MPC plays, records or shows a dialog; the selection is put back.
+- After a successful one a second request says that there is nothing to take back, also if Undo has brought the clip back. After a refusal it can be asked for again.
+
+**The clip stays, nothing is changed, and the answer names the reason**
+
+- The clip was changed, by hand, by Undo or by another tool (E2, D10).
+- The original of a copy was changed or removed since (D10).
+- The clip is not there any more, or several clips could be meant (D11).
+- It cannot be told: no copy could be taken or read, or the script does not know the name or the number of notes for certain (D4).
+
+**A write that fails** leaves no clip and changes nothing else, also with a full history. The write before it can still be taken back (D12).
+
+**A write into the slot of our last clip** says that the last written clip lies there, if name and number of notes fit (D13).
+
+**Answers.** The commands and the parameters stay.
+
+| Case                   | Text                                                                                                                                                                               |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| taken back             | "Taken back: the clip written last (track Lead, scene 3) is deleted, everything else is as it was. Undo on the MPC brings it back." The last sentence only if G3 is good           |
+| clip changed           | "Not taken back: the clip written last (track Lead, scene 3) was changed since. It stays; delete it by hand if it is not needed."                                                  |
+| original changed       | "Not taken back: the clip written last is a copy of track Lead, scene 1, and that clip was changed or removed since, so it cannot be told whether the copy was changed. It stays." |
+| gone                   | "Not taken back: the clip written last is not there any more."                                                                                                                     |
+| several                | "Not taken back: several clips on track Lead are as the one written last (scenes 4, 6). Delete the right one by hand."                                                             |
+| cannot be told         | "Not taken back: it cannot be told whether the clip was changed (…). It stays." With the cause in the brackets                                                                     |
+| nothing, state, failed | as today                                                                                                                                                                           |
+
+- The description of `take_back_clip` and the instructions for the assistant no longer say "if nothing else happened since".
+- The [Lua reference](../../docs/lua-api/reference.md) gets the limit of 512 steps, T6 to T8 and the answers to G1 to G4; [usage](../../docs/usage.md),
+  [assistant-interface](../../docs/assistant-interface.md), [architecture](../../docs/architecture.md) and [ADR 0010](../../docs/adr/0010-write-clips-through-the-script.md) are adjusted where they describe the way.
+
+**Limits**
+
+- The next Undo of the user after taking back brings our clip back; their own older steps lie behind it and the steps of the write (D9).
+- Taking back needs SSH and takes about 1 to 2 s, longer for large songs (D9). Without SSH the clip stays.
+- An edit between the copy and the deletion that keeps name and number of notes is not seen (D9).
 
 **Non-goals**
 
 - A longer Undo history, and taking back more than the last write (intent).
-- Taking back after a restart of the app, or although something was changed; for that the user deletes the clip.
-- Seeing changes that make no undo step (colour of a track, [045](../045-tidy-clips-and-scenes/requirements.md)).
-- Changing the way 045 and 049 take back; they do not use the history.
+- Taking back after a restart of the app, or a clip that was changed; the user deletes it.
+- Changing the way 045 and 049 take back.
 
 ## Acceptance criteria
 
-`e2e` is the end-to-end test on the MPC, in the test project, compared by a saved copy. "Full history": two writes of 256 notes before, then `NumCommands()` is 512; the
-test checks this number first. **"As before":** directly before the write the test changes the tempo to a value of its own and saves a copy; after taking back, the whole copy is the
-same as that one, tempo included. So one step too many shows, and one too few as well. A failing test comes before the fix (bug): AK1 and AK4 fail with the code of today.
+Written anew on 2026-12-30 for D9; the numbers do not match the earlier ones in design.md and on the card.
 
-- [ ] **AK1** Full history, a clip of the user in another scene; write 8 notes **without a name**, take back: the slot is empty, the project is as before (E1, E2; D1, D2) · e2e.
-- [ ] **AK2** The same with a write of 256 notes, with the name set: as AK1, and the answer comes in time (E1; D1) · e2e.
-- [ ] **AK3** The history gets full during the write (fewer than 512 steps before, 512 after): as AK1 (E1; D1) · e2e, the number is read before and after.
-- [ ] **AK4** Full history; write, change the tempo, take back: refused with the reason "history changed"; the clip and the new tempo are still there (E2; D2) · e2e.
-- [ ] **AK5** As AK4, with a scene inserted instead of the tempo: the copy after the refusal is the same as the one before it, colours included (E2; D2) · e2e.
-- [ ] **AK6** Without a full history; write without a name, Undo once, add another note, take back: refused, the added note is still there (E2; D2) · e2e. Today it is
-      taken back.
-- [ ] **AK7** Write, Undo once, take back: refused, nothing changed; once with a name and once without (E2; D3) · e2e.
-- [ ] **AK8** Without a full history: write, take back; the slot is empty, the project is as before, a second request says there is nothing to take back (E1) · e2e.
-- [ ] **AK9** A copy of a clip with notes added, full history: taking back removes the copy, the project is as before; one of the added notes lies on a note of the original (E1, E2; D1) · e2e.
-- [ ] **AK10** After taking back and after a refusal the selection is as before the request (E1, E2) · e2e: read by script.
-- [ ] **AK11** The script cannot read `CanRedo()` or the name, or the step of D2 was not left (`CanRedo()` false, or name or number of notes changed): the write is reported as done, all its notes are there, taking back is refused with the reason of D4 (E2; D4) · `npm test` with a simulated
-      MPC, as the real one gives no occasion.
-- [ ] **AK12** A write that fails at a note, with a full history: no clip is left and the user's last step is still there (E2; D5) · `npm test` with a simulated MPC whose history ends at
-      512, as the real one gives no occasion.
-- [ ] **AK13** A write into the slot of our last clip says it is ours; after another change it no longer does; both with a full history (E2; D2) · e2e.
-- [ ] **AK14** Full history; write, Undo once, Redo once, take back: the slot is empty, the project is as before (E1; D2) · e2e.
-- [ ] **AK15** Write, Redo once, take back: refused with the reason "history changed", nothing changed (E2; D2) · e2e.
-- [ ] **AK16** Full history; a write with the same note twice and two overlapping ones: as AK1 (E1, E2; D1) · e2e.
-- [ ] **AK17** Full history; a write whose name is the default name of the clip: taking back works as in AK1; written again and Undo pressed once, it is refused and the tempo set before the
-      write is still there (E2; D3) · e2e.
-- [ ] **AK18** Setting the name fails: the write is reported as done with the name failed, taking back is refused with the reason of D4 (E2; D1, D4) · `npm test` with a simulated MPC, as the
-      real one gives no occasion.
-- [ ] **AK19** Write, change the tempo twice, Undo once, take back: refused with the reason "history changed"; the first tempo change is still there, the second can still be redone; once with a full history and
-      once without (E2; D6) · e2e.
-- [ ] **AK20** A write, a change of the user, a second write that fails and is undone, take back: refused with the reason "history changed", the change is still there (E2; D7) · `npm test` with a simulated
-      MPC, as the real one gives no occasion.
+`e2e` is the end-to-end test on the MPC, in the test project. "Full history": two writes of 256 notes before, then `NumCommands()` is 512; the test checks this number first. **"Only the clip is gone":** the test
+saves a copy directly before taking back and one after it; they differ in nothing but this clip. **"Nothing changed":** the two copies are the same. A failing test comes before the fix (bug): AK1 and AK3 fail
+with the code of today.
+
+- [ ] **AK1** Full history, a clip of the user in another scene; write 8 notes without a name, take back: only the clip is gone (E1; D9) · e2e.
+- [ ] **AK2** The same with 256 notes and a name; the answer comes in time (E1; D9) · e2e.
+- [ ] **AK3** Without a full history; write, then change the tempo, add a note to a clip of the user and make a new clip; take back: only the clip is gone, the three changes are still there (E2; D9) · e2e.
+- [ ] **AK4** Write, insert a scene above the clip, take back: only the clip is gone, the answer names its new scene (E2; D11) · e2e.
+- [ ] **AK5** Write, then change one thing of the clip, take back: refused with "was changed since", nothing changed. Once each for: a note added, a note deleted and another one added (same number), another name, another
+      length (E2; D10) · e2e.
+- [ ] **AK6** The clip in the copy has one note moved by one pulse, another velocity by one step the MPC can store, another note length, another loop, one more or one fewer automation point: each counts as changed; the rounding and the points from G1 do
+      not (E2; D10) · `npm test` with changed copies, as the script cannot make all of these edits.
+- [ ] **AK7** Full history; write with a name, Undo once, take back: refused, nothing changed. Then Redo once, take back: only the clip is gone (E1, E2; D10) · e2e.
+- [ ] **AK8** A copy of a clip with notes added, one of them on a note of the original: only the copy is gone, the original is still there (E1, E2; D10) · e2e.
+- [ ] **AK9** As AK8, but a note is added to the original before taking back: refused with the reason about the original, nothing changed (E2; D10) · e2e.
+- [ ] **AK10** A write with the same note twice, two overlapping ones and velocities 1, 64 and 127: only the clip is gone (E1; D10) · e2e.
+- [ ] **AK11** Write, delete the clip, take back: "not there any more", nothing changed. With another clip of the user put into the slot: "was changed since", and that clip stays (E2; D11) · e2e.
+- [ ] **AK12** Write, copy the clip to another scene, take back: only the one in the old place is gone. If none is in the old place and two others are as written: refused with their scenes (E2; D11) · e2e for the
+      first, `npm test` for the second.
+- [ ] **AK13** After a successful taking back a second request says that there is nothing to take back. The same after Undo has brought the clip back: it stays (E1) · e2e.
+- [ ] **AK14** After taking back and after a refusal the selection is as before the request (intent, "Must stay") · e2e: read by script.
+- [ ] **AK15** The copy cannot be taken, SSH does not answer, or the copy cannot be read: refused with "cannot be told" and the cause, no request to delete is sent (E2; D4) · `npm test`.
+- [ ] **AK16** Name or number of notes differ when the script is about to delete, though the copy was as written: refused with "was changed since", nothing is deleted (E2; D9) · `npm test` with a simulated MPC, as the real
+      one gives no occasion.
+- [ ] **AK17** Setting the name fails: the clip keeps the name the MPC gave it, and it can be taken back. If the name cannot be read after the write, taking back is refused with "cannot be told" (E1, E2; D4) ·
+      `npm test` with a simulated MPC, as the real one gives no occasion.
+- [ ] **AK18** A write fails at a note, with a full history: no clip is left, no Undo is called, and the write before it can still be taken back (E1, E2; D12) · `npm test` with a simulated MPC, as the real one gives no
+      occasion.
+- [ ] **AK19** A write into the slot of our last clip says that the last written clip lies there, also with a full history and after a change of the tempo; after a note was added to the clip it no longer does (D13) · e2e.
+- [ ] **AK20** Write with one call of the command line, take back with the next: only the clip is gone (E1) · e2e.
 
 ## Outcome
 

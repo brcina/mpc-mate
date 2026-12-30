@@ -1,6 +1,10 @@
 # 066 Design
 
-How [requirements.md](requirements.md) is built. **Status:** draft 2026-12-30, waits for [Q1](#device-questions) on the MPC
+How [requirements.md](requirements.md) is built. **Status:** outdated since 2026-12-30, not to be built
+
+> **Outdated.** This page describes the way with Undo, a count of steps and a mark. The user has decided that the clip is deleted instead ([D9](decisions.md#d9-take-back-by-deleting-the-clip-without-undo)). It is written anew after the
+> requirements review. Not valid any more: the chosen way, `undo_ours`, `leave_mark` and `not_last`, Q1 to Q3 (replaced by [G1 to G4](requirements.md#open-questions)), and the numbers of the criteria (AK1 to AK20 were
+> replaced by new ones). Also wrong below: 049 does not use `undo_ours` or the mark any more (049/D42) and does not wait for 066.
 
 ## Chosen way
 

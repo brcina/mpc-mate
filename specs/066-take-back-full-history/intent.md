@@ -2,7 +2,7 @@
 
 **Kind:** bug
 
-- [x] Approved by the user (2026-12-30)
+- [x] Approved by the user (2026-12-30; E2 and the sentence below it changed by the user in the discussion, 2026-12-30)
 
 ## Now
 
@@ -14,9 +14,9 @@ To make it happen: write two parts of about 250 notes each, then ask to take the
 ## Expected
 
 - **E1** I can take back the last write, however much was done in the project before.
-- **E2** If something else was changed since that write, nothing is taken back and I am told, as today. My own work is never removed or undone with it.
+- **E2** If the clip itself was changed since, it stays and I am told. My other changes stay and do not stop it.
 
-If both cannot be had once the MPC's memory is full, E2 goes first: better refused with the reason than the wrong thing undone.
+A full memory of the MPC makes no difference to either. If it cannot be told whether the clip was changed, it stays and I am told the reason: better a clip too many than my work removed.
 
 ## Must stay
 
