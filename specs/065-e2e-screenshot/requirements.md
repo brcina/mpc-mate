@@ -48,7 +48,7 @@ reason and what to do. The order matters: without the enhancements no script ans
 | Login refused: wrong password, or the MPC still blocks new attempts after a wrong one (up to 30 s)            | the MPC refuses the login                  |
 | Another viewer is connected (the MPC allows one)                                                              | the MPC says `server full`                 |
 | Port closed although Remote Screen is on, or the connection breaks off                                        | connection                                 |
-| No still picture, or no sound data, within the time limit                                                     | a first picture and a first block of sound |
+| No picture, or no sound data, within the time limit                                                           | a first picture and a first block of sound |
 
 All switches that are off are named at once. The message for a refused login names both causes, as the test cannot tell them apart.
 

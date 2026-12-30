@@ -84,3 +84,12 @@ Decided by the assistant (2026-12-30), unless marked. The points above hold as w
   places of a copy compared (M6), example like the report of 038 (N2), `.env` of the main folder (N3), old sentences and both places of the minidump (N5), wording of D7 (N1).
 - **Dropped:** running without a password when the MPC has none (part of M2). Whoever shares the screen without a password lets everybody in the network operate the MPC; the test need not support that.
 - **Dropped:** making the volume knob a condition (part of M4). The user would have to turn it for a trial; a hint in the message is enough.
+
+## From the design
+
+Decided by the assistant, 2026-12-30.
+
+- **D21 Before the run a moving picture is enough.** The requirements said "no still picture". The song of the user is open then, and a blinking cursor in it would keep the test from starting although
+  everything works. Changed in the table there.
+- **D22 The list of calls is a JSON file that the build puts into the script.** So test, `npm test` and script use the same list and the MPC enforces it (D6). Instead of a list in Lua, which the laptop
+  would have to read or fetch.
