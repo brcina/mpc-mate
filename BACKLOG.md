@@ -98,16 +98,11 @@ Occasion: the design step is measured and reading code is a large part of its co
 
 Improvements to our own test framework (`npm run e2e`), collected in one place (user, 2026-12-30).
 
-### Screenshots for the new workflow
-
-The workflow of 2026-12-30 replaces the manual test by the end-to-end test ([build.md](docs/process/build.md#end-to-end-test)).
-Missing: screenshots in `npm run e2e` (screen sharing of the SDK, tried in 038). Decided to be the first spec under the new workflow (user, 2026-12-30).
-
 ### A way of checking for every criterion
 
 Every acceptance criterion names how it is checked, the requirements review looks at it again, what `npm run e2e` cannot do
-yet is built first ([build.md](docs/process/build.md#end-to-end-test)). Today the test covers install, writing, copying, refusing and taking back; reading,
-output, network and sound are missing (review of the workflow and user, 2026-12-30).
+yet is built first ([build.md](docs/process/build.md#end-to-end-test)). Today the test covers install, writing, copying, refusing, taking back, screen, sound and the
+script interface; reading, output and network are missing (review of the workflow and user, 2026-12-30).
 
 ### The first tap on the menu button sometimes has no effect
 

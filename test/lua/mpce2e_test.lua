@@ -1,6 +1,9 @@
--- Runs tools/e2e/mpce2e.lua against a made-up MPC: lua5.4 test/lua/mpce2e_test.lua (in the repo root)
-local sent, calls, state, names, clips, printed
+-- Runs tools/e2e/mpce2e.lua against a made-up MPC: lua5.4 test/lua/mpce2e_test.lua [built script] (in the repo root)
+-- With the script built from calls.json, given as argument, also the calls of the list.
+local script = arg[1] or "tools/e2e/mpce2e.lua"
+local sent, calls, state, names, clips, printed, resolved
 
+local real_print = print
 print = function(line) printed[#printed + 1] = line end
 
 local function fresh()
@@ -37,7 +40,7 @@ local function fresh()
     mappings = { script = { SetHandleSysex = function() end } },
     timer = { Start = function() end, Stop = function() end },
   }
-  dofile("tools/e2e/mpce2e.lua")
+  dofile(script)
   mpce2e.OnLoad()
 end
 
@@ -79,9 +82,19 @@ for _, case in ipairs({ { "playing", true, "playing" }, { "record", 2, "recordin
   assert(ask("ping") == "pong")
 end
 
--- another project: nothing is saved, loaded or changed
+-- three of the four names are the test project: a check may rename one track
 fresh()
 names[3] = "Bass"
+assert(ask("save") == "saved")
+
+-- a fifth track: not the test project, although four names are known
+fresh()
+names[4] = "Keys"
+assert(ask("save") == "refused tracks" and #calls == 0)
+
+-- another project: nothing is saved, loaded or changed
+fresh()
+names[2], names[3] = "Keys", "Bass"
 for _, cmd in ipairs({ "again", "save", "change" }) do
   assert(ask(cmd) == "refused tracks" and #calls == 0, cmd)
 end
@@ -99,3 +112,129 @@ fresh()
 mpce2e.HandleMIDISysex("\x7D\x71return { id = \"7\", cmd = \"open\" }")
 mpce2e.HandleTimer()
 assert(#sent == 0 and #calls == 0, "the messages of mpc-mate are not for this script")
+
+-- state and stop, also while something plays or a menu is open
+local function playable()
+  fresh()
+  mpc.engineMode.CurrentMode = { value = "Track Mixer" }
+  mpc.clipMatrix.StopAllClips = function() calls[#calls + 1] = "stop clips" end
+  mpc.sequencer.Stop = function() calls[#calls + 1] = "stop" end
+end
+playable()
+assert(ask("state") == "state mode=Track%20Mixer popup=No%20Popup playing=no record=0 project=yes")
+state.playing, state.popup, state.record = true, "Mode Select", 2
+assert(ask("state") == "state mode=Track%20Mixer popup=Mode%20Select playing=yes record=2 project=yes")
+assert(ask("stop") == "stopped" and calls[1] == "stop clips" and calls[2] == "stop")
+for _, cmd in ipairs({ "open", "again", "save", "change" }) do
+  assert(ask(cmd):match("^refused ") and #calls == 0, cmd)
+end
+names[2], names[3] = "Keys", "Bass"
+assert(ask("state"):match("project=no$"))
+assert(ask("stop") == "refused tracks" and #calls == 0)
+
+-- kinds resolves names and calls nothing
+playable()
+assert(ask("kinds", ', paths = { "mpc.sequencer.Stop", "mpc.sequencer", "mpc.nothing.There", "os.execute" }') ==
+  "kinds ft--")
+assert(#calls == 0)
+assert(ask("kinds", ", paths = { " .. string.rep('"mpc",', 61) .. " }") == "refused args")
+state.playing = true
+assert(ask("kinds", ', paths = { "mpc" }') == "refused playing")
+
+if not arg[1] then return end
+
+-- the calls of the list, against a made-up interface that notes what is looked up and called
+local function listed()
+  playable()
+  resolved = {}
+  local function noting(prefix, t)
+    return setmetatable({}, { __index = function(_, k)
+      resolved[#resolved + 1] = prefix .. tostring(k)
+      return t[k]
+    end })
+  end
+  local function fn(name, result)
+    return function(...)
+      calls[#calls + 1] = name .. "(" .. table.concat({ ... }, ",") .. ")"
+      return result
+    end
+  end
+  mpc.engineMode.RequestModeChange = fn("mode")
+  mpc.clipMatrix.TriggerClip = fn("trigger")
+  mpc.clipMatrix.HasClip = function(c, r) return clips[c .. "," .. r] == true end
+  mpc.force = noting("force.", { pads = { IsPressed = fn("IsPressed", false) } })
+  mpc.example = noting("example.", { GetThing = fn("GetThing", 1) })
+end
+
+local function call(path, args)
+  return ask("call", ', path = "' .. path .. '", args = { ' .. (args or "") .. ' }')
+end
+
+listed()
+assert(call("mpc.tracks.normalTracks[#].Name", "1") == "ok string:DrmSynth")
+assert(printed[#printed - 1] == "[mpc-mate-e2e] call mpc.tracks.normalTracks[1].Name()", printed[#printed - 1])
+assert(call("mpc.clipMatrix.HasClip", "3, 8") == "ok boolean:false")
+assert(call("mpc.engineMode.CurrentPopup") == "ok string:No%20Popup")
+
+-- not on the list: refused, never looked up
+listed()
+for _, path in ipairs({ "mpc.example.GetThing", "mpc.force.pads.IsPressed", "mpc.tracks.normalTracks[0].Name" }) do
+  assert(call(path, "0") == "refused closed", path)
+end
+assert(#resolved == 0 and #calls == 0)
+
+-- values outside the allowed ones
+for _, args in ipairs({ "4", "-1", "1.0", '"1"', "", "1, 1" }) do
+  assert(call("mpc.tracks.normalTracks[#].Name", args) == "refused args", args)
+end
+assert(call("mpc.engineMode.RequestModeChange", '"Preferences"') == "refused args")
+assert(call("mpc.clipMatrix.TriggerClip", "1, 1") == "refused args")
+assert(call("mpc.clipMatrix.TriggerClip", "2, 7") == "refused args")
+assert(#calls == 0)
+
+-- the changing ones
+local CHANGING = {
+  { "mpc.engineMode.RequestModeChange", '"Track Mixer"', "mode(Track Mixer)" },
+  { "mpc.clipMatrix.TriggerClip", "2, 1", "trigger(2,1)" },
+  { "mpc.clipMatrix.StopAllClips", "", "stop clips" },
+  { "mpc.sequencer.Stop", "", "stop" },
+}
+listed()
+assert(call("mpc.clipMatrix.TriggerClip", "2, 1") == "refused no clip" and #calls == 0)
+clips["2,1"] = true
+for _, c in ipairs(CHANGING) do
+  calls = {}
+  assert(call(c[1], c[2]) == "ok nil:" and calls[1] == c[3], c[1])
+end
+listed()
+clips["2,1"] = true
+names[2], names[3] = "Keys", "Bass"
+for _, c in ipairs(CHANGING) do
+  assert(call(c[1], c[2]) == "refused tracks" and #calls == 0, c[1])
+end
+assert(call("mpc.engineMode.CurrentPopup") == "ok string:No%20Popup", "reading works in another project")
+
+-- while something plays or a menu is open: no call
+for _, case in ipairs({ { "playing", true, "playing" }, { "popup", "Mode Select", "dialog" } }) do
+  listed()
+  state[case[1]] = case[2]
+  assert(call("mpc.sequencer.Stop") == "refused " .. case[3] and #calls == 0)
+  assert(call("mpc.project.BPM") == "refused " .. case[3])
+  -- the arguments are looked at first
+  assert(call("mpc.tracks.normalTracks[#].Name", "4") == "refused args")
+end
+
+-- an error of the interface is named
+listed()
+mpc.engineMode.RequestModeChange = function() error("boom") end
+assert(call("mpc.engineMode.RequestModeChange", '"Main Mode"'):match("^error .*boom"))
+
+-- a long text is cut at the end of a character, and the cut is marked
+for _, case in ipairs({
+  { string.rep("a", 160), string.rep("a", 160) },
+  { string.rep("a", 159) .. "\195\188", string.rep("a", 159) .. "..." },
+  { string.rep("a", 161), string.rep("a", 160) .. "..." },
+}) do
+  mpc.engineMode.RequestModeChange = function() return case[1] end
+  assert(call("mpc.engineMode.RequestModeChange", '"Main Mode"') == "ok string:" .. case[2], #case[1])
+end

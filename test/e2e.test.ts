@@ -10,7 +10,7 @@ import { copyName, keepScript, E2E_ROOTS } from "../tools/e2e/device.ts";
 import { timeLines } from "../tools/e2e/report.ts";
 import { fakeE2eMpc, TEST_PROJECT, type FakeOptions } from "./e2e-mpc.ts";
 
-const GROUPS = ["Install", "Write", "Copy", "Refuse", "Take back"];
+const GROUPS = ["Install", "Write", "Copy", "Refuse", "Take back", "Screen", "Sound", "Interface"];
 const groupLines = (lines: string[]) => lines.filter((l) => /^(ok|FAILED|not run) /.test(l));
 
 async function run(o: FakeOptions = {}) {
@@ -19,7 +19,7 @@ async function run(o: FakeOptions = {}) {
   return { mpc, code, text: mpc.lines.join("\n") };
 }
 
-test("038/D4, D8: all five groups pass against a made-up MPC, and the test leaves only its project behind", async () => {
+test("038/D4, D8: all eight groups pass against a made-up MPC, and the test leaves only its project behind", async () => {
   const { mpc, code, text } = await run();
   assert.equal(code, 0, text);
   assert.deepEqual(
@@ -64,6 +64,63 @@ for (const [name, options, reason] of notStarted) {
     assert.deepEqual(mpc.ls("nvme/mpc-mate-e2e"), []);
   });
 }
+
+const beforeTheRun: [string, FakeOptions, RegExp][] = [
+  ["no password", { password: null }, /no password for the screen of the MPC.*MPC_SCREEN_PASSWORD/],
+  // without these two no script answers: the switch is named, not the USB cable (065/D11)
+  [
+    "enhancements off",
+    { switches: { Enabled: "0" }, answers: { ping: null } },
+    /switched off.*Preferences > Enhancements: Enable Enhancements$/m,
+  ],
+  [
+    "unverified scripts off",
+    { switches: { UnverifiedControllerScripts: "0" }, answers: { ping: null } },
+    /Enhancements: Unverified Controller Scripts$/m,
+  ],
+  [
+    "several switches off",
+    { switches: { RemoteScreen: "0", RemoteScreenAllowControl: "0", RemoteScreenShareAudio: "0" } },
+    /Enhancements: Remote Screen, Allow Remote Control, Share Audio$/m,
+  ],
+  [
+    "a switch missing",
+    { switches: { RemoteScreenShareAudio: null } },
+    /Share Audio is not in the settings of the MPC; renamed by a firmware update\?/,
+  ],
+  ["a wrong password", { password: "wrong-one" }, /refused the login.*password is wrong.*blocks new attempts/],
+  ["another viewer", { screen: { full: true } }, /another viewer is connected/],
+  ["a broken connection", { screen: { hangUp: "after-init" } }, /no connection to the screen.*port 7447/],
+  ["no picture", { screen: { noPicture: true } }, /no picture from the MPC within/],
+  ["no sound", { screen: { noSound: true } }, /no sound data from the MPC within/],
+  ["no sound offered", { screen: { noAudio: true } }, /no sound data from the MPC within/],
+];
+for (const [name, options, reason] of beforeTheRun) {
+  test(`065: ${name}: not started, nothing written, no password in the output`, async () => {
+    const { mpc, code, text } = await run(options);
+    assert.equal(code, 2, text);
+    assert.match(text, /^Not started: /);
+    assert.match(text, reason);
+    assert.doesNotMatch(text, /USB cable|secret|wrong-one/);
+    assert.ok(!mpc.commands.some((c) => c === "save" || c === "reload" || c.startsWith("e2e:")), mpc.commands.join());
+    assert.ok(!mpc.calls.some((c) => c.includes("rm -rf")), mpc.calls.join("\n"));
+    assert.deepEqual(mpc.ls("nvme/MPC Documents/Devices"), []);
+    assert.deepEqual(mpc.ls("nvme/mpc-mate-safety"), []);
+    assert.deepEqual(mpc.ls("nvme/mpc-mate-e2e"), []);
+  });
+}
+
+test("065: with everything there the run starts and logs in to the screen before the safety copy", async () => {
+  const { mpc, text } = await run({ screen: { moving: true } });
+  assert.match(text, /^Safety copy: /);
+  assert.doesNotMatch(text, /secret/);
+  // the password of the settings file never leaves the MPC
+  assert.ok(mpc.calls.some((c) => c.includes("grep -v Password")));
+  assert.deepEqual(
+    groupLines(mpc.lines).slice(0, 5),
+    GROUPS.slice(0, 5).map((g) => `ok      ${g}`),
+  );
+});
 
 test("038/D5: a project never saved is copied as unnamed, with its samples", async () => {
   const { mpc, code } = await run({ project: "", samples: { named: ["a.wav"], there: ["a.wav"] } });
@@ -166,7 +223,7 @@ for (const [name, options, line] of broken) {
     assert.match(text, line);
     const results = groupLines(mpc.lines);
     // a fault in writing shows in every group that compares notes
-    if (name !== "Write") assert.equal(results.filter((l) => l.startsWith("ok")).length, 4, text);
+    if (name !== "Write") assert.equal(results.filter((l) => l.startsWith("ok")).length, GROUPS.length - 1, text);
     assert.match(text, /groups failed\. The tested script is still on the MPC/);
     const file = join(mpc.outDir, `${name.toLowerCase().replace(" ", "-")}.xpj`);
     assert.ok(existsSync(file), file);
@@ -270,7 +327,7 @@ test("038/D3: an AutoSave made during the run is removed before the next loading
     },
   });
   assert.equal(await fake.e2e(), 0, fake.lines.join("\n"));
-  assert.deepEqual(there, [false, false, false, false]);
+  assert.deepEqual(there, Array(GROUPS.length - 1).fill(false));
 });
 
 test("038/D4: an installed script that makes no copy fails Install", async () => {

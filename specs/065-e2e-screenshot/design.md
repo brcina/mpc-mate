@@ -357,9 +357,9 @@ A wrong password: a run of its own, with the names and times of the three places
 
 ## Tasks
 
-- [ ] **1** Client and made-up server; password; switches; new order before the safety copy
-- [ ] **2** Unknown 1; `calls.json` from `output-api.txt`; `script.ts`; the four commands; three of four names
-- [ ] **3** Unknown 2; cutting out and PNG; map; operating and tidying; picture of a failure; group Screen; report
-- [ ] **4** Measuring; group Sound
-- [ ] **5** Unknown 3; pass, kept result, option; crash report; docs with diagrams; entry out of `BACKLOG.md`
+- [x] **1** Client and made-up server; password; switches; new order before the safety copy
+- [x] **2** Unknown 1; `calls.json` from `output-api.txt`; `script.ts`; the four commands; three of four names
+- [x] **3** Unknown 2; cutting out and PNG; map; operating and tidying; picture of a failure; group Screen; report
+- [x] **4** Measuring; group Sound
+- [x] **5** Unknown 3; pass, kept result, option; crash report; docs with diagrams; entry out of `BACKLOG.md`
 - [ ] **6** Whole run twice on the MPC, answers to the pictures and proof per expectation into "Outcome"

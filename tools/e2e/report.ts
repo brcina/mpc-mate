@@ -12,6 +12,9 @@ export interface GroupResult {
   file?: string;
   /** The project could not be saved after the failure: the file is the last one fetched before. */
   earlier?: boolean;
+  /** The screen at the moment of the failure, or why there is none. */
+  picture?: string;
+  noPicture?: string;
 }
 
 export interface Times {
@@ -40,5 +43,43 @@ export function timeLines(t: Times): string[] {
     lines.push(
       `WARNING: the MPC answers slowly: ${slow.map((k) => `${k} ${ms(t[k]!)}`).join(", ")} (usual: below ${SLOW_MS} ms)`,
     );
+  return lines;
+}
+
+/** A call as the reports name it: the first values take the places of `#`. */
+export function withArgs(path: string, values: string[]): string {
+  let filled = 0;
+  const name = path.replace(/#/g, () => values[filled++] ?? "#");
+  return `${name}(${values.slice(filled).join(", ")})`;
+}
+
+/** A request as the report of a crash names it: the call of the script interface, else the command. */
+export function callName(request: string): string {
+  const cmd = /\bcmd = "([^"]*)"/.exec(request)?.[1] ?? "?";
+  const path = /\bpath = "([^"]*)"/.exec(request)?.[1];
+  if (cmd !== "call" || path === undefined) return cmd;
+  const args = /\bargs = \{([^{}]*)\}/.exec(request)?.[1]?.trim();
+  const values = args ? args.split(/\s*,\s*/).map((a) => a.replace(/^\[\d+\]\s*=\s*/, "")) : [];
+  return withArgs(path, values);
+}
+
+/** The pictures the assistant has to judge, and those of failures. */
+export function pictureLines(
+  taken: { file: string; question: string }[],
+  groups: GroupResult[],
+  end: { picture?: string; noPicture?: string },
+): string[] {
+  const lines = [];
+  if (taken.length) {
+    const width = Math.max(...taken.map((p) => p.file.length));
+    lines.push("", `To be looked at: ${taken.length} ${taken.length === 1 ? "picture" : "pictures"}`);
+    for (const p of taken) lines.push(`  ${p.file.padEnd(width)}  ${p.question}`);
+  }
+  for (const g of groups) {
+    if (g.picture) lines.push(`Picture of the failure: ${g.picture}`);
+    if (g.noPicture) lines.push(`No picture of the failure of ${g.name}: ${g.noPicture}`);
+  }
+  if (end.picture) lines.push(`Picture of the end: ${end.picture}`);
+  if (end.noPicture) lines.push(`No picture of the end: ${end.noPicture}`);
   return lines;
 }

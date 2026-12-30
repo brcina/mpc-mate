@@ -1,5 +1,6 @@
 -- The script of the end-to-end test (038), on the MPC only while the test runs. It opens and saves one file, the test
--- project; no request can name another. `ping`, `open`, `again`, `save`, `change`.
+-- project; no request can name another. `ping`, `open`, `again`, `save`, `change`; for the script interface (065)
+-- `state`, `stop`, `kinds` and `call`, which calls only what the list CALLS names.
 --   request: 7D 72 <percent-encoded text>   return { id = "1", cmd = "ping" }
 --   answer:  7D 61 <k> <n> answer <id> …     as the script of mpc-mate answers
 -- It never says `ready`: an install of mpc-mate waits for that word.
@@ -10,6 +11,10 @@ local PROJECT = DIR .. "mpc-mate-test.xpj"
 local SAVED = DIR .. "after.xpj"
 local TRACKS = { "Lead", "Lead 2", "DrmSynth", "Drums" } -- of the test project, in any order
 local TAG = "[mpc-mate-e2e] "
+local KINDS = 60 -- names in one `kinds`
+
+-- the list of calls.json, put in by the build of the test
+local CALLS = {}
 
 local MANUFACTURER = "\x7D"
 local REQUEST = "\x72"
@@ -27,6 +32,15 @@ end
 
 local function text(v)
   return (tostring(v):gsub("[^%w%-_.~]", function(c) return string.format("%%%02X", c:byte()) end))
+end
+
+-- at most 160 bytes, cut at the end of a character, and the cut is marked
+local function short(v)
+  local s = tostring(v)
+  if #s <= 160 then return s end
+  local n = 160
+  while n > 0 and s:byte(n + 1) >= 128 and s:byte(n + 1) < 192 do n = n - 1 end
+  return s:sub(1, n) .. "..."
 end
 
 local function parse_request(chars)
@@ -55,7 +69,8 @@ local function busy()
   return nil
 end
 
--- Whether the open project has the tracks of the test project and no other ones.
+-- Whether the open project is the test project: as many tracks, and all names but one known, so that a check may
+-- rename a track (065/D12).
 local function is_test_project()
   local tracks = read(function() return mpc.tracks.normalTracks end)
   local count = tracks and read(function() return tracks.Count.value end)
@@ -66,10 +81,11 @@ local function is_test_project()
     if type(name) ~= "string" then return false end
     names[name] = true
   end
+  local known = 0
   for _, name in ipairs(TRACKS) do
-    if not names[name] then return false end
+    if names[name] then known = known + 1 end
   end
-  return true
+  return known >= #TRACKS - 1
 end
 
 local function filled_slots()
@@ -83,7 +99,7 @@ local function filled_slots()
   return found
 end
 
-local function failed(e) return "refused failed reason=" .. text(tostring(e):sub(1, 160)) end
+local function failed(e) return "refused failed reason=" .. text(short(e)) end
 
 local function save()
   local ok, result = pcall(function() return mpc.project.Save(SAVED) end)
@@ -100,7 +116,109 @@ local function load_project()
   return "opened slots=" .. slots
 end
 
+-- What a name of the script interface leads to; `dev` is the table of this script. Nothing is called.
+local function walk(path)
+  local at
+  for name in path:gmatch("[^.%[%]]+") do
+    if at == nil then
+      if name == "mpc" then at = mpc elseif name == "dev" then at = mpce2e else return nil end
+    else
+      at = at[tonumber(name) or name]
+    end
+    if at == nil then return nil end
+  end
+  return at
+end
+
+local function kind(path)
+  if type(path) ~= "string" then return "-" end
+  local found = read(function() return walk(path) end)
+  if found == nil then return "-" end
+  return type(found):sub(1, 1)
+end
+
+local function among(allowed, value)
+  if type(value) == "number" and math.type(value) ~= "integer" then return false end
+  if allowed.from then return type(value) == "number" and value >= allowed.from and value <= allowed.to end
+  for _, one in ipairs(allowed) do
+    if value == one then return true end
+  end
+  return false
+end
+
+local function fitting(entry, args)
+  if type(args) ~= "table" then return false end
+  local count = 0
+  for _ in pairs(args) do count = count + 1 end
+  if count ~= #entry.args then return false end
+  for i, allowed in ipairs(entry.args) do
+    if not among(allowed, args[i]) then return false end
+  end
+  return true
+end
+
+-- One entry of the list. The order: list, arguments, busy, test project, then the call.
+local function call(request)
+  local entry = type(request.path) == "string" and CALLS[request.path]
+  if not entry then return "refused closed" end
+  local args = request.args or {}
+  if not fitting(entry, args) then return "refused args" end
+  local reason = busy()
+  if reason then return "refused " .. reason end
+  if entry.changes and not is_test_project() then return "refused tracks" end
+  if entry.needs == "clip" and read(function() return mpc.clipMatrix.HasClip(args[1], args[2]) end) ~= true then
+    return "refused no clip"
+  end
+  local filled = 0
+  local path = request.path:gsub("#", function()
+    filled = filled + 1
+    return tostring(args[filled])
+  end)
+  -- in the journal before the call: after a crash of the app it names what was called
+  log("call " .. path .. "(" .. table.concat(args, ",", filled + 1) .. ")")
+  local ok, value = pcall(function()
+    local target = walk(path)
+    if entry.call then return target(table.unpack(args, filled + 1, #entry.args)) end
+    return target.value
+  end)
+  if not ok then return "error " .. text(short(value)) end
+  if value == nil then return "ok nil:" end
+  return "ok " .. type(value) .. ":" .. text(short(value))
+end
+
+local function state()
+  local function shown(get)
+    local value = read(get)
+    if value == nil then return "?" end
+    if value == true then return "yes" end
+    if value == false then return "no" end
+    return text(value)
+  end
+  return "state mode=" .. shown(function() return mpc.engineMode.CurrentMode.value end)
+    .. " popup=" .. shown(function() return mpc.engineMode.CurrentPopup.value end)
+    .. " playing=" .. shown(function() return mpc.sequencer.Playing.value end)
+    .. " record=" .. shown(function() return mpc.sequencer.RecordState.value end)
+    .. " project=" .. (is_test_project() and "yes" or "no")
+end
+
 local commands = {
+  state = state,
+  stop = function()
+    if not is_test_project() then return "refused tracks" end
+    local ok, e = pcall(function()
+      mpc.clipMatrix.StopAllClips()
+      mpc.sequencer.Stop()
+    end)
+    return ok and "stopped" or failed(e)
+  end,
+  kinds = function(request)
+    local paths = request.paths
+    if type(paths) ~= "table" or #paths > KINDS then return "refused args" end
+    local letters = {}
+    for i, path in ipairs(paths) do letters[i] = kind(path) end
+    return "kinds " .. table.concat(letters)
+  end,
+  call = call,
   ping = function() return "pong" end,
   -- without saving first: the question of the MPC about unsaved changes stays a safeguard for the song of the user
   open = load_project,
@@ -120,14 +238,17 @@ local commands = {
   end,
 }
 
+-- also answered while something plays or a menu is open; `call` looks itself, after the list
+local ANY_TIME = { ping = true, state = true, stop = true, call = true }
+
 local function run(request)
   local command = commands[request.cmd]
   if not command then return "refused unknown" end
-  if request.cmd ~= "ping" then
+  if not ANY_TIME[request.cmd] then
     local reason = busy()
     if reason then return "refused " .. reason end
   end
-  return command()
+  return command(request)
 end
 
 mpce2e = mpce2e or {}
