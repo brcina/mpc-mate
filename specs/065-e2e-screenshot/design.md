@@ -94,7 +94,7 @@ The trial client (tag `archive/065-e2e-screenshot-2`, `screen.ts`) is the model 
 ### Screen (`screen.ts`)
 
 ```ts
-type OpenScreen = () => Promise<Screen>; // undefined in the options of the run = no password
+type OpenScreen = () => Promise<Screen>; // option of the run; undefined = no password on the laptop, the run does not start
 interface Screen {
   readonly width: number;
   height: number;
@@ -110,7 +110,8 @@ interface Screen {
 - The password stays in the closure that `tools/e2e.ts` builds; run, report and errors never get it, so they cannot print it.
 - Only the host name from the settings, port 7447 (another port is given in tests). Every step of the login has a limit of 5 s.
 - `close` waits for the end of the connection, because the MPC allows one viewer. While a group has a connection, the picture of a failure uses it.
-- A `ScreenError` has a kind: `login`, `busy`, `closed`, `timeout`, `protocol`. `busy` is `Bye` with `server full`. A connection closed after `Hello` and before
+- A `ScreenError` has a kind: `login`, `busy`, `closed`, `timeout`, `protocol`. `busy` is `Bye` with `server full`. Before the run `protocol` counts as the row
+  "the connection breaks off" of the table, with its text. A connection closed after `Hello` and before
   the answer to the login counts as `login`, as the MPC may do that while it blocks attempts (in which form it refuses then is unknown).
 - After a break every waiting and every later call throws, so the group fails and `tidy` goes on without a picture.
 
@@ -134,7 +135,7 @@ One SSH call; the filter runs on the MPC, so passwords never leave it: from `/da
 
 A name that is missing ends the run too: "… is not in the settings of the MPC; renamed by a firmware update?". The values read here are kept for the comparison after a crash.
 
-The first picture before the run may still be moving: what counts is that one arrived (D21).
+The first picture before the run may still be moving: what counts is that one arrived (D21). The first picture and the first block of sound have 5 s each.
 
 ### Script of the test (`mpce2e.lua`)
 
@@ -151,6 +152,9 @@ list are ever resolved into a function; `kinds` resolves names but calls nothing
 `is_test_project`: exactly four normal tracks, at least three different names of the four known ones among them (D12).
 
 ### List of calls (`calls.json`)
+
+An excerpt; the list also holds `StopAllClips` and `mpc.sequencer.Stop`, both with `changes`. Files such as `measure2.ts` in `proven` lie in the tag
+`archive/065-e2e-screenshot-2`, `specs/065-e2e-screenshot/tools/`.
 
 ```json
 [
@@ -215,8 +219,8 @@ Pixels of 1280 × 800. An area is a rectangle, tapped in its middle unless it na
 
 - `show(mode)`: `RequestModeChange`, wait until `state` names the screen (3 s), then until the picture is still.
 - Before every input: `state` has to say `project=yes` and the expected screen and menu. Otherwise nothing is sent and the check fails with both, expected and found.
-- `type(field, text)`: tap on the field, then the area `keyboard` has to have changed in at least a fifth of its pixels within 2 s; otherwise no key is sent. Then the keys, 50 ms apart, then `enter`. A
-  character that has no key is refused before the tap.
+- `type(field, text)`: tap on the field, then the area `keyboard` has to have changed in at least a fifth of its pixels within 2 s; otherwise no key is sent. Then the keys, 50 ms apart, then `enter`, or
+  `esc` if the check asks for it (`type(field, text, "esc")`); `\b` in the text is Backspace. A character that has no key is refused before the tap.
 - `picture(area, question)`: waits for a still picture, saves it at half size as `<group>-<name>.png`, enters it for the report. Taken at the limit: "(still moving)" behind the name.
 - `tidy()`, after every group, also of 038, and before the save of a failed one: `state`; if something plays, `stop`; if the keyboard was opened and not closed by the test, `enter`; if a menu is open, the
   area of the map that closes it, and `state` once more. A menu without an entry stays open; the look before the next loading then ends the run (038/D8). It opens a connection only if a menu
@@ -230,7 +234,7 @@ interface Heard {
   peak: number; // dBFS
   starts: number[]; // seconds from the first block of the recording
   end?: number; // missing while it still sounds at the end of the recording
-  gaps: number; // frames the MPC dropped; more than 0: not evaluated, the check fails
+  gaps: number; // frames the MPC dropped (the message gives them in ms); more than 0: not evaluated, the check fails
 }
 ```
 
@@ -335,7 +339,7 @@ A wrong password: a run of its own, with the names and times of the three places
 **Unknown, tried first in the part that needs it** (test project only, nothing that goes beyond "Working on the MPC without asking"):
 
 1. Part 2: `normalTracks[3].VolumeDB`. Tried so far up to index 2; the project has four tracks, `Name` of index 3 is read in every run. Then the range goes to 3.
-2. Part 3: is the tab Volume open after loading? If not, does a tap on `volume tab` open it? And the area of the on-screen keyboard.
+2. Part 3: is the tab Volume open after loading? If not, does a tap on `volume tab` open it? And the area of the on-screen keyboard. What does Esc do there (tried only on `Track Edit`, which it did not close)?
 3. Part 5: does `journalctl` on the MPC know cursors? If not: number of lines before the run, and everything after them.
 
 ## Parts

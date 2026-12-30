@@ -1,6 +1,6 @@
 # 065 E2e screenshot
 
-**Area:** both · **Version:** v2 · **Depends on:** 038 · **Design:** –
+**Area:** both · **Version:** v2 · **Depends on:** 038 · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -31,7 +31,7 @@ None that hold this spec back. Unknown:
 
 ## Requirements
 
-Decisions, with reasons: [decisions.md](decisions.md), D1 to D20.
+Decisions, with reasons: [decisions.md](decisions.md), D1 to D22.
 
 **Before the run (E5).** Before the safety copy the test checks that it can see, operate and hear. If not, it writes nothing to the MPC and names the
 reason and what to do. The order matters: without the enhancements no script answers, and the look of today would blame the USB cable (D11).
@@ -56,8 +56,8 @@ The password comes from the environment variable `MPC_SCREEN_PASSWORD`, otherwis
 value as today). In a worktree without a `.env` the one of the main working folder counts. Spaces around it are dropped. It appears in no output and in no
 error message. A password is always required, also if the MPC has none set.
 
-**Connection to the screen.** It is open only while it is needed: for the check before the run, for the groups Screen and Sound, and for the picture of a
-failure. So the times of `ping` and `state` stay comparable with earlier runs (D18). If it breaks off in the middle of a group, this group fails with that reason
+**Connection to the screen.** It is open only while it is needed: for the check before the run, for the groups Screen and Sound, for closing a menu after a check
+and for the picture of a failure. So the times of `ping` and `state` stay comparable with earlier runs (D18). If it breaks off in the middle of a group, this group fails with that reason
 and the run goes on.
 
 **Seeing (E1).** A check names a screen and an area. The test opens the screen by script, waits until the picture is still, cuts the area out and saves it as PNG
@@ -116,7 +116,7 @@ names, the password (Preferences) and memory of the app, and are never committed
 
 - Which pitch was played; whether something looks or sounds good (intent).
 - Looking at the screen outside the test (intent).
-- Comparing pictures by pixel.
+- Comparing pictures by pixel as a check; to notice that something on the screen moves or has changed, the test may.
 - Finding functions that `sdk.json` does not name.
 - Trying new functions on the device in a normal run: that happens when a spec needs one.
 - Switching the enhancements on, or changing any other setting of the MPC.
@@ -130,7 +130,7 @@ ok      Sound
 FAILED  Interface: gone since the kept result: mpc.example.GetThing (project file: build/e2e/interface.xpj)
 
 To be looked at: 2 pictures
-  build/e2e/screen-track-name.png    Is the third track called "Lead"?
+  build/e2e/screen-strips.png        Is the third track called "Lead"?
   build/e2e/screen-fader.png         Is the fader of "Lead 2" clearly lower than that of "Lead"?
 Picture of the failure: build/e2e/interface-failure.png
 ```
