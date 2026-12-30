@@ -1,6 +1,6 @@
 # 066 Take back full history
 
-**Area:** both · **Version:** v2 · **Depends on:** – · **Design:** –
+**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md), [056](../056-longer-clips/requirements.md) (same script, D8) · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -30,11 +30,11 @@ On the MPC, 2026-12-30 ([Device checks](#device-checks)).
 
 - **E1** Yes. The steps of a write can be counted, and undoing that many removes exactly the clip, also with a full history. The largest
   write has 260 steps, about half of the history, so it always fits.
-- **E2** Yes, for everything that makes an undo step. What makes none cannot be seen, as today; it is not undone either, as Undo does not know it.
+- **E2** Yes, for everything that makes an undo step, if the MPC keeps a space at the end of a name (D6, open: [Q1](design.md#device-questions)). What makes none cannot be seen, as today; it is not undone either, as Undo does not know it.
 
 ## Open questions
 
-None. Not tried, and not needed for the design: how many steps a call makes that raises an error (no call did; such steps are not counted, D1, D5), and changes made by hand on the MPC (all were made by script; that changes by hand make steps too is known from
+Whether the MPC keeps a space at the end of a name decides whether the way of D6 works: [design, Q1](design.md#device-questions). Not tried, and not needed for the design: how many steps a call makes that raises an error (no call did; such steps are not counted, D1, D5), and changes made by hand on the MPC (all were made by script; that changes by hand make steps too is known from
 [040](../040-lua-api-probe/requirements.md), Q4).
 
 ## Device checks
@@ -67,11 +67,13 @@ Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D15 and, for 
 
 - The last write can be taken back whatever the number of undo steps before it, also if the history got full during the write (D1).
 - Exactly the steps of the write are undone. The rest of the project, the user's clips included, is as before the write (D1).
-- Refused, with the reason "the history changed since the write …", and nothing on the MPC is changed or undone, not even for a moment, if since the write
-  - something was changed that makes an undo step (D2);
+- Refused, with the reason "the history changed since the write …", and the MPC is afterwards as it was, if since the write
+  - something was changed that makes an undo step, also if it was undone again, all of it or a part (D2, D6);
   - Undo was pressed and not redone, also if something else was changed after it (D2, D3). After Undo and Redo the clip is as written, and it is taken back;
   - Redo was pressed once more than Undo, so that nothing is left to redo (D2, consequence);
   - the clip was removed or is not as written (D3).
+- Nothing of the user is undone for it. Only after several changes of which the last was undone, that one step is redone and undone again for a moment (D6).
+- A write that fails after it has begun to change something ends the taking back of the one before: "history changed", as today (D7).
 - If it cannot be told whether something was changed, or the steps of the write are not known for certain, it is refused too, with a reason of its own (D1, D4).
 - Equal and overlapping notes and a write without a name are taken back like any other write (D1, D2).
 - A name the clip already has is not set again; the answer is the same as for a name that was set (D3).
@@ -123,6 +125,10 @@ same as that one, tempo included. So one step too many shows, and one too few as
       write is still there (E2; D3) · e2e.
 - [ ] **AK18** Setting the name fails: the write is reported as done with the name failed, taking back is refused with the reason of D4 (E2; D1, D4) · `npm test` with a simulated MPC, as the
       real one gives no occasion.
+- [ ] **AK19** Write, change the tempo twice, Undo once, take back: refused with the reason "history changed"; the first tempo change is still there, the second can still be redone; once with a full history and
+      once without (E2; D6) · e2e.
+- [ ] **AK20** A write, a change of the user, a second write that fails and is undone, take back: refused with the reason "history changed", the change is still there (E2; D7) · `npm test` with a simulated
+      MPC, as the real one gives no occasion.
 
 ## Outcome
 

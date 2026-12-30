@@ -17,6 +17,8 @@ MPC ([requirements.md](requirements.md#device-checks)).
 
 ## D2 A step waiting for Redo shows whether something was changed
 
+_Changed by D6: that something can be redone is not enough, it has to be the step of the script._
+
 - **Decided:** after a write the script makes one more step that changes nothing (the name the clip has, also the one the MPC gave it) and undoes it. As long as
   the MPC can redo, no new step was made since. If it cannot, taking back is refused.
 - **Instead of:** comparing the number of steps, as today; or going back, looking whether the clip is gone, and going forward again if it is not.
@@ -49,3 +51,26 @@ MPC ([requirements.md](requirements.md#device-checks)).
   So it undoes at most one step too few, never one of the user.
 - **Instead of:** leaving it as it is, with the position in the history.
 - **Because:** the position is as unreliable there: with a full history it does not tell where the write began, and right after a step the number was once one too high (513).
+
+## D6 The step waiting for Redo has to be recognisable
+
+- **Decided:** the step of D2 sets the name with a space at its end instead of the same name. Before taking back, and only if all else fits (D3), the script redoes the next step,
+  reads the name and undoes it again. Only the name with the space means that nothing happened since. Changes D2.
+- **Instead of:** relying on `CanRedo()` (D2); adding the number of steps.
+- **Because:** D2 has a gap, found in the design (by the raw output: after a change and its Undo, `CanRedo()` is true). After two changes and one Undo something can be redone, and the clip is as
+  written. Taking back would have undone the first change, which is the user's. That is against E2. The number of steps shows it only while the history is not full.
+- **Consequence:** in exactly that case one step that the user has undone is redone and undone again for a moment, before the refusal. The state is the one before, and the step still waits for
+  Redo. Whoever presses Redo directly after a write gets a space at the end of the clip's name. One change that was undone again is refused as well: its new step has removed ours.
+- **Not checked yet:** whether the MPC keeps the space ([design, Q1](design.md#device-questions)).
+
+## D7 After a failed write the one before it is not taken back any more
+
+- **Decided:** as soon as a write starts to change something, the write before it counts as "history changed", also if the new one fails and is undone. The answer is as today.
+- **Instead of:** keeping its record.
+- **Because:** the undone steps of the failed write remove the mark of the one before, so it can no longer be told whether the user changed something between the two.
+
+## D8 Built after 048 and 056
+
+- **Decided:** 048, then 056, then 066; 049 follows.
+- **Instead of:** 066 before 056, as it is a bug and 049 waits for it.
+- **Because:** 056 is Ready, 066 waits for a device question. 056 raises the protocol number; a branch with the old one does not reach the script on the MPC afterwards.
