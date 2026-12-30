@@ -11,18 +11,15 @@ E1 to E8 in [intent.md](intent.md), the reasons in [decisions.md](decisions.md).
 
 Source: device test in [decisions.md](decisions.md#device-test).
 
-- **E1, E3, E5, E6, E8** Yes; E3 with automation recorded by hand is Q2. E6 with the gap of D39.
-- **E2** Yes for notes, start, end and loop range. Loop on/off: Q3. Which slice a value of Sample Slice stands for: `unknown`.
-- **E7** Yes for drum, keygroup, plugin, MIDI, CV. CV of type Drum: Q4.
+- **E1, E3, E5, E6, E8** Yes; E3 with automation recorded by hand: see Q2. E6 with the gap of D39.
+- **E2** Yes for notes, start, end and loop range. Loop on/off: **no** (Q3). Which slice a value of Sample Slice stands for: `unknown`.
+- **E7** Yes for drum, keygroup, plugin, MIDI, CV, CV of type Drum included.
 
 ## Open questions
 
-All three can change an expectation, so they are tried on the MPC before the design.
-
-- **Q2 Does automation recorded by hand arrive unchanged?** Load a clip of a sample project from its own events (they hold pad pressure and more), then record a knob movement, change a note, compare.
-  If no: such a clip is refused, and the user decides.
-- **Q3 Can the loop of a clip be switched on and off?** The Lua API has no function for it. Does a clip with loop off stay so after a load? If no: switching is refused, and the user decides.
-- **Q4 Does it work on a CV track of type Drum?** If no: refused, and the user decides.
+- **Q2 Does automation recorded by hand arrive unchanged?** (E3) Partly tried: recorded events of two sample clips are identical after a load. Open: record a knob movement (needs the user), change a note, compare. If no: such a clip is refused, and the user decides.
+- **Q3 Can the loop of a clip be switched on and off?** (E2) No, not by script or file. A clip with its loop off stays so after a load; in an empty slot it comes back with the loop on. **For the user:** may switching be left out (proposed: yes, refused with the reason)? E2 of the intent names it only as part of "length and loop".
+- **Q4 CV of type Drum** (E7): yes, answered.
 
 ## Requirements
 
@@ -52,7 +49,7 @@ track, program or pad. With it a mark of the state read, which the change hands 
 | one note by start and pitch    | start: set, shift, towards a grid; pitch: set, transpose; pad    |
 |                                | probability 0 to 100; settings per note: set, switch off         |
 
-- Velocity, length, start and settings also take chance within a named limit. Start, end, loop range and loop on/off (Q3) of the clip can be set.
+- Velocity, length, start and settings also take chance within a named limit. Start, end and loop range of the clip can be set; loop on/off not (Q3).
 - Several changes apply in the order given. Units as 008/D10 and 048; positions count from the start of the content. Two equal notes are both taken, the answer gives the number (D29).
 - Muted notes and notes outside the played range are chosen only when named.
 - Settings per note, values as on the screen: Tuning coarse and fine -120 to +120; Cutoff, Resonance, Filter Env Amount, Env Attack, Decay, Release, Sample Layer 0 to 127; Pan 50L to 50R;
@@ -75,7 +72,7 @@ clip or loop makes audible.
 
 - Kept and read back before the load: all events, name, start, end, loop. Else nothing is loaded. Three per clip; states kept while bringing back count apart.
 - They can be listed (song, track, scene, clip name, time, notes) and brought back, by default the next one back in the open song; earlier song versions and unsaved projects only by naming.
-- Bringing back keeps the state before first, names it and says what the next "take that back" would bring; with nothing older, nothing changes. Also into an empty slot (D28, D45).
+- Bringing back keeps the state before first, names it and says what the next "take that back" would bring; with nothing older, nothing changes. Also into an empty slot, where the loop is on; the answer says so if it was off (D28, D45).
 - Clip not as the tool left it: nothing is loaded, the answer gives the mark; with that mark, after the user agrees, it is replaced. Clip already as the original: nothing is loaded.
 - Every answer after a change or bringing back says that Undo on the MPC is not a reliable way back, and that telling the assistant is (D37). `take_back_clip` stays for written clips (008/D15).
 
@@ -98,7 +95,7 @@ changing while playing; whether settings per note are heard; time signatures oth
 - [ ] **AK1** Drum, keygroup, plugin, MIDI, CV: one call leaves out, changes velocity, length, start and adds; all else equal (E1, E2, E3, E7; D2, D9) · e2e, once per type.
 - [ ] **AK2** Pitch, pad, ratchet, probability and every setting per note arrive (within 1/127) and are switched off again (E2; D9) · e2e, drum and plugin.
 - [ ] **AK3** Clip start, end, loop start, loop end as given, longer and shorter, last note before and after the loop end (E2; D41) · e2e.
-- [ ] **AK4** Loop on and off as given (E2; D9) · e2e; waits for Q3.
+- [ ] **AK4** Switching the loop is refused with the reason; a clip with its loop off keeps it off after a change (E2; D9) · e2e.
 - [ ] **AK5** Only velocity changed: start, end, loop, name as before, with a loop longer than the last note (E3; D41) · e2e.
 - [ ] **AK6** Automation of track, program, pad, muted and hidden notes and the selection are as before (E3; D18) · e2e, prepared clip.
 - [ ] **AK7** Automation recorded by hand is as before (E3) · e2e, recorded clip in the test project; waits for Q2.
@@ -107,7 +104,7 @@ changing while playing; whether settings per note are heard; time signatures oth
 - [ ] **AK10** Every choice and change, alone, combined, in order; chance within limit and near its share (E2; D8, D18) · `npm test`: calculation only, fixed chance.
 - [ ] **AK11** Every limit refuses or stops as above, a refusal sends nothing (E2; D19) · `npm test`: calculation; e2e: one refused value.
 - [ ] **AK12** Two equal notes are both changed and counted (E2; D29) · `npm test`: calculation.
-- [ ] **AK13** CV of type Drum: pads chosen and set by its map (E7) · `npm test` with a copy; on the device: waits for Q4.
+- [ ] **AK13** CV of type Drum: pads chosen and set by its map (E7) · `npm test` with a copy; on the device: the CV track of AK1.
 - [ ] **AK14** Reading shows all of the above, each kind of automation alone (E2; D17) · `npm test` with a copy that has all of it.
 - [ ] **AK15** "Take that back" after notes, and after length and loop, brings events, start, end, loop, name (E5; D25) · e2e.
 - [ ] **AK16** After two changes and a save the first original comes back, equal to the first copy; also into the deleted slot (E5; D4, D21) · e2e, the test deletes its own clip.
@@ -116,7 +113,7 @@ changing while playing; whether settings per note are heard; time signatures oth
 - [ ] **AK19** A note added after the change: refused, note still there; with the mark done, that state kept (E5, E6; D38) · e2e.
 - [ ] **AK20** Another clip there, same name too, is refused; a clip already as the original is not loaded (E5, E6; D38) · `npm test`, made-up MPC: same comparison as AK19.
 - [ ] **AK21** Same song name in two folders shares nothing; unsaved project and earlier song version only by naming (E5; D21) · `npm test`: needs other projects on the MPC.
-- [ ] **AK22** Into an empty slot: missing colour or launch setting is named, and that it cannot be taken back (E5; D28, D45) · `npm test` with a copy: a script cannot set them.
+- [ ] **AK22** Into an empty slot: missing colour or launch setting and a loop that was off are named, and that it cannot be taken back (E5; D28, D45) · `npm test` with a copy: a script cannot set them.
 - [ ] **AK23** Original cannot be written or read back: nothing is loaded (E5; D4) · e2e with a folder that cannot be written to.
 - [ ] **AK24** A note added after reading: refused, note still there (E6; D20) · e2e.
 - [ ] **AK25** Other number of events or name between copy and load, other song or track: refused; another clip changed: not (E6; D20, D39) · `npm test`, made-up MPC: the moment cannot be hit.

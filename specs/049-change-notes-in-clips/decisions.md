@@ -59,4 +59,7 @@ MPC Live III, firmware 3.11.0.12, 2026-12-30, trial script at tag `archive/049-c
 - Loading ignores `length`, sets the loop length to the last note rounded up to a bar, keeps loop start, clip start and end. A new clip gets the default end.
 - `SetClipLoopEnd(x)` sets the loop **length**; `SetClipLoopStart` moves the loop and keeps the length.
 - Screen values: tuning 0 to 1 is -120 to +120, pan 50L to 50R, level 0 to 100 %, the others 0 to 127.
-- **Not checked:** whether settings are heard, loading while playing, other time signatures, automation recorded by hand.
+- **Loop on/off** (2026-12-31): the Lua API has no function for it, a `loop` field in the file is ignored. An existing clip keeps its loop off after a load (the loop length still changes); a new clip from a file has it on.
+- **CV of type Drum** (2026-12-31): a changed clip arrives unchanged in the copy.
+- **Recorded events** (2026-12-31): a drum clip of Berlin-28 (11 468 events, 11 116 automation not marked `invented`) and a clip of Berlin-32 with program automation, loaded from their own events, are identical in the copy.
+- **Not checked:** whether settings are heard, loading while playing, other time signatures, a knob movement recorded during the test (recorded events of samples only).
