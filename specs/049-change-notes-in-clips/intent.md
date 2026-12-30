@@ -17,7 +17,8 @@ recorded.
 - **E2** Everything about the notes can change: leave some out or add some, how loud and how long they are, their timing, pitch or
   pad, ratchet, probability, the settings per note (tuning, filter, pan and so on), and the length and loop of the clip.
 - **E3** What I did not ask to change stays as it was, automation included. One exception: a note that gets its own level
-  also gets its own pan. If it had none, that is the centre, even if the pad is panned elsewhere, and the assistant says so.
+  also gets its own pan. If it had none, that is the centre, even if the pad is panned elsewhere, and the assistant says so. The other way round, a note that gets its own pan
+  also gets a level of its own, 100 % if it had none.
 - **E4** One Undo on the MPC takes the change back.
 - **E5** My original is kept on the laptop before anything changes, the last three per clip, and I can have it back later. If it
   cannot be kept, nothing changes.
