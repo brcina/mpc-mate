@@ -51,7 +51,10 @@ Collected on 2026-12-29, nothing decided.
 
 ### Open questions
 
-- Is the kind of drum among the 403 values, and can a drum of the DrumSynth be exchanged at all (the user thinks not)?
+- Is the kind of drum among the 403 values? The user guide (3.10, p. 441 to 443) gives each of the eight drums of `Multi` a setting "Model", "type of
+  drum sound emulated", with values that vary. Open: does it change the kind (hi-hat to snare) or only the variant of one kind? The user
+  thinks that a drum cannot be exchanged.
+- Which note plays which of the eight drums, and does that follow from the pads (D-2 = A03 = drum 3)?
 - Which number is which knob, and is the order the same in every preset and after a firmware update?
 - What does `presetEdited` mean? Or is a changed preset found by comparing the values with those of the preset?
 - Is a part of the database shipped with the tool? (It lies on the laptop, see [decisions.md](decisions.md).)
