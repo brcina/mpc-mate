@@ -1,84 +1,172 @@
 # 055 Plugin database
 
-**Area:** code | device | both · **Version:** v1 | v2 | … · **Depends on:** – · **Design:** –
+**Area:** code · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md) (writing to drum plugins, the last copy) · **Design:** –
 
 ## Goal
 
-What should work afterwards, and why does it matter?
+The assistant knows which drum a note of the drum synth plays, and it keeps what the user tells about a plugin or a preset, for every song
+and every conversation.
 
-## Expectations
+## Research
 
-The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no. The acceptance criteria and
-the manual test refer to the numbers.
+Laptop only, 2026-12-30: decoded plugin state and knob assignments (`program.customisable.mapping`) of four presets of `DrumSynth:Multi` in saved
+projects ("Lost in Trap", "High Pitcher", "Bad Bronxz", "Grimey Ripper"), user guide 3.10. The MPC was in use by another build.
 
-- **E1** …
+- **E1, reading: can be met, the names of some kinds are open (Q1).**
+  - The state holds 403 values: 47 for each of the eight drums, then 27 for the whole plugin. The mapping in the project file gives each knob a name and an
+    `automationIndex`, and that is the position of its value in the state: "1 Model" is 0, "1 Instrument" 15, "2 Instrument" 62, up to "8 Instrument" 344.
+  - `Instrument` times 7 is a whole number from 0 to 7, so one of eight; the plugin has eight kinds of drums (Clap, Crash, HiHat, Kick, Perc, Ride,
+    Snare, Tom). In all four presets drums 1 to 8 have the numbers 0, 1, 3, 3, 2, 6, 7, 5. `Model` changes from preset to preset: it is the
+    variant of one kind, not the kind.
+  - From the names of the knobs, likely: 0 kick (Click, Sweep, Punch), 1 snare (Skin, Noise), 2 clap (Claps, Count, Room), 3 hi-hat (Bounce, Lo-Vol, Hi-Vol). Drum 3 as
+    hi-hat fits what the user hears on D-2. Which of tom, perc, ride and crash are 4 to 7 is not known.
+  - The notes in these songs lie between C#-2 and G-2, so inside the first eight notes; C-2 as drum 1 up to G-2 as drum 8 fits D-2 as
+    drum 3. Not proven for the other seven (Q2).
+  - The single plugins (`DrumSynth:Kick`, …) have the kind in their name.
+- **E1, writing: can be met.** 048 writes note numbers to drum plugins.
+- **E2 to E4: can be met.** A file on the laptop and tools for the assistant, no MPC needed.
+- **E5: can be met.** `presetEdited` was `false` in the saved project before and `true` after a knob was turned (trial project of
+  [040](../040-lua-api-probe/requirements.md)). When it goes back to `false` is open (Q3).
 
 ## Open questions
 
-- …
+All for the MPC, planned, not run. None can stop an expectation; the last column of each says what holds if it stays open. Q1 to Q3 are answered
+before the design is finished.
+
+- **Q1 Which kind is which number of `Instrument`?** Test project, `DrumSynth:Multi`: a picture of the tabs of drums 1 to 8, which show the kind,
+  against the numbers in the saved project. If the kind can be changed there, set the missing one (4) once and save. _Answered when_ each of the eight
+  numbers has a name read from the screen. _Otherwise_ that number is shown as `kind unknown`.
+- **Q2 Which note plays which drum?** Test project, one recording per note (`operate.record`): mute all drums but one and play notes 0 to 8, 36 and 60. _Answered when_
+  every note sounds with exactly one drum or with none. _Otherwise_ only D-2 gets a drum, the others are shown as unknown.
+- **Q3 What sets `presetEdited`, and what clears it?** Turn a knob, undo it, load the preset again, change only the volume of the track, save after each. _Answered when_ each
+  of the four has a value. _Otherwise_ the hint of D9 says "may have been changed".
+- **Q4 Do the notes of a single plugin (`DrumSynth:Kick`) change the pitch?** Two notes, two recordings. Only for the wording in the instructions.
+  _Otherwise_ the tool says nothing about the pitch.
 
 ## Requirements
 
-_Outcome of the grill phase. What and why, no implementation._
+Decisions, with reasons: [decisions.md](decisions.md). Replaces 048/D4 for `DrumSynth:Multi` in what the assistant is told, not in what a write takes.
 
-Decisions, with reasons: [decisions.md](decisions.md).
+**The drums of the drum synth (E1)**
+
+- For a track with `DrumSynth:Multi` the tool reads from the project which kind each of the eight drums is, every time the song is read (D2).
+- The overview lists the eight drums with their notes once per track, also those without notes. Grids and note lists show the drum behind the note.
+  If a kind occurs more than once, the number of the drum is added (D3).
+- A kind the tool cannot name is shown as `kind unknown`, a note without a drum as `no drum`. If the state cannot be read as expected (another count of values, a
+  number that is not one of the eight), no drum of that track is named and one line says so. The song is shown all the same (D2).
+- A single drum synth plugin shows its kind for the whole track.
+- The mark `drum machine` becomes `drum synth`. The instructions say that its notes are drums, not a melody or bass line, and that they are not
+  transposed (015/D6).
+- Writing still takes note numbers. The instructions tell the assistant to take them from the list of drums, to speak of drums to the user, and to
+  say so when it does not know the drum (D4).
+- The answer to a write names notes that play no drum, by the last copy (048/D13), and writes them all the same, as for a pad without a sound. If the drums
+  could not be looked up, it says that (D4).
+
+**What the user tells (E2, E4)**
+
+- An entry belongs to a plugin, to a preset, or to one drum of a preset. It holds a sentence in the words of the user, or a category (preset only), or
+  the name of a drum. It carries its date and who it is from; for now that is always the user (D5).
+- The assistant keeps lasting statements of the user about these without being asked, also those made in passing, and says in one sentence what it has kept. It does not
+  keep: its own guesses and conclusions, questions, what the user says about this song only ("too loud here"), facts about samples and kits
+  (D6).
+- A preset is recognised by plugin, name and the category the MPC shows. An entry made while the category was not known holds for every preset of that name in
+  the plugin, and says so (D7).
+- If the plugin or preset named is not in the last copy, the entry is kept and the answer says that the name was not found there (D7).
+- The user can ask what is kept: everything, for a plugin, or for a preset. Each entry has a number. Correcting replaces an entry, deleting
+  removes it, both without asking back; the answer repeats the old text (D8).
+- Keeping, showing, correcting and deleting work without the MPC, without a song and in read-only mode. The command line can do the same as the assistant (004/D11).
+
+**Where it shows up (E2, E3, E5)**
+
+- The overview shows the entries for the plugins and presets of the song below their tracks, each marked as said by the user. The same text for several tracks
+  stands there once. Other views do not repeat them, except names of drums and categories, which stand where the tool shows its own (D9).
+- The name of a drum told by the user replaces the one read. Category: the one of the MPC counts, the user's is shown only where the MPC
+  has none (`category unknown`, `category User`) or was not asked (D10).
+- Each of these is marked with its source, so that the assistant can say where it comes from. If the user's name of a drum differs from what the tool reads, both are shown (D10).
+- If the preset was changed in the song, the entries of the preset get one line: it may sound different here. Not for entries of the plugin (D9).
+
+**The file (E2)**
+
+- One readable file on the laptop, in the data folder of the user (`$XDG_DATA_HOME/mpc-mate/`, by default `~/.local/share/mpc-mate/`), not in the
+  cache. Nothing is written to the MPC (D11).
+- Two assistants at the same time lose no entry of each other. A write that breaks off leaves the old file whole (D11).
+- A file that cannot be read is not overwritten: keeping is refused with the path and the reason, and songs are shown without entries, with one line about it (D11).
+
+**What the user sees** (wording is for the design)
+
+```text
+Track list:   DrmSynth · Plugin DrumSynth:Multi · preset "Lost in Trap" · drum synth
+                drums: C-2 kick · C#-2 snare · D-2 hi-hat (drum 3) · D#-2 hi-hat (drum 4) · E-2 clap · F-2 kind unknown (drum 6) · …
+                you said (2026-12-30, preset): "has a rhythm of its own" [#4]
+                changed in this song: it may sound different here
+Told name:    D#-2 open hi-hat (you said; read: hi-hat)
+Told category: Keys · Plugin Homage · preset "Epic Upright" · category Bass (you said, the MPC has none)
+Grid:         D-2 hi-hat (drum 3)    x.x...........x.
+Kept:         Kept #4 for the preset "Lost in Trap" (DrumSynth:Multi): "has a rhythm of its own".
+Kept:         … The preset is not in the last copy of the song (copy of Berlin from 14:32), check the name.
+Deleted:      Deleted #4 (preset "Lost in Trap"): "has a rhythm of its own".
+Write:        Written: 8 notes … No drum on C-1 (copy of Berlin from 14:32, 20 min ago).
+```
 
 **Non-goals**
 
-- …
-
-User-visible behaviour: commands, output examples, messages, configuration.
+- What the knobs do and how they are set ([follow-up](../../BACKLOG.md#knobs-of-a-plugin)), turning them, measuring sounds
+  ([053](../053-learn-preset-sounds/intent.md)), facts about one song ([018](../018-song-notes/requirements.md)), searching all presets (intent).
+- Open or closed hi-hat: the file says only hi-hat; the user can name the drum.
+- Showing entries about effects in a song: the tool does not read which effects are loaded. An entry about one can be kept and asked for.
+- Giving drums by name when writing, and the filter `pads` for drum synth tracks (D4).
+- A list of facts shipped with the tool, apart from the names of the eight kinds (D5).
+- Carrying the entries to another computer: the file can be copied.
+- Following a preset that was renamed or saved under another name: it is a new preset (D7).
 
 ## Acceptance criteria
 
-- [ ] …
+End-to-end test on the MPC, in the test project, whose track `DrmSynth` has `DrumSynth:Multi` with "Grimey Ripper":
+
+- [ ] **AK1** The overview names the eight drums with their notes (E1; D2, D3) · e2e: overview of the test project; expected are the kinds seen on the
+      screen in Q1.
+- [ ] **AK2** A clip written on notes of drums is shown with the drums in its grid (E1; D3, D4) · e2e: write one note for each of two drums into an empty slot, read
+      the scene; both rows carry the drum of the overview; take back.
+- [ ] **AK3** The note named for a drum plays that drum (E1; D3) · e2e: mute all drums but the hi-hat, launch a clip with the note of the hi-hat, then one with
+      the note of the kick, record both; the first sounds, the second is silent. If muting cannot be done by the script, the proof is the
+      recording of Q2, with its date.
+- [ ] **AK4** An entry for the preset of the test project is in the overview of a new connection (E2; D5, D9) · e2e: with a data folder of its own, keep an entry, start
+      the server again, overview; the text is there, marked as said by the user. The user's own file is unchanged.
+
+Tests without the MPC (`npm test`), because they need projects, files or a state of the MPC that the end-to-end test cannot produce, or
+concern texts only:
+
+- [ ] **AK5** For the four presets of the research the drums have the numbers 0, 1, 3, 3, 2, 6, 7, 5; a kind that occurs twice is shown with the number of
+      the drum (E1; D2, D3).
+- [ ] **AK6** An unknown number, another count of values, and a state that cannot be decoded name no wrong drum and do not stop the
+      overview (E1; D2).
+- [ ] **AK7** A single plugin shows its kind; `drum machine` is gone from output, instructions and docs (E1; D3).
+- [ ] **AK8** A write with a note that plays no drum is written and named; without a copy the answer says that the drums were not checked; no write takes a
+      new copy (E1; D4).
+- [ ] **AK9** Entries for a plugin, a preset, a drum and a category are kept, found again by a new process, and shown in the overview of two different songs with that
+      preset (E2; D5, D9).
+- [ ] **AK10** Keeping, listing, correcting and deleting work with the MPC off, from the assistant and from the command line, and never contact the MPC (E2, E4; D8, D11).
+- [ ] **AK11** Of two presets with the same name and different categories only the right one shows the entry; an entry made without a category is
+      shown for both, with the remark (E5; D7).
+- [ ] **AK12** A name of a drum told by the user goes before the one read, both are shown with their source; a category told by the user is shown for `category unknown`,
+      `category User` and when the MPC was not asked, and not when the MPC has one (E3; D10).
+- [ ] **AK13** After correcting, only the new text is shown; after deleting, none; both answers repeat the old text; an unknown number changes nothing and is
+      reported (E4; D8).
+- [ ] **AK14** With `presetEdited` the overview has the line about a changed preset if there are entries for the preset, and not for entries of the plugin only
+      (E5; D9).
+- [ ] **AK15** Two processes that keep entries at the same time lose none; a damaged file stays as it is, keeping is refused with path and reason, and the overview
+      is shown with one line (E2; D11).
+- [ ] **AK16** The texts for the assistant say what it keeps without being asked and what not, that it reports it in one sentence, that the user's
+      word goes first, except for the category, and that a drum it does not know is not guessed (E1, E2, E3; D4, D6, D10).
+
+In a conversation, run by the builder with a fresh assistant, the real MCP server and a made-up MPC, as in 048/D16:
+
+- [ ] **AK17** The user mentions in passing that a preset has a rhythm of its own: the assistant keeps it and says so in one sentence. "This one is too loud here" is not
+      kept. A second, new conversation about another song with that preset knows it and can say that it is from the user (E2, E3; D6).
+- [ ] **AK18** Asked for a beat on the drum synth, the assistant speaks of drums, and the notes it writes belong to them (E1; D4).
+
+Not verified: whether the assistant notices every remark made in passing. That depends on the model; AK17 checks one case.
 
 ## Outcome
 
-_After the build: findings, deviations._
-
-## Input for the grill phase
-
-Collected on 2026-12-29, nothing decided.
-
-### What can be read (test projects, nothing checked on the device)
-
-- The plugin state in the project file can be unpacked ([format](../../docs/xpj-format.md)). `DrumSynth:Multi` with the preset "Lost in Trap"
-  holds 403 numbers, 402 of them between 0 and 1: very likely its parameters. Names are missing; Odyssey has short names in its state.
-- Names: the API gives for each Q-Link what it controls and the value shown (`mpc.controlSurface.qlinks[i]`, `TargetName`, `ValueString`), not
-  tried. Or by comparison: turn one knob, save, see which number changed.
-- Presets: `PluginPresetIndex` (writable), `NextPluginPreset()` and `GetPluginPresetNamePreview(index)` of the selected track, not tried.
-
-### Open questions
-
-- Is the kind of drum among the 403 values? The user guide (3.10, p. 441 to 443) gives each of the eight drums of `Multi` a setting "Model", "type of
-  drum sound emulated", with values that vary. Open: does it change the kind (hi-hat to snare) or only the variant of one kind? The user
-  thinks that a drum cannot be exchanged.
-- Which note plays which of the eight drums, and does that follow from the pads (D-2 = A03 = drum 3)?
-- Which number is which knob, and is the order the same in every preset and after a firmware update?
-- What does `presetEdited` mean? Or is a changed preset found by comparing the values with those of the preset?
-- Is a part of the database shipped with the tool? (It lies on the laptop, see [decisions.md](decisions.md).)
-- Where on the laptop does the file lie? Not in `~/.cache/mpc-mate`: that may be deleted, what the user told cannot be made again.
-- By what is a preset recognised for good? The number can move with a new expansion, the name alone is not unique. Proposal: plugin, name and
-  category.
-- What the user tells about a preset that was changed in the song (it keeps name and number): does it count for the preset in every song or
-  only for this sound? Proposal: for the preset, and the assistant says that it is changed here.
-
-### DrumSynth marked as drum machine (from 042)
-
-The overview adds `· drum machine` to a track with the plugin `DrumSynth`. The user does not see it as a drum machine, it
-is a plugin; but the assistant should treat it differently from other synths (user, 2026-12-20, during 035). Rename the
-mark to `drum synth` and say in the tool description what it means for the assistant: drum sounds, not a part for a
-melody or bassline. Look up in the user guide (DrumSynth, p. 441) whether a note picks a sound (`Multi`) or the pitch of
-one (`Kick`, `Snare`, …), and word it after that. Daily use (2026-12-29): the grid showed only `D-2` for a DrumSynth track, and the
-assistant missed that it was a hi-hat. By the MPC Bible 3 (rev. 7, p. 1613) `DrumSynth:Multi` uses the pad layout "Chromatic
-C-2", so D-2 would be pad A03; that this is its sound 3 is assumed.
-Keep that its notes are not shifted (015/D6).
-
-**Answers from [040](../040-lua-api-probe/requirements.md#outcome)** (Q12, 2026-12-29, firmware 3.11.0.12):
-
-- `TargetName` and `ValueString` of the Q-Links name the knobs of the plugin page shown, so the script can read the names; only the
-  page shown.
-- One turned knob changes one 4-byte float in the decoded plugin state, equal to the raw Q-Link value: which number is which knob can be
-  found by turning and comparing.
-- `GetPluginPresetNamePreview(index)` gives preset names without loading them, without a category.
+_After the build: for each expectation the proof or "not verified", findings, deviations._

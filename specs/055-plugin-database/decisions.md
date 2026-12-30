@@ -39,3 +39,40 @@ Challenged again:
   presets). Proposal: a spec of its own, once [061](../061-change-settings/intent.md) needs them.
 - **Cheaper: the memory of the assistant itself?** It holds only for that one assistant and is not tied to the preset. The same reason as in
   [018](../018-song-notes/requirements.md).
+
+## Answers of the user (2026-12-30)
+
+- **E1 to E5 are approved.** The knobs (old E6) are taken out and become a [follow-up](../../BACKLOG.md#knobs-of-a-plugin) for a spec of their own.
+- **What the user says about a preset also holds in the song in which it was changed**, with the hint (E5).
+- **The assistant also keeps what is explained in passing**, reports it in one sentence, and it can be deleted (E2, E4).
+
+## Requirements
+
+D1 is the user's; D2 to D11 are decided by the assistant, unless an entry names the user.
+
+- **D1 No knobs in this spec** (user, 2026-12-30). — _because_ they cost the most and no finding of daily use asks for them. [061](../061-change-settings/intent.md)
+  names this spec as the condition for the knobs of plugins; from now on that is the follow-up.
+- **D2 The kind of each drum is read from the project, not told and not taken from a table per preset.** What cannot be read is unknown, not guessed. —
+  _because_ the file has a parameter "Instrument" per drum ([research](requirements.md#research)), so it is right for every preset, also one of
+  the user. Instead of: assuming the same order for all presets, which fits the four seen but would be wrong without a sign if one differs.
+  The number of values is checked, as a firmware update may move them.
+- **D3 The drum stands behind the note, with the number of the drum only if a kind occurs twice.** — _because_ the user asked for "D-2, hi-hat", and two hi-hats
+  could not be told apart otherwise. All eight are listed in the overview, so that a beat can be written on drums that have no notes yet.
+- **D4 Writing keeps note numbers; a note without a drum is written and named.** Follows 048/D2 and D13, replaces the "until 055" of 048/D4. Instead of:
+  drums by name in the write. — _because_ the assistant has the list and names would be ambiguous with two hi-hats.
+- **D5 Entries are sentences, plus two fixed kinds: category and name of a drum.** — _because_ the tool has to compare these two with what it reads itself (E3); everything else only
+  the assistant reads. Each entry has a source from the start, so that 053 can add measured ones. No list is shipped: nobody would maintain it.
+- **D6 Kept are lasting statements of the user about a plugin or preset, also in passing** (user, 2026-12-30). What is said about this song only is not, nor
+  what the assistant concludes itself (assistant). — _because_ a wrong entry follows the user into every song, and a guess of the assistant would come back
+  as the word of the user. Facts of a song belong to 018.
+- **D7 A preset is plugin, name and category of the MPC, not its number.** — _because_ the number moves with an expansion (052/D9) and the name alone is not
+  unique ("Spit Bass"). Without a category an entry holds for all of that name: rather shown once too often, with a remark, than lost. An unknown name is kept with a remark, not
+  refused, as the MPC may be off or another song open.
+- **D8 Correcting and deleting happen at once, the answer repeats the old text.** — _because_ the user has asked for it, and with the old text it can be
+  kept again. No question per step, as in 046/D16.
+- **D9 Entries stand in the overview only, the hint about a changed preset only at entries of the preset.** — _because_ every conversation starts with the overview
+  (004/D8), and repeating them costs tokens at every view. A plugin does not sound different because a preset was changed.
+- **D10 The user goes first, except for the category** (user, 2026-12-29), and a contradiction stays visible. For `category User` the entry of the user counts, as announced in
+  052/D7. — _because_ the assistant could not say where something comes from if only the winner were shown.
+- **D11 One file in the data folder of the user, not in the cache and not in the configuration.** Adds a third folder to 003/D13. — _because_ the cache may
+  be deleted, and what was told cannot be made again; the configuration is written by hand. A damaged file is never overwritten, for the same reason.

@@ -124,10 +124,13 @@ Seen: Hype, Bassline, OPx-4, DrumSynth:Multi (AIR), Utopia, Homage, Feel It (Nat
 The plugin state (`state`) is packed, not unreadable (2026-12-29, one project; one knob checked on the device): `<bytes>.<text>` in the base64
 variant of JUCE (alphabet `.A–Za–z0–9+`, lowest bit first). For the AIR plugins looked at, the bytes start with `ACVS`, mostly followed by the plugin's
 name; `DrumSynth:Multi` has a count (403) at byte 76 and then as many 32-bit floats (little endian), 402 of them between 0 and 1, presumably
-the parameters: one turned knob changed one float, equal to the raw Q-Link value (040/Q12, firmware 3.11.0.12). Names of the parameters are not in it, except short ones in Odyssey. The tool does not read the state yet. The name of the
+the parameters: one turned knob changed one float, equal to the raw Q-Link value (040/Q12, firmware 3.11.0.12). Names of the parameters are not in it, except short ones in Odyssey. The tool does not read the state yet.
+For `DrumSynth:Multi` (4 presets, 2026-12-30, laptop only) the names are in `program.customisable.mapping`: each entry has a `name` ("3 Instrument") and an
+`automationIndex`, the position of its float in the state; its own `value` stayed 0. Each of the eight drums has 47 floats, then 27 follow for the whole
+plugin. Float 15 of a drum, "Instrument", times 7 is its kind (0 to 7; the names are not checked on the device), float 0, "Model", the variant. The name of the
 loaded preset is in
 `program.plugin.plugin.presetName` (all plugin tracks of the 5 sample projects have it). `presetEdited` is next to it;
-its meaning is not verified. `category` there is only "Synth" or empty, not the preset's category.
+it was `false` before and `true` after a knob was turned (trial project of 040); what clears it is not checked. `category` there is only "Synth" or empty, not the preset's category.
 
 `program.plugin.plugin.programNumber` is the position of the preset among the `.xpl` files of the plugin, counted from 0
 (2026-12-29, az0x 5.0.18): the factory presets in name order, then those of the expansion, then those saved by the user.

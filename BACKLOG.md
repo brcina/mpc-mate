@@ -47,6 +47,15 @@ factory presets). A sound such as "warm" is only found if the name or the catego
 [053](specs/053-learn-preset-sounds/intent.md). Open: how the list stays current, as a new expansion moves positions.
 The user has favourite presets on the MPC, they should be read as well (user, 2026-12-29). Not checked: where the MPC keeps them.
 
+### Knobs of a plugin
+
+For the drum synth the assistant can tell what the knobs that matter do and how they are set in the song (user, 2026-12-30, taken out of
+[055](specs/055-plugin-database/decisions.md) for a spec of its own later). [061](specs/061-change-settings/intent.md) needs it before it can turn
+knobs of plugins. Known: the project file names each knob and says where its value lies in the plugin state ([format](docs/xpj-format.md)). Open: what
+a value means in the unit of the screen, and whether other plugins have the same names.
+
+Occasion: 061 is to change knobs of plugins, or the user asks how a sound is set.
+
 ### Open a project on the MPC from outside
 
 The user asked the assistant to open a project for them (device check of 052, 2026-12-29); `mpc-mate` has no way to do it. Not checked:
