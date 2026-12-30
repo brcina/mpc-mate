@@ -157,6 +157,7 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 
 ### Unsorted
 
+- [ ] [Compare a changed clip with the original](BACKLOG.md#compare-a-changed-clip-with-the-original)
 - [ ] [Save and current project through the Lua API](BACKLOG.md#save-and-current-project-through-the-lua-api)
 - [ ] [When the user reads the code, and when not](BACKLOG.md#when-the-user-reads-the-code-and-when-not)
 - [ ] [Split src/source.ts](BACKLOG.md#split-srcsourcets)

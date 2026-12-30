@@ -6,6 +6,14 @@ A follow-up that grows gets a spec (`npm run new-spec`) and moves out of here.
 
 ## Ideas, not started
 
+### Compare a changed clip with the original
+
+The new version of a clip next to the original in a free scene, then the user decides which one stays
+([049](specs/049-change-notes-in-clips/decisions.md), D5 and D15, user, 2026-12-30). The trial clip is deleted only if
+the tool made it and it is unchanged.
+
+Occasion: Undo and the kept original are not enough to judge a change.
+
 ### Watch for new MPC versions automatically
 
 The release notes of Akai (`https://www.akaipro.com/mpc-release-notes/`) cannot be fetched by a program, the page needs

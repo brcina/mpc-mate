@@ -52,6 +52,8 @@
   is changed. Afterwards the assistant says briefly what it changed. A trial clip (D5) is made only when the user wants to compare. A clip of
   the user is deleted only when the user says so. Replaces D6 and D13. — _because_ the user does not want to be asked, and a change is
   heard at once.
+- **D15 No comparing with a trial clip in this spec** (user, 2026-12-30): goes to the follow-ups. Drops D5, the trial clip of D12 and D14, and
+  the trial clip in the checks of D7. — _because_ it is not part of changing a clip, and one Undo and the kept original bring the old version back.
 
 **Answered by the device test** (MPC Live III, firmware 3.11.0.12, `mpc-mate-test`, 2026-12-30). Files loaded with
 `mpc.project.Load` from a trial script (tag `archive/049-change-notes-in-clips`), compared with a fresh copy, screen read over
