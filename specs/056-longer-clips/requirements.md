@@ -1,6 +1,6 @@
 # 056 Longer clips
 
-**Area:** both · **Version:** v2 · **Depends on:** – · **Design:** –
+**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md) (same files, D6) · **Design:** [design.md](design.md)
 
 ## Goal
 

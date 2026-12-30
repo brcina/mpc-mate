@@ -26,3 +26,5 @@ Left to the assistant (user, 2026-12-30): keep it small, all notes of a part bel
   is the measured length (D1), not a known limit of the MPC.
 - **D5 The protocol number goes up by one.** Why: an installed older script refuses more than 64 beats as a malformed request; the user has to be told
   that the script is outdated instead (AI requirements review).
+- **D6 Built after 048.** Why: 048 changes the same places and its branch already compares clip lengths in the end-to-end test; and once the script with the new
+  protocol number (D5) is on the MPC, a branch with the old number no longer reaches it ([design.md](design.md#what-depends-on-other-specs)).
