@@ -8,10 +8,7 @@ What should work afterwards, and why does it matter?
 
 ## Expectations
 
-The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no. The acceptance criteria and
-the manual test refer to the numbers.
-
-- **E1** …
+E1 to E5 in [intent.md](intent.md), waiting for the approval of the user. What was found so far: [decisions.md](decisions.md).
 
 ## Open questions
 
