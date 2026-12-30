@@ -52,6 +52,14 @@
 - **D15 If the copy has the track with another type than the MPC, the track counts as not in the copy** (assistant, from the requirements
   review).
 
+**Design (assistant, 2026-12-30)**
+
+- **D16 No manual test; that the assistant speaks of pads and sounds is checked in a conversation** between a fresh assistant and the real MCP server with
+  a made-up MPC. — _because_ new specs have no manual test any more (`docs/process/build.md`), and what is checked are the texts for the assistant. That the clip
+  arrives on the MPC is checked by the end-to-end test.
+- **D17 A CV track of type Drum counts as a drum kit for key and transposition too**: its notes are left out of the key estimate, and no transposition is shown. —
+  _because_ its notes stand for pads, not for pitches; the same as for drum kits and drum plugins.
+
 **Answered by the device test (2026-12-29)**
 
 - **Q1** Which pads have a sound, without a copy: D2.

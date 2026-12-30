@@ -1,6 +1,6 @@
 # 048 Write on every track type
 
-**Area:** both · **Version:** v2 · **Depends on:** – · **Design:** –
+**Area:** both · **Version:** v2 · **Depends on:** [065](../065-e2e-screenshot/requirements.md) (same files of the end-to-end test) · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -9,8 +9,8 @@ only plugin tracks are written to, so every beat has to be played in by hand.
 
 ## Expectations
 
-The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no. The acceptance criteria and
-the manual test refer to the numbers.
+The result of [intent.md](intent.md), taken apart: what the user can try and answer with yes or no. The acceptance criteria
+refer to the numbers.
 
 - **E1** I ask for a beat on my drum kit, and it is there as a new clip.
 - **E2** For a drum kit the assistant speaks of pads and sounds, not of note numbers.
@@ -133,7 +133,7 @@ Tests without the MPC:
       the MPC (D3).
 - [ ] The texts for the assistant and the user name the track types and the pads, and "plugin tracks only" is gone (E2; D3, D6).
 
-Manual test, in a conversation with the assistant:
+In a conversation, run by the builder with a fresh assistant, the real MCP server and a made-up MPC (D16):
 
 - [ ] Asked for a beat, the assistant suggests it with pads and sounds and writes it after the yes (E1, E2; D3).
 
