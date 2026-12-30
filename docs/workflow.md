@@ -144,7 +144,7 @@ summary with a number to point to.
 
 flowchart TB
   go["Take the top card<br/>in E2E checks"] --> check["Spec check by a small AI model:<br/>what is unclear?"]
-  check --> e2ec["A separate agent writes<br/>the end-to-end checks,<br/>they fail"]
+  check --> e2ec["A separate agent writes<br/>the end-to-end checks,<br/>they fail on the MPC"]
   e2ec --> code["Code and tests,<br/>part by part"]
   code --> air["Review by a second AI,<br/>per part if large,<br/>none if tiny and harmless"]
   air --> e2e["npm run e2e on the MPC"]
@@ -170,7 +170,7 @@ flowchart TB
   class done result
 ```
 
-The [end-to-end test](process/build.md#end-to-end-test) runs once, after the user's yes, with the groups that
+The [end-to-end test](process/build.md#end-to-end-test) runs after the user's yes, before the code (the new checks fail) and at the end of the build, with the groups that
 check the spec.
 
 After every three specs the [process log](process-log.md) is read together: at most one change to the workflow, with its reason.

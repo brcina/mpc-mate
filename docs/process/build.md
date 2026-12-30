@@ -16,8 +16,9 @@ build of that spec. The build branch is called `spec/NNN-short-title`, each buil
 (`npm install` there first).
 
 **The end-to-end checks come before the code.** A separate agent writes them from `requirements.md` and `design.md` alone;
-the build starts with unit tests (`npm test`, made-up MPC) that fail. A code change is proven by `npm test`; the
-end-to-end checks run on the MPC [once, at the end of the build](#end-to-end-test). The builder does not change a check to make it
+they then run on the MPC [before any code is written](#end-to-end-test) and must fail: this proves that they check what
+the spec asks to implement (user, 2026-12-30). The build starts with unit tests (`npm test`, made-up MPC) that fail. A code
+change is proven by `npm test`; the end-to-end checks run on the MPC again at the end of the build. The builder does not change a check to make it
 pass: if it thinks one is wrong, it says why in `decisions.md`. A test that never failed proves nothing.
 
 **Spec documents change on `main` only**, in commits of their own, never together with code. When the spec check, the
@@ -160,11 +161,14 @@ finding: the assistant then runs its test without and with the fix. The file is 
   `npm run e2e -- --only "Screen,Take back"`, Install runs with them. These are the groups the spec adds or changes and
   those named in its "Stages". That a change breaks something another group checks is then not noticed: the risk is
   accepted. The whole test runs when the user asks for it.
-- **When:** once per spec, at the end of the build (user, 2026-12-30). Not after a code change, not after review fixes and
+- **When:** twice per spec. First in "E2E checks", on the branch that holds the new checks and no code of the spec: every
+  new check fails, and for the reason the spec gives, not because of the setup. A check that passes there proves nothing and
+  is rewritten, unless its criterion asks that something stays as it is; that reason goes into `decisions.md`. Then once at
+  the end of the build, where they pass (user, 2026-12-30). Not after a code change, not after review fixes and
   not again before the pull request: `npm test` covers those. No second run for review fixes either, also not for one that
   writes on the MPC: the risk that something breaks is accepted (user, 2026-12-30). Any other further run is an exception,
   for what only the device can show.
-- **Who:** the assistant, after the user's yes, for the run at the end of the build and for each further one. The user can
+- **Who:** the assistant, after the user's yes, for each run: before the build, at its end and each further one. The user can
   start it by hand at any time.
 - **Once per computer:** the password of the MPC's screen, in `MPC_SCREEN_PASSWORD` or as `MPC_SCREEN_PASSWORD=…` in `.env` of the
   repo (a worktree also takes the one of the main folder). `node tools/e2e/whole.ts` checks from outside what one run cannot: a
