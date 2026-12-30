@@ -19,8 +19,8 @@ On the laptop, 2026-12-30: code, SDK, manuals, sample projects. Then T1 and T2 o
 
 - **E1** Yes, as far as known. The limit is only ours: 64 beats in the tool and in the script. The MPC holds longer clips: in Berlin-35 a loop ends at beat
   1820 (455 bars). A clip longer than its sequence plays to its loop end (same project: 16 bars in a sequence of 8,
-  [file format, 7.1](../../docs/xpj-format.md)). A script sets such a length (T1). More
-  than 256 notes do not arrive in time (T2).
+  [file format, 7.1](../../docs/xpj-format.md)). A script sets such a length (T1). 512 notes
+  and more do not arrive in time (T2); between 256 and 512 nothing was measured.
 - **E2** Yes. T1 found no limit up to 40 000 beats. An error the MPC raises is reported today, with its reason, and the clip is removed again. That the MPC shortens a clip
   without an error was not seen; the script could not see it, the API has no function that reads the length of a clip.
 
@@ -80,17 +80,21 @@ matters in use. Not looked at: the screen and playback; lengths above 40 000 bea
 
 Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D11 and the longest length of 035.
 
-- A new clip is as long as given in whole beats, from 1 beat, without an upper limit of ours, in `write_clip` and with `--beats` (D1).
+- A new clip is as long as given in whole beats, from 1 to 40 000, in `write_clip` and with `--beats` (D1). 40 000 is the longest length
+  measured on the MPC (T1), checked in the tool and in the script.
 - Clip end and loop end are both at that length, also if the notes end earlier or the sequence is shorter (D2).
 - Every note still has to start and end inside the new clip.
-- If the MPC raises an error for the length, no clip is left behind and the answer says that the MPC is the reason (D4). T1 found no limit, so the tool has no
-  number of its own and names no longest length.
+- A longer clip is refused before anything is sent; the answer names 40 000 beats as the longest length tried on the MPC (E2; D4).
+- If the MPC raises an error for the length, no clip is left behind and the answer says that the MPC is the reason (D4).
 - The number of notes per write stays at 256 (D3, T2). More notes are refused as today, nothing is cut.
-- The description of `write_clip`, the help of `--beats` and [usage](../../docs/usage.md) no longer say 64 beats.
+  As a clip is written in one request, it gets at most 256 notes. This limit is ours, not the MPC's: the Ready report says so.
+- The protocol number of script and tool goes up by one (D5).
+- The description of `write_clip`, the help of `--beats` and [usage](../../docs/usage.md) no longer say 64 beats. The description and usage no
+  longer say that a write takes well under a second: with many notes it takes a few seconds (T2).
 
 **Non-goals**
 
-- Making clips longer that are already there (intent); that is [049](../049-change-notes-in-clips/requirements.md). Its limit of 64 beats goes too (T1),
+- Making clips longer that are already there (intent); that is [049](../049-change-notes-in-clips/requirements.md). Its limit of 64 beats becomes 40 000 too,
   changed in the spec that is built second.
 - Other time signatures than 4/4 (intent).
 - Taking the length from the sequence or from the notes (D2).
@@ -107,10 +111,14 @@ It runs once, at the end of the build ([build.md](../../docs/process/build.md#en
 - [ ] **AK3** A clip of 40 000 beats, the longest of T1, is written as asked (E1; D1) · e2e, as AK1.
 - [ ] **AK4** A length the MPC does not take: the answer names the MPC as the reason; the slot is empty and all other clips are as before (E2; D4) · `npm test` with a
       simulated MPC that raises an error, as the real one gives no occasion (T1).
-- [ ] **AK5** A clip of 128 beats with 256 notes: all are in the copy and the answer came in time (E1; D3) · e2e, the time is in the report.
+- [ ] **AK5** A clip of 128 beats with 256 notes: all are in the copy and the answer came within 5 s (`COMMAND_SECONDS`) (E1; D3) · e2e, the time is in the report.
 - [ ] **AK6** One note more than allowed is refused with the limit, the project is unchanged (E1; D3) · e2e.
-- [ ] **AK7** 0 beats, 1.5 beats and a note that ends after beat 128 of a clip of 128 beats are refused, and nothing is sent (E1; D1) · `npm test`, calculation only.
-- [ ] **AK8** No text for the assistant or the user names 64 beats as the longest clip (E1; D1) · `npm test` for the tool description and the help; usage is read in the review.
+- [ ] **AK7** 0 beats, 1.5 beats, 40 001 beats and a note that ends after beat 128 of a clip of 128 beats are refused, and nothing is sent; for 40 001 the
+      answer names 40 000 (E1, E2; D1, D4) · `npm test`, calculation only. The script refuses 40 001 beats too · `npm test` with a simulated MPC.
+- [ ] **AK8** No text for the assistant or the user names 64 beats as the longest clip or says that a write takes well under a second (E1; D1) · `npm test`
+      for the tool description and the help; usage is read in the review.
+- [ ] **AK9** A script and a tool of different protocol numbers: the answer says that the script is outdated, not that the request is malformed; nothing
+      is written (E1; D5) · `npm test` with a simulated MPC. The end-to-end run uses the new script.
 
 ## Outcome
 
