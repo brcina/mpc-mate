@@ -89,9 +89,9 @@ Buses and outputs are also listed as tracks.
 | Field           | Meaning                                     |
 | --------------- | ------------------------------------------- |
 | `name`          | Track name, also the key in the clip matrix |
-| `volume`        | 0…1 (fader position)                        |
-| `pan`           | 0 = left, 0.5 = centre, 1 = right           |
-| `mute`          | muted                                       |
+| `volume`        | Not the fader; 1.0 in all sample projects   |
+| `pan`           | Not the mixer; 0.5 in all sample projects   |
+| `mute`          | Not the mixer; `false` also on muted tracks |
 | `transposition` | Transposition in semitones                  |
 | `velocityScale` | Track Velocity as a factor (`0.7` = 70 %)   |
 | `program.type`  | Program type, see table                     |
@@ -111,6 +111,10 @@ Buses and outputs are also listed as tracks.
 | 10             | Input 📘                    | –             | not seen     |
 
 A typical project has ~35 entries, of which only 6–8 are real instruments; the rest are buses and outputs.
+
+**The mixer is `program.mixable`** (2026-12-30, 8 projects; the tool does not read it yet, [060](../specs/060-read-mix/requirements.md)): `volume`, `pan` (0 left, 0.5 centre, 1 right),
+`mute`, `solo`, `sends`, `audioRoute`, `inserts`. The fader in dB is 40 × log10(`volume`) + 6.02: 0.47269 is stored where the Track Mixer showed -7.02 dB, and 0.70795 is the
+default, 0.00 dB. ⚠️ One value measured on the device. `audioRoute.destination`: 0 the track (pads), 1 a submix, 2 an output, `audioRouteSubIndex` counts from 0. Each pad has a `mixable` too.
 
 ### 4.1 Plugin tracks (type 3) ✅
 
