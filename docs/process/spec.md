@@ -208,6 +208,9 @@ Introduced with 015 (2026-12-05): 20 findings, 17 real, on a spec that had just 
   New terms go into the glossary.
 - Concrete rather than prose: syntax, output examples, messages, acceptance criteria. Tests refer to the decision or
   criterion they check.
+- **Short:** `intent.md` stays one page, about 40 lines; `requirements.md` about 150 lines at most, `design.md` about 80;
+  a first guess, not measured. A longer file usually means that the spec is too big and is split. No expectation or
+  criterion is dropped to stay below.
 - A spec is a snapshot of one piece of work. A later spec that changes earlier behaviour says so ("changes 003/D9").
   The current behaviour of the whole tool is described by the README, `--help` and the tests.
 
