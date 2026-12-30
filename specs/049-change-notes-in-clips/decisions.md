@@ -58,24 +58,40 @@
 ## Requirements (assistant, 2026-12-30)
 
 - **D16 Only clips of a scene, named by track and scene; a clip of the Arrange is refused.** — _because_ loading was tried only into the clip matrix, and `write_clip` names its
-  target the same way (008/D4). The user would notice this one.
+  target the same way (008/D4). The user would notice this one, so it goes to them (Q5).
 - **D17 Reading shows everything that can be changed.** — _because_ the assistant can only judge what it sees; otherwise it would flatten a ratchet or a setting it does not
-  know of.
+  know of. Automation means every kind: today's reading counts type 1 only and would miss program automation (type 2, seen in Berlin-32).
 - **D18 Only notes that play are chosen, unless the call says otherwise.** Muted and hidden notes stay. — _because_ the user speaks of what they hear
   ([ADR 0003](../../docs/adr/0003-audible-notes-only.md)), and E3 protects the rest. If a new length makes hidden notes audible, the answer says so.
 - **D19 A value given outright is refused if impossible, a calculated one stops at the limit.** — _because_ a wrong number is a mistake to be seen, while "10 louder" for a whole clip should not
   fail at one note of 120. Transposing is refused, as stopping at the limit would make wrong notes. The length stays at 64 beats at most, as nothing longer was tried
-  ([056](../056-longer-clips/intent.md)).
+  ([056](../056-longer-clips/intent.md)); a clip that is longer already may be cut to any length below its own. "Inside the clip" is measured by the end that plays
+  (ADR 0003), as the clip end does not count while the loop is on. An added note beyond the end is refused (008/D20), but a length for chosen notes stops there: "all to one beat" should
+  not fail at the last eighth.
 - **D20 Two checks for changes in the meantime:** against the state the assistant read, and right before the load. Instead of the second alone: the user may have played on while the assistant was
   thinking. A change elsewhere in the song does not stop it, or E1 would fail for no reason. Known gap, as in 008/D15: one Undo and exactly one new change between copy and load can look
   as if nothing had happened. The kept original does not have that change.
 - **D21 An original belongs to song, track and scene, and can be brought back into a later version of the song.** — _because_ the user saves versions under new names (Berlin-34, Berlin-35), and "later"
-  in E5 would end with the next one. A clip that was moved is found in the list under its old place.
-- **D22 A state that is kept already is not kept twice.** — _because_ change, Undo, change again would push out the older originals with three equal ones.
+  in E5 would end with the next one. A clip that was moved is found in the list under its old place. The song is meant with its folder, as two can have the same name. A project never saved has no name, so its originals
+  come back only when named. Known gap: all unsaved projects count as one song, so two of them share the three places per clip.
+- **D22 A state that is kept already is not kept twice, but becomes the newest again.** — _because_ change, Undo, change again would push out the older originals with three equal ones. Without the new
+  place in the order, A to B, back to A, then to C would bring back B.
 - **D23 After the load the result is read back and compared.** Instead of trusting the load as `write_clip` does (035): here the user's own notes are at stake, and Pan showed that a file can lose
-  something without a word. Price: one more copy per change.
+  something without a word. Price: one more copy per change. A setting per note
+  just set may differ by 1/127, as the MPC stores it in such steps (Level 50 % becomes 64/127); otherwise the tool would take back correct changes.
 - **D24 No manual test** (changes D7): what D7 left to it, hearing and judging, is not promised by the intent. That the assistant does not ask and reports briefly is checked in a conversation, as 048/D16.
 - **D25 "Take that back" uses the kept original, not the undo history.** — _because_ it also works after other changes and takes none of the user's work along (as 045/D4).
+
+From the requirements review (2026-12-30):
+
+- **D26 Bringing back checks the name of the clip in that place, not an earlier reading.** — _because_ there is no reading to compare with, and a clip changed since is just what is to be
+  replaced; it is kept first. After a scene was inserted, deleted or moved, another clip lies there. Known gap: clips often have the name of their track, then the name does not show it; the answer
+  says that the clip is not as the tool left it, and it is kept.
+- **D27 Switching off only Pan or only Level puts it to neutral.** — _because_ both share one switch (device test), so one alone cannot be off. Instead of switching off both, which would lose a
+  value the user did not name (E3).
+- **D28 What does not come back into an empty slot is named.** — _because_ a `.mpcpattern` holds events only, and the Lua API has no function for colour and launch settings of a clip. In an existing clip
+  these are not touched.
+- **D29 Two notes with the same start and pitch are changed together.** — _because_ nothing in the choice tells them apart, and they sound as one. Berlin-35 has four such pairs in its scenes.
 
 ## Device test
 

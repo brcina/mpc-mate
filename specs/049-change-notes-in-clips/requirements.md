@@ -27,29 +27,46 @@ numbers.
 
 Source, if not named otherwise: device test in [decisions.md](decisions.md) (MPC Live III, firmware 3.11.0.12, 2026-12-30).
 
-| Expectation | Answer                                                                                                |
-| ----------- | ----------------------------------------------------------------------------------------------------- |
-| E1          | Yes. No question is a matter of the texts for the assistant (D14).                                    |
-| E2          | Yes, all of it arrives. Which slice a value of Sample Slice stands for: `unknown`.                    |
-| E3          | Yes for notes and for automation made by a script. Automation recorded by hand: `unknown` (Q2).       |
-| E4          | Yes for the load alone, loop included. If start, end or loop have to be set after it: `unknown` (Q1). |
-| E5          | Yes: the original loaded from a file arrives whole, also into an empty slot.                          |
-| E6          | Yes, with one known gap (D20).                                                                        |
-| E7          | Yes: drum, keygroup, plugin, MIDI and CV tried.                                                       |
+| Expectation | Answer                                                                                                                                       |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| E1          | Yes. No question is a matter of the texts for the assistant (D14).                                                                           |
+| E2          | Yes for the notes and for start, end and loop range. Loop on/off: `unknown` (Q3). Which slice a value of Sample Slice stands for: `unknown`. |
+| E3          | Yes for notes and for automation made by a script. Automation recorded by hand: `unknown` (Q2).                                              |
+| E4          | Yes for the load alone, loop included. If anything has to be set after it: `unknown`, probably no (Q1).                                      |
+| E5          | Yes for the notes and automation, also into an empty slot; there not colour and launch settings (D28).                                       |
+| E6          | Yes, with one known gap (D20).                                                                                                               |
+| E7          | Yes: drum, keygroup, plugin, MIDI and CV tried. CV of type Drum: `unknown` (Q4).                                                             |
 
 ## Open questions
 
-Both need the MPC and are not tried yet. They are answered before the design is finished, as the answer can change the way or the intent.
+Q1 to Q4 need the MPC and are not tried yet. They are answered before the design is finished, as the answer can change the way or the intent.
+Q5 is for the user.
 
-- **Q1 Is one Undo enough when the tool sets start, end or loop after the load?** (E4) `unknown`. Loading sets the loop length to the end of the last
-  note, rounded up to a bar, so it often has to be put right.
-  - _Trial:_ a clip whose loop is longer than its last note; load, set end and loop end, press Undo once, save a copy.
-  - _Yes, if_ events, start, end and loop are those from before. _No, if_ only the last setting is taken back.
-  - _If no:_ look for a way in which the load is the last step or needs no setting afterwards. If there is none, E4 cannot be met as approved, and
-    that goes to the user.
+- **Q1 Is one Undo enough when the tool has to set something after the load?** (E4) `unknown`, probably no: `SetClipEnd` and `SetClipLoopEnd` were an undo
+  step each (008, device checks), `SetClipName` as well (040/Q8). Loading sets the loop length to the end of the last note, hidden ones included, rounded up
+  to a bar. This concerns changes of velocity alone, too: in Berlin-28, 32, 34 and 35 the loop of 12 of 59 scene clips with notes would be another one after
+  the load (Berlin-28 scene 2: 57 bars instead of 4).
+  - _Trial 1:_ a clip whose loop is longer than its last note, and one with notes behind the loop end; load, set the loop end, press Undo once, save a copy. The same
+    with start and end.
+  - _Trial 2:_ load an original into an empty slot, set end, loop and name, press Undo once: is the slot empty again?
+  - _Yes, if_ everything is as before. _No, if_ only the last setting is taken back.
+  - _If no:_ look for a way in which the load is the last step or needs no setting afterwards. If there is none, E4 cannot be met as approved for these clips,
+    and that goes to the user.
 - **Q2 Does automation recorded by hand arrive unchanged?** (E3) `unknown`.
-  - _Trial:_ record a knob movement into a clip, change one note, compare all automation events of the two copies.
+  - _Trial 1, without the user:_ load a clip of a sample project from its own events and compare. They hold thousands of events of pad pressure (131) and of 132
+    and 133 that are not marked `invented`, so presumably recorded while playing.
+  - _Trial 2:_ record a knob movement into a clip, change one note, compare all automation events of the two copies.
   - _If no:_ a clip with such automation is refused, with the reason, and that goes to the user.
+- **Q3 Can the loop of a clip be switched on and off?** (E2) `unknown`. The Lua API has functions for start, end, loop start and loop end of a clip, none for loop
+  on/off (`SetLoop` is the loop of the sequence).
+  - _Trial:_ look for a way that keeps E4. Also: does a clip with its loop off stay so after a load, and does a new one in an empty slot have it on?
+  - _If no:_ switching is left out and refused with the reason, and that goes to the user, as E2 names the loop. If a load switches the loop on, a clip with its
+    loop off is refused as well.
+- **Q4 Does it work on a CV track of type Drum?** (E7) `unknown`: the type of the CV track tried is not recorded.
+  - _Trial:_ load a clip there and compare. _If no:_ refused with the reason, and that goes to the user.
+- **Q5 May clips of the Arrange be left out?** (E1, E7) Open, for the user. The intent does not leave them out, D16 does. With Rec to Arrange on, a recording goes
+  into the arrangement (User Guide 3.10.1, "Rec to Arrange"), and the assistant could not change it. Loading was tried into the clip matrix only.
+  - _Proposal:_ leave them out, name it in the intent under "Not included", and note a follow-up. Until the answer, D16 holds.
 
 ## Requirements
 
@@ -70,7 +87,9 @@ flowchart TD
   E -- yes --> F{Original kept on the laptop?}
   F -- no --> X
   F -- yes --> G{Still unchanged on the MPC?}
-  G -- no --> X
+  G -- no --> K{This clip still the same<br/>in one more copy?}
+  K -- yes --> H
+  K -- no --> X
   G -- yes --> H[Load the changed clip]
   H --> I[Fresh copy, compare]
   I --> J[Say what changed]
@@ -85,7 +104,7 @@ flowchart TD
 ### Reading before the change (D17)
 
 Reading a clip shows everything that can be changed: per note also ratchet, probability, muted and the settings per note, where they differ from the
-usual; start, end and loop; how many notes lie outside the played range; whether there is automation. With it comes a mark of the state read, which the
+usual; start, end and loop; how many notes lie outside the played range; whether there is automation, of the track, the program or a pad. With it comes a mark of the state read, which the
 change hands back (D20).
 
 ### Which notes, and what happens to them (D8, D9, D18)
@@ -101,9 +120,11 @@ change hands back (D20).
 | combinations of these                    | settings per note: set, switch off     |
 
 - Velocity, length, start and settings per note also take chance within a limit the assistant names ("up to 10 louder or quieter").
-- Notes can be added, with the same details. Start, end and loop of the clip can be set, and the loop switched on or off.
+- Notes can be added, with the same details. Start, end and loop of the clip can be set, and the loop switched on or off (waits for Q3).
 - Several changes in one call are applied in the order given, each to the result of the one before. Together they are one change on the MPC.
 - Units as in 008/D10 and 048: beats, velocity 1 to 127, pads on drum tracks and CV tracks of type Drum, else note numbers.
+- Bars, beats and starts count from the start of the clip's content, not from its start point (as 008 and 019).
+- Two notes with the same start and pitch cannot be told apart: a choice by start and pitch takes both, and the answer gives the number (D29).
 - Only notes that play are chosen. Muted notes and notes outside the played range stay as they are, unless the call includes them by name.
 
 **Settings per note**, in the values of the MPC's screen:
@@ -119,9 +140,15 @@ change hands back (D20).
 **Limits** (D19)
 
 - A value given outright that is not possible is refused, and nothing changes: velocity outside 1 to 127, note outside 0 to 127, a start outside
-  the clip, a length of 0.
+  the clip, a length of 0, an added note that reaches beyond the end (as 008/D20).
+- **The end of the clip** is the end that plays: the loop end with the loop on, the clip end with the loop off
+  ([ADR 0003](../../docs/adr/0003-audible-notes-only.md)). For the limits, the state after the call counts.
+- The start of the clip must lie before that end, and the loop start before the loop end. Otherwise refused.
+- A length set or calculated for a chosen note stops at the end of the clip; the answer says for how many. A note that already reaches beyond it stays
+  so if its length is not changed. For notes outside the played range, chosen by name, the end is no limit.
 - A value that comes from chance, adding, scaling or shifting stops at the limit. A transposition that leaves 0 to 127 is refused.
-- A new clip length or loop is 1 to 64 beats (as 035, until [056](../056-longer-clips/intent.md)). A clip that is longer already can be changed and keeps its length.
+- A new clip length or loop is 1 to 64 beats (as 035, until [056](../056-longer-clips/intent.md)). A clip that is longer already keeps its
+  length, or gets any length up to the present one.
 - No note chosen, or nothing different afterwards: nothing is loaded, no original is kept, and the answer says so.
 - A change after which the clip has no notes is refused: deleting a clip is something else.
 
@@ -132,16 +159,25 @@ change hands back (D20).
 - Automation does not move along with notes, and it stays when notes are left out.
 - **Level and Pan** are switched on together. A note that gets one of them and had neither gets the other at its neutral value: Pan in the centre, Level 100 %. The
   answer says so.
+- **Switched off** (D27): if only one of the two is switched off, it goes to its neutral value and the other keeps its value. The setting of the pad does not come
+  back then, and the answer says so. If both are switched off, the pad's settings hold again.
 - If a longer clip or loop makes hidden notes audible, the answer says how many.
 
 ### Keeping the original (D4, D11, D21, D22)
 
 - Before the load the clip is on the laptop, complete: all events, name, start, end, loop. The tool has read the file back. Otherwise nothing is
   loaded.
-- The last three per clip are kept. A clip is meant by song, track and scene. A state that is kept already is not kept twice.
+- The last three per clip are kept. A clip is meant by song, track and scene, and the song by its folder and name. A state that is kept already is not kept twice, but becomes the
+  newest again (D22).
 - The originals can be listed (song, track, scene, clip name, time, number of notes) and one of them brought back, by default the newest of the open song. An
   original from an earlier version of the song (`Berlin-35`, now `Berlin-36`) can be named.
-- Bringing back is a change like any other: the state before is kept first, the checks of E6 hold, one Undo takes it back. It also works if the slot is empty by now.
+- A project never saved has no name. Its originals are listed as "unsaved project" with their time, and are brought back only when named, not by default (D21).
+- Bringing back is a change like any other: the state before is kept first, one Undo takes it back. It also works if the slot is empty by now.
+- What the clip is now is not compared with an earlier reading, as it is meant to be replaced; the check right before the load holds (E6, D26).
+- If the clip in that place has another name than the original, it is refused and both names are given, unless the call names the place as the target.
+- If the clip in that place is not as the tool left it, the answer says so.
+- Into an empty slot, colour, launch settings and the values kept per clip (`perClipParameterValues`) do not come back. If the original had other values than a new clip,
+  the answer names them (D28).
 - "Take that back" is done with the kept original, also after other work. `take_back_clip` stays for clips the tool has written (008/D15).
 
 ### Changed in the meantime (D20)
@@ -153,7 +189,8 @@ change hands back (D20).
 
 ### After the load (D23)
 
-A fresh copy is compared with what was intended, all of the clip. If it differs, the tool goes back to the state before the load, provided nothing else has
+A fresh copy is compared with what was intended, all of the clip. A setting per note that was set in this call may differ by one step of the MPC (1/127), all
+else not at all. If it differs, the tool goes back to the state before the load, provided nothing else has
 happened since, and says so. Otherwise it leaves everything, names the difference and the kept original.
 
 ### What the user sees
@@ -183,7 +220,8 @@ Brought back: Hats, scene 2, as of 14:32 (32 notes). The version before is kept 
 **Non-goals**
 
 - Comparing the new version with the original in a trial clip (D15, follow-up).
-- Deleting clips; audio clips; clips of the Arrange (D16).
+- Deleting clips; audio clips.
+- Clips of the Arrange (D16; waits for Q5).
 - Changing automation ([050](../050-write-automation/intent.md)).
 - Fixed styles such as "swing" or "humanise" in the tool: the assistant puts them together from the changes above (D8).
 - Several clips in one call (D10).
@@ -200,19 +238,25 @@ Changing:
 
 - [ ] On a drum, keygroup, plugin, MIDI and CV track one call leaves out notes, changes velocity, length and start and adds a note; exactly that is in the copy, all else
       equal (E1, E2, E3, E7; D2, D9) · e2e, once per type.
-- [ ] Pitch, pad, ratchet, probability and each setting per note of the table are in the copy with the value given, and switched off again after a second call (E2; D9) ·
+- [ ] Pitch, pad, ratchet, probability and each setting per note of the table are in the copy with the value given (settings per note within 1/127, D23), and switched off again after a second call (E2; D9) ·
       e2e on the drum and the plugin track.
-- [ ] Clip end, loop start, loop end and loop on/off are as given, longer and shorter, also when the last note ends well before or after the loop end (E2; D9) · e2e.
+- [ ] Clip start, clip end, loop start and loop end are as given, longer and shorter, also when the last note ends well before or after the loop end (E2; D9) · e2e.
+- [ ] The loop is switched on and off as given (E2; D9) · e2e; waits for Q3.
 - [ ] With only a velocity changed, start, end, loop and name are as before, for a loop that is longer than the last note (E3) · e2e.
 - [ ] Track, program and pad automation, muted notes and notes behind the end are the same before and after (E3; D18) · e2e with a prepared clip.
 - [ ] Automation recorded by hand is the same before and after (E3) · e2e with a recorded clip kept in the test project; waits for Q2.
 - [ ] A note that gets only Level has Pan in the centre, one that gets only Pan has Level 100 %, and the answer says so; a note that had both keeps the other value (E3) · e2e.
+- [ ] With both on, switching off one puts it to neutral and keeps the other, and the answer says so; switching off both leaves both off (E2, E3; D27) · e2e.
 - [ ] A longer loop that makes hidden notes audible is reported with their number (E3; D18) · e2e.
 - [ ] The selection on the MPC is as before (E3) · e2e: read by script.
 - [ ] Each way to choose and each change of the table gives the expected notes, alone, combined and in the order given; chance stays within its limit and hits about the
       share named (E2; D8, D18) · `npm test`: calculation only, with a fixed chance.
-- [ ] Each limit is refused or held as described, and a refusal sends nothing to the MPC (E2; D19) · `npm test`; e2e: one refused value, project unchanged.
-- [ ] Reading a clip shows all that can be changed (E2; D17) · `npm test` with a copy that has all of it.
+- [ ] Each limit is refused or held as described, and a refusal sends nothing to the MPC (E2; D19) · `npm test`, as it is calculation only: loop on with a clip end before and
+      after the loop end, loop off, a start after the end, a note longer than the clip, 128 beats cut to 96; e2e: one refused value, project unchanged.
+- [ ] A choice by start and pitch that fits two equal notes changes both and says so (E2; D29) · `npm test`: calculation only.
+- [ ] On a CV track of type Drum, pads are chosen and set by its map (E7) · `npm test` with a copy, as in 048; on the device: waits for Q4.
+- [ ] Reading a clip shows all that can be changed (E2; D17) · `npm test` with a copy that has all of it, automation of track, program and pad each alone
+      included; the reading itself is part of every e2e change.
 
 Undo:
 
@@ -223,22 +267,30 @@ The original:
 
 - [ ] After a change, a further change and a save, the original is brought back and is equal to the first copy, automation and loop included (E5; D4, D21) · e2e.
 - [ ] It also comes back into the slot after the clip was deleted (E5; D21) · e2e: the test deletes its own clip.
-- [ ] After four different changes three originals are left, the oldest is gone; those of another clip are untouched; an equal state is not kept twice (E5; D11, D22) · `npm test`.
+- [ ] After four different changes three originals are left, the oldest is gone; those of another clip are untouched; an equal state is not kept twice (E5; D11, D22) · `npm test`: files on
+      the laptop only, the MPC has no part in it.
+- [ ] Changed from A to B, A brought back, changed to C: bringing back without naming one gives A, not B (E5; D22) · `npm test`, for the same reason.
+- [ ] Another clip name in that place: refused with both names, and done when the place is named; a clip changed since the tool left it is replaced, kept, and the answer says so
+      (E5, E6; D26) · e2e.
+- [ ] Two songs of the same name in different folders do not share originals; one of an unsaved project comes back only when named (E5; D21) · `npm test`: other projects would have to be
+      opened on the MPC.
+- [ ] Brought back into an empty slot, the answer names a colour or launch setting that is missing (E5; D28) · `npm test` with a copy: the script cannot set them on the MPC.
 - [ ] If the file cannot be written or read back, nothing is loaded (E5; D4) · e2e with a folder that cannot be written to; project unchanged.
-- [ ] An original of another version of the song can be listed and brought back (E5; D21) · `npm test`.
+- [ ] An original of another version of the song can be listed and brought back (E5; D21) · `npm test`: a second version would have to be saved on the MPC.
 
 Changed in the meantime:
 
 - [ ] A note added after reading: the change is refused, the note is still there (E6; D20) · e2e.
 - [ ] A change between copy and load: the clip itself, refused; another clip, goes on after one more copy (E6; D20) · `npm test` with a made-up MPC, the moment cannot be hit on the real one.
-- [ ] Another song open, or another track in that place: refused (E6; D20) · `npm test` with a made-up MPC.
-- [ ] A result that differs from the intention is taken back and reported; if something else happened since, nothing is taken back (E3, E6; D23) · `npm test` with a made-up MPC.
+- [ ] Another song open, or another track in that place: refused (E6; D20) · `npm test` with a made-up MPC: the test does not open other songs or move tracks.
+- [ ] A result that differs from the intention is taken back and reported; if something else happened since, nothing is taken back; a set value off by up to 1/127 is no
+      difference, an untouched one is (E3, E6; D23) · `npm test` with a made-up MPC: the real one does not load wrongly on demand.
 
 Refusals and texts:
 
 - [ ] Audio track, empty slot, unknown track and scene, a playing MPC: refused with the reason, project unchanged (E1, E7; D16) · e2e.
-- [ ] Clip of the Arrange, recording, open dialog, read-only mode: refused with the reason (E1; D16) · `npm test`.
-- [ ] Tool descriptions, server instructions and usage say what is named above, and nowhere that clips of the user are never changed (E1; D14) · `npm test`.
+- [ ] Clip of the Arrange, recording, open dialog, read-only mode: refused with the reason (E1; D16) · `npm test` with a made-up MPC: the test neither records nor leaves a dialog open on the real one.
+- [ ] Tool descriptions, server instructions and usage say what is named above, and nowhere that clips of the user are never changed (E1; D14) · `npm test`: texts only.
 - [ ] Asked "make these hats livelier", a fresh assistant with the real MCP server and a made-up MPC changes the clip without a question back and says in a few sentences what it changed
       (E1; D8, D14, D24) · conversation, run by the builder.
 
