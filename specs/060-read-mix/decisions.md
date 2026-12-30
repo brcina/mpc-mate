@@ -28,3 +28,9 @@
   which lift a quiet track), and ducking may not react to a silenced kick. The other way is Audio Mixdown with "Separate Tracks"
   (User Guide 3.10.1, p. 104): one file per track, but the user has to start it on the screen, or the tool has to tap there.
 - **"In the way of another"** cannot be told from loudness alone: it needs lows, mids and highs per track, hence the tool from 054.
+
+## Real loudness dropped (user, 2026-12-30)
+
+E4 to E6 are gone: no measuring by recording and no screenshot of the mixer (too hacky). The mixer shows the peak level next to the fader, but
+neither the SDK nor the probe of 040 has a function that reads it. It waits in [BACKLOG.md](../../BACKLOG.md#waiting-for-an-api-update). The
+points above about measuring no longer apply.

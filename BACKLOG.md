@@ -4,6 +4,20 @@ Everything that has no spec of its own: ideas, small fixes, untested cases, open
 
 A follow-up that grows gets a spec (`npm run new-spec`) and moves out of here.
 
+## Waiting for an API update
+
+What the official script API of the MPC cannot do and we do not work around (user, 2026-12-30). Look through this list after a
+firmware update.
+
+- **Peak level of a track.** The mixer shows it next to the fader, a script cannot read it. Would let the assistant say which
+  track is too loud or too quiet ([060](specs/060-read-mix/decisions.md)).
+- **Notes of a clip.** No function returns them; they are read from a copy of the project
+  ([029](specs/029-read-notes-from-app/intent.md)).
+- **Colour of a single clip.** No `SetClipColour`; scene and track can be coloured ([045](specs/045-tidy-clips-and-scenes/requirements.md)).
+- **Settings of the knobs of an effect.** Only name, order, on/off and preset can be read ([060](specs/060-read-mix/decisions.md)).
+- **Preset of a track that is not selected.** `PluginPresetName` exists for the selected track only
+  ([058](specs/058-all-tracks-at-a-glance/decisions.md)).
+
 ## Ideas, not started
 
 ### Compare a changed clip with the original
