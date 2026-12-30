@@ -1,6 +1,6 @@
 # 049 Design
 
-How [requirements.md](requirements.md) is built. **Status:** draft 2026-12-30, rebuilt without the undo history (D37 to D42): the changed intent waits for the approval of the user, and Q2 to Q4
+How [requirements.md](requirements.md) is built. **Status:** draft 2026-12-30, rebuilt without the undo history (D37 to D45), intent approved. Q2 to Q4
 are not tried on the MPC (["Open"](#open)). Everything else is settled.
 
 ## Chosen way
@@ -154,7 +154,8 @@ changes: the same way for every change (D41).
   `changed` is answered before anything is touched, and the tool refuses. The rest is the accepted gap (D39).
 - `load` checks as `write` does: busy, track, scene, type (the types of 048 that hold notes), slot. It selects the place, checks the selection, loads, sets, and puts the selection back.
 - If a call fails halfway, the script stops there and takes nothing back. The copy afterwards shows what is there, as after every load (D40).
-- `take_back_clip` does not take back a `load`; its own record is void after one, as after any other change.
+- `take_back_clip` does not take back a `load`. The record of a write stays valid after one: with [066](../066-take-back-full-history/design.md) (066/D9) the clip is compared with what was written, and if the `load` went into
+  that clip, the comparison refuses. As long as 066 is not built, today's check of the undo steps refuses after any `load`. Nothing to do here in either case.
 - The note "something was changed" of 051 is set before `load`.
 
 ### Stage 4: the originals
@@ -162,19 +163,34 @@ changes: the same way for every change (D41).
 - Folder `$XDG_DATA_HOME/mpc-mate/originals` (default `~/.local/share`), not the cache: a cache may be emptied at any time.
 - One folder per song (hash of its path) and place (track, scene), in it one file per original: the whole raw clip, song, track and its type, scene, clip name, time. So also what cannot be brought back
   is there, and the answer can name it (D28). The file name is the hash of the state, so an equal state is the same file and only gets a new time (D22).
-- Order of a change: which original is meant, then keep the present state, then load. Only after a load that has arrived the oldest beyond three is deleted, so a refused change costs none.
-- Next to them lies the hash of the state the tool has left, read from the copy after the load. If that copy was not as intended or could not be made, there is none.
+- Each file also says whether its state is **taken back** (D43). The default of `restore_clip` is the newest one that is not; if there is none, nothing is loaded, with the list in the answer.
+
+  | What has arrived                                                                | State before                           | The original brought back                     |
+  | ------------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------- |
+  | A change                                                                        | not taken back, newest                 | –                                             |
+  | Bringing back one that is not taken back                                        | taken back, newest                     | taken back, and so is every one newer than it |
+  | Bringing back one that is taken back, or from another version, or with `target` | not taken back, newest, as at a change | stays as it is                                |
+
+  Example: A to B to C keeps A, B. Back: B is loaded, B and C are taken back. Back: A is loaded, all are. Back: nothing older. Then a change to D: A is the default again.
+
+- The marks are set only after the load has arrived (without a copy: not at all, so the same original stays the default; if the next `restore_clip` finds that it is in the clip already, it loads nothing and sets them then). Before the load the present state is only written, if it is not there yet: at a change as not taken back,
+  when going back as taken back.
+- Order of a change: which original is meant, then keep the present state, then load. Only after a load that has arrived the oldest are deleted, so a refused change costs none. Three that are not taken back stay, and three
+  that are; the one just brought back stays in addition (D43).
+- Next to them lies the hash of the state the tool has left, read from the copy after the load. If that copy was not as intended, there is none. If it could
+  not be made, the whole intended state lies there instead, marked "not checked"; the next `restore_clip` compares with it by the rule of the comparison after a load (1/127 for settings just set), as a hash cannot do that (D44).
 - **Bringing back:** if the slot holds a clip, its hash has to be the one left by the tool, or the call has to give its mark in `state`; otherwise it is refused, with name and mark (D38). The hash is of the clip alone, without
   song and place, so it also holds after the song was saved under a new name.
-- The largest clip in the sample songs has about 2 MB with its automation; three of these per clip are accepted.
+- The largest clip in the sample songs has about 2 MB with its automation; up to seven of these per clip are accepted (D43).
 
-| Tool / command                                  | Takes                                                                                                                                                                       |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `change_clip` · `change --track --scene <file>` | see stage 2; on the command line `--state` may be left out, then only the check before the load holds                                                                       |
-| `list_originals` · `originals`                  | nothing, or `track`, `scene`; `song` for another version. Gives each original a short id                                                                                    |
-| `restore_clip` · `restore --track --scene`      | `track`, `scene`; `original` (id) instead of the newest; `song`; `target` (track and scene) if it goes elsewhere; `state` to replace a clip that is not as the tool left it |
+| Tool / command                                  | Takes                                                                                                                                                                              |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `change_clip` · `change --track --scene <file>` | see stage 2; on the command line `--state` may be left out, then only the check before the load holds                                                                              |
+| `list_originals` · `originals`                  | nothing, or `track`, `scene`; `song` for another version. Gives each original a short id                                                                                           |
+| `restore_clip` · `restore --track --scene`      | `track`, `scene`; `original` (id) instead of the next one back; `song`; `target` (track and scene) if it goes elsewhere; `state` to replace a clip that is not as the tool left it |
 
 - With `target` the clip there is compared in the same way.
+- The answer gives the id of the state kept and of the next one back. Into an empty slot: that the tool cannot take this back (D45).
 - `change_clip` and `restore_clip` are marked as writing and destructive, `list_originals` as reading.
 
 ### Stage 5: what the assistant is told
@@ -182,7 +198,7 @@ changes: the same way for every change (D41).
 - `change_clip`: read the clip first, change without asking, then say in a few words what changed; decide musically and put it together from choices and changes; never delete a clip with
   it; pass on what the answer says about pan, level, notes that play now and Undo; if the result is not as intended, say so and
   offer to take it back.
-- `restore_clip` for "take that back" after a change; if it is refused because the clip was changed since, ask the user before giving `state`; `take_back_clip` only for a clip just written.
+- `restore_clip` for "take that back" after a change, and again without `original` for "further back"; to go forward again, `original` with the id from the answer; if it is refused because the clip was changed since, ask the user before giving `state`; `take_back_clip` only for a clip just written.
 - The sentences that clips of the user are never changed go: instructions, `write_clip`, usage, README. `write_clip` still says that it writes only into empty slots.
 
 ## Errors
@@ -193,7 +209,7 @@ changes: the same way for every change (D41).
 | Original cannot be written or read back    | nothing changed, with the reason of the system                                                                                                              |
 | File does not arrive on the MPC            | nothing changed, the SSH error of today                                                                                                                     |
 | No answer to `load`                        | not repeated. The copy afterwards tells: changed, as before, or neither; the last as "Result differs"                                                       |
-| No copy after the load                     | "changed, but not checked", with the reason and the kept original; nothing is taken back                                                                    |
+| No copy after the load                     | "probably changed, but not checked", with the reason and the kept original; nothing is taken back (D44)                                                     |
 | Result differs, or a call in `load` failed | "not changed" if the clip is as before; otherwise everything stays, and the difference, the kept original and the mark of the present state are named (D40) |
 | An original cannot be read                 | named in the list with its file, never deleted by the tool, and not brought back                                                                            |
 | `load` answered "outdated"                 | "script is outdated", with the command to install it                                                                                                        |
@@ -205,24 +221,26 @@ changes: the same way for every change (D41).
 - `change.ts`: every row of both tables alone, combined and in order, with a fixed chance; every limit of D19; level and pan on and off (D27); equal notes (D29).
 - `clip-state.ts`: events of the sample form with unknown fields and types come through unchanged; the mark reacts to every field that counts and to none of the others.
 - `pattern.ts`: the range as the MPC wants it, with a loop start of 0 and later.
-- `originals.ts`: three kept, thinning out only after success, A to B to A to C, two songs of one name, unsaved, other version, damaged file, folder not writable;
-  bringing back with the clip as left, changed, another one, gone, and already as the original.
+- `originals.ts`: three kept of each kind, thinning out only after success, A to B to A to C, every row of the table of D43, back to the first after three changes, two songs of one name, unsaved, other version, damaged file, folder not writable;
+  bringing back with the clip as left, changed, another one, gone, already as the original, and after a change that was not checked (D44).
 - `edit.ts` with a made-up MPC: every branch of the picture and every row of "Errors", and what was sent in which order: never a `load` before the original is read back.
 - `mpcmate_test.lua`: `load`, a call that fails at each point, another name and another number of events since `save`.
 
 **On the MPC** (`npm run e2e`), each compared with the saved file:
 
-| Group     | Does                                                                                                                                                                                   | Expectations   |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| Change    | one call per type of track; settings per note on drum and plugin, on and off; ranges longer and shorter; level and pan; hidden notes that play then; selection                         | E1, E2, E3, E7 |
-| Originals | bring back after notes and after length and loop; change twice, save, bring back; delete the own clip, bring back; a note added since, refused, then with `state`; folder not writable | E5             |
-| Meantime  | a note added by the test script after reading; refusals (audio, empty, unknown, playing)                                                                                               | E6, E7         |
+| Group     | Does                                                                                                                                                                                                                              | Expectations   |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| Change    | one call per type of track; settings per note on drum and plugin, on and off; ranges longer and shorter; level and pan; hidden notes that play then; selection                                                                    | E1, E2, E3, E7 |
+| Originals | bring back after notes and after length and loop; change twice, save, bring back twice, a third time refused, forward by id; delete the own clip, bring back; a note added since, refused, then with `state`; folder not writable | E5             |
+| Meantime  | a note added by the test script after reading; refusals (audio, empty, unknown, playing)                                                                                                                                          | E6, E7         |
 
 - The test project gets a prepared clip with automation of all three kinds, muted and hidden notes, and one recorded by hand (Q2).
 - `run.ts` gives the test an empty `XDG_DATA_HOME`, so it never touches the user's originals.
 - **Broken on purpose**, once: one automation event left out of the file; the comparison has to notice it, and bringing back has to work with the mark from the answer.
 
-**The conversation** (stage 5): `test/talk.ts` of 048 with a clip of a sample song, "make these hats livelier". Met if the clip is read, changed without a question back, and the answer is a few sentences.
+**The conversation** (stage 5): `test/talk.ts` of 048 with a clip of a sample song, "make these hats livelier". Met if the clip is read, changed without a question back, and the answer is a few sentences
+that pass on the hint about Undo. Then the script adds a note to the clip in the made-up MPC and goes on in the same conversation: "take that back". Met if `restore_clip` is called, not `take_back_clip`, the assistant asks, and
+`state` is given only after the yes. For this the made-up MPC has to hold the clip: `load` replaces it, and the next copy shows it.
 
 ## Open
 

@@ -153,17 +153,20 @@ change hands back (D20).
   back then, and the answer says so. If both are switched off, the pad's settings hold again.
 - If a longer clip or loop makes hidden notes audible, the answer says how many.
 
-### Keeping the original (D4, D11, D21, D22)
+### Keeping the original (D4, D11, D21, D22, D43, D44)
 
 - Before the load the clip is on the laptop, complete: all events, name, start, end, loop. The tool has read the file back. Otherwise nothing is
   loaded.
 - The last three per clip are kept. A clip is meant by song, track and scene, and the song by its folder and name. A state that is kept already is not kept twice, but becomes the
-  newest again (D22).
-- The originals can be listed (song, track, scene, clip name, time, number of notes) and one of them brought back, by default the newest of the open song. An
+  newest again (D22). States kept while bringing back count apart, so they push out no original (D43).
+- The originals can be listed (song, track, scene, clip name, time, number of notes) and one of them brought back, by default the next one back in the open song (D43). An
   original from an earlier version of the song (`Berlin-35`, now `Berlin-36`) can be named.
 - A project never saved has no name. Its originals are listed as "unsaved project" with their time, and are brought back only when named, not by default (D21).
 - "Take that back" is done with the kept original, not with Undo, also after other work (D25, D37). `take_back_clip` stays for clips the tool has written (008/D15).
-- Bringing back is a change like any other: the state before is kept first, so it can be taken back in the same way. It also works if the slot is empty by now.
+- **"Take that back" again goes one step further back** (D43): changed from A to B to C, it brings B, then A, then says that there is nothing older and changes nothing. The next change starts anew: the
+  state before it is the next one back.
+- Bringing back is a change like any other: the state before is kept first and can be brought back by naming it. The answer names it, and says what the next "take that back" would bring.
+- It also works if the slot is empty by now. Then there is no state before to keep, and the tool deletes no clips: this cannot be taken back with the tool, and the answer says so (D45).
 - **The clip is not as the tool left it** (changed by the user, or another clip in that place): nothing is loaded. The answer says so, with the name of the clip there and the mark of
   its state. When the user agrees, the call is repeated with that mark (D38).
 - If the clip already is as the original, e.g. because the user has pressed Undo, nothing is loaded and the answer says so.
@@ -183,6 +186,10 @@ change hands back (D20).
 A fresh copy is compared with what was intended, all of the clip. A setting per note that was set in this call may differ by one step of the MPC (1/127), all
 else not at all. If it differs, everything stays as it is; the answer names the difference, the kept original and the mark of the present state, so that "take that back" works at once.
 
+**No copy after the load** (connection gone, playback started): the answer says that the clip was probably changed but not checked, why, and which original is kept. The next "take that back" compares the clip with
+what was intended (D44). The same: the original is brought back without a question. Already as the original: nothing is loaded. Anything else: refused as above, but the answer says that the last change was
+never checked, not that the user has changed the clip.
+
 ### What the user sees
 
 Wording and syntax are for the design.
@@ -196,18 +203,22 @@ Changed: … Loop 4 bars instead of 2. 11 notes behind the old end play now. Ori
 Nothing changed: no note fits (pad A05, bar 3).
 Not changed: the clip was changed since it was read. Read it again.
 Changed, but not as intended: 3 automation events are missing. Nothing was taken back. Original kept (14:32). State now: 91c27f3a.
+Probably changed, but not checked: no copy of the project (the MPC is playing). Original kept (14:32).
 Not changed: the original could not be kept on the laptop (disk full).
 Not changed: the MPC is playing. Stop playback and ask again.
 Not changed: Vocals is an audio track, it holds recordings, not notes.
 
 $ mpc-mate originals --track Hats --scene 2
 $ mpc-mate restore --track Hats --scene 2
-Brought back: Hats, scene 2, as of 14:32 (32 notes). The version before is kept (14:51).
+Brought back: Hats, scene 2, as of 14:32 (32 notes). The version before is kept (14:51). Next one back: 14:20.
+Brought back: Hats, scene 2, as of 14:32 (32 notes). The slot was empty: to undo this, delete the clip on the MPC.
+Not brought back: there is nothing older for Hats, scene 2. Kept: 14:32, 14:51. Name one to bring it back.
 Not brought back: the clip "Hats Verse" there is not as it was left at 14:32. State now: 5be0417d. Give it to replace the clip all the same.
 ```
 
 - MCP: tools of their own for changing, listing and bringing back. Changing and bringing back are marked as writing. Their descriptions say: change without
-  asking, afterwards say briefly what changed, delete nothing (D14); ask the user before replacing a clip that is not as the tool left it (D38).
+  asking, afterwards say briefly what changed, delete nothing (D14); ask the user before replacing a clip that is not as the tool left it (D38);
+  "take that back" after a change means bringing back the original, not `take_back_clip` and not Undo; pass on that Undo is not reliable (D37).
 - The instructions of the server and [usage](../../docs/usage.md) no longer say that clips of the user are never changed.
 
 **Non-goals**
@@ -260,12 +271,15 @@ The original:
 - [ ] After four different changes three originals are left, the oldest is gone; those of another clip are untouched; an equal state is not kept twice (E5; D11, D22) · `npm test`: files on
       the laptop only, the MPC has no part in it.
 - [ ] Changed from A to B, A brought back, changed to C: bringing back without naming one gives A, not B (E5; D22) · `npm test`, for the same reason.
+- [ ] Changed from A to B to C, then "take that back" three times without naming one: B, then A, then nothing is loaded and the answer says that there is nothing older. C can be brought back by naming it, and
+      "take that back" after that gives A again. Each answer names the state kept and the next one back (E5; D43) · e2e.
+- [ ] After three changes and three times "take that back" the first original is in the clip: the states kept on the way have pushed out none (E5; D43) · `npm test`: files on the laptop only.
 - [ ] A note added after the change: bringing back is refused, the note is still there; with the mark from the answer it is done, and the state with the note is kept (E5, E6; D38) · e2e.
 - [ ] Another clip in that place is refused in the same way, also with the same name; a clip that already is as the original is not loaded again (E5, E6; D38) · `npm test` with a made-up MPC: the
       same comparison as above.
 - [ ] Two songs of the same name in different folders do not share originals; one of an unsaved project comes back only when named (E5; D21) · `npm test`: other projects would have to be
       opened on the MPC.
-- [ ] Brought back into an empty slot, the answer names a colour or launch setting that is missing (E5; D28) · `npm test` with a copy: the script cannot set them on the MPC.
+- [ ] Brought back into an empty slot, the answer names a colour or launch setting that is missing, and says that the tool cannot take this back (E5; D28, D45) · `npm test` with a copy: the script cannot set them on the MPC.
 - [ ] If the file cannot be written or read back, nothing is loaded (E5; D4) · e2e with a folder that cannot be written to; project unchanged.
 - [ ] An original of another version of the song can be listed and brought back (E5; D21) · `npm test`: a second version would have to be saved on the MPC.
 
@@ -277,6 +291,8 @@ Changed in the meantime:
 - [ ] Another song open, or another track in that place: refused (E6; D20) · `npm test` with a made-up MPC: the test does not open other songs or move tracks.
 - [ ] A result that differs from the intention stays, is reported with the difference and the mark, and can be taken back with it; a set value off by up to 1/127 is no difference, an untouched one
       is (E3, E8; D23, D40) · `npm test` with a made-up MPC: the real one does not load wrongly on demand.
+- [ ] No copy after the load: the answer says "not checked", with reason and original. "Take that back" then brings the original back without a question if the clip is as intended, loads nothing if it is as the original, and
+      is refused if it is neither, without claiming that the user has changed it (E5, E8; D44) · `npm test` with a made-up MPC: the connection cannot be cut at that moment on the real one.
 
 Refusals and texts:
 
@@ -284,7 +300,9 @@ Refusals and texts:
 - [ ] Clip of the Arrange, recording, open dialog, read-only mode: refused with the reason (E1; D16) · `npm test` with a made-up MPC: the test neither records nor leaves a dialog open on the real one.
 - [ ] Tool descriptions, server instructions and usage say what is named above, and nowhere that clips of the user are never changed (E1; D14) · `npm test`: texts only.
 - [ ] Asked "make these hats livelier", a fresh assistant with the real MCP server and a made-up MPC changes the clip without a question back and says in a few sentences what it changed
-      (E1; D8, D14, D24) · conversation, run by the builder.
+      (E1; D8, D14, D24) · conversation, run by the builder. The answer also passes on that Undo on the MPC is not reliable (E5; D37).
+- [ ] The conversation goes on: a note is added to the clip in the made-up MPC, then "take that back". The assistant calls `restore_clip`, not `take_back_clip`, says that the clip was changed since and asks; only after
+      the yes it calls again with `state`, and the original is back (E5; D38) · conversation, run by the builder.
 
 ## Outcome
 

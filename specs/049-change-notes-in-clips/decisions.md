@@ -129,6 +129,18 @@ From the requirements review (2026-12-30):
 - **D42 The gap found by 066 does not exist here any more.** It was that a step waiting for Redo does not prove whose step it is (066/D6). — _because_ nothing here reads or uses the undo history. So 049
   does not wait for 066.
 
+From the second requirements review (2026-12-30, comment 18 on the card):
+
+- **D43 "Take that back" again goes one step further back; forward only by naming a state.** Until now the newest state was the default, and that was the one just taken back: B, C, B, C, and A never. Now an
+  original that was brought back, and everything newer, counts as taken back and is skipped. Bringing back a state that was already taken back counts as a change, so "take that back" undoes that too. — _because_ since
+  E4 is gone this is the only way back, and whoever says it twice wants to go further, as with every Undo. Going to and fro would only be explained by the answer, and the assistant would need the list for the most
+  common wish. Of the originals and of the states taken back three each are kept, not three together: otherwise each step back would push out the oldest original, just the one that is to come. So never fewer than the last
+  three of E5, at the price of up to three more files per clip.
+- **D44 If there is no copy after the load, the intended state is noted as "not checked", and the next bringing back compares with that.** Instead of noting nothing: — _because_ then every "take that back" would
+  be refused as if the user had changed the clip, although only the connection was gone. If the clip is as intended, nobody has changed it and no question is needed (E5). If it is not, the tool cannot tell a
+  wrong load from a change of the user (D40), says just that, and asks.
+- **D45 Bringing back into an empty slot cannot be taken back with the tool, and the answer says so.** — _because_ there is no state before, and deleting clips is not part of this spec.
+
 ## Device test
 
 **Answered by the device test** (MPC Live III, firmware 3.11.0.12, `mpc-mate-test`, 2026-12-30). Files loaded with
