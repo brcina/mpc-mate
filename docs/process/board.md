@@ -2,6 +2,24 @@
 
 Part of the workflow of `mpc-mate`; the overview is in [CONTRIBUTING.md](../../CONTRIBUTING.md#workflow).
 
+## Starting a task
+
+1. The board: `npm run backlog -- task list --plain`. Which spec, which step. Take its card first (`npm run backlog -- task edit <number> -a @name`, yours only with exit code 0); the
+   rules for several agents are under [The board](#the-board). Without a board: [ROADMAP.md](../../ROADMAP.md).
+2. `specs/NNN-title/intent.md` (plain words, for the user) and `specs/NNN-title/requirements.md`: goal, decisions, acceptance criteria. Binding; a chat history is not.
+3. `specs/NNN-title/design.md` if it exists: modules, tasks.
+4. ADRs in [docs/adr/](../adr/README.md) for architecture, [docs/xpj-format.md](../xpj-format.md) for the file format.
+
+What to do next is the column the card lies in: [The columns](#the-columns). Read the section linked there,
+not the whole process.
+
+- **New spec:** `npm run new-spec -- short-title` (add `bug`, `improvement` or `research` if it is not a feature), never look for the next number by hand
+  or from the board or another overview. It also puts the card on the board. An idea without a spec has no number and no card, it is a line in `BACKLOG.md`.
+- **After the approved intent work and decide alone** ([when the user is asked](spec.md#when-the-user-is-asked)).
+- **Each step ends on the board:** move the card to the column of the next step. Before each new step look whether the user has moved it.
+  Before a hold or a `/clear`, write what comes next and what it waits for as a comment on the card
+  (`npm run backlog -- task edit <number> --comment "…" --author claude`).
+
 ## The board
 
 The state of every open spec lies on one [Backlog.md](https://github.com/MrLesk/Backlog.md) board, the only place for status
