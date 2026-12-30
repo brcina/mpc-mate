@@ -30,21 +30,9 @@ assistant works and decides alone and asks only [as an exception](docs/process/s
   Conversations that work there at the same time commit only their own files.
 - **Build phase, on a branch, one pull request.**
 
-| Phase            | What happens                                                                                                                                                                                                                                                                                                                                                | Where    | Result                             |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------- |
-| **Idea**         | A line in `BACKLOG.md`, no card.                                                                                                                                                                                                                                                                                                                            | `main`   | –                                  |
-| **Intent**       | `npm run new-spec -- short-title` (add `bug`, `improvement` or `research` if it is not a feature) creates the folder and the card. The assistant [challenges the idea and grills](docs/process/spec.md#challenging-an-idea) the user and writes `intent.md`; the user [approves it](docs/process/spec.md#approving-the-intent), or parks or drops the idea. | `main`   | `intent.md`, a card                |
-| **Requirements** | [Research](docs/process/spec.md#research): can every expectation be met? Then criteria and decisions, and the [requirements review](docs/process/spec.md#requirements-review).                                                                                                                                                                              | `main`   | `requirements.md`, `decisions.md`  |
-| **Design**       | The technical plan. The spec is checked against the [Definition of Ready](docs/process/spec.md#definition-of-ready).                                                                                                                                                                                                                                        | `main`   | `design.md`, ending with the tasks |
-| **Build**        | End-to-end checks, then code and unit tests; at the end one end-to-end run.                                                                                                                                                                                                                                                                                 | a branch | Code, tests                        |
-| **Review**       | AI review, code review if [needed](docs/process/build.md#is-the-code-review-needed). See [Review](docs/process/build.md#review).                                                                                                                                                                                                                            | a branch | Pull request, merged by the user   |
-| **Done**         | Merged. "Outcome" is in the spec already; the card is moved to "Done".                                                                                                                                                                                                                                                                                      | `main`   | –                                  |
+The steps, who does each and when the card moves on: [The columns](docs/process/board.md#the-columns).
 
-The build branch is called `spec/NNN-short-title`. A spec on `main` is not necessarily ready: only its card says so. On the board
-the phase Review has the columns AI review, Code review and
-Pull request.
-
-Shortcuts are fine: small pieces of work may skip the design, and a research that is already answered takes one line.
+A spec on `main` is not necessarily ready: only its card says so.
 
 ### Which file when
 

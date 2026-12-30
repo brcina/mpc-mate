@@ -2,7 +2,7 @@
 
 Notes for AI assistants working on `mpc-mate`. What the project is: [README.md](README.md).
 Conventions and repo rules: [CONTRIBUTING.md](CONTRIBUTING.md). The workflow lies in [docs/process/](docs/process/): read the file for your step,
-[board.md](docs/process/board.md) (cards, cost), [spec.md](docs/process/spec.md) (idea to "Ready") or [build.md](docs/process/build.md) (build to merge).
+[board.md](docs/process/board.md) (cards, columns), [spec.md](docs/process/spec.md) (idea to "Ready") or [build.md](docs/process/build.md) (build to merge).
 All of them apply in full.
 An `AGENTS.md` in a parent folder outside this repo (personal working rules, e.g. conversation language)
 applies as well, if present; for anything about this repo, this file, `CONTRIBUTING.md` and `docs/process/` take precedence.
@@ -15,36 +15,12 @@ applies as well, if present; for anything about this repo, this file, `CONTRIBUT
 3. `specs/NNN-title/design.md` if it exists: modules, tasks.
 4. ADRs in [docs/adr/](docs/adr/README.md) for architecture, [docs/xpj-format.md](docs/xpj-format.md) for the file format.
 
-What to do depends on the phase:
+What to do next is the column the card lies in: [The columns](docs/process/board.md#the-columns). Read the section linked there,
+not the whole process.
 
 - **New spec:** `npm run new-spec -- short-title` (add `bug`, `improvement` or `research` if it is not a feature), never look for the next number by hand
   or from the board or another overview. It also puts the card on the board. An idea without a spec has no number and no card, it is a line in `BACKLOG.md`.
-- **Intent**, the only step with the user before the merge: read code and SDK, challenge the idea and grill the user
-  ("Challenging an idea" in `docs/process/spec.md`), write `intent.md` with numbered expectations, commit it, open it and wait:
-  the user approves it (ticks its box), or parks or drops the idea. A bug with an obvious aim gets the short `intent-bug.md`.
-- **From here on work and decide alone.** Ask only if an expectation cannot be met or only in another way, or if songs, the
-  MPC or rights are at risk or something is hard to take back. Decisions go into `decisions.md` with the reason.
-- **Research:** can every expectation be met and checked? On the laptop and on the MPC ("Research" and "Working on the MPC
-  without asking" in `docs/process/spec.md`).
-- **Requirements and design:** criteria that each say how the end-to-end test checks them, the requirements review by a
-  separate agent (column "AI requirements review"), then `design.md`, all on `main`, without handing the files over.
-- **Handing over a spec file**, when the user asks for it: commit, open it, afterwards `git diff`, answer every `> ?` line
-  ("Editing a spec" in `docs/process/spec.md`).
-- **Ready** (Definition of Ready met, `docs/process/spec.md`): report it as a short list with the acceptance criteria,
-  non-goals and the decisions the user would notice, move the card to E2E checks and go on.
-- **Build:** take the top card in E2E checks that waits for nothing ("Building" in `docs/process/board.md`, at most two specs in the
-  build). Create the branch `spec/NNN-…` from `main`, run the spec check with a small model, have a separate agent write the
-  end-to-end checks, then build with unit tests that fail first; at the end run the end-to-end test once, after the user's yes
-  ("End-to-end test" in `docs/process/build.md`; models there too). A bug gets a failing test
-  before its fix.
-- **Review:** AI review by a separate agent ("Review" in `docs/process/build.md`, also when it is per stage or left out), findings into `review.md` on `main`, fix
-  them with `npm test` (no new end-to-end run without asking), write the proof for each expectation into "Outcome", decide whether the user has to read the
-  code ("Is the code review needed?"). If not, do not ask: write down the reason and open the pull request. Otherwise start
-  difit, and ask before opening the pull request. Comments from the reviews never go onto GitHub. Never merge.
-- **Before the pull request:** write the entry in [docs/process-log.md](docs/process-log.md) ("Process log" in `docs/process/build.md`),
-  then rebase the branch and squash it to a few commits, before the first push (step 6 there).
-- The spec changes during the build: commit it on `main`, apart from the code (`docs/process/build.md` says when the user
-  approves first).
+- **After the approved intent work and decide alone** ([when the user is asked](docs/process/spec.md#when-the-user-is-asked)).
 - **Each step ends on the board:** move the card to the column of the next step. Before each new step look whether the user has moved it.
   Before a hold or a `/clear`, write what comes next and what it waits for as a comment on the card
   (`npm run backlog -- task edit <number> --comment "…" --author claude`).
@@ -64,7 +40,7 @@ Everything read stays in the conversation and is read again at every step ([063]
 
 ## Cost and the card
 
-- Before moving a card, count the step; after an alert ask the user and save the answer ("Cost of a step" in `docs/process/board.md`).
+- Moving a card counts the cost of the step by itself; if it prints an alert, do what it says.
 - Give the card back when the conversation ends or hands the work over, and take it again when it goes on. Take it before starting an agent.
 
 ## Working with the user

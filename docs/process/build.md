@@ -8,6 +8,13 @@ The assistant works on its own: branch, spec check, end-to-end checks, build, en
 pull request. No word of the user starts the build, and it asks only in the [exceptions](spec.md#when-the-user-is-asked).
 Each step is its own commit (checks, build, review fixes), so the history shows what changed.
 
+**Which spec.** An agent takes the top card in E2E checks that nobody holds and that waits for nothing, checks that the
+[Definition of Ready](spec.md#definition-of-ready) is met, and builds it up to the pull request. Then it gives the card back
+and takes the next one, until E2E checks is empty or two specs are in the build (from the end-to-end checks to the pull request).
+If the definition is not met, the card goes back to the column where something is missing. A question for the user stops the
+build of that spec. The build branch is called `spec/NNN-short-title`, each build has a git worktree of its own
+(`npm install` there first).
+
 **The end-to-end checks come before the code.** A separate agent writes them from `requirements.md` and `design.md` alone;
 the build starts with unit tests (`npm test`, made-up MPC) that fail. A code change is proven by `npm test`; the
 end-to-end checks run on the MPC [once, at the end of the build](#end-to-end-test). The builder does not change a check to make it
@@ -198,6 +205,11 @@ found earlier.
   the workflow. The change and its reason go into the log, the rule into this file. If two such looks change nothing, the
   log is dropped.
 - **Public:** entries are neutral summaries. Comments of the user in their own words, their time and anything personal stay out.
+
+- **Cost:** `python3 tools/cost.py log 063`, run in the folder of the board, prints the table with the cost per step.
+- **After three specs** whose build started on 2026-12-30 or later are finished, check once and write the result into "Outcome" of 063:
+  is the average context per call below 130,000 tokens (`python3 tools/cost.py period 2026-12-30`), and were on average at most two
+  findings per spec missed? An important missed finding that saving could have caused changes or takes back that rule at once.
 
 Introduced with 041 (2026-12-26).
 

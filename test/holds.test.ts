@@ -68,7 +68,11 @@ function project(t: TestContext) {
             return `${event} ${number} ${session}`;
           })
       : [];
-  return { edit, end, card, holds, backlog };
+  const script = (text: string) => {
+    mkdirSync(join(board, "tools"), { recursive: true });
+    writeFileSync(join(board, "tools/cost.py"), text);
+  };
+  return { edit, end, card, holds, backlog, script };
 }
 
 test("D4: taking and giving back are written down, a refused take is not", (t) => {
@@ -127,4 +131,14 @@ test("D10: a card taken off the board is given back, and does not keep the other
   assert.equal(backlog("a", "task", "archive", "1").status, 0);
   assert.deepEqual(holds(), ["take 001 a", "give 001 a"]);
   end("a");
+});
+
+test("moving a card counts its step, if the folder of the board has a count", (t) => {
+  const { edit, script } = project(t);
+  assert.equal(edit(undefined, "-s", "Design").stdout.includes("counted"), false);
+  script('import sys; print("counted", *sys.argv[1:])');
+  assert.match(edit(undefined, "-s", "Build").stdout, /counted moved 001/);
+  assert.equal(edit(undefined, "--comment", "x").stdout.includes("counted"), false);
+  script("raise SystemExit(1)");
+  assert.equal(edit(undefined, "--status", "Done").status, 0);
 });

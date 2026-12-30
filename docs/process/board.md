@@ -36,18 +36,22 @@ Skip a card that waits for another open spec. The columns do not show this; the 
 A card links to `intent.md`, `decisions.md` and the results of its finished steps (`requirements.md`, `design.md`, `manual-test.md`, after the AI review `review.md`). The links follow shortly after
 it is moved; `npm run card-links` sets them for all cards.
 
-| Column                 | What has to be done                                                            | Who                | The card moves on when                                                     |
-| ---------------------- | ------------------------------------------------------------------------------ | ------------------ | -------------------------------------------------------------------------- |
-| Intent                 | Grill, write `intent.md`, read it                                              | user and assistant | the user has approved it                                                   |
-| Requirements           | Research, write the requirements                                               | assistant          | every expectation can be met and has its criteria                          |
-| AI requirements review | [Review](spec.md#requirements-review) by a separate agent, settle the findings | assistant          | the real findings are settled                                              |
-| Design                 | Write `design.md`                                                              | assistant          | the Definition of Ready is met                                             |
-| E2E checks             | Free to build: take the top card, write the end-to-end checks                  | assistant          | the checks are written                                                     |
-| Build                  | Code and tests, at the end the end-to-end test (ask first)                     | assistant          | the tasks are ticked off, the tests and the end-to-end test pass           |
-| AI review              | Review by a separate agent, fix the findings                                   | assistant          | the real findings are settled and `npm test` passes                        |
-| Code review            | Read the code, if [needed](build.md#is-the-code-review-needed)                 | user               | the comments are settled, or the reason for leaving it out is written down |
-| Pull request           | Check on GitHub, merge                                                         | user               | it is merged                                                               |
-| Done                   | `npm run roadmap`, then take the card off                                      | assistant          | –                                                                          |
+### The columns
+
+| Column                 | What has to be done                                            | Who                | The card moves on when                                                     | Details                                                                                            |
+| ---------------------- | -------------------------------------------------------------- | ------------------ | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Intent                 | Grill, write `intent.md`, read it                              | user and assistant | the user has approved it                                                   | [Challenging an idea](spec.md#challenging-an-idea), [approving](spec.md#approving-the-intent)      |
+| Requirements           | Research, write the requirements                               | assistant          | every expectation can be met and has its criteria                          | [Research](spec.md#research), [writing specs](spec.md#writing-specs)                               |
+| AI requirements review | Review by a separate agent, settle the findings                | assistant          | the real findings are settled                                              | [Requirements review](spec.md#requirements-review)                                                 |
+| Design                 | Write `design.md`                                              | assistant          | the Definition of Ready is met                                             | [Definition of Ready](spec.md#definition-of-ready), [stages](build.md#stages)                      |
+| E2E checks             | Free to build: take the top card, write the end-to-end checks  | assistant          | the checks are written                                                     | [From Ready to the pull request](build.md#from-ready-to-the-pull-request)                          |
+| Build                  | Code and tests, at the end the end-to-end test (ask first)     | assistant          | the tasks are ticked off, the tests and the end-to-end test pass           | [From Ready](build.md#from-ready-to-the-pull-request), [end-to-end test](build.md#end-to-end-test) |
+| AI review              | Review by a separate agent, fix the findings                   | assistant          | the real findings are settled and `npm test` passes                        | [Review](build.md#review), [findings](build.md#findings-of-the-ai-review)                          |
+| Code review            | Read the code, if [needed](build.md#is-the-code-review-needed) | user               | the comments are settled, or the reason for leaving it out is written down | [Is it needed?](build.md#is-the-code-review-needed)                                                |
+| Pull request           | Check on GitHub, merge                                         | user               | it is merged                                                               | [Review](build.md#review), steps 6 to 8; [process log](build.md#process-log)                       |
+| Done                   | `npm run roadmap`, then take the card off                      | assistant          | –                                                                          | –                                                                                                  |
+
+A small spec may skip the design, and a research that is already answered takes one line.
 
 **Rules when several agents work at the same time:**
 
@@ -62,14 +66,9 @@ it is moved; `npm run card-links` sets them for all cards.
 - Take the card before starting an agent for the spec: the agent counts for the card held at that moment and the column
   it lies in. So move the card first and start the agent afterwards, not in the same step.
 - Look at your card before each new step. If somebody has moved it, stop and ask.
-- **Building:** an agent takes the top card in E2E checks that nobody holds and that waits for nothing, without a word of the user, checks that the
-  [Definition of Ready](spec.md#definition-of-ready) is met, and builds it up to the pull request. Then it gives the card back
-  and takes the next one, until E2E checks is empty or two specs are in the build. If the definition is not met, the card goes back
-  to the column where something is missing. A question for the user stops the build of that spec.
 - Moving a card approves nothing: the tick in `intent.md` and the merge are up to the user, also a [write to a song](spec.md#working-on-the-mpc-without-asking). To hold a spec back, the
   user drags it out of E2E checks.
 - Change cards only with `npm run backlog` or in the browser, never a copy of the files.
-- At most two specs in the build, from the end-to-end checks to the pull request. Each build has a git worktree of its own (`npm install` there first).
 - There is only one MPC: one agent at a time uses it.
 
 A parked or dropped spec loses its card (`task archive 62`); if it is parked, its title goes back to the follow-ups, and
@@ -79,17 +78,9 @@ between the marks is never edited by hand, and changes there do not reach the bo
 ## Cost of a step
 
 What is spent while a conversation holds a card counts for that spec, in the column where the card lies
-([063](../../specs/063-cost-of-ai-work/)). `npm run backlog` notes who takes and gives back a card in `holds.jsonl`, next to the board.
+([063](../../specs/063-cost-of-ai-work/)). `npm run backlog` notes who takes and gives back a card in `holds.jsonl`, next to the board,
+and counts the step when a card is moved. It says something only after an alert (a step cost more than twice its usual amount),
+together with what to do then.
 
 The script that counts, the saved numbers and the measurements are **not part of this repo**: they read the local logs of one computer.
-Who has no `tools/cost.py` in the folder of the board leaves these steps out.
-
-- **Before moving a card**, count: `python3 tools/cost.py step 063`, run in the folder of the board. A step whose count was forgotten is
-  counted at the next one, the last ones after the merge, before the card is taken off.
-- **After an alert** (a step cost more than twice its usual amount), tell the user the step, the cost, the usual cost and the likely reason,
-  ask whether it was worth it, and save the answer as a neutral summary: `python3 tools/cost.py answer 063 Build "…"`. Nothing is stopped.
-  Without an alert, say nothing about cost.
-- **Process log:** `python3 tools/cost.py log 063` prints the table with the cost per step.
-- **After three specs** whose build started on 2026-12-30 or later are finished, check once and write the result into "Outcome" of 063:
-  is the average context per call below 130,000 tokens (`python3 tools/cost.py period 2026-12-30`), and were on average at most two
-  findings per spec missed? An important missed finding that saving could have caused changes or takes back that rule at once.
+Who has no `tools/cost.py` in the folder of the board has no count.
