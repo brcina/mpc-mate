@@ -1,0 +1,70 @@
+# 056 device checks, 2026-12-30: MPC Live III, firmware 3.11.0.12, test project mpc-mate-test, trial script over USB MIDI (tools/)
+
+## T1: answers of the script
+16:09:04.602369 written slot=2,1 notes=2 events=2 selection=restored name=none steps=0-5
+16:09:04.677413 written slot=2,2 notes=2 events=2 selection=restored name=none steps=5-10
+16:09:04.794375 written slot=2,3 notes=2 events=2 selection=restored name=none steps=10-15
+16:09:04.870005 written slot=2,4 notes=2 events=2 selection=restored name=none steps=15-20
+16:09:04.937484 written slot=2,5 notes=2 events=2 selection=restored name=none steps=20-25
+
+## T1: the clips in the saved copy (clips.py)
+scene=1 track=Lead startPulses=0 endPulses=61440 loop=True loopStartPulses=0 loopEndPulses=61440 notes=60@0+480,72@60480+480 count=2
+scene=2 track=Lead startPulses=0 endPulses=122880 loop=True loopStartPulses=0 loopEndPulses=122880 notes=60@0+480,72@121920+480 count=2
+scene=3 track=Lead startPulses=0 endPulses=491520 loop=True loopStartPulses=0 loopEndPulses=491520 notes=60@0+480,72@490560+480 count=2
+scene=4 track=Lead startPulses=0 endPulses=1920000 loop=True loopStartPulses=0 loopEndPulses=1920000 notes=60@0+480,72@1919040+480 count=2
+scene=5 track=Lead startPulses=0 endPulses=38400000 loop=True loopStartPulses=0 loopEndPulses=38400000 notes=60@0+480,72@38399040+480 count=2
+
+## T2: run.ts t2 <notes> <times> (run 1 of 256 is the first write after T1)
+notes=256 run=1 bytes=6562 answer_ms=1463 script_ms=1407 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=30-289
+notes=256 run=2 bytes=6562 answer_ms=3141 script_ms=3093 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=290-512
+notes=256 run=3 bytes=6562 answer_ms=3089 script_ms=3041 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=512-512
+notes=256 run=4 bytes=6562 answer_ms=2858 script_ms=2811 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=512-512
+notes=256 run=5 bytes=6562 answer_ms=3027 script_ms=2977 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=512-512
+notes=256 run=6 bytes=6562 answer_ms=2998 script_ms=2949 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=512-512
+notes=256 run=7 bytes=6562 answer_ms=2985 script_ms=2938 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=512-512
+notes=256 run=8 bytes=6562 answer_ms=2887 script_ms=2838 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=512-512
+notes=256 run=9 bytes=6562 answer_ms=2927 script_ms=2879 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=512-512
+notes=256 run=10 bytes=6562 answer_ms=3184 script_ms=3134 in_copy=256 written slot=2,1 notes=256 events=256 selection=restored name=none steps=512-512
+notes=512 run=1 bytes=12987 answer_ms=6197 script_ms=6150 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=512 run=2 bytes=12987 answer_ms=6124 script_ms=6073 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=512 run=3 bytes=12987 answer_ms=5991 script_ms=5945 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=512 run=4 bytes=12987 answer_ms=6270 script_ms=6221 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=512 run=5 bytes=12987 answer_ms=6253 script_ms=6205 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=512 run=6 bytes=12987 answer_ms=6067 script_ms=6018 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=512 run=7 bytes=12987 answer_ms=6199 script_ms=6152 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=512 run=8 bytes=12987 answer_ms=6254 script_ms=6206 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=512 run=9 bytes=12987 answer_ms=6121 script_ms=6072 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=512 run=10 bytes=12987 answer_ms=6006 script_ms=5957 in_copy=512 written slot=2,1 notes=512 events=512 selection=restored name=none steps=512-512
+notes=1024 run=1 bytes=25836 answer_ms=12278 script_ms=12223 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=1024 run=2 bytes=25836 answer_ms=11865 script_ms=11818 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=1024 run=3 bytes=25836 answer_ms=11908 script_ms=11861 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=1024 run=4 bytes=25836 answer_ms=11729 script_ms=11682 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=1024 run=5 bytes=25836 answer_ms=11908 script_ms=11859 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=1024 run=6 bytes=25836 answer_ms=11452 script_ms=11406 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=1024 run=7 bytes=25836 answer_ms=11902 script_ms=11845 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=1024 run=8 bytes=25836 answer_ms=11118 script_ms=11072 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=1024 run=9 bytes=25836 answer_ms=11585 script_ms=11539 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=1024 run=10 bytes=25836 answer_ms=12032 script_ms=11986 in_copy=1024 written slot=2,1 notes=1024 events=1024 selection=restored name=none steps=512-512
+notes=2048 run=1 bytes=49487 answer_ms=22332 script_ms=22293 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=2048 run=2 bytes=49487 answer_ms=21892 script_ms=21838 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=2048 run=3 bytes=49487 answer_ms=21381 script_ms=21337 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=2048 run=4 bytes=49487 answer_ms=22717 script_ms=22680 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=2048 run=5 bytes=49487 answer_ms=22653 script_ms=22605 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=2048 run=6 bytes=49487 answer_ms=22765 script_ms=22715 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=2048 run=7 bytes=49487 answer_ms=22032 script_ms=21983 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=2048 run=8 bytes=49487 answer_ms=22890 script_ms=22841 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=2048 run=9 bytes=49487 answer_ms=22939 script_ms=22891 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=2048 run=10 bytes=49487 answer_ms=21892 script_ms=21846 in_copy=2048 written slot=2,1 notes=2048 events=2048 selection=restored name=none steps=512-512
+notes=16 run=1 bytes=538 answer_ms=336 script_ms=282 in_copy=16 written slot=2,1 notes=16 events=16 selection=restored name=none steps=512-512
+notes=16 run=2 bytes=538 answer_ms=321 script_ms=275 in_copy=16 written slot=2,1 notes=16 events=16 selection=restored name=none steps=512-512
+notes=16 run=3 bytes=538 answer_ms=330 script_ms=279 in_copy=16 written slot=2,1 notes=16 events=16 selection=restored name=none steps=512-512
+notes=64 run=1 bytes=1743 answer_ms=867 script_ms=830 in_copy=64 written slot=2,1 notes=64 events=64 selection=restored name=none steps=512-512
+notes=64 run=2 bytes=1743 answer_ms=851 script_ms=816 in_copy=64 written slot=2,1 notes=64 events=64 selection=restored name=none steps=512-512
+notes=64 run=3 bytes=1743 answer_ms=822 script_ms=773 in_copy=64 written slot=2,1 notes=64 events=64 selection=restored name=none steps=512-512
+notes=128 run=1 bytes=3349 answer_ms=1485 script_ms=1431 in_copy=128 written slot=2,1 notes=128 events=128 selection=restored name=none steps=512-512
+notes=128 run=2 bytes=3349 answer_ms=1658 script_ms=1608 in_copy=128 written slot=2,1 notes=128 events=128 selection=restored name=none steps=512-512
+notes=128 run=3 bytes=3349 answer_ms=1708 script_ms=1659 in_copy=128 written slot=2,1 notes=128 events=128 selection=restored name=none steps=512-512
+
+## take_back with a full history, twice, after a write of 2 notes
+refused failed reason=still-there
+refused failed reason=still-there

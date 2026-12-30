@@ -386,7 +386,19 @@ Seen twice in the end-to-end runs of 065 (2026-12-30): the write of 256 notes go
 answered 0.5 s after it took the request, but it took it about 2 s after the answer before; the next two runs took 1.5 s and 1.2 s. Cause unknown. May also hit a
 normal write with mpc-mate (not checked). Not part of 065.
 
+Measured in T2 of [056](specs/056-longer-clips/requirements.md#t2-how-many-notes-arrive-in-time-e1-d3) (2026-12-30): a write takes about 12 ms per note in
+the script; 256 notes took 1.5 s with a fresh undo history and 2.9 to 3.2 s with a full one. A write waits 5 s (`COMMAND_SECONDS`).
+
 Occasion: it happens again, in a test run or in daily use.
+
+### `take_back` fails once the undo history is full
+
+Seen on the device in the checks of 056 (2026-12-30, firmware 3.11.0.12): with 512 steps in the history, `take_back` answers `refused failed
+reason=still-there` and the clip stays. The history ends there, `NumCommands()` stays at 512, so the position before a write equals the one after it and
+`UndoToIndex` does nothing. A write of 256 notes adds about 260 steps, so two writes fill it. Seen with a trial copy of the script (same code for this).
+The roll back of a failed write uses the same positions and then only deletes the clip (not tried).
+
+Occasion: before the next change to `take_back`, or when it fails in daily use.
 
 ### Split the run of the end-to-end test
 
