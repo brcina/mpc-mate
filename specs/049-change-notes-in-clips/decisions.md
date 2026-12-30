@@ -50,6 +50,8 @@ Only what holds. The numbers are the old ones; replaced decisions (D5 to D7, D13
 - **D44 No copy after the load: the intended state is noted as "not checked":** _because_ otherwise the next "take that back" would claim the user had changed the clip.
 - **D45 Bringing back into an empty slot cannot be taken back with the tool, and the answer says so:** _because_ the tool deletes no clips here.
 
+- **D46 Switching the loop on or off is left out and refused with the reason** (user, 2026-12-31): _because_ neither the Lua API nor the file can do it, and pressing the button over the screen would be a hack.
+
 ## Device test
 
 MPC Live III, firmware 3.11.0.12, 2026-12-30, trial script at tag `archive/049-change-notes-in-clips`.

@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-- [x] Approved by the user (2026-12-30)
+- [ ] Approved by the user (approved 2026-12-30; E2 changed 2026-12-31)
 
 ## Motivation
 
@@ -15,7 +15,7 @@ recorded.
 - **E1** I name a clip and say what should change, and the assistant changes it without asking back. Afterwards it says briefly
   what it changed.
 - **E2** Everything about the notes can change: leave some out or add some, how loud and how long they are, their timing, pitch or
-  pad, ratchet, probability, the settings per note (tuning, filter, pan and so on), and the length and loop of the clip.
+  pad, ratchet, probability, the settings per note (tuning, filter, pan and so on), and the length of the clip and the range of its loop. Whether the loop is on or off cannot be changed.
 - **E3** What I did not ask to change stays as it was, automation included. One exception: a note that gets its own level
   also gets its own pan. If it had none, that is the centre, even if the pad is panned elsewhere, and the assistant says so. The other way round, a note that gets its own pan
   also gets a level of its own, 100 % if it had none.

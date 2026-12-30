@@ -12,13 +12,13 @@ E1 to E8 in [intent.md](intent.md), the reasons in [decisions.md](decisions.md).
 Source: device test in [decisions.md](decisions.md#device-test).
 
 - **E1, E3, E5, E6, E8** Yes; E3 with automation recorded by hand: see Q2. E6 with the gap of D39.
-- **E2** Yes for notes, start, end and loop range. Loop on/off: **no** (Q3). Which slice a value of Sample Slice stands for: `unknown`.
+- **E2** Yes for notes, start, end and loop range. Loop on/off: **no**, left out (D46). Which slice a value of Sample Slice stands for: `unknown`.
 - **E7** Yes for drum, keygroup, plugin, MIDI, CV, CV of type Drum included.
 
 ## Open questions
 
 - **Q2 Does automation recorded by hand arrive unchanged?** (E3) Partly tried: recorded events of two sample clips are identical after a load. Open: record a knob movement (needs the user), change a note, compare. If no: such a clip is refused, and the user decides.
-- **Q3 Can the loop of a clip be switched on and off?** (E2) No, not by script or file. A clip with its loop off stays so after a load; in an empty slot it comes back with the loop on. **For the user:** may switching be left out (proposed: yes, refused with the reason)? E2 of the intent names it only as part of "length and loop".
+- **Q3 Can the loop of a clip be switched on and off?** No; left out (D46).
 - **Q4 CV of type Drum** (E7): yes, answered.
 
 ## Requirements
@@ -49,7 +49,7 @@ track, program or pad. With it a mark of the state read, which the change hands 
 | one note by start and pitch    | start: set, shift, towards a grid; pitch: set, transpose; pad    |
 |                                | probability 0 to 100; settings per note: set, switch off         |
 
-- Velocity, length, start and settings also take chance within a named limit. Start, end and loop range of the clip can be set; loop on/off not (Q3).
+- Velocity, length, start and settings also take chance within a named limit. Start, end and loop range of the clip can be set; loop on/off not (D46).
 - Several changes apply in the order given. Units as 008/D10 and 048; positions count from the start of the content. Two equal notes are both taken, the answer gives the number (D29).
 - Muted notes and notes outside the played range are chosen only when named.
 - Settings per note, values as on the screen: Tuning coarse and fine -120 to +120; Cutoff, Resonance, Filter Env Amount, Env Attack, Decay, Release, Sample Layer 0 to 127; Pan 50L to 50R;
@@ -85,7 +85,7 @@ clip or loop makes audible.
 **What the user sees:** commands `change`, `originals`, `restore` and MCP tools of their own, those that change marked as writing. Tool descriptions, server instructions and
 [usage](../../docs/usage.md) say: change without asking, report briefly, delete nothing, ask before replacing a changed clip, "take that back" means the original; and no longer that clips of the user are never changed.
 
-**Non-goals:** comparing in a trial clip (D15); deleting clips; audio clips; Arrange; automation ([050](../050-write-automation/intent.md)); fixed styles such as "swing" in the tool; several clips per call;
+**Non-goals:** switching the loop of a clip on or off (D46); comparing in a trial clip (D15); deleting clips; audio clips; Arrange; automation ([050](../050-write-automation/intent.md)); fixed styles such as "swing" in the tool; several clips per call;
 changing while playing; whether settings per note are heard; time signatures other than 4/4 are not refused and not checked.
 
 ## Acceptance criteria
@@ -95,7 +95,7 @@ changing while playing; whether settings per note are heard; time signatures oth
 - [ ] **AK1** Drum, keygroup, plugin, MIDI, CV: one call leaves out, changes velocity, length, start and adds; all else equal (E1, E2, E3, E7; D2, D9) · e2e, once per type.
 - [ ] **AK2** Pitch, pad, ratchet, probability and every setting per note arrive (within 1/127) and are switched off again (E2; D9) · e2e, drum and plugin.
 - [ ] **AK3** Clip start, end, loop start, loop end as given, longer and shorter, last note before and after the loop end (E2; D41) · e2e.
-- [ ] **AK4** Switching the loop is refused with the reason; a clip with its loop off keeps it off after a change (E2; D9) · e2e.
+- [ ] **AK4** Switching the loop is refused with the reason; a clip with its loop off keeps it off after a change (E2; D46) · e2e.
 - [ ] **AK5** Only velocity changed: start, end, loop, name as before, with a loop longer than the last note (E3; D41) · e2e.
 - [ ] **AK6** Automation of track, program, pad, muted and hidden notes and the selection are as before (E3; D18) · e2e, prepared clip.
 - [ ] **AK7** Automation recorded by hand is as before (E3) · e2e, recorded clip in the test project; waits for Q2.
