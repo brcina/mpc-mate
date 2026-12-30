@@ -205,13 +205,10 @@ transcript is quoted in "Outcome". It is run by hand, not by `npm test`.
 Independent of that, [052](../052-preset-category/design.md) changes the same places in `parse.ts`, `raw.ts`, `model.ts`, `render.ts`, `current.ts` and the instructions in `mcp.ts`, but nothing in what
 they do for this spec. Whoever comes second rebases.
 
-**Unknown, tried first on the test project** (allowed without asking); both concern only how the test project is made, not whether an expectation can be met:
-
-1. Does `CreateTrack("Audio")` make an audio track? Tried so far: Drum, Keygroup, MIDI, CV. If not: `CreateAudioTrack()`, else the user adds it once by hand.
-2. Do new tracks go behind the four, and does the project open again with the old current track? The names are taken as the MPC gives them.
-
-The tracks are made once with the trial script (tag `archive/048-write-on-every-track-type`), saved and committed. A kit with sounds is not needed: sounds are checked by `npm test`
-and the conversation, and samples would have to be brought to the MPC with the project.
+**Answered on the test project (2026-12-30):** `CreateTrack("Audio")` makes an audio track; new tracks go behind the four in the order they are made, and
+the current track is put back with `clipMatrix.SelectClip`. The names are those of the MPC: `Keygroup 001`, `MIDI 001`, `CV 001`, `Audio 001`. The Track
+Mixer shows all eight strips, the first four in their old places. Differing from the table above: `calls.json` allows the names of all eight tracks
+(the group "Screen" compares them), and the fader levels are still compared on the first four, as the strips of a MIDI and a CV track have no such fader.
 
 ## Parts
 
