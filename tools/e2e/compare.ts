@@ -16,11 +16,16 @@ export interface FoundClip {
   /** From 1; 0 is the arrangement. */
   scene: number;
   notes: FoundNote[];
+  /** Pulses; a clip of the arrangement has its length elsewhere. */
+  end?: number;
+  loopEnd?: number;
 }
 
 interface Entry {
   key: string;
   value: {
+    endPulses?: number;
+    loopEndPulses?: number;
     eventList?: {
       events?: { type: number; time: number; note?: { note: number; velocity: number; length: number } }[];
     };
@@ -35,7 +40,8 @@ function clip(e: Entry, scene: number): FoundClip {
       ? [{ note: ev.note.note, start: ev.time, length: ev.note.length, velocity: Math.round(ev.note.velocity * 127) }]
       : [],
   );
-  return { track: e.key, scene, notes: notes.sort(byPosition) };
+  const { endPulses: end, loopEndPulses: loopEnd } = e.value;
+  return { track: e.key, scene, notes: notes.sort(byPosition), end, loopEnd };
 }
 
 /** Every clip of the scenes, also an empty one, and every clip of the arrangement that has notes. */
@@ -51,14 +57,18 @@ export function clipsOf(xpj: Uint8Array): FoundClip[] {
   return [...scenes, ...arrangement];
 }
 
-export function expected(track: string, scene: number, notes: NoteInput[]): FoundClip {
+/** The note of a pad on a drum track of the test project: no copy is looked at, so A01 is 36 and F13 is 0 (048). */
+const drumNote = (pad: string) => (36 + "ABCDEFGH".indexOf(pad[0]!) * 16 + Number(pad.slice(1)) - 1) % 128;
+
+export function expected(track: string, scene: number, notes: NoteInput[], beats: number): FoundClip {
   const found = notes.map((n) => ({
-    note: n.note,
+    note: n.note ?? drumNote(n.pad!),
     start: Math.round(n.start * PPQ),
     length: Math.round(n.length * PPQ),
     velocity: n.velocity,
   }));
-  return { track, scene, notes: found.sort(byPosition) };
+  const end = beats * PPQ;
+  return { track, scene, notes: found.sort(byPosition), end, loopEnd: end };
 }
 
 const where = (c: FoundClip) => `${c.track}, ${c.scene === 0 ? "arrangement" : `scene ${c.scene}`}`;
@@ -71,6 +81,8 @@ export function difference(want: FoundClip[], got: FoundClip[]): string | undefi
     const g = left.get(where(w));
     if (!g) return `${where(w)}: expected a clip with ${w.notes.length} notes, found none`;
     left.delete(where(w));
+    if (w.scene > 0 && (g.end !== w.end || g.loopEnd !== w.loopEnd))
+      return `${where(w)}: expected a length of ${w.end} pulses, loop ${w.loopEnd}, found ${g.end}, loop ${g.loopEnd}`;
     if (g.notes.length !== w.notes.length)
       return `${where(w)}: expected ${w.notes.length} notes, found ${g.notes.length}`;
     for (const [i, a] of w.notes.entries()) {

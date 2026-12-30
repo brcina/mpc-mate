@@ -28,7 +28,14 @@ import { makeXpj, parseLua, tempEnv } from "./helpers.ts";
 import { screenServer, RATE, type Input, type ScreenServerOptions } from "./screen-server.ts";
 
 export const TEST_PROJECT = "/nvme/mpc-mate-e2e/mpc-mate-test.xpj";
-const TRACKS = ["Lead", "Lead 2", "DrmSynth", "Drums"];
+export const TRACKS = ["Lead", "Lead 2", "DrmSynth", "Drums", "Keygroup 001", "MIDI 001", "CV 001", "Audio 001"];
+
+/** The type of each, as the MPC gives it, and as the project file has it. */
+const TYPES = ["Plugin", "Plugin", "Plugin", "Drum", "Keygroup", "MIDI", "CV", "Audio"];
+const PROGRAM_TYPES: Record<string, number> = { Drum: 0, Keygroup: 1, Plugin: 3, MIDI: 4, CV: 5, Audio: 6 };
+/** The types that hold notes (048). */
+const NOTE_TYPES = ["Drum", "Keygroup", "Plugin", "MIDI", "CV"];
+const typeOf = (track: string) => TYPES[TRACKS.indexOf(track)]!;
 
 type Note = [number, number, number, number];
 /** The key codes the test types with, as the keyboard of the made-up MPC reads them. */
@@ -39,12 +46,18 @@ export const FIRMWARE = "3.11.0.12";
 export const DUMP = "data/sentry/.sentry-db/pending/1a2b.dmp";
 
 export interface Faults {
+  /** A written clip is one pulse short. */
+  short?: boolean;
   /** Notes start one pulse later than asked. */
   late?: boolean;
   /** The notes added to a copy are left out. */
   noAdded?: boolean;
   /** Any track takes notes. */
   anyTrack?: boolean;
+  /** A new clip on the drum track is one note off. */
+  wrongPad?: boolean;
+  /** Taking back leaves a clip that is not on a plugin track. */
+  keptOnTakeBack?: boolean;
   /** Taking back does not look at the history. */
   noHistory?: boolean;
   /** `reload` answers but the new script never reports. */
@@ -192,7 +205,7 @@ esac`,
     keyboard: false,
     typed: "",
     names: [...TRACKS],
-    volumes: [0.64, -7.02, 0, 0],
+    volumes: [0.64, -7.02, 0, 0, 0, 0, 0, 0],
   });
   let app = fresh();
   /** The keys the screen got, for the tests. */
@@ -332,13 +345,13 @@ esac`,
   };
   setCurrent(o.project ?? "/media/x/Projects/My Song.xpj");
 
-  let clips = new Map<string, { track: string; row: number; notes: Note[] }>();
+  let clips = new Map<string, { track: string; row: number; notes: Note[]; pulses: number }>();
   let history = 0;
   let record: { key: string; history: number } | undefined;
 
   const xpj = () =>
     makeXpj({
-      tracks: app.names.map((name, i) => ({ name, program: { name, type: TRACKS[i] === "Drums" ? 0 : 3 } })),
+      tracks: app.names.map((name, i) => ({ name, program: { name, type: PROGRAM_TYPES[TYPES[i]!] } })),
       samples: (o.samples?.named ?? []).map((path) => ({ name: path, path })),
       sequences: [],
       sharedClipMatrixData: Array.from({ length: 8 }, (_, i) => ({
@@ -347,6 +360,8 @@ esac`,
           .map((c) => ({
             key: c.track,
             value: {
+              endPulses: c.pulses,
+              loopEndPulses: c.pulses,
               eventList: {
                 events: c.notes.map(([note, start, velocity, length]) => ({
                   type: 3,
@@ -371,17 +386,25 @@ esac`,
     if (notes.some((n) => n[0] > 127)) return "refused invalid";
     if (!TRACKS.includes(track)) return "refused track-unknown known=Lead";
     if (row < 1 || row > 8) return `refused row-unknown rows=8 scene=${row}`;
-    if (track === "Drums" && !o.faults?.anyTrack) return "refused track-type type=Drum";
+    // without `types` a tool from before 048 asks: plugin tracks only
+    const types = r.types ? Object.values(r.types as object) : ["Plugin"];
+    const refusedType = (name: string) => `refused track-type track=${encodeURIComponent(name)} type=${typeOf(name)}`;
+    if (!o.faults?.anyTrack && !(types.includes(typeOf(track)) && NOTE_TYPES.includes(typeOf(track))))
+      return refusedType(track);
+    if (from && !NOTE_TYPES.includes(typeOf(from.track))) return refusedType(from.track);
     const key = `${track},${row}`;
     if (clips.has(key)) return "refused occupied free=2";
-    const base = from ? clips.get(`${from.track},${from.row}`)!.notes : [];
+    const source = from && clips.get(`${from.track},${from.row}`);
+    if (from && !source) return "refused source-missing";
+    const base = source?.notes ?? [];
+    const pulses = (source?.pulses ?? (r.pulses as number)) - (o.faults?.short ? 1 : 0);
     const added = (from && o.faults?.noAdded ? [] : notes).map((n): Note => [
-      n[0],
+      n[0] + (o.faults?.wrongPad && !from && track === "Drums" ? 1 : 0),
       n[1] + (o.faults?.late ? 1 : 0),
       n[2],
       n[3],
     ]);
-    clips.set(key, { track, row, notes: [...base, ...added] });
+    clips.set(key, { track, row, notes: [...base, ...added], pulses });
     record = { key, history: ++history };
     return `written slot=0,${row} notes=${notes.length} events=${notes.length} selection=restored name=none steps=${history - 1}-${history}`;
   };
@@ -397,7 +420,7 @@ esac`,
     if (cmd === "takeback") {
       if (!record) return "refused nothing-to-take-back";
       if (record.history !== history && !o.faults?.noHistory) return "refused history-changed";
-      clips.delete(record.key);
+      if (!(o.faults?.keptOnTakeBack && typeOf(record.key.split(",")[0]!) !== "Plugin")) clips.delete(record.key);
       record = undefined;
       return "taken-back slot=0,1";
     }
@@ -441,7 +464,8 @@ esac`,
       return "saved";
     }
     if (cmd === "state") {
-      const project = app.names.filter((n) => TRACKS.includes(n)).length >= 3;
+      const project =
+        app.names.length === TRACKS.length && app.names.filter((n) => TRACKS.includes(n)).length >= TRACKS.length - 1;
       const words = {
         mode: app.mode,
         popup: app.popup,
@@ -519,7 +543,7 @@ esac`,
           put,
           ignore: () => void (ignored = true),
           blockJournal: () => rmSync(at("journal")),
-          addClip: () => void clips.set("Lead,8", { track: "Lead", row: 8, notes: [[60, 0, 1, PPQ]] }),
+          addClip: () => void clips.set("Lead,8", { track: "Lead", row: 8, notes: [[60, 0, 1, PPQ]], pulses: PPQ }),
           blockInstall: () => {
             rmSync(at("tmp"), { recursive: true });
             writeFileSync(at("tmp"), "");

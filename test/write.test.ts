@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { cacheDir } from "../src/config.ts";
+import { scriptCopyPath, writeScriptCopy } from "../src/copy.ts";
 import { runCli } from "../src/cli.ts";
 import { INSTRUCTIONS, TOOL_TEXTS, toolHandlers } from "../src/mcp.ts";
 import { overviewText } from "../src/views.ts";
@@ -264,7 +266,9 @@ test("035/D4: a write is one request with the notes: no copy, no SSH call", asyn
 });
 
 test("035: the name that the MPC refuses is said with the reason of the MPC", async () => {
-  const t = mpc({ answers: ["written slot=3,3 notes=2 events=2 selection=restored name=failed steps=1-4 reason=bad%20name"] });
+  const t = mpc({
+    answers: ["written slot=3,3 notes=2 events=2 selection=restored name=failed steps=1-4 reason=bad%20name"],
+  });
   const text = await writeClip(t.deps, input({ name: "X" }));
   assert.match(text, /the MPC says: bad name/);
 });
@@ -326,10 +330,10 @@ test("035/D4: every refusal of the script comes back with its reason", async () 
     scene: 9,
     scenes: 8,
   });
-  assert.deepEqual(await refused("refused track-type track=Drums type=Drum", { track: "Drums" }), {
+  assert.deepEqual(await refused("refused track-type track=Vocals type=Audio", { track: "Vocals" }), {
     code: "trackType",
-    track: "Drums",
-    type: "Drum",
+    track: "Vocals",
+    type: "Audio",
   });
   assert.deepEqual(await refused("refused occupied free=1,3,4", { scene: 3 }), {
     code: "occupied",
@@ -379,7 +383,10 @@ test("008/D17: no answer in time, an answer that arrives cut, or a cable that go
   }
   assert.match(describeRefusal({ code: "late" }, "cli"), /may have been written after all/);
   assert.match(describeRefusal({ code: "late", takeBack: true }, "cli"), /taken back after all/);
-  assert.match(describeRefusal({ code: "late" }, "cli"), /older than version 4.*mpc-mate script install <file> --restart/);
+  assert.match(
+    describeRefusal({ code: "late" }, "cli"),
+    /older than version 4.*mpc-mate script install <file> --restart/,
+  );
 });
 
 test("035: a request over 16 KB is not sent, and its size is told", async () => {
@@ -569,4 +576,198 @@ test("008/D22: the overview names every track with what is loaded, also those wi
   assert.match(text, /^ {2}Kit · Drum kit "808 Kit", \d+ pads$/m);
   assert.doesNotMatch(text, /Return 1/);
   assert.match(text, /tracks with notes: none/); // the block comes in addition, not instead
+});
+
+// every track type (048) -----------------------------------------------------------------------------------------------
+
+const kit = { type: 0, drum: { instruments: [{ layersv: [{ sampleName: "Kick" }] }] } };
+const modular = { type: 5, cv: { isDrumProgram: true }, padNoteMap: { noteForPad: { value0: 7 } } };
+
+/** A copy of `song` in the cache, written `minutes` before now by the clock of this computer. */
+function keep(
+  deps: Deps,
+  tracks: unknown[],
+  options: { song?: string; minutes?: number; path?: string; named?: boolean } = {},
+) {
+  const { song = "Berlin", minutes = 20, named = true } = options;
+  const path = options.path ?? `/x/${song}.xpj`;
+
+  const file = scriptCopyPath(cacheDir(deps.env), path);
+  const meta = { takenAt: 0, currentMtime: 1, app: "a", samples: null, ...(named && { name: song }) };
+  writeScriptCopy(file, makeXpj({ tracks, sequences: [] }), meta);
+  const at = START - minutes * 60;
+  utimesSync(join(dirname(file), "copy.json"), at, at);
+  return file;
+}
+const onDrums = { name: "Drums", program: { ...kit, padNoteMap: { noteForPad: { value0: 50 } } } };
+const pad = (name: string) => ({ pad: name, start: 0, length: 1, velocity: 127 });
+const beat = (over: Partial<WriteInput> = {}) => input({ track: "Drums", notes: [pad("A01")], ...over });
+const sent = (t: ReturnType<typeof mpc>) =>
+  t.commands().map((c) => ({
+    types: Object.values(c.fields.types as object),
+    notes: Object.values(c.fields.notes as object).map((n) => Object.values(n as object)[0]),
+  }));
+const failed = async (t: ReturnType<typeof mpc>, what: WriteInput) =>
+  (await writeClip(t.deps, what).catch((e) => e.error.refusal)) as WriteRefusal;
+
+test("048: a melody is one request for keygroup, plugin and MIDI", async () => {
+  const t = mpc({ answers: [WRITTEN] });
+  await writeClip(t.deps, input());
+  assert.deepEqual(sent(t), [{ types: ["Keygroup", "Plugin", "MIDI"], notes: [60, 64] }]);
+});
+
+test("048: a beat goes by the pad note map of the copy, in one request", async () => {
+  const t = mpc({ answers: [WRITTEN] });
+  keep(t.deps, [onDrums]);
+  const text = await writeClip(t.deps, beat({ notes: [pad("A01"), pad("A02")] }));
+  assert.deepEqual(sent(t), [{ types: ["Drum"], notes: [50, 37] }]);
+  assert.match(text, /Selection put back\. No sound on pad A02 \(copy of Berlin from 13:42, 20 min ago\)\.$/);
+  keep(t.deps, [{ name: "Drums", program: kit }]);
+  assert.doesNotMatch(await writeClip(t.deps, beat()), /pad/);
+});
+
+test("048/D13: of several copies the one written last is used, also one of a song never saved", async () => {
+  const t = mpc({ answers: [WRITTEN] });
+  keep(t.deps, [{ name: "Drums", program: kit }], { minutes: 30 });
+  keep(t.deps, [onDrums], { song: "unsaved project", path: "", minutes: 5 });
+  await writeClip(t.deps, beat());
+  assert.deepEqual(sent(t)[0]!.notes, [50]);
+});
+
+test("048: a newest copy that cannot be read, or has no name, counts as no copy and never as an older one", async () => {
+  let t = mpc({ answers: [WRITTEN] });
+  for (const spoil of [
+    (file: string) => writeFileSync(file, "broken"),
+    (file: string) => keep(t.deps, [onDrums], { song: "New", minutes: 1, named: false }) && file,
+  ]) {
+    t = mpc({ answers: [WRITTEN] });
+    keep(t.deps, [onDrums], { song: "Old", minutes: 30 });
+    spoil(keep(t.deps, [onDrums], { minutes: 2 }));
+    assert.match(await writeClip(t.deps, beat()), /there is no copy/);
+    assert.deepEqual(sent(t)[0]!.notes, [36]);
+  }
+});
+
+test("048: the script names a CV track, and the notes for it follow in a second request", async () => {
+  const no = "refused track-type track=Modular type=CV";
+  const t = mpc({ answers: [no, WRITTEN] });
+  keep(t.deps, [{ name: "Modular", program: { type: 3 } }]);
+  const text = await writeClip(t.deps, beat({ track: "Modular" }));
+  assert.deepEqual(sent(t), [
+    { types: ["Drum"], notes: [36] },
+    { types: ["CV"], notes: [0] },
+  ]);
+  assert.match(text, /not a CV track in the last copy .* \(A01 = note 0\)\. The track may be Melodic\./);
+
+  const u = mpc({ answers: [no, WRITTEN] });
+  await writeClip(u.deps, input({ track: "Modular" }));
+  assert.deepEqual(sent(u)[1], { types: ["CV"], notes: [60, 64] });
+
+  const v = mpc({ answers: [WRITTEN] });
+  keep(v.deps, [{ name: "Modular", program: modular }]);
+  await writeClip(v.deps, beat({ track: "Modular" }));
+  assert.deepEqual(sent(v), [{ types: ["CV"], notes: [7] }]);
+
+  const w = mpc({ answers: [no] });
+  keep(w.deps, [{ name: "Modular", program: modular }]);
+  assert.deepEqual(await failed(w, input({ track: "Modular" })), {
+    code: "padsNeeded",
+    track: "Modular",
+    type: "CV",
+    copy: "copy of Berlin from 13:42, 20 min ago",
+  });
+  assert.equal(w.commands().length, 1);
+});
+
+test("048: a refused type ends it: no third request, and an old script is noticed", async () => {
+  const drum = "refused track-type track=Drums type=Drum";
+  const t = mpc({ answers: [drum] });
+  assert.equal((await failed(t, input({ track: "Drums" }))).code, "padsNeeded");
+  assert.equal(t.commands().length, 1);
+  // the type was in `types`: a script from before this spec
+  assert.deepEqual(await failed(mpc({ answers: [drum] }), beat()), { code: "state", reason: "script is outdated" });
+  // changed again between the two requests
+  const u = mpc({ answers: ["refused track-type track=Drums type=CV", drum] });
+  assert.deepEqual(await failed(u, beat()), { code: "trackType", track: "Drums", type: "Drum" });
+  assert.equal(u.commands().length, 2);
+});
+
+test("048: a copy takes pads as added notes; an audio source is refused, one with notes means an old script", async () => {
+  const copy = { beats: undefined, copyOf: { track: "Lead", scene: 1 } };
+  const t = mpc({ answers: [WRITTEN] });
+  keep(t.deps, [onDrums]);
+  assert.match(await writeClip(t.deps, beat({ ...copy, notes: [pad("A02")] })), /No sound on pad A02/);
+  assert.deepEqual(sent(t), [{ types: ["Drum"], notes: [37] }]);
+  const source = (type: string) => mpc({ answers: [`refused track-type track=Lead type=${type}`] });
+  assert.deepEqual(await failed(source("Audio"), beat(copy)), { code: "trackType", track: "Lead", type: "Audio" });
+  assert.deepEqual(await failed(source("Drum"), beat(copy)), { code: "state", reason: "script is outdated" });
+});
+
+test("048/D7: a pad missing in the map of a kit has the same usual note for its sound and for a new note", async () => {
+  const instruments = Array.from({ length: 93 }, (_, i) => (i === 92 ? kit.drum.instruments[0]! : {})); // F13
+  const t = mpc({ answers: [WRITTEN] });
+  keep(t.deps, [{ name: "Drums", program: { type: 0, drum: { instruments } } }]);
+  assert.doesNotMatch(await writeClip(t.deps, beat({ notes: [pad("F13")] })), /No sound/);
+});
+
+test("048: a copy within one track of another type than expected is sent a second time", async () => {
+  const t = mpc({ answers: ["refused track-type track=Modular type=CV", WRITTEN] });
+  await writeClip(t.deps, input({ track: "Modular", beats: undefined, copyOf: { track: "Modular", scene: 1 } }));
+  assert.deepEqual(
+    sent(t).map((c) => c.types),
+    [["Keygroup", "Plugin", "MIDI"], ["CV"]],
+  );
+});
+
+test("048: the refusals because of a track type say what the design says", () => {
+  const copy = "copy of Berlin from 14:32, 20 min ago";
+  const said = (r: WriteRefusal) => describeRefusal(r, "mcp");
+  assert.equal(
+    said({ code: "padsNeeded", track: "Modular", type: "CV", copy }),
+    `Not written: Modular is a CV track of type Drum (${copy}), it takes pads (A01 to H16), not note numbers.`,
+  );
+  assert.equal(
+    said({ code: "padsNeeded", track: "Drums", type: "Drum" }),
+    "Not written: Drums is a drum track, it takes pads (A01 to H16), not note numbers.",
+  );
+  assert.equal(
+    said({ code: "noPads", track: "Bass", type: "Keygroup" }),
+    "Not written: Bass is a keygroup track, it has no pads: give note numbers.",
+  );
+  assert.equal(
+    said({ code: "trackType", track: "Voice", type: "Audio" }),
+    "Not written: Voice is an audio track, it holds recordings, not notes.",
+  );
+  assert.equal(
+    said({ code: "trackType", track: "Drums", type: "Drum" }),
+    "Not written: Drums is a drum track now, it was changed while writing. Try again.",
+  );
+});
+
+test("048/D3: mixed notes, both or neither and an unknown pad are refused before anything is sent", async () => {
+  const note = { start: 0, length: 1, velocity: 90 };
+  for (const [notes, problem] of [
+    [[pad("A01"), { ...note, note: 60 }], /pads and note numbers are mixed: give one or the other/],
+    [[{ ...note, note: 60, pad: "A01" }], /note 1: give a pad or a note number, not both/],
+    [[note], /note 1: give a pad or a note number/],
+    [[pad("A01"), pad("I01")], /note 2: there is no pad "I01" \(A01 to H16\)/],
+    [[pad("A17")], /there is no pad "A17"/],
+  ] as const) {
+    const t = mpc({ answers: [WRITTEN] });
+    assert.match(((await failed(t, input({ notes: [...notes] }))) as { problem: string }).problem, problem);
+    assert.equal(t.commands().length, 0);
+  }
+});
+
+test("048: the texts for the assistant and the user name the track types and the pads", () => {
+  const usage = readFileSync(new URL("../docs/usage.md", import.meta.url), "utf8");
+  const tool = `${TOOL_TEXTS.write_clip.description} ${TOOL_TEXTS.write_clip.schema.shape.notes.description}`;
+  for (const text of [tool, INSTRUCTIONS, usage]) {
+    assert.doesNotMatch(text, /plugin tracks? only|\(a plugin track\)/i);
+    assert.match(text, /\bpads?\b/);
+  }
+  for (const text of [tool, usage]) assert.match(text, /drum, keygroup, plugin, MIDI and CV tracks/);
+  const { note, pad: padParam } = TOOL_TEXTS.write_clip.schema.shape.notes.element.shape;
+  for (const param of [note, padParam]) assert.match(param.description!, /CV track of type Drum/);
+  assert.match(INSTRUCTIONS, /by pad and sound \(`?A01 Kick`?\), never by note number/);
 });

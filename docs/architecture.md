@@ -233,11 +233,13 @@ flowchart TB
 
 ## Writing a clip
 
-`write_clip` in the script: first all checks, then the changes. A clip of the user is never touched.
+`write_clip` in the script: first all checks, then the changes. A clip of the user is never touched. The tool says in `types`
+for which track types its notes are meant. For pads it takes the note of each pad from the last copy. If the script names
+another type that takes the notes in another form, nothing has been written, and the tool asks once more.
 
 ```mermaid
 flowchart TB
-  start["request: track, scene, notes"] --> checks{"MPC quiet, request valid,<br/>plugin track, scene exists,<br/>slot empty?"}
+  start["request: track, scene, notes"] --> checks{"MPC quiet, request valid,<br/>type in types, scene exists,<br/>slot empty?"}
   checks -- no --> refused["refused and why,<br/>nothing changed"]
   checks -- yes --> note["remember the selection and<br/>the position in the undo history"]
   note --> make["make_clip: new clip or a copy,<br/>length, notes"]

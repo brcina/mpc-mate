@@ -1,5 +1,8 @@
 import type { StateAnswer, NoCopy, NoState } from "./channel.ts";
 
+/** `copy of Berlin from 14:32, 20 min ago`: what a refusal that rests on a copy names. */
+export type CopyName = string;
+
 /** Why a clip was not written or taken back. */
 export type WriteRefusal =
   | { code: "readOnly" }
@@ -8,6 +11,8 @@ export type WriteRefusal =
   | { code: "sceneUnknown"; scene: number; scenes: number }
   | { code: "occupied"; track: string; scene: number; free: number[]; ours: boolean }
   | { code: "trackType"; track: string; type?: string }
+  | { code: "padsNeeded"; track: string; type: "Drum" | "CV"; copy?: CopyName }
+  | { code: "noPads"; track: string; type: "Keygroup" | "Plugin" | "MIDI" | "CV"; copy?: CopyName }
   | { code: "sourceMissing"; track: string; scene: number }
   | { code: "state"; reason: NoCopy }
   /** The command was taken but not answered in time: it may have run. */

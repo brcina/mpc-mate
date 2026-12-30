@@ -108,41 +108,89 @@ Not written: Vocals is an audio track, it holds recordings, not notes.
 
 End-to-end test on the MPC (D11), each compared with the saved project:
 
-- [ ] A new clip on a drum, keygroup, plugin, MIDI and CV track holds exactly the notes, starts, lengths and velocities given, and has the
+- [x] A new clip on a drum, keygroup, plugin, MIDI and CV track holds exactly the notes, starts, lengths and velocities given, and has the
       length asked for (E1, E3; D3, D4, D6).
-- [ ] Taking back removes the clip on each of these types (E1, E3; D6).
-- [ ] A copy from a plugin track to a drum track and from a drum track to a keygroup track holds the notes of the source unchanged, the added
+- [x] Taking back removes the clip on each of these types (E1, E3; D6).
+- [x] A copy from a plugin track to a drum track and from a drum track to a keygroup track holds the notes of the source unchanged, the added
       ones and the length of the source; the answer has no hint about the types (E5; D5, D8).
-- [ ] An audio track is refused as target and as source, with the reason, and the project is unchanged (E6; D6).
-- [ ] Note numbers on a drum track and pads on a keygroup track are refused, and the project is unchanged (E2; D3).
+- [x] An audio track is refused as target and as source, with the reason, and the project is unchanged (E6; D6).
+- [x] Note numbers on a drum track and pads on a keygroup track are refused, and the project is unchanged (E2; D3).
 
 Tests without the MPC (`npm test`), because they need copies with a certain content or age (another map, silent pads, a CV track of type Drum, a missing track), which
 can be made up but not produced on the MPC by the end-to-end test, or concern texts and requests only:
 
-- [ ] On a CV track that is Drum in the copy, pads are written by its map and note numbers are refused; on a Melodic one it is the other way round;
+- [x] On a CV track that is Drum in the copy, pads are written by its map and note numbers are refused; on a Melodic one it is the other way round;
       without a copy both are written, pads with A01 = 0 and the remark that they were not checked. No answer speaks of missing sounds (E2; D12).
-- [ ] The overview marks a CV track of type Drum, and its clips are shown with pads by its map, without sounds; a Melodic one is shown as before
+- [x] The overview marks a CV track of type Drum, and its clips are shown with pads by its map, without sounds; a Melodic one is shown as before
       (E2; D12, D14).
-- [ ] The refusal of a CV track because of its type names the song and the age of the copy (E2; D12, D13).
-- [ ] For the notes added to a copy the same holds as for a new clip: pads, refusals, remark on silent pads (E4, E5; D2, D3).
-- [ ] With a changed pad note map in the copy, the notes of that map are written (E1; D7).
-- [ ] Without a copy, with a copy that lacks the track, and with one that has it with another type, the usual layout is used, also for F12, F13 and
+- [x] The refusal of a CV track because of its type names the song and the age of the copy (E2; D12, D13).
+- [x] For the notes added to a copy the same holds as for a new clip: pads, refusals, remark on silent pads (E4, E5; D2, D3).
+- [x] With a changed pad note map in the copy, the notes of that map are written (E1; D7).
+- [x] Without a copy, with a copy that lacks the track, and with one that has it with another type, the usual layout is used, also for F12, F13 and
       H16, and the answer says that the pads were not checked (E4; D2, D7, D15).
-- [ ] Of several copies the one read last is used, also one of a song that was never saved (D13).
-- [ ] A pad without a sound in the copy is written and named with the song and the age of the copy; with sounds on every pad, or on another pad with
+- [x] Of several copies the one read last is used, also one of a song that was never saved (D13).
+- [x] A pad without a sound in the copy is written and named with the song and the age of the copy; with sounds on every pad, or on another pad with
       the same note, the answer says nothing about pads (E4; D2, D13).
-- [ ] No write asks for a new copy or uses SSH (D2, D7, D13).
-- [ ] Pads and note numbers mixed, a note with both or neither, and an unknown pad (`I01`, `A17`) are refused before anything is sent to
+- [x] No write asks for a new copy or uses SSH (D2, D7, D13).
+- [x] Pads and note numbers mixed, a note with both or neither, and an unknown pad (`I01`, `A17`) are refused before anything is sent to
       the MPC (D3).
-- [ ] The texts for the assistant and the user name the track types and the pads, and "plugin tracks only" is gone (E2; D3, D6).
+- [x] The texts for the assistant and the user name the track types and the pads, and "plugin tracks only" is gone (E2; D3, D6).
 
 In a conversation, run by the builder with a fresh assistant, the real MCP server and a made-up MPC (D16):
 
-- [ ] Asked for a beat, the assistant suggests it with pads and sounds and writes it after the yes (E1, E2; D3).
+- [x] Asked for a beat, the assistant suggests it with pads and sounds and writes it after the yes (E1, E2; D3).
 
 ## Outcome
 
-_After the build: findings, deviations._
+**Conversation (D16), 2026-12-30:** `node test/talk.ts` as the only MCP server of a fresh `claude -p` (Sonnet), song `Berlin-35`, two turns.
+
+> Asked: "Make me a beat on the drum kit of my open song: two bars, a new clip in a free scene."
+> Proposed (nothing written): a grid with the rows `A01 Kick`, `A02 Snare`, `A03 Hat` for "TrapSoul-Kit-JS Pure Love 90 F#m",
+> scene 2, no note numbers, and "shall I write it?"
+> After "yes": one request with `types = { "Drum" }`, and "the clip is written in scene 2, 2 bars with 26 notes".
+
+Met. The words of both sides were German, translated here.
+
+**End-to-end run, 2026-12-30: not verified.** The run ended before the first group: the open project was the test project
+itself with unsaved changes, and on loading it afresh the MPC asked whether to save them. None of the five criteria on the
+MPC has been checked there; they pass only against the made-up MPC.
+
+**Second end-to-end run, 2026-12-30** (allowed by the user, script `89b6f55b`): eight of nine groups passed, **group Screen failed**. All
+criteria of this spec on the MPC are met, each compared with the clips in the saved project:
+
+| Expectation | Proof                                                                                                                             |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| E1, E3      | Group Track types: drum, keygroup, MIDI and CV, one clip each with its own length; group Write: plugin. Group Take back: all five |
+| E5          | Group Copy: plugin to drum, drum to keygroup, with added notes; the answers say nothing about types                               |
+| E6          | Group Refuse: audio track as target and as source, clips unchanged                                                                |
+| E2          | Group Refuse: note numbers on the drum track, pads on the keygroup track, clips unchanged. The rest of E2 is not checked here     |
+
+- Group Screen: the first tap on the menu button in Main Mode opened nothing (`expected "Mode Select", found "No Popup"`), about 2 s after the
+  screen was connected. The same failure was seen in 065 before this spec and is a follow-up in `BACKLOG.md`; cause not found.
+- Not verified because of it: the rest of group Screen with the test project of eight tracks (strips, fader, typing). No criterion of this
+  spec depends on it. The run took no pictures with questions.
+- "Unchanged" means the clips and their notes; other parts of the project are not compared.
+
+**Deviations from the design:** `calls.json` allows the names of all eight tracks of the test project; the fader levels are
+still compared on the first four.
+
+**Tests without the MPC, 2026-12-30** (`npm test`, 745 tests passed, code after the AI review fixes, on `main` of that day): every criterion of that list is met.
+
+| Criterion                                  | Tests (`test/`)                                                                        |
+| ------------------------------------------ | -------------------------------------------------------------------------------------- |
+| CV track, Drum or Melodic, with or without | `targets`: note numbers on a CV track, pads by the map, the usual layout               |
+| Overview and clips of a CV track of Drum   | `cv-drum`: D12, D14                                                                    |
+| Refusal of a CV track names song and age   | `targets`: note numbers on a CV track, pads where there are none; `write`: their words |
+| Notes added to a copy                      | `write`: a copy takes pads as added notes                                              |
+| Changed pad note map                       | `write`: a beat goes by the map of the copy                                            |
+| No copy, track missing or of another type  | `targets`: the usual layout holds, also for F12, F13 and H16                           |
+| The copy read last                         | `write`: D13                                                                           |
+| Pad without a sound                        | `write`: a beat goes by the map; `targets`: silent pads are named once each            |
+| No new copy, no SSH                        | `write`: the made-up MPC of these tests throws on an SSH call                          |
+| Mixed, both, neither, unknown pad          | `write`: D3, mixed notes                                                               |
+| Texts name track types and pads            | `write`: the texts for the assistant and the user                                      |
+
+The fixes of the AI review came after the second end-to-end run and were not run on the MPC.
 
 ## Input for the grill phase
 

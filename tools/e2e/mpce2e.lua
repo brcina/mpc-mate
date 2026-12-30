@@ -9,7 +9,8 @@ local BUILD_ID = "dev"
 local DIR = "/nvme/mpc-mate-e2e/"
 local PROJECT = DIR .. "mpc-mate-test.xpj"
 local SAVED = DIR .. "after.xpj"
-local TRACKS = { "Lead", "Lead 2", "DrmSynth", "Drums" } -- of the test project, in any order
+-- of the test project, in any order
+local TRACKS = { "Lead", "Lead 2", "DrmSynth", "Drums", "Keygroup 001", "MIDI 001", "CV 001", "Audio 001" }
 local TAG = "[mpc-mate-e2e] "
 local KINDS = 60 -- names in one `kinds`
 

@@ -3,6 +3,7 @@ import { hostName } from "./config.ts";
 import type { FetchError, WriteRefusal } from "./errors.ts";
 import { stateText } from "./state.ts";
 import { MAX_SIMILAR } from "./projects.ts";
+import { NOTE_TRACK_TYPES } from "./targets.ts";
 
 const WIFI_HINT = "Is the MPC on, on the same Wi-Fi (not the guest Wi-Fi), with developer mode enabled?";
 const MCP_WIFI_HINT = "Is the MPC on, on the same Wi-Fi, with developer mode enabled?";
@@ -48,6 +49,20 @@ const list = (names: string[]) => names.join(", ");
 const NO_ANSWER_CAUSES =
   "If the script does not answer at all (MPC app not running, script not loaded, or older than version 4), install it with: mpc-mate script install <file> --restart";
 
+/** `a drum track`, `a CV track of type Drum (copy of … )`. */
+function trackOf(type: string, copy: string | undefined, cvType = "Drum"): string {
+  const kind = type === "CV" ? `CV track of type ${cvType}` : `${type === "MIDI" ? type : type.toLowerCase()} track`;
+  return `a ${kind}${copy ? ` (${copy})` : ""}`;
+}
+
+function otherType(type: string | undefined): string {
+  if (type === "Audio") return "is an audio track, it holds recordings, not notes.";
+  // a type that takes notes, refused all the same: the track was changed while writing
+  if ((NOTE_TRACK_TYPES as readonly string[]).includes(type ?? ""))
+    return `is ${trackOf(type!, undefined, "Drum or Melodic")} now, it was changed while writing. Try again.`;
+  return `is a track of ${type ? `type ${type}` : "a type"}, which this tool does not write to.`;
+}
+
 /** What a refused write or take-back says; `cli` and `mcp` differ only in the hint for a missing copy. */
 export function describeRefusal(r: WriteRefusal, target: "cli" | "mcp"): string {
   switch (r.code) {
@@ -66,7 +81,11 @@ export function describeRefusal(r: WriteRefusal, target: "cli" | "mcp"): string 
       return `Not written: ${r.track}, scene ${r.scene} holds a clip.${ours} ${free}`;
     }
     case "trackType":
-      return `Not written: ${r.track} is not a plugin track${r.type ? ` (it is a ${r.type} track)` : ""}; only plugin tracks are written to so far.`;
+      return `Not written: ${r.track} ${otherType(r.type)}`;
+    case "padsNeeded":
+      return `Not written: ${r.track} is ${trackOf(r.type, r.copy)}, it takes pads (A01 to H16), not note numbers.`;
+    case "noPads":
+      return `Not written: ${r.track} is ${trackOf(r.type, r.copy, "Melodic")}, it has no pads: give note numbers.`;
     case "sourceMissing":
       return `Not written: there is no clip to copy in ${r.track}, scene ${r.scene}.`;
     case "state": {

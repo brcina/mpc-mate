@@ -269,8 +269,27 @@ check("a copy keeps the notes and gets the new ones and its own name; its length
   and #dev.clips["4,1"].events == 5 and dev.clips["4,1"].name == "Copy" and #dev.clips["3,1"].events == 2 and dev.clips["3,1"].name == "Lead 1")
 start(); write("c4"); check("a new clip does not say that its length is unknown", said("c4"):find("length", 1, true) == nil)
 start(); dev.clips["2,1"] = { events = { "a" }, name = "Bass 1", stop = 7680 }
-write("c3", { track = "Lead 2", row = 1, pulses = false, from = { row = 1, track = "Kit" } })
-check("a source on a drum track is refused", answered("c3", "refused track-type track=Kit type=Drum") and #dev.steps == 0)
+dev.tracks[0].Type.value = "Audio"
+write("c3", { track = "Lead 2", row = 1, pulses = false, from = { row = 1, track = "Kit" }, types = { "Audio", "Plugin" } })
+check("a source on an audio track is refused", answered("c3", "refused track-type track=Kit type=Audio") and #dev.steps == 0)
+for i, kind in ipairs({ "Drum", "Keygroup", "Plugin", "MIDI", "CV" }) do
+  start(); dev.tracks[0].Type.value = kind; dev.clips["0,1"] = { events = { "a" }, name = "Source", stop = 7680 }
+  write("y" .. i, { track = "Kit", row = 3, types = { "Audio", kind } })
+  check("a " .. kind .. " track named in types is written", answered("y" .. i, "written slot=0,3"))
+  start(); dev.tracks[0].Type.value = kind; dev.clips["0,1"] = { events = { "a" }, name = "Source", stop = 7680 }
+  write("z" .. i, { track = "Lead 2", row = 1, pulses = false, from = { row = 1, track = "Kit" }, types = { "Plugin" } })
+  check("a " .. kind .. " track is a source", answered("z" .. i, "written slot=4,1"))
+end
+start(); write("t1", { track = "Kit", types = { "Keygroup", "MIDI" } })
+check("a track whose type is not in types is refused", answered("t1", "refused track-type track=Kit type=Drum") and #dev.steps == 0)
+start(); write("t2", { track = "Lead", types = { "Keygroup" } })
+check("also a plugin track, if types does not name it", answered("t2", "refused track-type track=Lead type=Plugin") and #dev.steps == 0)
+start(); dev.tracks[0].Type.value = "Audio"; write("t3", { track = "Kit", types = { "Audio" } })
+check("audio is refused even if it is in types", answered("t3", "refused track-type track=Kit type=Audio") and #dev.steps == 0)
+start(); write("t4", { track = "Kit" })
+check("without types only plugin tracks are written", answered("t4", "refused track-type track=Kit type=Drum") and #dev.steps == 0)
+start(); write("t5", { types = "Plugin" })
+check("types that is no list is refused", answered("t5", "refused invalid") and #dev.steps == 0)
 start(); write("c5", { track = "Lead 2", row = 1, pulses = false, from = { row = 1, track = "Nope" } })
 check("a source track that is unknown is refused", answered("c5", "refused track-unknown track=Nope known=") and #dev.steps == 0)
 start(); write("c6", { track = "Lead 2", row = 1, pulses = false, from = { row = 9, track = "Lead" } })

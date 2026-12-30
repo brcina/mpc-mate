@@ -370,7 +370,7 @@ function buildProgram(deps: Deps, io: Io): Command {
   program
     .command("write")
     .description("write a part as a NEW clip into an empty slot of the open project (changes the MPC)")
-    .argument("<notes.json>", 'JSON list of notes {note, start, length, velocity}; "-" reads standard input')
+    .argument("<notes.json>", 'JSON list of notes {note or pad, start, length, velocity}, pads on drum kits; "-" reads standard input')
     .requiredOption("--track <name>", "exact name of the track")
     .requiredOption("--scene <n>", "scene as the MPC shows it, from 1", wholeNumber)
     .option("--beats <n>", "length of a new clip in beats (quarter notes), 1 to 64", wholeNumber)

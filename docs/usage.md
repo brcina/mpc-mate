@@ -7,7 +7,7 @@ What the assistant gets, and the same on the command line.
 The assistant gets three read-only tools for the project **open on the MPC** and two that write ([below](#writing-clips)); each call asks the MPC (for the open project the script saves a copy, which shows a short modal on the MPC and blocks its screen for about a second; for other projects a transfer only if the file changed) and starts with the source line. In the [read-only mode](#read-only-mode) it
 starts with a notice before that, and the assistant sees only what is saved:
 
-- `get_overview`: tempo, key (Pad Perform), sequences with locators and tracks, material scenes; no notes.
+- `get_overview`: tempo, key (Pad Perform), sequences with locators and tracks, material scenes, the pads of each drum kit with their sounds; no notes.
 - `get_sequence`: the notes of a sequence, narrowed by `locator` or `bars`, `tracks` and, for one drum kit, `pads`; a
   sequence over 16 bars returns its locators until a range is chosen.
 - `get_material`: the notes of the clips in a clip-matrix scene, narrowed by `tracks`, `bars` (numbered as the result
@@ -96,12 +96,18 @@ The open project is the exception in one respect: without a copy of the script i
 `write` makes a **new clip with notes** in an empty slot of the open project; the same as the MCP tool `write_clip`
 (the assistant offers it and writes only after you agree, [spec 008](../specs/008-write-notes/requirements.md)). The notes
 are a JSON list `[{ "note": 60, "start": 0, "length": 1, "velocity": 100 }, …]`: note 0 to 127, start and length in
-quarter notes from the start of the clip, velocity 1 to 127. Rules in short:
+quarter notes from the start of the clip, velocity 1 to 127. On a drum track a note names a pad instead,
+`{ "pad": "A01", "start": 0, "length": 0.25, "velocity": 110 }`. Rules in short:
 
 - Only into an **empty slot**, named by track (exact name) and scene (as the MPC shows it, from 1); an occupied slot is
   refused and the free scenes are named. A clip of yours is never changed; a variation is `--copy-of`, a copy with the
   notes added, under a name of its own.
-- Plugin tracks only so far; 1 to 64 beats (`--beats`, whole numbers). A new clip is checked against its length: every note starts and ends inside it. A copy (`--copy-of`) has a length the tool does not know, so notes after its end are not heard.
+- Writes to drum, keygroup, plugin, MIDI and CV tracks, not to audio tracks. Pads (`A01` to `H16`) on drum kits and on CV
+  tracks of type Drum, note numbers on all others, drum plugins included; one clip takes one of the two.
+- Which note a pad has, comes from the copy of the song read last, whichever song that is: read the song again after
+  changing its pad note map or the type of a CV track. Without such a copy the usual layout is used (drum kit
+  A01 = note 36, CV A01 = note 0), and the answer says so. It also names pads that have no sound.
+- 1 to 64 beats (`--beats`, whole numbers). A new clip is checked against its length: every note starts and ends inside it. A copy (`--copy-of`) has a length the tool does not know, so notes after its end are not heard.
 - Only while the MPC stands still (no playback, recording or dialog); a write needs no copy and takes well under a second.
 - The selection on the MPC is put back afterwards; the view may switch.
 - `take-back` removes the last write in one step, but only when nothing else happened since (no Undo, no other change,

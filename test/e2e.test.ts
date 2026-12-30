@@ -1,16 +1,19 @@
 import { test } from "node:test";
 import { spawn, spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { configFile } from "../src/config.ts";
 import { clipsOf, difference, expected, type FoundClip } from "../tools/e2e/compare.ts";
 import { copyName, keepScript, E2E_ROOTS } from "../tools/e2e/device.ts";
 import { timeLines } from "../tools/e2e/report.ts";
-import { fakeE2eMpc, TEST_PROJECT, type FakeOptions } from "./e2e-mpc.ts";
+import { envWith } from "../tools/e2e/run.ts";
+import { fakeE2eMpc, TEST_PROJECT, TRACKS, type FakeOptions } from "./e2e-mpc.ts";
+import { parseProject } from "../src/parse.ts";
+import { decodeXpj } from "../src/xpj.ts";
 
-const GROUPS = ["Install", "Write", "Copy", "Refuse", "Take back", "Screen", "Sound", "Interface"];
+const GROUPS = ["Install", "Write", "Track types", "Copy", "Refuse", "Take back", "Screen", "Sound", "Interface"];
 const groupLines = (lines: string[]) => lines.filter((l) => /^(ok|FAILED|not run) /.test(l));
 
 async function run(o: FakeOptions = {}) {
@@ -19,7 +22,7 @@ async function run(o: FakeOptions = {}) {
   return { mpc, code, text: mpc.lines.join("\n") };
 }
 
-test("038/D4, D8: all eight groups pass against a made-up MPC, and the test leaves only its project behind", async () => {
+test("038/D4, D8: all nine groups pass against a made-up MPC, and the test leaves only its project behind", async () => {
   const { mpc, code, text } = await run();
   assert.equal(code, 0, text);
   assert.deepEqual(
@@ -49,7 +52,7 @@ test("--only with a name that is no group, or with none, starts nothing", async 
   for (const only of [["Scren"], []]) {
     const mpc = fakeE2eMpc();
     assert.equal(await mpc.e2e({ only }), 2);
-    assert.match(mpc.lines.join("\n"), /^Not started: --only takes these groups: Write, Copy, /);
+    assert.match(mpc.lines.join("\n"), /^Not started: --only takes these groups: Write, Track types, Copy, /);
     assert.deepEqual(mpc.commands, []);
   }
 });
@@ -229,10 +232,39 @@ test("038/D9: songs with umlauts and quotes are rotated by BusyBox too", { skip:
   assert.deepEqual(songs(), names.slice(2));
 });
 
+test("048: the copies of the user are not seen, as the pads would come from their song", () => {
+  const { env, dir } = envWith({ XDG_CACHE_HOME: "/home/x/.cache" }, false);
+  rmSync(dir, { recursive: true });
+  assert.equal(env.XDG_CACHE_HOME, dir);
+});
+
+test("048: the script of the test and the made-up MPC know the tracks of the test project", () => {
+  const xpj = readFileSync(new URL("fixtures/mpc-mate-test.xpj", import.meta.url));
+  const tracks = parseProject(decodeXpj(xpj))
+    .tracks.map((t) => t.name)
+    .slice(0, TRACKS.length);
+  const lua = readFileSync(new URL("../tools/e2e/mpce2e.lua", import.meta.url), "utf8");
+  const listed = [...(/^local TRACKS = \{([\s\S]*?)\}/m.exec(lua)?.[1] ?? "").matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+  assert.equal(TRACKS.length, 8);
+  assert.deepEqual([...tracks].sort(), [...TRACKS].sort());
+  assert.deepEqual([...listed].sort(), [...TRACKS].sort());
+});
+
 const broken: [string, FakeOptions, RegExp][] = [
   ["Write", { faults: { late: true } }, /FAILED {2}Write: Lead, scene 1, note 1: expected .*start 0.*found .*start 1/],
   ["Copy", { faults: { noAdded: true } }, /FAILED {2}Copy: Lead 2, scene 2: expected 10 notes, found 8/],
-  ["Refuse", { faults: { anyTrack: true } }, /FAILED {2}Refuse: a drum kit: expected the refusal "trackType"/],
+  ["Write", { faults: { short: true } }, /FAILED {2}Write: Lead, scene 1: expected a length of 1920 pulses/],
+  [
+    "Track types",
+    { faults: { wrongPad: true } },
+    /FAILED {2}Track types: Drums, scene 1, note 1: expected pitch 36 .*found pitch 37 /,
+  ],
+  [
+    "Refuse",
+    { faults: { anyTrack: true } },
+    /FAILED {2}Refuse: note numbers on the drum track: expected the refusal "padsNeeded", but it was done/,
+  ],
+  ["Take back", { faults: { keptOnTakeBack: true } }, /FAILED {2}Take back: Drums, scene 1: expected no clip/],
   ["Take back", { faults: { noHistory: true } }, /FAILED {2}Take back: taking back after a change/],
 ];
 for (const [name, options, line] of broken) {
@@ -244,7 +276,7 @@ for (const [name, options, line] of broken) {
     // a fault in writing shows in every group that compares notes
     if (name !== "Write") assert.equal(results.filter((l) => l.startsWith("ok")).length, GROUPS.length - 1, text);
     assert.match(text, /groups failed\. The tested script is still on the MPC/);
-    const file = join(mpc.outDir, `${name.toLowerCase().replace(" ", "-")}.xpj`);
+    const file = join(mpc.outDir, `${name.toLowerCase().replaceAll(" ", "-")}.xpj`);
     assert.ok(existsSync(file), file);
     // the state that failed, not one from before
     if (name === "Refuse") assert.ok(clipsOf(readFileSync(file)).some((c) => c.track === "Drums"));
@@ -435,14 +467,26 @@ test("038/D7: from a median of 100 ms there is a warning, and the exit code does
 
 test("038: the comparison finds each of the four values, a note too many and a clip too many", () => {
   const note = { note: 40, start: 1, length: 0.5, velocity: 90 };
-  const want = [expected("Lead", 1, [note])];
+  const want = [expected("Lead", 1, [note], 2)];
   assert.equal(difference(want, want), undefined);
   for (const changed of [{ note: 41 }, { start: 2 }, { length: 1 }, { velocity: 91 }])
-    assert.match(difference(want, [expected("Lead", 1, [{ ...note, ...changed }])])!, /Lead, scene 1, note 1/);
-  assert.match(difference(want, [expected("Lead", 1, [note, note])])!, /expected 1 notes, found 2/);
-  const more: FoundClip[] = [...want, expected("Drums", 0, [note])];
+    assert.match(difference(want, [expected("Lead", 1, [{ ...note, ...changed }], 2)])!, /Lead, scene 1, note 1/);
+  assert.match(
+    difference(want, [expected("Lead", 1, [note], 3)])!,
+    /expected a length of 1920 pulses, loop 1920, found 2880/,
+  );
+  assert.match(difference(want, [expected("Lead", 1, [note, note], 2)])!, /expected 1 notes, found 2/);
+  const more: FoundClip[] = [...want, expected("Drums", 0, [note], 2)];
   assert.match(difference(want, more)!, /Drums, arrangement: expected no clip/);
   assert.match(difference(more, want)!, /Drums, arrangement: expected a clip/);
+});
+
+test("048: without a copy a pad of the drum track is expected on the usual note", () => {
+  const notes = ["A01", "A02", "F12", "F13", "H16"].map((pad, i) => ({ pad, start: i, length: 1, velocity: 90 }));
+  assert.deepEqual(
+    expected("Drums", 1, notes, 8).notes.map((n) => n.note),
+    [36, 37, 127, 0, 35],
+  );
 });
 
 test("038/D9: the name of a safety copy", () => {

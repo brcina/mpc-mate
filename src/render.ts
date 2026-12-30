@@ -9,6 +9,7 @@ import {
   clipBars,
   effectiveBpm,
   formatPosition,
+  isCvDrum,
   isDrumTrack,
   noteName,
   pitchShift,
@@ -30,7 +31,7 @@ import {
   type Track,
 } from "./model.ts";
 import { sameNotes } from "./content.ts";
-import { padTitle, rowLabels, type PadFocus } from "./pads.ts";
+import { padList, padTitle, rowLabels, type PadFocus } from "./pads.ts";
 import { soundBlock } from "./sound.ts";
 import { WHOLE_SEQUENCE_MAX_BARS, barsText, type ChosenRange } from "./range.ts";
 import {
@@ -115,6 +116,7 @@ function trackDescription(t: Track): string {
     return `Plugin ${t.plugin.name}${preset}`;
   }
   if (t.kind === "drum") return `Drum kit, ${t.pads.length} pads`;
+  if (isCvDrum(t)) return "CV, type Drum";
   const names: Record<string, string> = { keygroup: "Keygroup", midi: "MIDI", cv: "CV", audio: "Audio" };
   return names[t.kind] ?? t.kind;
 }
@@ -124,7 +126,7 @@ function trackDetails(t: Track): string {
   if (t.kind === "keygroup") return t.programName ? `Keygroup "${t.programName}"` : "Keygroup";
   if (t.kind === "drum") return `Drum kit${t.programName ? ` "${t.programName}"` : ""}, ${t.pads.length} pads`;
   const base = trackDescription(t);
-  return isDrumTrack(t) ? `${base} · drum machine` : base;
+  return isDrumTrack(t) && !isCvDrum(t) ? `${base} · drum machine` : base;
 }
 
 /** Every track with music, also those without notes: the assistant needs the exact names. */
@@ -133,7 +135,11 @@ function tracks(p: Project): string[] {
   if (music.length === 0) return [];
   return [
     "Tracks (all, also without notes):",
-    ...music.map((t) => `  ${t.name} · ${trackDetails(t)}${t.mute ? " · MUTED" : ""}`),
+    ...music.flatMap((t) => [
+      `  ${t.name} · ${trackDetails(t)}${t.mute ? " · MUTED" : ""}`,
+      // a kit without notes shows its sounds nowhere else
+      ...(t.kind === "drum" && t.pads.length > 0 ? [`    Pads: ${padList(t)}`] : []),
+    ]),
   ];
 }
 
@@ -830,7 +836,7 @@ export function renderDrumGrid(
   const bars = w.toBar - firstBar;
   const barsPerLine = steps === 32 ? 2 : 4;
 
-  const names = track.kind === "drum" ? rowLabels(track) : new Map<number, string>();
+  const names = track.kind === "drum" || isCvDrum(track) ? rowLabels(track) : new Map<number, string>();
   const rowNotes = [...new Set(notes.map((n) => n.note))].sort((a, b) => a - b);
   const label = (note: number) => names.get(note) ?? noteName(note);
   const labelW = Math.max(...rowNotes.map((n) => label(n).length));

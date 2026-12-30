@@ -87,6 +87,8 @@ export interface Track {
   plugin?: PluginInfo;
   /** Drum programs: pads that have at least one sample. */
   pads: Pad[];
+  /** The note of each of the 128 pads; on a drum track and a CV track of type Drum. */
+  padNotes?: number[];
   /** Samples referenced by the program (drum/keygroup), with metadata if present. */
   samples: SampleInfo[];
 }
@@ -311,9 +313,12 @@ const DRUM_PLUGIN_PATTERNS = DRUM_PLUGINS.map(
   (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}$`, "i"),
 );
 
-/** Drum kits, and tracks whose plugin matches `DRUM_PLUGINS`. The track name is not looked at. */
+export const isCvDrum = (t: Track) => t.kind === "cv" && t.padNotes !== undefined;
+
+/** Drum kits, CV tracks of type Drum, and tracks whose plugin matches `DRUM_PLUGINS`. The track name is not looked at. */
 export function isDrumTrack(t: Track): boolean {
   const plugin = t.plugin?.name ?? "";
+  if (t.kind === "cv") return isCvDrum(t);
   return t.kind === "drum" || (t.kind === "plugin" && DRUM_PLUGIN_PATTERNS.some((re) => re.test(plugin)));
 }
 

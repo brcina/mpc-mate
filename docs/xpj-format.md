@@ -97,18 +97,18 @@ Buses and outputs are also listed as tracks.
 | `program.type`  | Program type, see table                     |
 | `program.name`  | Program name (the kit name for drum kits)   |
 
-| `program.type` | Kind                        | In `mpc-mate` | Seen         |
-| -------------- | --------------------------- | ------------- | ------------ |
-| 0              | Drum                        | `drum`        | ✅           |
-| 1              | Keygroup                    | `keygroup`    | ⚠️ docs only |
-| 3              | Plugin                      | `plugin`      | ✅           |
-| 4              | MIDI                        | `midi`        | ⚠️           |
-| 5              | CV                          | `cv`          | ⚠️           |
-| 6              | Audio                       | `audio`       | ⚠️           |
-| 7              | Send (return bus) 📘        | `return`      | ✅           |
-| 8              | Submix bus                  | `submix`      | ✅           |
-| 9              | Output (Out 1/2, USB Out …) | `output`      | ✅           |
-| 10             | Input 📘                    | –             | not seen     |
+| `program.type` | Kind                        | In `mpc-mate` | Seen     |
+| -------------- | --------------------------- | ------------- | -------- |
+| 0              | Drum                        | `drum`        | ✅       |
+| 1              | Keygroup                    | `keygroup`    | ✅       |
+| 3              | Plugin                      | `plugin`      | ✅       |
+| 4              | MIDI                        | `midi`        | ✅       |
+| 5              | CV                          | `cv`          | ✅       |
+| 6              | Audio                       | `audio`       | ✅       |
+| 7              | Send (return bus) 📘        | `return`      | ✅       |
+| 8              | Submix bus                  | `submix`      | ✅       |
+| 9              | Output (Out 1/2, USB Out …) | `output`      | ✅       |
+| 10             | Input 📘                    | –             | not seen |
 
 A typical project has ~35 entries, of which only 6–8 are real instruments; the rest are buses and outputs.
 
@@ -375,6 +375,8 @@ keeps all notes in the model; `audibleNotes()` returns only the notes whose star
 - `mixer`, sends, insert effects, routing (`program.mixable.audioRoute`)
 - Q-Link assignments
 - Keygroup zones (the keygroup Global transpose is read), audio tracks (audio events)
+- A CV track is of type Drum if `program.cv.isDrumProgram` is true; its pads then have the notes of
+  `program.padNoteMap.noteForPad`, as on a drum kit (seen on MPC 3.11: A01 = note 0 by default)
 - MIDI and CV tracks: notes and track transpose are read (the Transpose field acts on the whole track, User Guide
   3.10.1 pp. 120–121); what the receiving gear does with the notes is not
 - Meaning of the automation parameters other than MIDI (see 7)

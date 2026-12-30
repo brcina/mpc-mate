@@ -534,3 +534,21 @@ test("024/D4: the note format and the grid symbols are explained once, in the he
   assert.equal(count(seq, /^Format: /), 1);
   assert.equal(count(seq, /^Grid symbols: /), 1);
 });
+
+test("048: the overview names the pads of a drum kit with their sounds, also without clips", () => {
+  const sounding = { layersv: [{ sampleName: "Kick Deep" }] };
+  const kit = parseProject(
+    decodeXpj(
+      makeXpj({
+        tracks: [
+          { name: "My Kit", program: { type: 0, name: "My Kit", drum: { instruments: [{}, sounding] } } },
+          { name: "Empty Kit", program: { type: 0, drum: { instruments: [] } } },
+        ],
+        sequences: [],
+      }),
+    ),
+  );
+  const all = text(overviewText(kit));
+  assert.match(all, /^ {2}My Kit · Drum kit "My Kit", 1 pads\n {4}Pads: A02 Kick Deep$/m);
+  assert.equal(all.match(/Pads:/g)!.length, 1); // a kit without sounds has no line
+});

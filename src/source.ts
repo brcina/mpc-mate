@@ -212,7 +212,7 @@ async function openSource(
       if (result.kind === "copy" && result.copy.currentMtime !== listing.currentMtime) reason = "saving failed";
       else if (result.kind === "copy") {
         const { xpj, ...taken } = result.copy;
-        const meta = { ...taken, app: listing.app };
+        const meta = { ...taken, app: listing.app, name };
         decodeXpj(xpj);
         writeScriptCopy(path, xpj, meta);
         return { ...copySource(meta), ...(state && { state }) };

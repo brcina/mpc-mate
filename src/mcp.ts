@@ -51,6 +51,10 @@ export const INSTRUCTIONS = [
     "words) and write it only after the user agrees: write_clip makes a new clip in an empty slot and never changes a " +
     "clip of the user (a variation is a copy), take_back_clip removes the last write if nothing else happened since. " +
     "The MPC must stand still for both; a refusal names the reason.",
+  // Beats
+  "Before you suggest a beat for a drum kit, look up in the song which sound lies on which pad, and suggest it by pad " +
+    "and sound (`A01 Kick`), never by note number. A CV track the overview calls type Drum takes pads too. Pass on " +
+    "what the answer of write_clip says about pads.",
 ].join("\n\n");
 
 /** Added to the descriptions of the tools that show drum kits. */
@@ -161,8 +165,8 @@ export const TOOL_TEXTS = {
   write_clip: {
     title: "Write a clip",
     description:
-      "Changes the MPC: makes a NEW clip with notes in an EMPTY slot of the open project (a plugin track); it never changes a clip of the user, and an occupied slot is refused. Ask the user first and say what you will write. The MPC must stand still (no playback, recording or dialog). " +
-      `Give beats (1 to ${MAX_BEATS}; a bar of 4/4 is 4 beats) for a new clip, or copyOf to add the notes to a copy of an existing clip (it keeps that clip's length, which the tool does not know: notes after its end are not heard; the copy gets its own name). Notes: note number 0 to 127, start and length in quarter notes from the start of the clip (fractions allowed: 0.5, 1.5; a triplet eighth is 1/3), velocity 1 to 127, at most ${MAX_NOTES} notes; every note must start and end inside a new clip. ` +
+      "Changes the MPC: makes a NEW clip with notes in an EMPTY slot of the open project (drum, keygroup, plugin, MIDI and CV tracks, not audio); it never changes a clip of the user, and an occupied slot is refused. Ask the user first and say what you will write. The MPC must stand still (no playback, recording or dialog). " +
+      `Give beats (1 to ${MAX_BEATS}; a bar of 4/4 is 4 beats) for a new clip, or copyOf to add the notes to a copy of an existing clip (it keeps that clip's length, which the tool does not know: notes after its end are not heard; the copy gets its own name). Notes: pad (A01 to H16) on drum kits and on CV tracks of type Drum, note (number 0 to 127) on all others, drum plugins included; start and length in quarter notes from the start of the clip (fractions allowed: 0.5, 1.5; a triplet eighth is 1/3), velocity 1 to 127, at most ${MAX_NOTES} notes; every note must start and end inside a new clip. ` +
       "The result says what was written or why not. Answers in well under a second; right afterwards the user can have it taken back with take_back_clip.",
     schema: z.strictObject({
       track: z.string().describe("Exact name of the track, as the overview shows it."),
@@ -182,13 +186,14 @@ export const TOOL_TEXTS = {
       notes: z
         .array(
           z.strictObject({
-            note: z.number().describe("MIDI note number 0 to 127."),
+            note: z.number().optional().describe("MIDI note number 0 to 127; not on a drum track or a CV track of type Drum."),
+            pad: z.string().optional().describe("Pad A01 to H16, on a drum track or a CV track of type Drum; instead of note."),
             start: z.number().describe("Quarter notes from the start of the clip, from 0."),
             length: z.number().describe("Quarter notes, more than 0."),
             velocity: z.number().describe("MIDI velocity 1 to 127."),
           }),
         )
-        .describe("The notes of the part, at least one."),
+        .describe("The notes of the part, at least one; all with `pad` or all with `note`."),
     }),
   },
   take_back_clip: {
