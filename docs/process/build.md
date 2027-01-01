@@ -10,7 +10,7 @@ Each step is its own commit (checks, build, review fixes), so the history shows 
 
 **Which spec.** An agent takes the top card in E2E checks that nobody holds and that waits for nothing, checks that the
 [Definition of Ready](spec.md#definition-of-ready) is met, and builds it up to the merge into `develop`. Then it gives the card back
-and takes the next one, until E2E checks is empty or two specs are in the build (from the end-to-end checks to the code review).
+and takes the next one, until E2E checks is empty or two specs are in the build (from the end-to-end checks to the code review). A spec in "Pull request" is on `develop`: whoever waits for it waits no longer.
 If the definition is not met, the card goes back to the column where something is missing. A question for the user stops the
 build of that spec. The build branch is called `spec/NNN-short-title`, starts at `develop`, each build has a git worktree of its own
 (`npm install` there first).
