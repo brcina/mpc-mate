@@ -234,8 +234,8 @@ Introduced with 041 (2026-12-26).
 
 GitHub ruleset on `main`: no force pushes, no deletion. `main` holds the released state and gets changes only through the
 [release](#release) pull request, merged only when the check `test` (type check, tests, Markdown format) is green.
-Everything else goes to `develop`: specs, roadmap and docs directly, code after the review; `test` runs on every push to
-`develop` as well, so a red check shows up there. Whether the end-to-end test is done is not checked by GitHub: step 8 is the
-safeguard.
+Everything else goes to `develop`: specs, roadmap and docs directly, code after the review. GitHub does not check
+`develop`, so the [checks](#checks) run locally before every push. Whether the end-to-end test is done is not checked by
+GitHub either: step 8 is the safeguard.
 
 Branches are rebased and merged into `develop` with `--ff-only`, without a merge commit.

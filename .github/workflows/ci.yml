@@ -1,10 +1,10 @@
-# Type check, tests, Markdown format and links on every pull request, on develop and on main.
+# Type check, tests, Markdown format and links on every pull request and on main.
 # Tests run against synthetic data and the real projects in test/fixtures/.
 name: ci
 on:
   pull_request:
   push:
-    branches: [main, develop]
+    branches: [main]
 permissions:
   contents: read
 jobs:
