@@ -19,7 +19,7 @@ npm run backlog -- task edit 62 --add-dep 40        # 062 waits for 040; --remov
 npm run backlog -- task edit 62 --clear-assignees   # give it back: refused at first, it prints a code
 npm run backlog -- task edit 62 --clear-assignees --take-over <code>   # repeat it with the code
 npm run new-card -- 034                             # a card for an idea that has a spec folder already
-npm run roadmap                                     # write the open specs into ROADMAP.md, before each push of main
+npm run roadmap                                     # write the open specs into ROADMAP.md, before each push of develop
 ```
 
 A card lies in the column of the step that comes next; the top card of a column has priority.
@@ -49,7 +49,7 @@ it is moved; `npm run card-links` sets them for all cards.
 | E2E          | The checks that failed in "E2E checks" run again               | assistant          | they pass                                                                                                        | [End-to-end test](build.md#end-to-end-test)                                                        |
 | AI review    | Review by a separate agent, fix the findings                   | assistant          | the real findings are settled and `npm test` passes                                                              | [Review](build.md#review), [findings](build.md#findings-of-the-ai-review)                          |
 | Code review  | Read the code, if [needed](build.md#is-the-code-review-needed) | user               | the comments are settled, or the reason for leaving it out is written down                                       | [Is it needed?](build.md#is-the-code-review-needed)                                                |
-| Pull request | Check on GitHub, merge                                         | user               | it is merged                                                                                                     | [Review](build.md#review), steps 6 to 8; [process log](build.md#process-log)                       |
+| Pull request | Merged into `develop`, waits for the release to `main`         | user               | the release pull request is merged                                                                               | [Review](build.md#review), steps 6 to 9; [process log](build.md#process-log)                       |
 | Done         | `npm run roadmap`, then take the card off                      | assistant          | –                                                                                                                | –                                                                                                  |
 
 A small spec may skip the design, and a research that is already answered takes one line.

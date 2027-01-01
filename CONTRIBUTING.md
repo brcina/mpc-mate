@@ -1,7 +1,8 @@
 # Contributing
 
 How work on `mpc-mate` is organised: from an idea to merged code. Why it works this way:
-[ADR 0007](docs/adr/0007-spec-driven-workflow.md), [ADR 0008](docs/adr/0008-spec-on-main-pr-for-build.md).
+[ADR 0007](docs/adr/0007-spec-driven-workflow.md), [ADR 0008](docs/adr/0008-spec-on-main-pr-for-build.md),
+[ADR 0015](docs/adr/0015-develop-branch-pr-for-release.md).
 
 ## Setup
 
@@ -25,14 +26,15 @@ The same as pictures, to get the overview first: [docs/workflow.md](docs/workflo
 The user takes part twice: in the [intent](docs/process/spec.md#approving-the-intent) and in the merge. In between the
 assistant works and decides alone and asks only [as an exception](docs/process/spec.md#when-the-user-is-asked).
 
-- **Spec phase, on `main`, without a pull request.** From the intent on, spec files are written and committed only in the
-  main working folder, never on a branch or in a worktree of their own: the board has to find the folder of every card.
-  Conversations that work there at the same time commit only their own files.
-- **Build phase, on a branch, one pull request.**
+- **Spec phase, on `develop`, without a pull request.** From the intent on, spec files are written and committed only in the
+  main working folder, which has `develop` checked out, never on a branch or in a worktree of their own: the board has to
+  find the folder of every card. Conversations that work there at the same time commit only their own files.
+- **Build phase, on a branch from `develop`**, merged into `develop` after the review.
+- **Release, one pull request from `develop` to `main`**, after the whole end-to-end test.
 
 The steps, who does each and when the card moves on: [The columns](docs/process/board.md#the-columns).
 
-A spec on `main` is not necessarily ready: only its card says so.
+A spec on `develop` is not necessarily ready: only its card says so.
 
 ### Which file when
 
@@ -75,11 +77,11 @@ requirement. How it is built (modules, algorithms, commands on the device, cache
 - **One way per task.** No fallback, no automatic choice between two ways, no second script, unless the user asks for it.
   When designing, first ask what can be left out. Only what the user really said is recorded as their decision.
   Introduced with 035: an invented fallback over SSH had to be taken out again.
-- **Commits are squashed before the push.** Unpushed commits on `main` (spec and docs work) are squashed by topic when
+- **Commits are squashed before the push.** Unpushed commits on `develop` (spec and docs work) are squashed by topic when
   there are more than a few: one commit per topic, in the original order, the message names the topic. No backup branch:
   note the old `HEAD` hash first and check that `git diff <old hash> HEAD` is empty (the reflog keeps the old commits).
   Commits on a build branch stay separate (build, review fixes) until the review is over, then they are squashed before the
-  pull request, see [Review](docs/process/build.md#review).
+  merge, see [Review](docs/process/build.md#review).
 - **TypeScript** with erasable syntax only (`erasableSyntaxOnly`, [ADR 0002](docs/adr/0002-typescript-node-no-build.md)):
   no `enum`, no parameter properties, imports with a `.ts` extension.
 - **Dependencies** (ADR 0002), each with its purpose:
@@ -100,8 +102,8 @@ requirement. How it is built (modules, algorithms, commands on the device, cache
   and D2 were looked at and not taken (too heavy for this size); Excalidraw files are not text.
 - **Comments and function docs in code**: short, one sentence, only where the why is not obvious. No references to
   the docs from code.
-- **Done** means the check on GitHub is green, the pull request is merged after the reviews and the end-to-end test,
-  and the card is in "Done".
+- **Done** means the code is released: merged into `main` by the release pull request with a green check on GitHub, and the
+  card is in "Done".
 
 ## Public repo
 

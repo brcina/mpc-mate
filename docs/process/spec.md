@@ -28,7 +28,9 @@ The result is a verdict by the user:
 | parked   | Good, but not now; the reason is in `intent.md`, the card is taken off the board                             |
 | dropped  | Not worth it; the folder stays as a record, with the reason, so it is not asked again; the card is taken off |
 
-**Grill.** In the same conversation the assistant asks until it knows what should happen in every case the user would
+**Grill.** The grill runs with `grill-with-docs` (Matt Pocock's skills): the assistant starts its two parts, `grilling` and
+`domain-modeling`, so that fixed terms go into [GLOSSARY.md](../../GLOSSARY.md) and lasting decisions into an
+[ADR](../adr/README.md) while asking. In the same conversation the assistant asks until it knows what should happen in every case the user would
 notice ("what if the MPC is off?"). It asks only what the user can decide, in plain words, not how it is built. This is the
 last time the user is asked, so what is left open here the assistant decides.
 
@@ -90,7 +92,7 @@ user had read it.
 
 ## Editing a spec
 
-Requirements and design are not handed over: the assistant writes them, commits them on `main` and goes on. The user can
+Requirements and design are not handed over: the assistant writes them, commits them on `develop` and goes on. The user can
 ask for any file at any time, and then it goes back and forth:
 
 1. The assistant commits the file and opens it for the user. The commit comes first, so that `git diff` shows exactly what
@@ -130,15 +132,15 @@ A question that thinking and reading cannot settle, also one that comes up later
 1. **The question first.** `requirements.md` says what should be found out, and how the answer will be recognised.
 2. **The cheapest source first:** the official SDK (`../refs/mpc-sdk`), then manuals and the web, then a trial on the laptop,
    the device last.
-3. **Trial code lives on a branch `research/NNN-short-title`**, not on `main`.
+3. **Trial code lives on a branch `research/NNN-short-title`**, not on `develop`.
 4. **Raw output is saved off the device right away.** The journal of the MPC does not survive a restart; the API dump of
    006 was lost that way. What may be public goes into
-   the spec folder on `main`, not only on the branch; the rest stays in a local, ignored folder.
+   the spec folder on `develop`, not only on the branch; the rest stays in a local, ignored folder.
 
 **Research is finished when the question is answered, not when code works.** "It does not work" is an answer too. It ends
 without a pull request, with these steps:
 
-- [ ] The answer is in the spec on `main`, with date, firmware and how it was found out. What matters beyond the spec is
+- [ ] The answer is in the spec on `develop`, with date, firmware and how it was found out. What matters beyond the spec is
       in the document it belongs to ([docs/research.md](../research.md), the file format, the Lua API reference).
 - [ ] What was not tried is named, and is an open question in the spec that needs it.
 - [ ] If other specs wait for the answer: a recommendation for them, and their texts are adjusted.

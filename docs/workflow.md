@@ -8,7 +8,7 @@ Colours in all diagrams: **orange** is the user, **blue** is the AI assistant, *
 
 ## 1. Bird's-eye view
 
-The user takes part at the start and at the end. The spec is written on `main`, only the build gets a branch and a pull request.
+The user takes part at the start and at the end. The spec is written on `develop`, the build gets a branch, the release to `main` a pull request.
 
 ```mermaid
 
@@ -21,7 +21,8 @@ flowchart TB
   sr --> code["Build until<br/>they pass"]
   code --> air["AI review"]
   air --> e2e["End-to-end test<br/>on the MPC"]
-  e2e --> merge{{"User merges"}}
+  e2e --> dev["Merge into develop"]
+  dev --> merge{{"Release: user<br/>merges into main"}}
   merge --> done(["Done"])
   res -. "not possible<br/>as wanted" .-> intent
 
@@ -29,7 +30,7 @@ flowchart TB
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   class intent,merge user
-  class res,req,design,checks,code,air,e2e ai
+  class res,req,design,checks,code,air,e2e,dev ai
   class done result
 ```
 
@@ -138,8 +139,8 @@ flowchart TB
 
 ## 4. Build phase: from "E2E checks" to the merge
 
-The pull request is not a place for review: that has happened before. It is the gate (check `test`) and the written
-summary with a number to point to.
+Review happens on the branch, then it is merged into `develop`. The pull request to `main` is the release: the gate
+(check `test`, whole end-to-end test) and the written summary.
 
 ```mermaid
 
@@ -158,17 +159,18 @@ flowchart TB
   difit -- "comments" --> fix2["Work in the comments"]
   fix2 --> difit
   difit -- "all fine" --> log["Entry in the process log:<br/>what did each step bring?"]
-  log --> tidy["Rebase and squash<br/>to a few commits"]
-  tidy --> pr["Push, open the pull request<br/>(asks first only after<br/>a code review)"]
+  log --> tidy["Rebase and squash,<br/>merge into develop, push"]
+  tidy --> full["Release, when the user asks:<br/>all tests and npm run e2e"]
+  full --> pr["Pull request<br/>develop to main"]
   pr --> ci["Gate: check test on GitHub"]
-  ci --> merge{{"User: rebase and merge"}}
+  ci --> merge{{"User: merge commit"}}
   merge --> done(["Done, on main"])
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   class difit,merge user
-  class go,e2ec,sr,code,air,e2e,fix,fix2,need,log,tidy,pr,ci ai
+  class go,e2ec,sr,code,air,e2e,fix,fix2,need,log,tidy,full,pr,ci ai
   class done result
 ```
 
@@ -179,23 +181,23 @@ After every three specs the [process log](process-log.md) is read together: at m
 
 ## 5. What this looks like in Git
 
-Text goes straight onto `main`. The branch with trial code is deleted when the question is answered. Only the build comes back.
+Text goes straight onto `develop`. The branch with trial code is deleted when the question is answered. The build comes back
+into `develop`; `main` only moves with a release.
 
 ```mermaid
 gitGraph
-  commit id: "Idea"
+  commit id: "Released"
+  branch develop
   commit id: "Intent"
-  branch "research/NNN"
-  commit id: "Trial code"
-  checkout main
-  commit id: "Requirements"
   commit id: "Design: Ready"
   branch "spec/NNN"
   commit id: "Failing checks"
   commit id: "Code + tests"
   commit id: "Review fixes"
+  checkout develop
+  merge "spec/NNN" id: "After review"
   checkout main
-  merge "spec/NNN" id: "Pull request"
+  merge develop id: "Pull request"
 ```
 
 ## 6. The board
@@ -260,11 +262,11 @@ flowchart LR
 
 ## Where do I look?
 
-| Question                            | File                                                                                            |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Which step comes next for a spec?   | the board (`npm run backlog -- browser`), as an overview [ROADMAP.md](../ROADMAP.md)            |
-| What is this about, in plain words? | `specs/NNN-title/intent.md`                                                                     |
-| What do we build, and why?          | `specs/NNN-title/requirements.md`                                                               |
-| How is it built?                    | `specs/NNN-title/design.md`                                                                     |
-| What are the exact rules?           | [CONTRIBUTING.md](../CONTRIBUTING.md#workflow)                                                  |
-| Why do we work like this?           | [ADR 0007](adr/0007-spec-driven-workflow.md), [ADR 0008](adr/0008-spec-on-main-pr-for-build.md) |
+| Question                            | File                                                                                                |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Which step comes next for a spec?   | the board (`npm run backlog -- browser`), as an overview [ROADMAP.md](../ROADMAP.md)                |
+| What is this about, in plain words? | `specs/NNN-title/intent.md`                                                                         |
+| What do we build, and why?          | `specs/NNN-title/requirements.md`                                                                   |
+| How is it built?                    | `specs/NNN-title/design.md`                                                                         |
+| What are the exact rules?           | [CONTRIBUTING.md](../CONTRIBUTING.md#workflow)                                                      |
+| Why do we work like this?           | [ADR 0007](adr/0007-spec-driven-workflow.md), [ADR 0015](adr/0015-develop-branch-pr-for-release.md) |

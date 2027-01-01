@@ -2,7 +2,7 @@
 
 Notes for AI assistants working on `mpc-mate`. What the project is: [README.md](README.md).
 Conventions and repo rules: [CONTRIBUTING.md](CONTRIBUTING.md). The workflow lies in [docs/process/](docs/process/): read the sections for your step ([table](#where-to-read)),
-[board.md](docs/process/board.md) (cards, columns), [spec.md](docs/process/spec.md) (idea to "Ready") or [build.md](docs/process/build.md) (build to merge).
+[board.md](docs/process/board.md) (cards, columns), [spec.md](docs/process/spec.md) (idea to "Ready") or [build.md](docs/process/build.md) (build to release).
 All of them apply in full.
 An `AGENTS.md` in a parent folder outside this repo (personal working rules, e.g. conversation language)
 applies as well, if present; for anything about this repo, this file, `CONTRIBUTING.md` and `docs/process/` take precedence.
@@ -11,18 +11,18 @@ applies as well, if present; for anything about this repo, this file, `CONTRIBUT
 
 Read only the sections of your task: search the heading, then read up to the next one.
 
-| Task                           | Sections                                                                                                                                                                             |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Take, move or hand over a card | [board](docs/process/board.md#the-board), [columns](docs/process/board.md#the-columns), [handover and log](docs/process/board.md#handover-and-log)                                   |
-| Grill, intent                  | [challenging an idea](docs/process/spec.md#challenging-an-idea), [approving](docs/process/spec.md#approving-the-intent)                                                              |
-| Requirements                   | [research](docs/process/spec.md#research), [writing specs](docs/process/spec.md#writing-specs), [spec review](docs/process/spec.md#spec-review)                                      |
-| Design                         | [Definition of Ready](docs/process/spec.md#definition-of-ready), [stages](docs/process/build.md#stages)                                                                              |
-| End-to-end checks, build       | [Ready to pull request](docs/process/build.md#from-ready-to-the-pull-request), [end-to-end test](docs/process/build.md#end-to-end-test)                                              |
-| AI review                      | [checks](docs/process/build.md#checks), [AI review](docs/process/build.md#ai-review), [findings](docs/process/build.md#findings-of-the-ai-review)                                    |
-| Code review by the user        | [code review](docs/process/build.md#code-review), [is it needed?](docs/process/build.md#is-the-code-review-needed)                                                                   |
-| Squash, pull request, merge    | [squash and pull request](docs/process/build.md#squash-and-pull-request), [check and merge](docs/process/build.md#check-and-merge), [process log](docs/process/build.md#process-log) |
-| Model for a task               | [models](docs/process/board.md#models)                                                                                                                                               |
-| On the MPC                     | [working without asking](docs/process/spec.md#working-on-the-mpc-without-asking)                                                                                                     |
+| Task                           | Sections                                                                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Take, move or hand over a card | [board](docs/process/board.md#the-board), [columns](docs/process/board.md#the-columns), [handover and log](docs/process/board.md#handover-and-log)                  |
+| Grill, intent                  | [challenging an idea](docs/process/spec.md#challenging-an-idea), [approving](docs/process/spec.md#approving-the-intent)                                             |
+| Requirements                   | [research](docs/process/spec.md#research), [writing specs](docs/process/spec.md#writing-specs), [spec review](docs/process/spec.md#spec-review)                     |
+| Design                         | [Definition of Ready](docs/process/spec.md#definition-of-ready), [stages](docs/process/build.md#stages)                                                             |
+| End-to-end checks, build       | [Ready to pull request](docs/process/build.md#from-ready-to-the-pull-request), [end-to-end test](docs/process/build.md#end-to-end-test)                             |
+| AI review                      | [checks](docs/process/build.md#checks), [AI review](docs/process/build.md#ai-review), [findings](docs/process/build.md#findings-of-the-ai-review)                   |
+| Code review by the user        | [code review](docs/process/build.md#code-review), [is it needed?](docs/process/build.md#is-the-code-review-needed)                                                  |
+| Squash, merge, release         | [squash and merge](docs/process/build.md#squash-and-merge-into-develop), [release](docs/process/build.md#release), [process log](docs/process/build.md#process-log) |
+| Model for a task               | [models](docs/process/board.md#models)                                                                                                                              |
+| On the MPC                     | [working without asking](docs/process/spec.md#working-on-the-mpc-without-asking)                                                                                    |
 
 ## Starting a task
 
@@ -61,9 +61,10 @@ Everything read stays in the conversation and is read again at every step ([063]
 
 ## Working with the user
 
-- Before a push of `main`: `npm run roadmap`, and commit `ROADMAP.md` if it has changed.
-- Before the user pushes `main` with more than a few unpushed commits, squash them by topic ("Conventions" in
+- Before a push of `develop`: `npm run roadmap`, and commit `ROADMAP.md` if it has changed.
+- Before a push of `develop` with more than a few unpushed commits, squash them by topic ("Conventions" in
   `CONTRIBUTING.md`) and say so; do not wait to be asked.
+- An AI assistant merges into `develop` after the review, never into `main`.
 - Commits carry only the human author, without co-author or "Generated with" lines.
 - On the MPC, research and tests write only as "Working on the MPC without asking" in `docs/process/spec.md` allows; anything
   else is agreed with the user first.

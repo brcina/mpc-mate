@@ -12,9 +12,10 @@ Decisions that outlive a single piece of work, one file each. How ADRs are writt
 | [0005](0005-signing-salt-stays-local.md)              | The script-signing salt stays on the user's own device                                 | Superseded by 0011                                     |
 | [0006](0006-ticket-grill-spec-workflow.md)            | Workflow ticket → grill → spec → code                                                  | Superseded by 0007                                     |
 | [0007](0007-spec-driven-workflow.md)                  | Spec-driven workflow: idea → requirements → design → code                              | Accepted, amended 2026-12-12 (0008), 2026-12-29 (0013) |
-| [0008](0008-spec-on-main-pr-for-build.md)             | Specs are written on `main`, only the build gets a pull request                        | Accepted, amended 2026-12-29 (0013)                    |
+| [0008](0008-spec-on-main-pr-for-build.md)             | Specs are written on `main`, only the build gets a pull request                        | Accepted, amended 2026-12-29 (0013), 2027-01-01 (0015) |
 | [0009](0009-read-the-open-project-from-a-copy.md)     | Read the open project from a copy the MPC saves                                        | Accepted, amended 2026-12-20 (0012)                    |
 | [0010](0010-write-clips-through-the-script.md)        | Write clips through the script, the whole part in one command                          | Accepted, amended 2026-12-20 (0012)                    |
 | [0012](0012-commands-over-usb-midi-files-over-ssh.md) | Commands over USB MIDI, files over SSH                                                 | Accepted                                               |
 | [0013](0013-state-on-a-board-outside-the-repo.md)     | The state of a spec lies on a board outside the repo, `ROADMAP.md` is made from it     | Accepted                                               |
 | [0014](0014-change-clips-the-user-names.md)           | The assistant changes the notes of a clip the user names, with the original kept first | Accepted                                               |
+| [0015](0015-develop-branch-pr-for-release.md)         | Work goes to `develop`, the pull request is the release to `main`                      | Accepted                                               |
