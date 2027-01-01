@@ -133,7 +133,7 @@ for (const [name, options, reason] of beforeTheRun) {
 }
 
 test("065: with everything there the run starts and logs in to the screen before the safety copy", async () => {
-  const { mpc, text } = await run({ screen: { moving: true } });
+  const { mpc, text } = await run();
   assert.match(text, /^Safety copy: /);
   assert.doesNotMatch(text, /secret/);
   // the password of the settings file never leaves the MPC
