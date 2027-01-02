@@ -215,14 +215,26 @@ What a spec does not resolve is marked in the output (`length unknown`, `trigger
 guessed, and gets a [follow-up](../../BACKLOG.md). A missing field reads as "nothing there"; a marked one lets the
 assistant say it does not know. Introduced with 017 (2026-12-06).
 
+## Rewrite before the spec review
+
+A spec grows with every answer and every finding, as each is added where it fits (056: requirements from 94 to 218 lines, design from 130 to 237). Therefore,
+before the [spec review](#spec-review), `requirements.md` and `design.md` are **written anew**, not only added to (user, 2027-01-02):
+
+- What is outdated or said twice goes; a reason belongs in `decisions.md`, which stays as it is.
+- No expectation, criterion, format or message is dropped, and the numbers of criteria and decisions stay.
+- It is a task of its own in a fresh context (Sonnet), committed on its own, so that `git diff` shows what changed. The commit message names the lines before and after.
+- The spec review also gets this diff and reports anything lost.
+
+To be tried with the next spec: how much it shortens, and what it costs.
+
 ## Spec review
 
 After the end-to-end checks and before the build, a separate agent reviews the whole spec in a fresh context (Opus). It gets
 only `intent.md`, `requirements.md`, `decisions.md`, `design.md`, the new end-to-end checks with the result of their first run, and the places
-in the code and in other specs that it looks up itself. It asks, in this order:
+in the code and in other specs that it looks up itself, plus the diff of the [rewrite](#rewrite-before-the-spec-review). It asks, in this order:
 
 1. **Way:** is the chosen way clean, not a hack, or is there a better one?
-2. **Complete:** is every expectation of the intent covered, and nothing made up?
+2. **Complete:** is every expectation of the intent covered, nothing made up, and nothing lost in the rewrite?
 3. **Testable:** does every criterion have a check that would prove it, and did that check fail for the right reason?
 4. **No repetition:** every statement stands in one place; `design.md` does not repeat the requirements.
 5. **Short:** the [lengths](#writing-specs); no measured values, no research, nothing the code will say by itself.

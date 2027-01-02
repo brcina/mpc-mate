@@ -106,20 +106,21 @@ The model is chosen when a conversation or agent starts. Never switch in the mid
 at full price. No Haiku for a conversation, above 100,000 tokens it costs five times as much
 ([063/D3](../../specs/063-cost-of-ai-work/decisions.md)).
 
-| Task                                                      | Model  |
-| --------------------------------------------------------- | ------ |
-| Challenging an idea, grill                                | Opus   |
-| Writing requirements (user, 2026-12-30)                   | Sonnet |
-| [Spec review](spec.md#spec-review), fresh context         | Opus   |
-| Design (user, 2026-12-31)                                 | Sonnet |
-| Hard bugs                                                 | Opus   |
-| End-to-end checks, in a fresh context that does not build | Sonnet |
-| Build                                                     | Sonnet |
-| Code review, fresh context                                | Opus   |
-| Settling and fixing review findings (user, 2026-12-30)    | Sonnet |
-| Board, status, docs, Git, small fixes                     | Sonnet |
-| Research on how the MPC behaves, in an agent              | Sonnet |
-| Other searching and summing up, in an agent               | Haiku  |
+| Task                                                                     | Model  |
+| ------------------------------------------------------------------------ | ------ |
+| Challenging an idea, grill                                               | Opus   |
+| Writing requirements (user, 2026-12-30)                                  | Sonnet |
+| [Rewrite before the spec review](spec.md#rewrite-before-the-spec-review) | Sonnet |
+| [Spec review](spec.md#spec-review), fresh context                        | Opus   |
+| Design (user, 2026-12-31)                                                | Sonnet |
+| Hard bugs                                                                | Opus   |
+| End-to-end checks, in a fresh context that does not build                | Sonnet |
+| Build                                                                    | Sonnet |
+| Code review, fresh context                                               | Opus   |
+| Settling and fixing review findings (user, 2026-12-30)                   | Sonnet |
+| Board, status, docs, Git, small fixes                                    | Sonnet |
+| Research on how the MPC behaves, in an agent                             | Sonnet |
+| Other searching and summing up, in an agent                              | Haiku  |
 
 A
 code reviewer that is another and stronger model than the builder finds more (trial, 2026-11-29; numbers in the

@@ -17,7 +17,8 @@ flowchart TB
   res --> req["Requirements"]
   req --> design["Design"]
   design --> checks["End-to-end checks,<br/>they fail first"]
-  checks --> sr["Spec review"]
+  checks --> rw["Requirements and design<br/>written anew"]
+  rw --> sr["Spec review"]
   sr --> code["Build until<br/>they pass"]
   code --> e2e["End-to-end test<br/>on the MPC"]
   e2e --> air["AI review"]
@@ -146,7 +147,8 @@ Review happens on the branch, then it is merged into `develop`. The pull request
 
 flowchart TB
   go["Take the top card<br/>in E2E checks"] --> e2ec["A separate agent writes<br/>the end-to-end checks,<br/>they fail on the MPC"]
-  e2ec --> sr["Spec review by a second AI:<br/>intent, requirements,<br/>design, checks"]
+  e2ec --> rw["Fresh agent writes requirements<br/>and design anew"]
+  rw --> sr["Spec review by a second AI:<br/>intent, requirements,<br/>design, checks"]
   sr -- "important findings:<br/>fix spec or checks" --> sr
   sr --> code["Code and tests,<br/>stage by stage"]
   code --> e2e["npm run e2e on the MPC,<br/>the checks that failed before"]
