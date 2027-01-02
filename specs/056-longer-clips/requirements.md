@@ -70,8 +70,8 @@ A take back that fails with a full history, seen on the side, is [066](../066-ta
 
 ### T9 Does the script load the whole request in one piece? (E3)
 
-Open. T5 read the notes part by part; the design loads the text put together (about 2.75 MB for 65 536 notes) with one `load`. The trial only loads, it writes nothing.
-If it fails, the design cuts the notes instead of the text.
+**Result** (2027-01-02): yes, up to 2.93 MB of text (65 536 notes), [decisions.md](decisions.md#t9-device-2027-01-02). There too: pieces do not always arrive as
+sent, open for the design.
 
 ## Requirements
 

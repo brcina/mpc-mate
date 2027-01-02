@@ -1,4 +1,4 @@
-# Trial tools for 056 T3, T4, T5, T7, T8
+# Trial tools for 056 T3, T4, T5, T7, T8, T9
 
 Trial code, not part of `mpc-mate`. Results: [device/](../../device/).
 
@@ -13,5 +13,6 @@ Trial code, not part of `mpc-mate`. Results: [device/](../../device/).
 | `parts.sh`     | Notes over SysEx in parts of 256 (T5).                                                           |
 | `many.sh`      | One T5 run by file.                                                                              |
 | `count.py`     | Notes of the clips of the track `Lead` in one scene.                                             |
+| `t9.ts`        | T9: the text of a large request in pieces, read with one `load`; writes nothing.                 |
 
 The screen (clip settings for T7) was operated with `tools/e2e/screen.ts`.

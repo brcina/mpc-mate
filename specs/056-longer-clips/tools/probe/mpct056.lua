@@ -1,8 +1,15 @@
--- Trial script of 056 T3, T4, T5, T7, T8. Not part of mpc-mate.
+-- Trial script of 056 T3, T4, T5, T7, T8, T9. Not part of mpc-mate.
 -- One SysEx message is one call: F0 7D 70 <op> <op> ... F7, an op is name:arg:arg. The output goes to the journal, tag [t056].
 local SOURCE = "\x7D\x70"
 local held = {} -- notes that arrived in parts
+local pieces = {} -- T9: pieces of a request text, sent as "p9:<checksum>:<percent-encoded piece>"
 
+local function checksum(s)
+  local sum = 0
+  for i = 1, #s do sum = (sum * 31 + s:byte(i)) % 2147483647 end
+  return sum
+end
+local bad = 0 -- T9: pieces that arrived other than sent
 local function log(t) print("[t056] " .. tostring(t):gsub("[\r\n]+", "\\n")) end
 local function read(get)
   local ok, v = pcall(get)
@@ -95,6 +102,32 @@ function ops.load(c, row, file, pulses, name)
   if name ~= "-" then m().SetClipName(c, row, name) end
   log("load set steps=" .. tostring(steps()))
 end
+-- T9: puts the pieces together and reads the text with one load, as parse_request of mpcmate does. Writes nothing.
+-- The times come from the journal: a script has no clock.
+function ops.drop9() pieces, bad = {}, 0; log("t9 dropped") end
+function ops.load9(bytes, num, den) -- note i (from 0) has to start at i*num//den
+  log("t9 pieces=" .. #pieces .. " bad=" .. bad .. " mem_kB=" .. math.floor(collectgarbage("count")))
+  local text = table.concat(pieces)
+  pieces = {}
+  log("t9 joined bytes=" .. #text .. " expected=" .. bytes)
+  local chunk, err = load(text, "request", "t", {})
+  log("t9 load " .. (chunk and "ok" or "failed " .. tostring(err):sub(1, 200)))
+  if not chunk then return end
+  local ok, r = pcall(chunk)
+  log("t9 run " .. (ok and "ok" or "failed " .. tostring(r):sub(1, 200)) .. " mem_kB=" .. math.floor(collectgarbage("count")))
+  if not ok then return end
+  num, den = tonumber(num), tonumber(den)
+  local starts, wrong = 0, 0
+  for i, n in ipairs(r.notes) do
+    starts = starts + n[2]
+    if n[2] ~= (i - 1) * num // den or n[1] ~= 36 + (i - 1) % 48 then
+      wrong = wrong + 1
+      if wrong <= 5 then log("t9 wrong note " .. i .. ": " .. table.concat(n, " ")) end
+    end
+  end
+  log("t9 wrong=" .. wrong .. " " .. _VERSION)
+  log(string.format("t9 notes=%d startsum=%d id=%s", #r.notes, starts, tostring(r.id)))
+end
 function ops.copyclip(fc, fr, c, row) m().CopyClip(tonumber(fc), tonumber(fr), tonumber(c), tonumber(row)) end
 -- ratchet, modifiers and the three kinds of automation on the selected clip
 function ops.rich()
@@ -131,6 +164,17 @@ function mpct056.HandleMIDISysex(chars)
   if chars:byte(1) == 0xF0 then chars = chars:sub(2) end
   if chars:byte(-1) == 0xF7 then chars = chars:sub(1, -2) end
   if chars:sub(1, 2) ~= SOURCE then return end
+  if chars:sub(3, 5) == "p9:" then -- a piece is not split into words, and not logged
+    local sum, body = chars:sub(6):match("^(%d+):(.*)$")
+    local piece = body:gsub("%%(%x%x)", function(hex) return string.char(tonumber(hex, 16)) end)
+    pieces[#pieces + 1] = piece
+    if checksum(piece) ~= tonumber(sum) then
+      bad = bad + 1
+      log("t9 bad piece " .. #pieces .. " bytes=" .. #piece)
+      for at = 1, #piece, 1000 do log("t9 text " .. #pieces .. " " .. at .. " " .. piece:sub(at, at + 999)) end
+    end
+    return
+  end
   log("rx " .. #chars)
   for word in chars:sub(3):gmatch("%S+") do
     local args = {}

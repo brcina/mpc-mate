@@ -179,3 +179,28 @@ Left to the assistant (user, 2026-12-30): keep it small, all notes of a part bel
   - _Rejected:_ the script answers the first part: covers only requests in parts, not 256 to about 500 notes in one message, and is one more kind of answer.
     _Rejected:_ the script confirms every write before it carries it out: whether the MPC sends that message before the write blocks it is not known and would need a
     device trial. _Rejected:_ a shorter wait: it is the reason for D28.
+
+## T9 (device, 2027-01-02)
+
+[T9](requirements.md#t9-does-the-script-load-the-whole-request-in-one-piece-e3): **yes, one `load` reads the whole request.** MPC Live III, firmware 3.11.0.12,
+project `mpc-mate-test`, trial script [t9.ts](tools/probe/t9.ts); only loaded, nothing written into the song. The text of a `write` with 65 536 notes, sent in
+pieces and put together:
+
+| Notes                                                        |    Text | Pieces | `load` | Running the chunk |
+| ------------------------------------------------------------ | ------: | -----: | -----: | ----------------: |
+| as T5 (512 beats, one velocity)                              | 2.54 MB |    159 |  0.1 s |          < 0.05 s |
+| 40 000 beats, every velocity, no two starts or lengths alike | 2.93 MB |    183 |  0.1 s |          < 0.05 s |
+
+The times are differences of journal stamps. The design stays: the text is cut, not the notes.
+
+**Found on the way, not part of T9, open for the design:** pieces sent back to back do not always arrive as sent. A message can be lost, and single bytes can be
+changed or dropped, with the length of the text unchanged or one or two bytes short.
+
+- Sent as the tool would send (port held open, 16 000 bytes of text per piece), 12 runs, about 2000 pieces: a message lost in 1 run (no pause, 2 of 159), bytes
+  changed in 2 runs (pause 50 ms and 10 ms, one piece each). A pause of 10 or 50 ms did not prevent changed bytes.
+- In 5 earlier runs with one `amidi` call per piece it happened in every run.
+- A changed digit loads without an error and gives a wrong note, start or velocity. A lost piece can load too, with fewer notes (seen once: 65 126).
+- The design of [D27](#made-smaller-2027-01-02) finds a lost piece by its number `k`, but **not changed bytes**. Proposal (assistant, not decided): a check sum per
+  part that the script compares before the load, as the trial script does; then nothing is written. The time for it in the script is not measured.
+- Not known: whether the computer, the cable or the MPC does it, and whether a request in one message (today's writes) is hit too. T5 counted the notes, it did
+  not compare them.
