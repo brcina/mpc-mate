@@ -50,9 +50,13 @@ export function timeLines(t: Times): string[] {
     parts.push(`long clip with 256 notes ${ms(t.write256Long)}, ${tries(t.write256LongAttempts)}`);
   if (t.writeParts !== undefined) parts.push(`600 notes in parts ${ms(t.writeParts)}, ${tries(t.writePartsAttempts)}`);
   const lines = parts.length ? [parts.join(" · ")] : [];
-  for (const [i, w] of (t.longWrites ?? []).entries()) {
-    const attempts = tries(w.attempts);
-    lines.push(`long write ${i + 1} (${w.slot}): ${w.done ? "answered" : "failed"} after ${ms(w.ms)}, ${attempts}`);
+  if (t.longWrites?.length) {
+    // one line: each time in the order of the writes, the slot only for one that failed
+    const each = t.longWrites.map((w) => {
+      const attempts = w.attempts === 1 ? "" : ` (${tries(w.attempts)})`;
+      return `${ms(w.ms)}${attempts}${w.done ? "" : ` FAILED (${w.slot})`}`;
+    });
+    lines.push(`long writes, 1 attempt unless said: ${each.join(", ")}`);
   }
   const slow = (["ping", "state"] as const).filter((k) => (t[k] ?? 0) >= SLOW_MS);
   if (slow.length)

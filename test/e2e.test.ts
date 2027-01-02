@@ -341,8 +341,10 @@ test("056: a failed check of the long clips does not keep the ones behind it fro
     "AK33 #20",
   ])
     assert.ok(line.includes(`${label}: `), `${label} is missing in ${line}`);
-  assert.match(text, /long write 1 \(Lead, scene 5\): failed after \d+ ms, \d+ attempts?\n/);
-  assert.match(text, /long write 20 \(Keygroup 001, scene 8\): failed after /);
+  const long = text.split("\n").filter((l) => l.startsWith("long writes, "));
+  assert.equal(long.length, 1);
+  assert.equal(long[0]!.match(/ FAILED /g)?.length, 20);
+  assert.match(long[0]!, /: \d+ ms( \(\d+ attempts\))? FAILED \(Lead, scene 5\), .*FAILED \(Keygroup 001, scene 8\)$/);
 });
 
 const early: [string, FakeOptions, RegExp][] = [
