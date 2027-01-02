@@ -260,3 +260,39 @@ changed or dropped, with the length of the text unchanged or one or two bytes sh
 - The control lost 2 in 100 messages. It is not the design: this script answers every message and checks it while the next ones arrive. Still, D37's estimate
   of how often a write of many parts fails rests on the smaller rate of T9 and may be too good.
 - Not known: whether the computer, the cable or the MPC changes the bytes. One computer, one cable, one MPC, one evening.
+
+## T11 Is it the speed or the ring? (device, 2027-01-02)
+
+**The ring. With the next chunk of at most 4096 bytes written only after `DRAIN`, none of 10 000 messages arrived changed, without any extra pause.**
+MPC Live III, firmware 3.11.0.12, project `mpc-mate-test`, kernel 7.0.0-44 on the computer, script [mpct10.lua](tools/probe/mpct10.lua) (removed after),
+sender [t11.ts](tools/probe/t11.ts) and [t11.py](tools/probe/t11.py), evaluation [t11diff.py](tools/probe/t11diff.py). The message of T10 `max` (400 notes,
+16.0 KB, check sum), the port opened for each message, the next one only after the answer. One run, the six ways taking turns in blocks of 500.
+Nothing was written into the song.
+
+| Way of sending (chunk : pause)         | Sent | Changed | Send, median | Until the answer, median |
+| -------------------------------------- | ---: | ------: | -----------: | -----------------------: |
+| `free` (all at once, as today)         | 2500 |      11 |       2.6 ms |                    49 ms |
+| 4096 : 0 (only `DRAIN`)                | 2500 |       0 |       2.9 ms |                    49 ms |
+| 4096 : 5 ms                            | 2500 |       0 |        18 ms |                    49 ms |
+| 1024 : 0                               | 2500 |       0 |       3.9 ms |                    49 ms |
+| 1024 : 5 ms                            | 2500 |       0 |        80 ms |                    99 ms |
+| 8192 : 0 (control, larger than a ring) | 2500 |      10 |       3.0 ms |                    49 ms |
+
+"Send" is the time from the first `write` to the return of the last one, for chunks of the last `DRAIN`; for `free` the bytes are not yet all gone then, so
+compare the last column. A `DRAIN` takes about 0.6 ms per 4096 bytes.
+
+- **Prediction 1, braked is free of errors: holds.** 0 of 10 000. At the rate of `free` (0.44 %) about 44 were to be expected; 95 % upper bound of the braked
+  rate: 0.03 % (3 in 10 000). Each braked way alone (0 of 2500) had about 11 to expect.
+- **Prediction 2, a changed byte at `p` is the one sent at `p - 4096`: holds.** All 55 changed bytes of the run (43 `free` in 10 messages, 12 `8192:0` in 10
+  messages), and the 7 of the broken-off first attempt (6 `free` messages). `p` counted from `F0` = 0.
+- **Places:** `p` from 4864 to 5499 or from 8973 to 13 084; modulo 4096 mostly 768 to 796 (others 1057, 1082, 1403). For `8192:0` only in the second ring of a
+  chunk (4874 to 5499, 13 071 to 13 084), as predicted.
+- **Not only 1 or 2 bytes** (as T10 says): 2 messages had 14 and 18 changed bytes within 19.
+- **Not explained:** one `free` message arrived 4096 bytes short, exactly one ring, missing from just after its start; the rest was as sent. The stale byte does
+  not explain lost bytes. Also only without the brake. The check sum of D36 finds it.
+- **So speed is not the cause:** 4096 : 0 has no pause, is answered as fast as `free` and had no error.
+
+Limits: one computer, cable and MPC, one evening, no load on the computer. One message at a time with a wait for its answer and a newly opened port; parts
+sent back to back and a port kept open were not tried (there the ring does not start empty at `p` = 0). The brake is an ioctl, which Node does not have; the
+way over `/proc/asound/.../midi<m>` (`Avail`) was not tried, nor `amidi`. The kernel source of Ubuntu was not compared. The received bytes are those the
+script logs after decoding.

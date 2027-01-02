@@ -1,4 +1,4 @@
-# Trial tools for 056 T3, T4, T5, T7, T8, T9, T10
+# Trial tools for 056 T3, T4, T5, T7, T8, T9, T10, T11
 
 Trial code, not part of `mpc-mate`. Results: [device/](../../device/).
 
@@ -17,3 +17,4 @@ Trial code, not part of `mpc-mate`. Results: [device/](../../device/).
 | `mpct10.lua`, `mpct10.ini`, `t10.ts` | T10: writes in one message against a check sum; installed by hand in `Devices/mpc-mate-t10`, removed after. Writes nothing. |
 
 The screen (clip settings for T7) was operated with `tools/e2e/screen.ts`.
+| `t11.ts`, `t11.py`, `t11diff.py` | T11: the message of T10 sent in chunks with `DRAIN`, against `mpct10.lua`; compares the changed bytes. Writes nothing. |
