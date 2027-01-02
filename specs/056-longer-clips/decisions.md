@@ -229,3 +229,34 @@ changed or dropped, with the length of the text unchanged or one or two bytes sh
   - A new id, so that an answer still on its way from the attempt before (each later part of it is answered "part out of place") is not taken for the new one.
   - _Rejected:_ sending only the damaged part again: the script would have to answer every part (D31 rejected that). _Rejected:_ without limit: a broken cable
     would never end.
+
+## T10 Are today's writes hit too? (device, 2027-01-02)
+
+**Yes. A write in one message arrives changed too.** MPC Live III, firmware 3.11.0.12, project `mpc-mate-test`, script 4 on the MPC, trial script
+[mpct10.lua](tools/probe/mpct10.lua) next to it, sender [t10.ts](tools/probe/t10.ts): the request text of a write, sent with `openPort` and `request` of
+`develop` (port opened, one message, answer, port closed). The script compares a check sum and reads the text with one `load`; nothing is written into the song.
+
+| Messages (notes, bytes as sent)      |   Sent | Changed | Lost |
+| ------------------------------------ | -----: | ------: | ---: |
+| write of 96 notes, 3.9 KB            | 20 000 |       0 |    0 |
+| write of 256 notes, 10.3 KB          |   5000 |       4 |    0 |
+| 400 notes, 16.0 KB                   |   3000 |       5 |    0 |
+| control: 16.0 KB, no wait in between |   3000 |       2 |   66 |
+
+- **What changes:** in all 9 single messages 1 or 2 bytes are replaced, the length stays the same. In the control one changed message had 1 byte replaced,
+  the other was 3 KB short and mixed up.
+- **Where:** never before byte 5000. 7 of the 9 at byte 8970 or 13 070 (both 776 to 782 modulo 4096), the others at 5227 and 14 358. That points to a buffer
+  on the way (guess, not checked).
+- **What today's script would do:** if the text no longer loads (2 of the 9, both writes of 256 notes), it stays silent, the tool reports no answer, nothing is
+  written. If it loads (7 of 9), the script writes what arrived, as far as its own checks allow it, and reports success. Seen: a length 743 read as 9643 and
+  841 as 7841; a velocity cut to `0.18,48031496062992`, which passes the checks as a length of 48 000 000 000 000 pulses (in a message of 400 notes, the same
+  can happen with 256); velocities moved by up to 0.5 of 127; `766.` for `766 ` (no effect). In the 4 changed writes of 256 notes: 2 not loaded, 1 velocity
+  moved inaudibly, 1 without effect.
+- **How often:** about 1 in 1250 writes of 256 notes (4 events, a rough figure). So [D36](#changed-bytes-design-2027-01-02) is needed for the write in one
+  message too.
+- **For the design (proposal, not decided):** small messages. 79 MB in messages of 3.9 KB came through without an error, where the rate of the 10 and 16 KB
+  messages gives about 7. Parts of about 4 KB instead of 16 000 bytes may avoid the errors rather than only find them; D36 stays as the safety net. Measured
+  only with a wait for the answer between messages, not with parts sent back to back.
+- The control lost 2 in 100 messages. It is not the design: this script answers every message and checks it while the next ones arrive. Still, D37's estimate
+  of how often a write of many parts fails rests on the smaller rate of T9 and may be too good.
+- Not known: whether the computer, the cable or the MPC changes the bytes. One computer, one cable, one MPC, one evening.
