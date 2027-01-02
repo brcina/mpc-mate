@@ -41,8 +41,11 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 
 ### E2E checks
 
-- [ ] [056 Longer clips with many notes](specs/056-longer-clips/) · improvement · waits for 048
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement · waits for 048
+
+### Build
+
+- [ ] [056 Longer clips with many notes](specs/056-longer-clips/) · improvement · waits for 048
 
 ### Pull request
 
