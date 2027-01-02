@@ -1,37 +1,44 @@
-# 056 Longer clips
+# 056 Longer clips with many notes
 
-**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md) (same files, D6) · **Design:** [design.md](design.md)
+**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md) (same files, D6) · **Design:**
+[design.md](design.md)
 
 ## Goal
 
-A lead that takes its time, with pauses between the phrases, fits into one clip.
+A long part, a lead with pauses or drums over many bars, fits into one clip.
+
+The length is built on the branch `spec/056-longer-clips`; the setting for the number of notes, requests in parts and the longer wait come on top, and all are merged
+and released together, before [066](../066-take-back-full-history/requirements.md) (D29).
 
 ## Expectations
 
-From [intent.md](intent.md).
+From [intent.md](intent.md), approved by the user on 2027-01-02.
 
 - **E1** The assistant writes a clip as long as I ask for.
-- **E2** Only the MPC itself sets a limit. If I run into it, the assistant tells me.
+- **E2** Only the MPC itself limits the length. The number of notes in one write has a limit that I set myself, 256 unless I raise it. If I run into either, the assistant tells me.
+- **E3** Up to my limit, the assistant writes a clip with as many notes as I ask for: all of them, or none.
+- **E4** A write with many notes takes a while, and the MPC cannot be used meanwhile. The assistant waits until it is done and does not report it as failed.
 
 ## Research
 
-On the laptop, 2026-12-30: code, SDK, manuals, sample projects. Then T1 and T2 on the MPC, the same day ([Device checks](#device-checks)).
+On the laptop, 2026-12-30 (length) and 2027-01-01 (many notes): code, API reference, and T1, T2, T5 below and T6 (the undo history).
 
-- **E1** Yes, as far as known. The limit is only ours: 64 beats in the tool and in the script. The MPC holds longer clips: in Berlin-35 a loop ends at beat
-  1820 (455 bars). A clip longer than its sequence plays to its loop end (same project: 16 bars in a sequence of 8,
-  [file format, 7.1](../../docs/xpj-format.md)). A script sets such a length (T1). 512 notes
-  and more do not arrive in time (T2); between 256 and 512 nothing was measured.
-- **E2** Yes. T1 found no limit up to 40 000 beats. An error the MPC raises is reported today, with its reason, and the clip is removed again. That the MPC shortens a clip
-  without an error was not seen; the script could not see it, the API has no function that reads the length of a clip.
+- **E1** Yes, as far as known. The limit was only ours (64 beats). The MPC holds longer clips: a loop of Berlin-35 ends at beat 1820, and a script sets such a length (T1).
+- **E2** Yes. No limit of the length up to 40 000 beats (T1). The number of notes: up to 65 536 arrived in one clip (T5). The API cannot read the length of a clip.
+- **E3** Yes, in parts. A request holds at most 16 384 bytes, our own limit: 256 notes always fit, 512 only with short velocities (D27). Over SysEx, collected from
+  parts and written in one call, all notes arrived up to 65 536 (T5, with a trial script; the parts of the real script are not built).
+- **E4** Yes. About 6 ms per note at least (T5), and during a long write the MPC is blocked. Today the tool waits 5 s: too short above a few hundred notes (D28).
+- **Undo** ([device/t6.md](device/t6.md)): every note a script creates is a step of its own, and the history holds 512 (T5).
 
 ## Open questions
 
-- **Q1 Does the approval of the intent hold?** Yes, with E1 and E2 (user, 2026-12-30).
-- **T1** and **T2** are answered, below.
+None, neither for the device nor for the user. The client waits long enough (D33). **Not checked:** whether Claude Code shows progress messages of a call it has moved to the
+background; other MCP clients. Neither blocks the design.
 
 ## Device checks
 
-In the test project, with a trial script, before the design. The clips are compared with a saved copy.
+In the test project, with a trial script. The clips are compared with a saved copy. T3, T4, T7 and T8 belonged to the file way and to overdub and are dropped (D24);
+their results stay in [device/](device/).
 
 ### T1 Which lengths does the MPC take? (E1, E2; D1, D4)
 
@@ -53,73 +60,139 @@ matters in use. Not looked at: the screen and playback; lengths above 40 000 bea
 - _To watch:_ a write of 256 notes has twice got no answer in time ([BACKLOG.md](../../BACKLOG.md), "A write sometimes gets no answer in time"). Its cause is not
   part of this spec; if it shows up here, the times go there.
 
-**Result** (same day and setup): **the limit stays at 256.** All notes were in the copy every time, but not even 256 notes came within 1 s. Times in ms:
+**Result** (same day and setup): **the limit stays at 256.** All notes were in the copy every time, but not even 256 notes came within 1 s (up to about 3 s).
+Times and what else was seen: [device/t2.md](device/t2.md). That a full history makes writes slower does not hold in general ([066](../066-take-back-full-history/requirements.md)).
+A take back that fails with a full history, seen on the side, is [066](../066-take-back-full-history/intent.md).
 
-| Notes | Writes | Request, bytes | Answer: min / median / max | In the script: min – max |
-| ----- | ------ | -------------- | -------------------------- | ------------------------ |
-| 16    | 3      | 538            | 321 / 330 / 336            | 275 – 282                |
-| 64    | 3      | 1743           | 822 / 851 / 867            | 773 – 830                |
-| 128   | 3      | 3349           | 1485 / 1658 / 1708         | 1431 – 1659              |
-| 256   | 10     | 6562           | 1463 / 2991 / 3184         | 1407 – 3134              |
-| 512   | 10     | 12 987         | 5991 / 6160 / 6270         | 5945 – 6221              |
-| 1024  | 10     | 25 836         | 11 118 / 11 883 / 12 278   | 11 072 – 12 223          |
-| 2048  | 10     | 49 487         | 21 381 / 22 492 / 22 939   | 21 337 – 22 891          |
+### T5 How many notes, and how long? (E2, E3)
 
-- **The time is spent in the script,** about 12 ms per note; the way to the MPC and back takes about 50 ms.
-- **The undo history was full** (512 steps) from the second write of 256 notes on. The first one, with about 30 steps used, took 1463 ms, the nine after it
-  2858 to 3184 ms. That the full history makes writes slower is a guess from this one value, not tested. The limit does not depend on it: 1463 ms is above 1 s too.
-- **The tool waits 5 s for a write,** not 2 s (`COMMAND_SECONDS` in `src/channel.ts`); T2 was planned with 2 s. With half of 5 s the result is the same: 256
-  notes took up to 3.2 s.
-- **A request of 1024 notes is above the 16 384 bytes** the tool sends (`MAX_REQUEST_BYTES`). The trial client had a higher limit.
-- **Seen on the side, not part of this spec:** with a full history `take_back` fails (`refused failed reason=still-there`, twice, after a write of 2 notes):
-  `NumCommands()` stays at 512, so the position before a write equals the one after it and `UndoToIndex` does nothing. By the code, not tried: the check
-  "nothing happened since" compares the same two numbers and then cannot see other changes. It is [066](../066-take-back-full-history/intent.md); the times are
-  in [BACKLOG.md](../../BACKLOG.md).
+**Result** (2027-01-01): all notes arrive up to 65 536, over SysEx in parts and by file. Over SysEx 28 s for 4096 and 993 s for 65 536 notes; the MPC is blocked for the
+whole write. Numbers: [device/t5.md](device/t5.md).
 
 ## Requirements
 
-Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D11 and the longest length of 035.
+Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D11 (bars and number of notes) and the longest length of 035.
 
-- A new clip is as long as given in whole beats, from 1 to 40 000, in `write_clip` and with `--beats` (D1). 40 000 is the longest length
-  measured on the MPC (T1), checked in the tool and in the script.
-- Clip end and loop end are both at that length, also if the notes end earlier or the sequence is shorter (D2).
-- Every note still has to start and end inside the new clip.
+**Length** (built)
+
+- A new clip is as long as given in whole beats, from 1 to 40 000, in `write_clip` and with `--beats` (D1), checked in the tool and in the script.
+- Clip end and loop end are both at that length, also if the notes end earlier or the sequence is shorter (D2). Every note starts and ends inside a new clip.
 - A longer clip is refused before anything is sent; the answer names 40 000 beats as the longest length tried on the MPC (E2; D4).
-- If the MPC raises an error for the length, no clip is left behind and the answer says that the MPC is the reason (D4).
-- The number of notes per write stays at 256 (D3, T2). More notes are refused as today, nothing is cut.
-  As a clip is written in one request, it gets at most 256 notes. This limit is ours, not the MPC's: the Ready report says so.
-- The protocol number of script and tool goes up by one (D5).
-- The description of `write_clip`, the help of `--beats` and [usage](../../docs/usage.md) no longer say 64 beats. The description and usage no
-  longer say that a write takes well under a second: with many notes it takes a few seconds (T2).
+- If the MPC raises an error, no clip is left behind and the answer says that the MPC is the reason (D4).
+
+**Number of notes** (E2, E3; D25, D26)
+
+- The key `maxNotes` in `config.json`: a whole number from 1 to 65 536, default 256. Anything else is reported as a wrong configuration.
+- More notes than that are refused before anything is sent; the answer names `maxNotes`, its value and the configuration file. With `copyOf` only the added notes count.
+- The script refuses only more than 65 536 notes.
+
+**Requests in parts** (E3; D27)
+
+- A request of at most 16 384 bytes goes in one message, as today. A larger one goes in parts of at most that size.
+- The script writes only after it has all parts of one request, and then as for a request in one message: the same checks, clip, answer and taking back.
+- As many parts as 65 536 notes need, about 200.
+- A part missing before the last, out of place or of another request: nothing is written, and the answer says so. If the last part does not arrive, nothing is written
+  either, but the script cannot know that it is missing: the tool gets no answer in time and says so as today (D34). What was collected does not reach into a later request.
+- An installed script of an older protocol answers a request in parts as outdated too, within the time of a small request, not as "no answer in time" (D5, D34).
+
+**Waiting** (E4; D28)
+
+- The tool waits for the answer to a write `answerSeconds`, at least 5 s, plus 25 ms for each note.
+- During a write the tool reports what happens as MCP progress notifications, if the client asks for them; without that nothing is sent and the write is as before (D31).
+  - While a request goes in parts: which part of how many has been sent, for example "sent part 3 of 12". If the script refuses the type of the track and the tool sends
+    the notes once more in the other form (048), the parts are counted from 1 again; the progress value goes on rising.
+  - After the last part (or the one message), every 5 s until the answer or the end of the waiting: that it waits for the MPC, the time passed since sending ended and
+    the time expected, about 15 ms for each note, both marked as approximate. No share done and no part counted: the MPC reports nothing while it writes.
+
+**A second command during a write** (E4; D32). "Long" is a write whose waiting time (above) is longer than a command waits for the port (`saveSeconds` plus 10):
+with the defaults more than 2600 notes.
+
+- No second command sends anything to the MPC while a write runs, and none ends it or changes its answer. All parts of a request are sent without giving up the port.
+- In the same server a write counts as running from the moment it waits for the port until its answer, not only once it is sent (D34).
+- In the same MCP server:
+  - `take_back_clip` during any write, and every command that needs the MPC during a long one, is refused at once. The answer says that a write of that many notes is
+    running since about that time, that it has not failed, that this command did nothing, and to wait for its answer and not to write again.
+  - `write_clip` and the reading tools during a write that is not long wait for their turn, as today.
+  - A reading tool that can answer from a copy already read does so, also during a long write; where it names the current state, it says that a write is running.
+- From the command line or a second session: they wait for the port as today. The answer that it is still in use adds that a large write holds it for many minutes
+  and goes on, that nothing was sent, and to try again later instead of writing again.
+- `script remove --restart` takes the port before it removes or restarts anything, and keeps it until the restart is under way; while the port is in use it does
+  neither. Only a port in use stops it: without a cable, or if the port cannot be opened for another reason, it works as today.
+
+**Script and texts**
+
+- The protocol number is 5, for the length and the parts together (D5, D29).
+- The description of `write_clip`, the help of `write` and [usage](../../docs/usage.md) name no limit of 64 beats, name `maxNotes` and its default instead of a fixed
+  limit of 256 notes, and say that a write with many notes takes seconds or longer and blocks the MPC. [setup](../../docs/setup.md) and usage describe `maxNotes`,
+  with the limits below.
+
+**Limits, named in usage**
+
+- The undo history of the MPC holds 512 steps and every note is one: a large write pushes the user's own steps out (D20).
+- Until [066](../066-take-back-full-history/requirements.md) is built, `take_back_clip` cannot take back a write that filled the history (D24, D29).
+- The MPC is blocked while it writes, about 6 ms per note at least.
+- If the tool is ended during a write, or the answer does not come in time, the port is free although the MPC may still be writing: look at the matrix before the next
+  command (D34).
+- How long `take_back_clip` takes after a write of more than 256 notes is not measured; it waits as today.
+- Claude Code gives up a call over stdio after 30 min without answer or progress, and after about 28 h in any case; the longest write tried takes about 17 min.
+  A lower limit set by the user in the client can still end it; other MCP clients are not checked (D33).
 
 **Non-goals**
 
-- Making clips longer that are already there (intent); that is [049](../049-change-notes-in-clips/requirements.md). Its limit of 64 beats becomes 40 000 too,
-  changed in the spec that is built second.
-- Other time signatures than 4/4 (intent).
+- Making clips longer that are already there, and setting or deleting single notes: [049](../049-change-notes-in-clips/requirements.md). Its limit of 64 beats becomes
+  40 000 too, changed in the spec that is built second.
+- Other time signatures than 4/4 (intent). Several clips at once: [069](../069-several-clips-at-once/requirements.md).
 - Taking the length from the sequence or from the notes (D2).
-- Writing a part in several requests, or as a file, to get around the limit of notes (D3).
-- Finding out why an answer is sometimes late.
+- A way over files, overdub (D24) and repeated bars (D30).
+- A time target (D12), and finding out why an answer is sometimes late.
 
 ## Acceptance criteria
 
-`e2e` is the end-to-end test on the MPC, in the test project, compared by a saved copy. It does not read the length of a clip yet; that is added first.
-It runs once, at the end of the build ([build.md](../../docs/process/build.md#end-to-end-test)); all `e2e` criteria are checked in that run.
+`e2e` is the end-to-end test on the MPC, in the test project, compared by a saved copy ([build.md](../../docs/process/build.md#end-to-end-test));
+all `e2e` criteria are in its group "Long clips". Numbers that are missing belonged to the file way, overdub or repeated bars (D24, D30) and are not used again.
+
+Length:
 
 - [ ] **AK1** A clip of 128 beats with a note in the first and one in the last beat: clip end and loop end are at 128 beats, both notes are there (E1; D1) · e2e.
 - [ ] **AK2** A clip of 128 beats with notes only in the first 32, in a sequence that is shorter: clip end and loop end are at 128 beats (E1; D2) · e2e.
-- [ ] **AK3** A clip of 40 000 beats, the longest of T1, is written as asked (E1; D1) · e2e, as AK1.
+- [ ] **AK3** A clip of 40 000 beats is written as asked (E1; D1) · e2e, as AK1.
 - [ ] **AK4** A length the MPC does not take: the answer names the MPC as the reason; the slot is empty and all other clips are as before (E2; D4) · `npm test` with a
       simulated MPC that raises an error, as the real one gives no occasion (T1).
-- [ ] **AK5** A clip of 128 beats with 256 notes: all are in the copy and the answer came within 5 s (`COMMAND_SECONDS`) (E1; D3) · e2e, the time is in the report.
-- [ ] **AK6** One note more than allowed is refused with the limit, the project is unchanged (E1; D3) · e2e.
+- [ ] **AK5** A clip of 128 beats with 256 notes (over SysEx): all are in the copy and the answer came within 5 s (E1) · e2e, the time is in the report.
+- [ ] **AK6** One note more than `maxNotes`, with the default setting: refused, the answer names the key, 256 and the configuration file; the project is unchanged (E2; D25) · e2e.
 - [ ] **AK7** 0 beats, 1.5 beats, 40 001 beats and a note that ends after beat 128 of a clip of 128 beats are refused, and nothing is sent; for 40 001 the
-      answer names 40 000 (E1, E2; D1, D4) · `npm test`, calculation only. The script refuses 40 001 beats too · `npm test` with a simulated MPC.
-- [ ] **AK8** No text for the assistant or the user names 64 beats as the longest clip or says that a write takes well under a second (E1; D1) · `npm test`
-      for the tool description and the help; usage is read in the review.
+      answer names 40 000 as the longest length tried on the MPC (E1, E2; D1, D4) · `npm test`. The script refuses 40 001 beats too · `npm test` with a simulated MPC.
+- [ ] **AK8** No text for the assistant or the user names 64 beats as the longest clip, 256 notes as a fixed limit, or says that every write takes well under a second;
+      they name `maxNotes` (E1, E2) · `npm test` for the tool description and the help; usage, setup and the limits there are read in the review.
 - [ ] **AK9** A script and a tool of different protocol numbers: the answer says that the script is outdated, not that the request is malformed; nothing
-      is written (E1; D5) · `npm test` with a simulated MPC. The end-to-end run uses the new script.
+      is written; the same for a request in parts, without the longer wait (D5, D34) · `npm test` with a simulated MPC.
+
+Number of notes:
+
+- [ ] **AK19** A request larger than one message arrives in parts and the script writes only after the last, also with 65 536 notes; with a part missing before the last, out
+      of place or of another request nothing is written and the answer says so; without the last part nothing is written and the answer is "no answer in time"; the next
+      request is not affected (E3; D27, D34) · `npm test` with a simulated MPC.
+- [ ] **AK20** With `maxNotes` above their number, notes whose request is larger than one message: all are in the copy, the answer is not "late" (E3, E4; D27, D28) ·
+      e2e, the time is in the report.
+- [ ] **AK25** `maxNotes`: as many notes as the setting are sent, one more is refused with nothing sent; with `copyOf` only the added notes count; 0, 1.5, 65 537 and a
+      text are reported as a wrong configuration; the script refuses more than 65 536, the same number as in the tool (E2; D26) · `npm test`.
+- [ ] **AK26** The time the tool waits is that of D28: an answer that comes within it is taken, also later than 5 s (E4) · `npm test` with a simulated MPC.
+- [ ] **AK27** A write in n parts whose answer comes late, with a client that asks for progress: "part 1 of n" to "part n of n" in order, then about every 5 s the time passed
+      and the time expected (15 ms per note), with a value that only rises, nothing after the answer; with a client that does not ask, no notification and the same
+      answer (E4; D31) · `npm test` with a simulated MPC. What Claude Code shows of it is not checked (D33).
+
+A second command:
+
+- [ ] **AK28** While a long write runs in the MCP server: `write_clip`, `take_back_clip` and `get_current_state` are refused at once with the answer of D32, nothing
+      of them is sent, and the write ends with the same answer as without them. `take_back_clip` is refused like this during a short write too; a second `write_clip`
+      during a short one is carried out after it. The same while the long write still waits for the port. A reading tool with a copy that may be used again answers from
+      it and, where it names the current state, says that a write is running (E4; D32, D34) · `npm test` with a simulated MPC.
+- [ ] **AK29** While another program holds the port longer than the wait: the command is refused with the added text, and the holder's write ends as without it
+      (E4; D32) · `npm test` with a simulated MPC.
+- [ ] **AK30** `script remove --restart` while the port is in use: the script stays and the app is not restarted; without a cable, or with a port that cannot be opened for another reason, both happen as before (E4; D32) ·
+      `npm test`.
 
 ## Outcome
 
-_After the build: for each expectation the proof or "not verified", findings, deviations._
+_After the build: for each expectation the proof or "not verified", findings, deviations. The length: build of 2027-01-01 on the branch, its outcome and
+AI review (`review.md`) are there._

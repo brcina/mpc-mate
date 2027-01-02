@@ -1,130 +1,209 @@
 # 056 Design
 
-How [requirements.md](requirements.md) is built. **Status:** ready 2026-12-30
+How [requirements.md](requirements.md) is built. **Status:** ready 2027-01-02. The length (D1 to D8) is built on the branch `spec/056-longer-clips`; the rest (D24 to D34) is to
+be built on top of it.
 
 ## Chosen way
 
-The way of a write stays. Two numbers change (longest clip, protocol), one refusal gets its own text, and the texts follow the numbers.
+A write stays one request that the script checks and carries out in one call. Four things are added around it, none changes it: a setting the tool checks before
+anything is sent, a request cut into parts when it does not fit into one message, a longer wait with progress, and a note in the MCP server that a write is running.
 
 ```mermaid
 flowchart TD
-  ask["write_clip or --beats"] --> tool{"Tool: whole number,<br/>1 to 40 000 beats?"}
-  tool -- no --> refused["Refused, nothing sent:<br/>40 000 is the longest length tried"]
-  tool -- yes --> proto{"Script: same<br/>protocol number?"}
-  proto -- no --> old["Refused:<br/>script is outdated"]
-  proto -- yes --> range{"Script: 1 to<br/>40 000 beats?"}
-  range -- no --> invalid["Refused: malformed"]
-  range -- yes --> set["Create the clip,<br/>set clip end and loop end"]
-  set -- "the MPC raises an error" --> back["Clip removed,<br/>answer: The MPC says …"]
-  set -- ok --> done["Written"]
+  ask["write_clip or --beats"] --> run{"MCP server: a long write<br/>is running?"}
+  run -- yes --> busy["Refused at once:<br/>wait for its answer"]
+  run -- no --> max{"Tool: at most maxNotes,<br/>1 to 40 000 beats?"}
+  max -- no --> refused["Refused, nothing sent"]
+  max -- yes --> fit{"Request at most<br/>16 384 bytes?"}
+  fit -- yes --> one["One message, as before"]
+  fit -- no --> parts["Parts 1 to n,<br/>same id, port kept"]
+  parts --> collect["Script collects,<br/>silent until the last"]
+  collect -- "part out of place" --> miss["Answer: refused parts,<br/>nothing written"]
+  collect -- "all there" --> check
+  one --> check["Script: same checks and write<br/>as today, up to 65 536 notes"]
+  check --> wait["Tool waits max(answerSeconds, 5 s)<br/>+ 25 ms per note, reports progress"]
 
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef device fill:#22c55e,stroke:#14532d,color:#000
   classDef side fill:#9ca3af,stroke:#374151,color:#000
-  class ask,tool ai
-  class proto,range,set,done device
-  class refused,old,invalid,back side
+  class ask,run,max,fit,one,parts,wait ai
+  class collect,check device
+  class busy,refused,miss side
 ```
 
-**Why this way is clean:** the limit was only a number of ours, so the number is changed where it is checked, without a second way for long clips.
-The script already compares the protocol before it looks at the request, and already removes the clip when a call fails; both are only used.
+**Why this way is clean:**
+
+- The parts are only a transport: the script puts the text of the request together again and hands it to the same `handle` as a request in one message. There is no
+  second way to write.
+- A part is an ordinary request with a command of its own (`part`). A script of protocol 4 reads it as a command it does not know and answers "outdated" (D5, D34)
+  without a line of extra code and without a ping before each large write.
+- All parts carry the id of the request, and the script answers only when it is done or something is wrong. The tool reads between the parts and stops at the first
+  answer, which covers an older script and a missing part alike.
+- The port stays the lock between programs. The note in the server only makes the answer quicker and exact; if it were wrong, the port would still protect the write.
+- The length: the limit was only a number of ours, so it is changed where it is checked. The protocol number and the removal of the clip after a failed call are used as
+  they are.
 
 **Considered:**
 
-- No longest length at all: above 40 000 beats nothing is measured, and the script could not see that the MPC shortened a clip (D4).
-- The tool sends its limit along and the script checks against that: the script would no longer protect the MPC from a wrong tool.
-- The protocol stays at 4 and "malformed" is read as "outdated" for more than 64 beats, as [048](../048-write-on-every-track-type/design.md) does for its track types:
-  that guesses the cause from the request, and D5 has decided for the number. What it costs is under "The protocol goes to 5".
+- An answer of the script to every part: a second kind of message only for the display, and about 200 more of them (D27, D31).
+- Cutting the notes instead of the text, each part a request of its own with some notes: the script would have to put requests together and check that they agree.
+- A ping before a large write to find an older script: one more exchange, and D34 asks that a part itself is understood.
+- The running write kept in the port layer for every command, or a marker file for other programs: the first would also hold back short writes that wait their turn
+  today, the second stays behind after a crash (D32).
+- The tool sends `maxNotes` to the script: a second place that can be wrong and protects nothing (D26).
+- Length: no longest length at all (above 40 000 beats nothing is measured, D4); the protocol stays at 4 and "malformed" is read as "outdated" (D5).
 
 ## Modules
 
-| File                                         | Change                                                                                                                                      |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/write.ts`                               | `MAX_BEATS` 40 000; more than that gets a refusal of its own, apart from "must be a whole number"                                           |
-| `src/mpc/mpcmate.lua`                        | the longest length as a named constant next to `MAX_NOTES`; `VERSION` 5                                                                     |
-| `src/channel.ts`                             | `PROTOCOL` 5                                                                                                                                |
-| `src/cli.ts`                                 | help of `--beats` from `MAX_BEATS` instead of a typed 64                                                                                    |
-| `src/mcp.ts`                                 | description of `write_clip`: the time (the length comes from `MAX_BEATS` already)                                                           |
-| `docs/usage.md`, `README.md`                 | length and time of a write; `docs/assistant-interface.md` is generated (`npm run docs`); the number 4 in the `docs/architecture.md` diagram |
-| `tools/e2e/groups.ts`, `report.ts`, `run.ts` | group "Long clips", its time in the report, the text for a script of another protocol                                                       |
+What is to be done on top of the branch.
 
-The next change of the longest length touches `MAX_BEATS` and the constant in the script; a test keeps the two equal, as one already does for the protocol.
-ADR 0012 also says "well under a second"; it stays, as a record of its day.
+| File                           | Change                                                                                                                                  |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/config.ts`                | key `maxNotes` (default 256, whole number 1 to `MAX_NOTES` = 65 536, else wrong configuration); `MAX_NOTES` moves here                  |
+| `src/write.ts`                 | `checkShape(input, maxNotes)`; refusal `tooMany`; `writeClip` takes a progress callback and announces itself; `takeBackClip` asks first |
+| `src/errors.ts`, `messages.ts` | refusal `tooMany`, error `writing`; the added sentence for `portBusy`                                                                   |
+| `src/writing.ts` (new)         | which write runs in this process, and the refusals that follow from it                                                                  |
+| `src/channel.ts`               | `withPort` refuses during a long write; `writeSeconds`; cuts a large request into parts                                                 |
+| `src/midi.ts`                  | `Port.request` takes one text or several, stops at the first answer, says after each what was sent                                      |
+| `src/state.ts`                 | `stateForOverview`: during a long write the state is "a write is running" instead of an error                                           |
+| `src/mcp.ts`                   | `write_clip` passes progress notifications on; its description: `maxNotes` and 256, takes seconds or longer, blocks the MPC             |
+| `src/cli.ts`                   | `script remove --restart` takes the port first and keeps it; help of `write` names `maxNotes`                                           |
+| `src/mpc/mpcmate.lua`          | `MAX_NOTES` 65 536 (comment: D26); command `part`                                                                                       |
+| `docs/`, `README.md`           | `usage.md` and `setup.md`: `maxNotes` and the limits of the requirements; `script.md`: protocol 5 everywhere, parts; `architecture.md`  |
+| `tools/e2e/`                   | group "Long clips": a config of its own, AK20; report                                                                                   |
+
+`assistant-interface.md` is generated (`npm run docs`). ADR 0012 stays as a record of its day; no new ADR, the parts are described in `docs/script.md`.
 
 ## Interfaces and data
 
-**Longest length:** 40 000 beats are 38 400 000 pulses (960 per beat).
+### Number of notes (D25, D26)
 
-**Texts:**
+`checkShape` gets the limit from the config; with `copyOf` it counts only the notes of the request, which are all it has. Above `maxNotes`, before the port is opened:
 
-- Above the limit: `the longest clip is 40000 beats, the longest length tried on the MPC`. For 0, 1.5 and the like the text of today stays, with 40000.
-- Time in `write_clip` and usage: `Usually answers within a second; with many notes it takes a few seconds (256 notes: about 3).` The README says it for commands in general:
-  well under a second, except a write with many notes.
+`Not written: 300 notes, at most 256 in one write. The limit is "maxNotes" (256) in <path of config.json>; it can be raised up to 65536. Nothing on the MPC was changed.`
 
-### The protocol goes to 5
+The script checks `#r.notes <= 65536`; a test keeps its number equal to `MAX_NOTES`.
 
-An installed script of protocol 4 refuses **every** command of the new tool except `ping`, also reading the state, the copy of the open project and the reload.
-The answer is "script is outdated" with the command to install it, as today. As the reload is refused too, `script install` copies the files and then says to switch
-Unverified Controller Scripts off and on once, or to use `--restart`.
+### Parts (D27, D34)
 
-**The end-to-end run** needs a script of protocol 5 on the MPC before it starts, because it takes its safety copy before it installs. The script of `main` is of no
-use here. So, once before the run, the tool of `main` (protocol 4) installs the script of the branch; the running script accepts its reload, and the open project stays open:
+`return { id = "<id of the request>", cmd = "part", protocol = 5, k = 3, n = 12, data = "<piece of the request text>" }`
+
+- Cut only if the encoded request is longer than `MAX_REQUEST_BYTES`. The cutter counts what each character costs after `luaValue` and `encodeRequest` (a `"` or `\` of
+  a name costs more than one byte), so that every part fits.
+- The script keeps `{ id, n, pieces }`. `k = 1` starts anew; another id, `n` or a `k` that is not the next one drops everything and answers `refused parts`. Any other
+  command and `OnUnload` drop it too. Before the last part there is no answer. With the last, the text is read by `parse_request`'s loader, must be a `write` with the
+  same id, and goes to `handle`.
+- `refused parts` reads: `Not written: not all parts of the request arrived. Nothing on the MPC was changed.`
+- The tool sends the parts in one `withPort`. Each part has 5 s to go out; between two parts it reads the port and gives up the event loop once. The waiting time
+  starts after the last part. A part that does not go out counts as `late`, as for one message today.
+- A write that is sent a second time for another track type (048) is cut again.
+
+### Waiting and progress (D28, D31)
+
+- `writeSeconds(config, notes) = max(answerSeconds, 5) + 0.025 * notes`, notes being those of the request. A take-back waits as today.
+- `writeClip(deps, input, report?)`; `mcp.ts` passes `report` only if the call has `_meta.progressToken`, and sends `notifications/progress` with a counter as
+  `progress` (rising over both attempts of 048), no `total`, and the text as `message`. A failed notification is ignored.
+- Texts: `sent part 3 of 12` (only if there are parts); then every 5 s after the last part or the one message:
+  `waiting for the MPC: about 35 s passed, about 61 s expected` (expected: 15 ms per note). The timer is cleared with the answer, the end of the wait or an error.
+
+### A second command during a write (D32, D34)
+
+`writing.ts`, keyed by `deps.midi`, so one server has one list:
+
+- `announce(open, notes, now)` returns the function that removes the entry. A write is long if `writeSeconds` is more than `saveSeconds + 10`.
+- `writeClip`: after the checks of the input, refused if a long write is announced; then it announces itself **before** it waits for the port, and removes itself after the
+  answer or the error. It opens the port without the check of `withPort`.
+- `withPort` (all reading commands): refused if a long write is announced. `takeBackClip`: refused if any write is announced.
+- `stateForOverview` turns the refusal into `Current state not available: a write of 65536 notes is running since about 14:05; it has not failed.` A reading tool with a
+  copy that may be used again opens no port otherwise and answers as usual; one that needs a new copy is refused.
+- The refusal: `Not done: a write of 65536 notes is running since about 14:05. It has not failed, and this command did nothing. Wait for its answer; do not write again.`
+- `portBusy` adds: `A large write holds it for many minutes and goes on; nothing was sent. Try again later instead of writing again.`
+- `script remove --restart`: `deps.midi` first, before anything is removed. Only `portBusy` ends the command there; any other failure to open is ignored and it goes on
+  as today. The port is closed after the restart command has returned.
+
+## Open findings of the AI review and the rebase
+
+The first step of the build, one commit after the rebase:
+
+- **Rebase** on `develop`: one conflict, in `requirements.md`. Keep the text of `develop`. Tick **AK1 to AK5 and AK7** only: AK6, AK8 and AK9 say more than what was built
+  (`maxNotes`, parts) and stay open until their stage. The outcome of the build goes under "Outcome", marked as that of the length. `review.md` comes over unchanged.
+- **Finding 1** (time for 256 notes): `(256 notes: up to about 3)` in `mcp.ts` and `usage.md`; `npm run docs`. Stage 2 rewrites these sentences and keeps the number.
+- **Finding 2** (`script.md` shows protocol 4 twice): 5.
+- **Finding 3** (no test that the MPC is named as the reason): test in `write.test.ts` with `refused failed rolled-back reason=…` to 128 beats (AK4).
+- **Finding 4** (the limit of 256 called "a guess"): in the tool and the script name 056/D3 and T2; stage 2 replaces both lines.
+- **Finding 5** (exception without effect in the test of AK8): `1 to 64\b`.
+
+## Testing
+
+`npm test`, failing first, with the made-up MPC:
+
+| Criterion | Test                                                                                                                                                                                                                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AK19      | `mpcmate_test.lua` with the real encoder: parts up to 65 536 notes, written only after the last; part missing, out of place, of another id; without the last nothing is written and the next request works. `midi.test.ts`, `channel.test.ts`: every part fits, `none` without an answer |
+| AK9       | a script of protocol 4 answers the first part "outdated": no further waiting, "script is outdated"                                                                                                                                                                                       |
+| AK25      | `config.test.ts`, `write.test.ts` (nothing sent; `copyOf`), `mpcmate_test.lua` 65 537; `mpcmate.test.ts`: same number in tool and script                                                                                                                                                 |
+| AK26      | the port gets `writeSeconds` as the time to wait                                                                                                                                                                                                                                         |
+| AK27      | `mcp.test.ts` over the in-memory transport, timers of `node:test`: order and values, with and without `progressToken`                                                                                                                                                                    |
+| AK28      | `mcp.test.ts`: a made-up MPC that holds the answer back; every tool of the server, long and short write, while it still waits for the port                                                                                                                                               |
+| AK29      | `midi.test.ts` / `write.test.ts`: the port held, the text                                                                                                                                                                                                                                |
+| AK30      | `cli.test.ts`: port busy, no cable, port unreadable                                                                                                                                                                                                                                      |
+| AK8       | `mcp.test.ts`, help of `write`: `maxNotes` and 256 are named                                                                                                                                                                                                                             |
+
+`fakeMidi` in `test/helpers.ts` takes several texts, puts their `data` together, and may answer later (a promise).
+
+**End-to-end**, group "Long clips". The group uses a configuration of its own (a copy of the user's without `maxNotes`), so that AK6 does not depend on the user.
+
+| Slot            | Clip                                                                                       | Criterion |
+| --------------- | ------------------------------------------------------------------------------------------ | --------- |
+| Lead, 1 to 4    | as built: 128 and 40 000 beats, over the function and over `write_clip`                    | AK1 to 3  |
+| Lead 2, scene 1 | 256 notes, at most 5 s                                                                     | AK5       |
+| Lead 2, scene 2 | 257 notes with the default: refused, names `maxNotes`, 256 and the file; project unchanged | AK6       |
+| Lead 2, scene 3 | `maxNotes` 1024: 600 notes with velocity 100 (more than one message); time in the report   | AK20      |
+
+No check with 65 536 notes (user, 2027-01-02): T5 ([device/t5.md](device/t5.md)) showed on the MPC that they arrive, and `npm test` covers the parts of the
+real script (AK19).
+
+**Not verified:** 65 536 notes written by the real script on the MPC (T5 did it with a trial script); a part that gets lost on the real MPC; what Claude Code shows of the
+progress (D33); whether the SSH calls of a reading tool are slower while the MPC writes.
+
+## The protocol goes to 5
+
+Length and parts share the number (D29). No released script has 5 yet; one built from the branch before stage 1 answers a part as "outdated".
+
+An installed script of protocol 4 refuses **every** command of the new tool except `ping`. The answer is "script is outdated" with the command to install it. As the reload
+is refused too, `script install` copies the files and then says to switch Unverified Controller Scripts off and on once, or to use `--restart`.
+
+**The end-to-end run** needs a script of protocol 5 on the MPC before it starts, because it takes its safety copy before it installs. Once before the run, the tool of
+`main` (protocol 4) installs the script of the branch:
 
 ```sh
 npm run build-script                                              # in the worktree of 056
 node src/cli.ts script install <worktree>/build/mpcmate.lua       # in the checkout of main, before 056 is merged
 ```
 
-The message of `run.ts` for a script that does not fit names this case as well. From then on a branch with protocol 4 no longer reaches the MPC until it is rebased.
+**The way back**, as long as 056 is not merged (tried on 2027-01-01): the tool of the branch installs the script of `develop`.
 
-## Errors
-
-| Case                                   | Who notices | What the user reads                                                       |
-| -------------------------------------- | ----------- | ------------------------------------------------------------------------- |
-| more than 40 000 beats                 | tool        | the longest length tried on the MPC, nothing sent                         |
-| the same, straight to the script       | script      | malformed; nothing changed                                                |
-| script of protocol 4                   | script      | script is outdated, and how to install the current one                    |
-| the MPC raises an error for the length | script      | "Not written: … the clip was taken out again … The MPC says: …", as today |
-| more than 256 notes                    | tool        | at most 256 notes in one clip, as today                                   |
-| no answer within 5 s                   | tool        | may have been written after all, as today; nothing is repeated            |
-
-## Testing
-
-`npm test`, failing first:
-
-- `test/write.test.ts`: 40 000 beats are planned as 38 400 000 pulses; 0, 1.5 and 40 001 are refused and the port is never opened; 40 001 names 40000; a note ending
-  after beat 128 of 128 is refused (AK7). An answer `refused outdated` to 128 beats reads "script is outdated" (AK9).
-- `test/lua/mpcmate_test.lua`, made-up MPC: 40 000 beats are written, 40 001 refused without a call to the MPC (AK7); a request of 128 beats with protocol 4 is
-  "outdated", not "invalid", without a call (AK9); an error in `SetClipEnd` and one in `SetClipLoopEnd`: slot empty, other clips the same, the error in the answer (AK4).
-- `test/mpcmate.test.ts`: the longest length in the script equals `MAX_BEATS`.
-- `test/mcp.test.ts` and the help of `write`: 40000 is there, "1 to 64" and "well under a second" are not (AK8).
-- Made-up answers with "4" (`pong 4`, `ready 4`) become 5 where the test compares them with the tool.
-
-**End-to-end**, group "Long clips" behind "Write". The sequence of the test project is 16 beats long; the group reads that from the saved file and fails if it is not
-shorter than 128 beats, so that AK2 proves something.
-
-| Slot            | Clip                                                       | Criterion |
-| --------------- | ---------------------------------------------------------- | --------- |
-| Lead, scene 1   | 128 beats, a note in the first and one in the last beat    | AK1       |
-| Lead, scene 2   | 128 beats, notes only in the first 32                      | AK2       |
-| Lead, scene 3   | 40 000 beats, a note in the first and one in the last beat | AK3       |
-| Lead 2, scene 1 | 128 beats, 256 notes; at most 5 s, the time in the report  | AK5       |
-| Lead 2, scene 2 | 257 notes: refused, the text names 256, project unchanged  | AK6       |
-
-One saved copy after the first four, one after the refusal. Clip end, loop end and notes are compared by `compare.ts`; the comparison of lengths comes from 048.
-`test/e2e-mpc.ts` (made-up MPC) keeps the lengths too, and `test/e2e.test.ts` shows that the group fails for a clip that is too short.
-
-**Not verified:** how a clip of this length looks on the screen and plays (T1 did not look at it either); no expectation asks for it.
+```sh
+npm run build-script                                              # in develop
+node src/cli.ts script install <develop>/build/mpcmate.lua        # in the worktree of 056
+```
 
 ## What depends on other specs
 
-- **[048](../048-write-on-every-track-type/design.md) first.** It is about to be built, changes the same places in `write.ts`, `mpcmate.lua`, `mcp.ts` and `groups.ts`, and its
-  branch already compares clip end and loop end. Built side by side, the comparison would be made twice, and after the run of 056 the branch of 048 could no longer reach the
-  script on the MPC. The card waits for it.
-- **[066](../066-take-back-full-history/requirements.md)** changes other functions of the script (history, take back). No conflict in what they do; whoever comes second rebases, and
-  its end-to-end run needs the protocol number of `main`.
-- **[049](../049-change-notes-in-clips/requirements.md)** takes over 40 000 beats if it is built after this one.
+- **[066](../066-take-back-full-history/requirements.md)** comes after (D29) and takes protocol 6. It changes the take-back, which here only gets the refusal during a
+  write; it rebases on `sendCommand` and the script.
+- **[049](../049-change-notes-in-clips/requirements.md)** takes over 40 000 beats, and `maxNotes` with the parts, if it is built after this one.
+- **[069](../069-several-clips-at-once/requirements.md)**: a request of several clips goes in parts the same way, if its design sends it as one request.
 
 ## Stages
 
-One stage: all files above, AK1 to AK9, proven by `npm test` and the group "Long clips".
+The length is built (AK1 to AK5, AK7). Before stage 1: rebase and the findings, above.
+
+| Stage | What                                                                 | Criteria             | Proven by                      |
+| ----- | -------------------------------------------------------------------- | -------------------- | ------------------------------ |
+| 1     | Parts and waiting time (`midi`, `channel`, script)                   | AK9, AK19, AK26      | `npm test`                     |
+| 2     | `maxNotes`, texts and docs, end-to-end group                         | AK6, AK8, AK20, AK25 | `npm test`, group "Long clips" |
+| 3     | Progress                                                             | AK27                 | `npm test`                     |
+| 4     | Second command (`writing.ts`, `portBusy`, `script remove --restart`) | AK28, AK29, AK30     | `npm test`                     |
+
+Until stage 2 the limit stays at 256, so no stage leaves a write that does not fit.

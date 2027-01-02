@@ -1,5 +1,8 @@
 # 056 Longer clips: decisions
 
+**In force:** D1, D2, D4 to D8, D12 (as changed by D28), D18 (its parts only, D27), D20 (as changed by D24), D24 to D34.
+D3 and D9 to D11, D13 to D17, D19 and D21 to D23 are replaced.
+
 ## Challenge
 
 - **A spec of its own** (user, 2026-12-29): not part of 043 (messages) or 048 (track types), so that they can be worked on side by side.
@@ -20,6 +23,8 @@ Left to the assistant (user, 2026-12-30): keep it small, all notes of a part bel
 - **D3 The limit of notes per write stays for now.** It is raised only if a long clip on the MPC shows that more notes are needed and arrive in time. Why: writes
   of 256 notes already came close to the time for an answer ([BACKLOG.md](../../BACKLOG.md)).
   The measure is in T2 of [requirements.md](requirements.md#t2-how-many-notes-arrive-in-time-e1-d3).
+  The user knows that 256 is our limit, not the MPC's; the spec for many notes as a pattern lifts it (user, 2027-01-01).
+  Replaced by D9.
 - **D4 A limit of the MPC is reported as the MPC's.** If it raises an error, the script removes the clip and the answer gives the reason, as for every failed write
   (008/D17). If it shortens the clip in silence, the tool refuses anything above the length measured in T1 before it writes. Why: the script cannot read the
   length of a clip, and a saved copy after every write was given up for speed (035/D4). Up to 40 000 beats T1 saw neither an error nor a shorter clip. The number in the tool
@@ -28,5 +33,137 @@ Left to the assistant (user, 2026-12-30): keep it small, all notes of a part bel
   that the script is outdated instead (AI requirements review).
 - **D6 Built after 048.** Why: 048 changes the same places and its branch already compares clip lengths in the end-to-end test; and once the script with the new
   protocol number (D5) is on the MPC, a branch with the old number no longer reaches it ([design.md](design.md#what-depends-on-other-specs)).
-- **D7 The check of AK6 does not fail before the code.** Why: one note more than allowed is refused already today (D3 keeps the limit). In the run before the
-  code it is not reached either: the group "Long clips" stops at its first write (AK1).
+- **D7 What of the check of AK6 passes before the code.** One note more than allowed is refused already today (D3 keeps the limit, `npm test` covers it). In the
+  clip of 128 beats of the end-to-end run the refusal is red before the code, because it names the limit of 64 beats, not that of 256 notes. That the project
+  stays unchanged passes today: the criterion asks that something stays as it is.
+- **D8 The first run of the end-to-end checks** (2027-01-01, script of the branch without code of the spec). Every check of "Long clips" runs, also after a
+  failure. Red for the reason of the spec: the five writes (AK1, AK1 over `write_clip` as a client calls it, AK2, AK3, AK5), their five comparisons with the
+  saved file, and the refusal of AK6. Passing today, and why:
+  - the sequence of the test project is shorter than 128 beats: a condition of the test itself, without which AK2 proves nothing;
+  - no clip in any other slot, and the project unchanged after the refusal of AK6: both ask that something stays as it is.
+
+  Only measurable with the code: the time of AK5 (within 5 s), as no clip of 128 beats is written yet. Clip end, loop end and notes are compared then too;
+  today the comparisons find no clip.
+
+- **D9 Many notes belong to this spec** (user, 2027-01-01; replaces D3). [068](../068-many-notes-as-pattern/intent.md) was a spec of its own because its way is
+  independent; merged, as a long clip that cannot be filled is half a function. What is built for the length stays, many notes come on top on the same branch,
+  and both are merged and released together.
+  **Replaced by D24.**
+- **D10 Two ways, chosen by the number of notes** (user, 2027-01-01, from 068): up to a number that is set in `config.json` (start value 256) over SysEx as today,
+  above it as a `.mpcpattern`: file over SSH, command to load over SysEx (as 049/D2, D3). Why: a note by SysEx takes time, and the number can be changed fast if a
+  way is too slow. No own limit of notes, as long as a measurement shows nothing else. Open for the design: the script refuses more than 256 notes by itself.
+  **Replaced by D24 and D25.**
+- **D11 Repeated bars in `write_clip`** (user, 2027-01-01, from 068). Why: a way in the tool works with every MCP client, which a script in a skill would not.
+  **Replaced by D30.**
+- **D12 No time target for E4** (user, 2027-01-01, from 068): many notes at once comes first. The load is measured, as the time to wait for an answer depends on it.
+  Measured in the research of 069: a load of 1024 notes about 0.1 s, of 4096 notes about 0.25 s; the transfer of the file is not measured.
+
+## Requirements for many notes (assistant, 2027-01-01, the user has not seen them)
+
+- **D13 A copy with added notes stays on SysEx** (proposed). Replaced by D19.
+- **D14 Repeated bars are a field `repeats`:** source bars, first bar of each copy, and per entry `without` and `transpose`. _Because_ leaving out a voice and following a
+  chord are the usual differences; anything else is a bar given in full, which needs no syntax of its own. Instead of repetition marks inside the note list.
+  **Replaced by D30.**
+- **D15 A request too large for one message goes as a file,** also if `fileAboveNotes` is higher. Replaced by D18: in parts the setting makes no write fail.
+- **D16 The protocol number goes up once** (D5) for length, many notes and parts together. _Because_ they are merged together (D9). Which number it is depends on
+  what is on `develop` then: 066 is built first (D21) and plans its own (066/D22).
+  **Replaced by D29.**
+- **D17 A load counts only if the number of events fits;** else the clip is removed, without a second try. _Because_ `Load` reports no error (069, device test), and one
+  failed write leaves nothing behind (008/D17); 069/D2 retries for several clips only.
+  **Replaced by D24.**
+
+## Q1 and what follows (user, 2027-01-01)
+
+- **D18 Too large for one message: in parts.** A SysEx request that does not fit goes in parts; the script collects all and writes only then. _Because_ the number of
+  notes shall have no limit of ours (D9), and nothing half written stays.
+  - **Without SSH** everything goes this way, also a large new clip or copy, instead of being refused. Assumed by the controlling session, told to the user, not
+    contradicted; not decided by the user in words.
+    **Changed by D24 and D27:** only the parts stay.
+- **D19 A copy with more added notes than `fileAboveNotes` goes as a file,** like a new clip: save the project as a copy, read the events of the copied clip, load them
+  with the new notes as a pattern. Changes D13 and 035/D4. _Because_ with very many added notes SysEx is too slow, and refusing them would be a limit of ours.
+  The reading can be used again by 049.
+  - Instead of: staying on SysEx and refusing what one request does not hold.
+  - Price: a copy of the project before such a write (about 1 s and a window on the MPC, 035/D4).
+  - Not checked: whether automation, ratchets and note modifiers arrive unchanged (T7, before the design).
+    **Replaced by D24.**
+- **D20 A large write over SysEx may cost the user their own undo history.** Accepted. _Because_ every note is a step of its own
+  ([device/t6.md](device/t6.md)). T6 found one step for all notes while overdub is running; used above a number of notes (D23).
+  **Changed by D24:** no overdub; the limit is named.
+- **D21 066 before 056.** Taking back and cleaning up need deleting a clip (066), as the history may no longer hold the steps of a large write. Changes the order
+  of 066/D8 (048, 056, 066).
+  **Replaced by D29.**
+
+## Names and overdub (user, 2027-01-01)
+
+- **D22 The key of D10 is `fileAboveNotes`,** same meaning, default 256. _Because_ a name with "max" sounds like an abort, but it is only the number above which a
+  write goes as a file.
+  **Replaced by D24.**
+- **D23 A large write over SysEx runs with overdub:** more notes than `overdubAboveNotes` (`config.json`, whole number from 0, default 256; 0 = always). Not for the
+  file way. _Because_ the write is then one undo step ([device/t6.md](device/t6.md); overdub only, recording lost notes).
+  - A setting, not a fixed behaviour: the user wants to try both ways.
+  - Price: the MPC is heard playing during the write. Accepted.
+  - Not checked (T8): playback already running, a track that is not armed, playing at the same time.
+    **Replaced by D24.**
+
+## Made smaller (2027-01-02)
+
+- **D24 No file way and no overdub** (user, 2027-01-02). Many notes no longer need a second way: no `.mpcpattern` over SSH, no overdub, no `fileAboveNotes` and no
+  `overdubAboveNotes`. Replaces D9, D10, D17, D19, D22 and D23 and what hangs on them; the trials T7 and T8 are obsolete, and with the file way T3 and T4. Their results stay in
+  [device/](device/). The longer clips, built already, stay.
+  - Price: a very large write takes long and blocks the MPC (about 6 ms per note at least, [device/t5.md](device/t5.md)). Without overdub every note is an undo step (D20):
+    the history holds 512, a large write pushes the user's own steps out, and until [066](../066-take-back-full-history/intent.md) is built `take_back_clip` cannot take
+    such a write back.
+- **D25 The limit of notes is a setting** (user, 2027-01-02): in `config.json`, default 256, raised by the user, for example to 512. The name is `maxNotes`
+  (assistant): unlike the threshold of D22 it does stop a write, so "max" says what it is.
+- **D26 Rules of `maxNotes`** (assistant, 2027-01-02, the user has not seen them):
+  - A whole number from 1 to 65 536, the most tried on the MPC ([device/t5.md](device/t5.md)). _Because_ above it nothing is known, and the time to wait would have no measure.
+  - The notes given in the request count; those a `copyOf` brings with it do not.
+  - The tool refuses above the setting before anything is sent and names the key, its value and the file, so that the assistant can tell the user how to raise it.
+  - The script does not know the setting. It refuses only above 65 536, the same number as in the tool, kept equal by a test (as the longest length). _Instead of_ sending
+    the setting with each request: a second place that can be wrong and protects nothing.
+- **D27 A request that does not fit into one message goes in parts** (user, 2027-01-02, the part of D18 that stays): the script collects all parts and writes only then;
+  if one is missing, nothing is written. _Because_ 512 notes do not fit: the tool sends at most 16 384 bytes, and 512 notes are about 12 000 bytes only with short
+  velocities (127), about 20 700 with others and 25 300 in a clip of 40 000 beats (calculated with the encoding of `channel.ts`). The limit of 4096 bytes concerns the
+  answers of the MPC only, not requests.
+- **D28 The tool waits longer the more notes it sends** (assistant, 2027-01-02): the time it waits today (`answerSeconds`, at least 5 s) plus 25 ms for each note.
+  _Because_ measured are about 12 ms per note for small writes ([device/t2.md](device/t2.md)), 6 ms for thousands and 15 ms on average for 65 536
+  ([device/t5.md](device/t5.md)); a late answer reads as a failed write although the clip is written. No time target (D12).
+- **D29 056 is merged before 066** (user, 2027-01-02). 056 takes protocol 5, which its branch has already, 066 takes 6. Replaces D21 and D16, changes
+  [066/D25](../066-take-back-full-history/decisions.md). Price: D24.
+- **D30 Repeated bars leave this spec** (user, 2027-01-02): E5, D11 and D14 become a line in [BACKLOG.md](../../BACKLOG.md).
+- **D31 The tool reports progress during a write** (user, 2027-01-02: progress over MCP, the real state for parts, only time passed and expected while the MPC
+  writes; details assistant, the user has not seen them). _Because_ a large write takes up to about 16 min ([device/t5.md](device/t5.md)) and without a message it cannot be
+  told apart from a hanging one. Under E4; the wording of [intent.md](intent.md) stays.
+  - "Part n of m" says what the tool has sent, not what the MPC has received. _Instead of_ an answer of the script to each part: D27 has none, and it would add
+    messages to the protocol only for the display.
+  - While the MPC writes it reports nothing, so no percentage and no total: a bar computed from time would look like a state of the MPC. The message says that the
+    tool waits, not that the MPC writes: the two cannot be told apart.
+  - Expected: 15 ms per note, the average of the largest write (993 s for 65 536). _Instead of_ the 25 ms of D28, which is the limit with a reserve. Smaller writes
+    were faster (4096 notes: 28 s, expected 61 s): the time is then named too long, which does no harm.
+  - Every 5 s: writes of a few hundred notes are done before the first message.
+  - Whether the client waits that long and shows the messages: D33.
+- **D32 A second command during a write** (user, 2027-01-02: it must be settled; details assistant). Decided by the user on 2027-01-02: that `script remove --restart`
+  takes the port first belongs to this spec, and for the command line and a second session "port in use" after 70 s is enough. _Because_ Claude Code moves a
+  call to the background after 2 min and goes on, so it can call further tools.
+  - Today (read in the code): each command holds the USB MIDI port for its whole exchange (`withPort`). A second one, in the same server or from another program,
+    sends nothing and waits `saveSeconds` plus 10, then says that "another program, or another command" uses the port. So the write is not harmed. But the answer
+    comes after 70 s and does not speak of a write; a `take_back_clip` or a `write_clip` whose turn comes in time runs right after the write, without its caller
+    having seen the result; and `script remove --restart` uses no port and restarts the app in the middle of a write.
+  - In the same server a long write is answered at once. The measure is the waiting time of D28 against the wait for the port: above it a turn is not sure, and no
+    new number is needed. Every write that Claude Code moves to the background is far above it. `take_back_clip` is refused during any write: it would take back a
+    write whose result the caller does not know.
+  - _Rejected:_ refusing every second command at once: several `write_clip` calls at the same time work today, with short writes. _Rejected:_ a longer wait for the
+    port: the second call would hang for many minutes and then run at a time nobody expects. _Rejected:_ a marker file that tells other programs that a write runs:
+    a second thing beside the port that stays behind after a crash; the port already protects the write, only the text is less exact.
+- **D33 No trial of 17 min** (user, 2027-01-02, from <https://code.claude.com/docs/en/mcp>): over stdio Claude Code gives up only after 30 min without progress
+  (progress starts the time again), and after about 28 h in any case. A write of 17 min fits, also without progress. Checked by the assistant on the page, as a
+  summary and not word for word: 30 min, 28 h, the move to the background after 2 min; that progress starts the time again is there only implied. Open: whether
+  progress of a call in the background is seen. Not checked: other MCP clients.
+- **D34 What the requirements review closed** (assistant, 2027-01-02, the user has not seen it; read in the code, not tried):
+  - **An older script must recognise a part as a command it does not know.** _Because_ it drops a message of an unknown kind in silence: the tool would then wait the
+    long time of D28 and say that the clip may have been written, instead of "outdated" (D5). How a part looks is left to the design.
+  - **A missing last part shows only as no answer.** _Because_ the script acts only when a message arrives. _Instead of_ a timer in the script that gives up: more
+    code on the MPC for a case in which nothing is written anyway.
+  - **A write counts as running while it waits for the port.** _Because_ a `take_back_clip` called in that time would queue behind it and run right after it, which D32
+    rules out, and every other command would wait 70 s behind a long write.
+  - **A write whose tool has ended is not protected.** The port is free then and the MPC may still write. Named as a limit; a marker file is rejected in D32.

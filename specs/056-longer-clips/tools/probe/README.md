@@ -1,0 +1,17 @@
+# Trial tools for 056 T3, T4, T5, T7, T8
+
+Trial code, not part of `mpc-mate`. Results: [device/](../../device/).
+
+| File           | What it does                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| `mpct056.lua`  | The script: one SysEx message is one call, a list of `op:arg:arg` words (`ops` in the file).     |
+| `trial.sh`     | `install`, `send "<ops>" [seconds]`, `remove`. Needs `MPC_HOST`; only with `mpc-mate-test` open. |
+| `pattern.py`   | Builds the `.mpcpattern` files of T3 and T5.                                                     |
+| `from_clip.py` | A `.mpcpattern` from the events of a saved clip (T7).                                            |
+| `compare.py`   | Events and settings of clips of a saved copy (T3, T7).                                           |
+| `whole.py`     | Every value that differs between two saved copies (T4).                                          |
+| `parts.sh`     | Notes over SysEx in parts of 256 (T5).                                                           |
+| `many.sh`      | One T5 run by file.                                                                              |
+| `count.py`     | Notes of the clips of the track `Lead` in one scene.                                             |
+
+The screen (clip settings for T7) was operated with `tools/e2e/screen.ts`.
