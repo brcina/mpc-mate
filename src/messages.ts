@@ -1,5 +1,5 @@
 import type { NoCopy } from "./channel.ts";
-import { hostName } from "./config.ts";
+import { MAX_NOTES, hostName } from "./config.ts";
 import type { FetchError, WriteRefusal } from "./errors.ts";
 import { stateText } from "./state.ts";
 import { MAX_SIMILAR } from "./projects.ts";
@@ -26,8 +26,8 @@ const NO_COPY_HELP: Record<NoCopy, { cli: string; mcp: string }> = {
     mcp: "The script must be installed on the MPC first.",
   },
   "script does not answer": {
-    cli: "The script on the MPC does not answer over USB MIDI. Is the MPC app running, are Enable Enhancements and Unverified Controller Scripts on, and is the script version 4? Install it with: mpc-mate script install <file> --restart,",
-    mcp: "The script on the MPC does not answer over USB MIDI: the MPC app must run with Enable Enhancements and Unverified Controller Scripts on and the script of version 4 (the user installs it with: mpc-mate script install <file> --restart).",
+    cli: "The script on the MPC does not answer over USB MIDI. Is the MPC app running, are Enable Enhancements and Unverified Controller Scripts on, and is the script version 5? Install it with: mpc-mate script install <file> --restart,",
+    mcp: "The script on the MPC does not answer over USB MIDI: the MPC app must run with Enable Enhancements and Unverified Controller Scripts on and the script of version 5 (the user installs it with: mpc-mate script install <file> --restart).",
   },
   "answer cut": {
     cli: "Part of the answer of the script was lost on the way. Ask again,",
@@ -70,6 +70,8 @@ export function describeRefusal(r: WriteRefusal, target: "cli" | "mcp"): string 
       return `Not done: read-only mode is on ("readOnly": true in ${CONFIG_HINT}). Nothing on the MPC was changed.`;
     case "invalid":
       return `Not written: ${r.problem}. Nothing on the MPC was changed.`;
+    case "tooMany":
+      return `Not written: ${r.notes} notes, at most ${r.max} in one write. The limit is "maxNotes" (${r.max}) in ${r.file}; it can be raised up to ${MAX_NOTES}. Nothing on the MPC was changed.`;
     case "trackUnknown":
       return `Not written: no track "${r.track}". Tracks: ${list(r.known)}.`;
     case "sceneUnknown":
@@ -90,8 +92,11 @@ export function describeRefusal(r: WriteRefusal, target: "cli" | "mcp"): string 
       return `Not written: there is no clip to copy in ${r.track}, scene ${r.scene}.`;
     case "state": {
       const help = target === "cli" ? cliHelp(r.reason) : NO_COPY_HELP[r.reason].mcp;
-      return `Not done: ${r.reason}. ${help} Nothing on the MPC was changed.`;
+      const busy = r.write ? " If a large write was just sent, the MPC may still be writing it: wait." : "";
+      return `Not done: ${r.reason}. ${help}${busy} Nothing on the MPC was changed.`;
     }
+    case "damaged":
+      return "Not written: the request arrived changed or incomplete in 3 attempts. Nothing on the MPC was changed. Fewer notes in one write are less exposed.";
     case "late":
       if (r.takeBack)
         return `No answer in time. The clip may have been taken back after all: look at the matrix on the MPC before asking again. ${NO_ANSWER_CAUSES}`;
@@ -191,10 +196,15 @@ function describe(e: FetchError, target: "cli" | "mcp"): Described {
           ? "No permission to use the USB MIDI port of the MPC.\nAdd your user to the group audio: sudo usermod -aG audio $USER, then log in again."
           : "No permission to use the USB MIDI port of the MPC. The user must be in the group audio (sudo usermod -aG audio $USER, then log in again).",
       };
+    case "writing":
+      return {
+        code: 1,
+        message: `Not done: ${e.running}. It has not failed, and this command did nothing. Wait for its answer; do not write again.`,
+      };
     case "portBusy":
       return {
         code: 3,
-        message: `Another program, or another command of mpc-mate, is still using the USB MIDI port of the MPC${e.pid === undefined ? "" : ` (pid ${e.pid})`}.`,
+        message: `Another program, or another command of mpc-mate, is still using the USB MIDI port of the MPC${e.pid === undefined ? "" : ` (pid ${e.pid})`}. A large write may hold it for many minutes; nothing was sent. Try again later instead of writing again.`,
       };
     case "portUnreadable":
       return {
@@ -204,7 +214,7 @@ function describe(e: FetchError, target: "cli" | "mcp"): Described {
     case "requestTooLarge":
       return {
         code: 1,
-        message: `Not sent: the request has ${Math.ceil(e.bytes / 1024)} KB, at most ${e.limit / 1024} KB fit into one message. Write fewer notes at once.`,
+        message: `Not sent: the request has ${e.bytes} bytes, at most ${e.limit} fit into one message.`,
       };
     case "offline": {
       const host = hostName(e.host);

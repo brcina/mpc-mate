@@ -231,6 +231,20 @@ No spec: 48% of $229.02 since 2026-12-29.
 | 5   | Two different usual notes for the pads F13 to H16; a helper existed twice    | AI review  | AI review | wrong output  | build: one way per task                     |
 | 6   | Two texts were not complete                                                  | AI review  | AI review | docs          | build: hold the texts against D12           |
 
+## 056 Longer clips and more notes (2027-01-02)
+
+Clips up to 40 000 beats, and writes with more notes, sent in parts (protocol 5).
+[Requirements](../specs/056-longer-clips/requirements.md)
+
+| Step        | Who      | Result                                                                                         | Cost           |
+| ----------- | -------- | ---------------------------------------------------------------------------------------------- | -------------- |
+| Intent      | user, AI | approved                                                                                       | $3.11, 1 run   |
+| Spec        | AI       | requirements, design, spec review in 3 runs                                                    | $17.55         |
+| E2E checks  | AI       | written and failing                                                                            | $2.93, 1 run   |
+| Build       | AI       | length first, then four stages; on the MPC found that parts sent back to back are lost, fixed  | $5.48          |
+| AI review   | Opus     | the length and one review per stage: no important and 28 small findings, fixed; 23 dropped     | $7.04          |
+| Code review | user     | needed (what is written to the MPC, new patterns); two comments claimed more than was measured | $0.35 until it |
+
 ## What the AI review finds
 
 Important, small, dropped and missed are explained in [build.md](process/build.md#findings-of-the-ai-review). Missed ones are added
@@ -246,6 +260,7 @@ when they come up, also after the merge.
 | 052  | the build              | 0         | 4     | 2       | 0                               |
 | 065  | the build, by part     | 0         | 31    | 18      | 0                               |
 | 048  | the build              | 1         | 5     | 4       | 0                               |
+| 056  | the build, by part     | 0         | 28    | 23      | 0                               |
 
 `?`: 12 real findings, not sorted by weight at the time.
 

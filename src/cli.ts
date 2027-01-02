@@ -4,7 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { Command, CommanderError, InvalidArgumentError, Option } from "commander";
-import { hostName, loadConfig } from "./config.ts";
+import { DEFAULT_CONFIG, hostName, loadConfig } from "./config.ts";
 import {
   copyScript,
   installAndReload,
@@ -17,7 +17,7 @@ import {
 } from "./install.ts";
 import { FetchFailure, localError, type FetchError } from "./errors.ts";
 import { startMcpServer } from "./mcp.ts";
-import { takeBackClip, writeClip, type NoteInput } from "./write.ts";
+import { MAX_BEATS, takeBackClip, writeClip, type NoteInput } from "./write.ts";
 import { loadSourceProject } from "./current.ts";
 import { stateText, readCurrentState } from "./state.ts";
 import { loadPresetCategories } from "./presets.ts";
@@ -346,34 +346,59 @@ function buildProgram(deps: Deps, io: Io): Command {
     .option("--restart", "restart the MPC app so that the script stops; closes the open project")
     .action(async (o: { restart?: boolean }) => {
       const config = loadConfig(deps.env);
-      const name = await removeScript(deps.run, config);
-      const removed =
-        name === undefined
-          ? "There is no script of mpc-mate on the MPC."
-          : `Removed ${name || "the script folder"} from the MPC.`;
-      if (name === undefined && !o.restart) {
-        io.stdout(`${removed}\n`);
-        return;
+      // the port first and kept: a restart must not cut off a write that is running
+      const port = o.restart ? await freePort(deps, config) : undefined;
+      try {
+        await remove(config, o.restart);
+      } finally {
+        port?.close();
       }
-      // also restarts when there was nothing to delete: a script removed before runs until the next start
-      if (!o.restart) {
-        io.stdout(
-          `${removed} The running script keeps running and answering until the app starts again; a restart closes the open project, so save first.\n`,
-        );
-        return;
-      }
-      io.stdout(`${removed} Restarting the MPC app ...\n`);
-      await restartWithoutScript(deps.run, config);
-      io.stdout("The MPC app is running again, without the script.\n");
     });
+
+  /** The port, if it can be had; only one in use stops the caller. */
+  async function freePort(d: Deps, config: ReturnType<typeof loadConfig>) {
+    try {
+      return await d.midi((config.saveSeconds + 10) * 1000);
+    } catch (err) {
+      if (err instanceof FetchFailure && err.error.kind === "portBusy") throw err;
+      return undefined;
+    }
+  }
+
+  async function remove(config: ReturnType<typeof loadConfig>, restart: boolean | undefined) {
+    const name = await removeScript(deps.run, config);
+    const removed =
+      name === undefined
+        ? "There is no script of mpc-mate on the MPC."
+        : `Removed ${name || "the script folder"} from the MPC.`;
+    if (name === undefined && !restart) {
+      io.stdout(`${removed}\n`);
+      return;
+    }
+    // also restarts when there was nothing to delete: a script removed before runs until the next start
+    if (!restart) {
+      io.stdout(
+        `${removed} The running script keeps running and answering until the app starts again; a restart closes the open project, so save first.\n`,
+      );
+      return;
+    }
+    io.stdout(`${removed} Restarting the MPC app ...\n`);
+    await restartWithoutScript(deps.run, config);
+    io.stdout("The MPC app is running again, without the script.\n");
+  }
 
   program
     .command("write")
-    .description("write a part as a NEW clip into an empty slot of the open project (changes the MPC)")
-    .argument("<notes.json>", 'JSON list of notes {note or pad, start, length, velocity}, pads on drum kits; "-" reads standard input')
+    .description(
+      `write a part as a NEW clip into an empty slot of the open project (changes the MPC); at most "maxNotes" notes of the config file (default ${DEFAULT_CONFIG.maxNotes}), many notes take seconds or longer and block the MPC`,
+    )
+    .argument(
+      "<notes.json>",
+      'JSON list of notes {note or pad, start, length, velocity}, pads on drum kits; "-" reads standard input',
+    )
     .requiredOption("--track <name>", "exact name of the track")
     .requiredOption("--scene <n>", "scene as the MPC shows it, from 1", wholeNumber)
-    .option("--beats <n>", "length of a new clip in beats (quarter notes), 1 to 64", wholeNumber)
+    .option("--beats <n>", `length of a new clip in beats (quarter notes), 1 to ${MAX_BEATS}`, wholeNumber)
     .option(
       "--copy-of <track:scene>",
       "add the notes to a copy of this clip (it keeps that clip's length, unknown to the tool)",
@@ -392,7 +417,7 @@ function buildProgram(deps: Deps, io: Io): Command {
     );
   program
     .command("take-back")
-    .description("take the clip that `write` made last back, if nothing else happened on the MPC since")
+    .description("take the clip that `write` made last back, if nothing else happened on the MPC since; after several hundred notes only a part or nothing")
     .action(async () => {
       io.stdout((await takeBackClip(deps)) + "\n");
     });

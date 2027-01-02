@@ -3,12 +3,13 @@ import { randomUUID } from "node:crypto";
 import type { Config } from "./config.ts";
 import { parseSampleHeaders, sampleHeadersScript } from "./device.ts";
 import { FetchFailure } from "./errors.ts";
-import type { OpenPort, Port } from "./midi.ts";
+import { MAX_REQUEST_BYTES, messageBytes, type OpenPort, type Port, type Reply } from "./midi.ts";
+import { refuseWhileWriting } from "./writing.ts";
 import { ssh, shellQuote, type SshRunner } from "./ssh.ts";
 import type { WavInfo } from "./wav.ts";
 
 /** Of the protocol between the script and this tool. */
-export const PROTOCOL = 4;
+export const PROTOCOL = 5;
 
 /** What a command needs from the outside: the SSH call for files, the USB MIDI port, the clock. */
 export interface ChannelDeps {
@@ -51,6 +52,12 @@ const REFUSED: Record<string, NoCopy> = {
 
 /** The port, opened for as long as `use` takes; waits for another program that holds it (`saveSeconds` plus 10). */
 export async function withPort<T>(open: OpenPort, config: Config, use: (port: Port) => Promise<T>): Promise<T> {
+  refuseWhileWriting(open, "long");
+  return usePort(open, config, use);
+}
+
+/** `withPort` for the write itself, which a running write does not hold back. */
+export async function usePort<T>(open: OpenPort, config: Config, use: (port: Port) => Promise<T>): Promise<T> {
   const port = await open((config.saveSeconds + 10) * 1000);
   try {
     return await use(port);
@@ -71,6 +78,68 @@ export function requestText(id: string, cmd: string, fields: Record<string, unkn
   return `return { id = "${id}", cmd = "${cmd}", protocol = ${PROTOCOL}${extra} }`;
 }
 
+const SUM_MODULUS = 2147483647;
+
+/** The text of a message of a write with the line that lets the script see whether it arrived as sent. */
+export function withSum(id: string, text: string): string {
+  const body = `${text}\n`;
+  let sum = 0;
+  for (const b of Buffer.from(body, "utf8")) sum = (sum * 31 + b) % SUM_MODULUS;
+  return `${body}--sum ${id} ${sum}`;
+}
+
+/** What a character of a request text costs as part of the string of a part, after `luaValue` and `encodeRequest`. */
+const cost = (c: string) => (c === '"' ? 4 : c === "\\" ? 6 : c === "%" || c === "'" ? 3 : 1);
+
+/** A write as one message, or, when that would be too long, as the parts of its request. */
+export function writeMessages(id: string, fields: Record<string, unknown>): string | string[] {
+  const text = requestText(id, "write", fields);
+  const one = withSum(id, text);
+  if (messageBytes(one) <= MAX_REQUEST_BYTES) return one;
+  const part = (k: number, n: number, data: string) => withSum(id, requestText(id, "part", { k, n, data }));
+  // room for the data, with the longest numbers a part can carry
+  const room =
+    MAX_REQUEST_BYTES -
+    messageBytes(`${requestText(id, "part", { k: 99999, n: 99999, data: "" })}\n--sum ${id} ${SUM_MODULUS}`);
+  const pieces: string[] = [];
+  let start = 0;
+  let used = 0;
+  for (let i = 0; i < text.length; i++) {
+    used += cost(text[i]!);
+    if (used <= room) continue;
+    pieces.push(text.slice(start, i));
+    start = i;
+    used = cost(text[i]!);
+  }
+  pieces.push(text.slice(start));
+  return pieces.map((data, i) => part(i + 1, pieces.length, data));
+}
+
+/** Takes what a long write says while it runs. */
+export type Progress = (message: string) => void;
+
+/** How often a write that waits says so, and about how long the MPC takes for a note. */
+const REPORT_SECONDS = 5;
+const EXPECTED_NOTE_SECONDS = 0.015;
+
+/** Reports the parts of one sending as they go, and after the last the time that passes until `stop`. */
+function waiting(progress: Progress, notes: number) {
+  let timer: NodeJS.Timeout | undefined;
+  return {
+    sent(k: number, n: number) {
+      if (n > 1) progress(`sent part ${k} of ${n}`);
+      if (k < n) return;
+      let passed = 0;
+      timer = setInterval(() => {
+        passed += REPORT_SECONDS;
+        const expected = Math.max(1, Math.round(notes * EXPECTED_NOTE_SECONDS));
+        progress(`waiting for the MPC: about ${passed} s passed, about ${expected} s expected`);
+      }, REPORT_SECONDS * 1000);
+    },
+    stop: () => clearInterval(timer),
+  };
+}
+
 /** Sends one request over the port and reads the answer. */
 async function exchange(
   port: Port,
@@ -78,9 +147,17 @@ async function exchange(
   cmd: string,
   fields: Record<string, unknown> = {},
   seconds: number = config.answerSeconds,
+  progress?: Progress,
 ): Promise<Exchange> {
   const id = randomUUID();
-  const reply = await port.request(id, requestText(id, cmd, fields), seconds * 1000);
+  const sent = cmd === "write" ? writeMessages(id, fields) : requestText(id, cmd, fields);
+  const watch = progress && waiting(progress, Array.isArray(fields.notes) ? fields.notes.length : 0);
+  let reply: Reply;
+  try {
+    reply = await port.request(id, sent, seconds * 1000, undefined, watch?.sent);
+  } finally {
+    watch?.stop();
+  }
   if (reply.kind !== "answer") return reply;
   let words = "";
   let state: string | undefined;
@@ -120,7 +197,10 @@ export interface CurrentState {
 /** Why there is no state. */
 export type NoState = NoCopy | "no answer in time" | "the script could not read it";
 
-export type StateAnswer = { kind: "state"; state: CurrentState } | { kind: "none"; reason: NoState };
+/** What the script says about the MPC, or why it does not. */
+export type SentState = { kind: "state"; state: CurrentState } | { kind: "none"; reason: NoState };
+/** Also: not asked, because a write of this process runs. */
+export type StateAnswer = SentState | { kind: "writing"; running: string };
 
 const RECORD = { "0": "off", "1": "waiting", "2": "running" } as const;
 
@@ -176,7 +256,7 @@ export function parseState(at: number, line: string): CurrentState {
 }
 
 /** Asks the script for the state alone. It only reads, so the MPC may play, record or show a dialog. */
-export async function sendState(port: Port, config: Config, now: () => Date = () => new Date()): Promise<StateAnswer> {
+export async function sendState(port: Port, config: Config, now: () => Date = () => new Date()): Promise<SentState> {
   const got = await exchange(port, config, "state");
   const at = Math.floor(now().getTime() / 1000);
   if (got.kind !== "answer") return { kind: "none", reason: silent(got, "no answer in time") };
@@ -187,8 +267,8 @@ export async function sendState(port: Port, config: Config, now: () => Date = ()
 
 export type PingResult = { kind: "pong"; version: number } | { kind: "failed"; reason: NoCopy };
 
-export async function ping(port: Port, config: Config): Promise<PingResult> {
-  const got = await exchange(port, config, "ping");
+export async function ping(port: Port, config: Config, seconds?: number): Promise<PingResult> {
+  const got = await exchange(port, config, "ping", {}, seconds);
   if (got.kind !== "answer") return { kind: "failed", reason: silent(got, "script does not answer") };
   const [word, version] = got.words.split(" ");
   return word === "pong"
@@ -450,26 +530,45 @@ export function luaValue(v: unknown): string {
 
 /** The MPC has taken 2.1 s to write 256 notes; a write or take-back waits at least this long. */
 const COMMAND_SECONDS = 5;
+/** On top of that for each note of a write. */
+const NOTE_SECONDS = 0.025;
+/** How often a write is sent when the script says that it arrived changed or incomplete. */
+const ATTEMPTS = 3;
+
+export const smallCommandSeconds = (config: Config): number => Math.max(config.answerSeconds, COMMAND_SECONDS);
+
+/** How long the answer to a write of so many notes is waited for. */
+export const writeSeconds = (config: Config, notes: number): number =>
+  smallCommandSeconds(config) + NOTE_SECONDS * notes;
 
 /**
- * Sends a command that changes the MPC and waits for the answer. `fields` are added to the request. Nothing is repeated
- * here: a command that was sent may have run, whatever came back, so no answer in time is `late`.
+ * Sends a command that changes the MPC and waits for the answer. `fields` are added to the request. A command that was
+ * sent may have run, whatever came back, so no answer in time is `late`; only a write that the script has refused as
+ * changed or incomplete is sent again.
  */
 export async function sendCommand(
   port: Port,
   config: Config,
   cmd: "write" | "takeback",
   fields: Record<string, unknown>,
+  progress?: Progress,
 ): Promise<CommandAnswer> {
-  let got: Exchange;
-  try {
-    got = await exchange(port, config, cmd, fields, Math.max(config.answerSeconds, COMMAND_SECONDS));
-  } catch (err) {
-    // the cable went while the request was on its way: the script may have got it
-    if (err instanceof FetchFailure && err.error.kind === "noCable") return { kind: "failed", reason: "late" };
-    throw err;
+  const notes = Array.isArray(fields.notes) ? fields.notes.length : 0;
+  const seconds = cmd === "write" ? writeSeconds(config, notes) : smallCommandSeconds(config);
+  for (let attempt = 1; ; attempt++) {
+    let got: Exchange;
+    try {
+      got = await exchange(port, config, cmd, fields, seconds, progress);
+    } catch (err) {
+      // the cable went while the request was on its way: the script may have got it
+      if (err instanceof FetchFailure && err.error.kind === "noCable") return { kind: "failed", reason: "late" };
+      throw err;
+    }
+    if (got.kind !== "answer") return { kind: "failed", reason: "late" };
+    const answer = parseCommandAnswer(got.words);
+    const damaged = answer.kind === "refused" && (answer.reason === "damaged" || answer.reason === "parts");
+    if (!damaged || attempt === ATTEMPTS) return answer;
   }
-  return got.kind === "answer" ? parseCommandAnswer(got.words) : { kind: "failed", reason: "late" };
 }
 
 /** What a `reload` came to (037/D4). `refused` is a state of the MPC or an old script, as the source line says it. */

@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import type { FetchError } from "../src/errors.ts";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -60,7 +61,7 @@ function device(
     script?: (cmd: string) => ScriptReply;
     /** What it says on its own. */
     ready?: string[];
-    openError?: { kind: "noCable" };
+    openError?: FetchError;
   } = {},
 ): FakeDevice {
   const root = mkdtempSync(join(tmpdir(), "mpc-mate-install-"));
@@ -252,12 +253,12 @@ test("026: no MPC Documents folder is an error of its own", async () => {
 });
 
 test("026/D4, 035: install --restart shows the `ready` of the new script, over MIDI", async () => {
-  const mpc = device({ ready: ["ready 4 b1d2c3e4"] });
+  const mpc = device({ ready: ["ready 5 b1d2c3e4"] });
   const r = await cli(mpc, "install", built(), "--restart");
   assert.equal(r.stderr, "");
   assert.equal(
     r.stdout,
-    "Copied hello to the MPC. Restarting the MPC app ...\nLoaded: [mpc-mate] script 4 ready b1d2c3e4\n",
+    "Copied hello to the MPC. Restarting the MPC app ...\nLoaded: [mpc-mate] script 5 ready b1d2c3e4\n",
   );
   assert.equal(r.code, 0);
   assert.equal(mpc.restarts(), 1);
@@ -269,7 +270,7 @@ test("026/D4, 035: install --restart shows the `ready` of the new script, over M
 });
 
 test("035: --restart reads no journal: the calls to the MPC are the copy and the restart", async () => {
-  const mpc = device({ ready: ["ready 4 b1d2c3e4"] });
+  const mpc = device({ ready: ["ready 5 b1d2c3e4"] });
   await cli(mpc, "install", built(), "--restart");
   assert.ok(mpc.calls.every((c) => !c.includes("journalctl")));
   assert.equal(mpc.midi.requests.length, 0, "the ready comes on its own, nothing is asked");
@@ -287,7 +288,7 @@ test("035/D1: install --restart without the cable changes nothing on the MPC and
 });
 
 test("035: --restart drains the port after the copy and right before the restart", async () => {
-  const mpc = device({ ready: ["ready 4 b1d2c3e4"] });
+  const mpc = device({ ready: ["ready 5 b1d2c3e4"] });
   await cli(mpc, "install", built(), "--restart");
   assert.equal(mpc.midi.state.drained, 1);
   // prepare, the two files, install; then the drain; then the restart and the look afterwards
@@ -298,7 +299,7 @@ test("035: --restart drains the port after the copy and right before the restart
 });
 
 test("035: the wait after `ready` is made here, so the SSH call for the look is short", async () => {
-  const mpc = device({ ready: ["ready 4 b1d2c3e4"] });
+  const mpc = device({ ready: ["ready 5 b1d2c3e4"] });
   const deps = { run: mpc.run, midi: mpc.midi.midi, now: () => new Date(), env: tempEnv({}, { sshSeconds: 1 }) };
   const sleeps: number[] = [];
   const code = await runCli(
@@ -315,11 +316,11 @@ test("035: the wait after `ready` is made here, so the SSH call for the look is 
 });
 
 test("035: only the `ready` of the script that was built counts; others are waited through", async () => {
-  const mpc = device({ ready: ["ready 4 someone-else", "ready 4 b1d2c3e4"] });
+  const mpc = device({ ready: ["ready 5 someone-else", "ready 5 b1d2c3e4"] });
   const r = await cli(mpc, "install", built(), "--restart");
   assert.equal(r.code, 0);
-  assert.equal(r.stdout.split("\n")[1], "Loaded: [mpc-mate] script 4 ready b1d2c3e4");
-  const other = await cli(device({ ready: ["ready 4 someone-else"] }), "install", built(), "--restart");
+  assert.equal(r.stdout.split("\n")[1], "Loaded: [mpc-mate] script 5 ready b1d2c3e4");
+  const other = await cli(device({ ready: ["ready 5 someone-else"] }), "install", built(), "--restart");
   assert.equal(other.code, 1, "the wrong script said ready, the right one never did");
   assert.match(
     other.stderr,
@@ -330,14 +331,14 @@ test("035: only the `ready` of the script that was built counts; others are wait
 });
 
 test("026, 035: after `ready` the app must still be the same start; else it stopped again", async () => {
-  const stable = device({ ready: ["ready 4 b1d2c3e4"] });
+  const stable = device({ ready: ["ready 5 b1d2c3e4"] });
   assert.equal((await cli(stable, "install", built(), "--restart")).code, 0);
   assert.deepEqual(stable.calls.slice(-1), ["sh"], "one more look after ready");
-  const crashed = device({ ready: ["ready 4 b1d2c3e4"], crashed: true });
+  const crashed = device({ ready: ["ready 5 b1d2c3e4"], crashed: true });
   const r = await cli(crashed, "install", built(), "--restart");
   assert.equal(r.code, 1);
   assert.match(r.stderr, /stopped again after the restart.*\nTake the script off again/);
-  const down = device({ ready: ["ready 4 b1d2c3e4"], active: false });
+  const down = device({ ready: ["ready 5 b1d2c3e4"], active: false });
   assert.match((await cli(down, "install", built(), "--restart")).stderr, /stopped again after the restart/);
 });
 
@@ -394,6 +395,45 @@ test("026/D3: remove --restart restarts and waits for the app", async () => {
   assert.equal(d.stderr, "The MPC app did not come back within 30 seconds.\n");
 });
 
+test("056/AK30: remove --restart with the port in use neither removes nor restarts; other port failures do not stop it", async () => {
+  const busy = device({ openError: { kind: "portBusy" } });
+  put(busy, `${OURS}/hello.lua`);
+  const r = await cli(busy, "remove", "--restart");
+  assert.equal(r.code, 3);
+  assert.match(r.stderr, /still using the USB MIDI port/);
+  assert.deepEqual(ls(busy, `${OURS}`), ["hello.lua"]);
+  assert.equal(busy.restarts(), 0);
+  for (const openError of [
+    { kind: "noCable" },
+    { kind: "portUnreadable", path: "/proc/asound/card1/midi0", problem: "EACCES" },
+  ] as const) {
+    const mpc = device({ openError });
+    put(mpc, `${OURS}/hello.lua`);
+    const done = await cli(mpc, "remove", "--restart");
+    assert.equal(done.code, 0, done.stderr);
+    assert.equal(mpc.restarts(), 1);
+  }
+  const free = device();
+  put(free, `${OURS}/hello.lua`);
+  // how often the port had been closed when the app was restarted
+  const atRestart: number[] = [];
+  const run = free.run;
+  free.run = async (args, options) => {
+    const before = free.restarts();
+    const result = await run(args, options);
+    if (free.restarts() > before) atRestart.push(free.midi.state.closed);
+    return result;
+  };
+  await cli(free, "remove", "--restart");
+  assert.deepEqual(atRestart, [0], "the port is still held at the restart");
+  assert.deepEqual(free.midi.state.opened, [(DEFAULT_CONFIG.saveSeconds + 10) * 1000]);
+  assert.equal(free.midi.state.closed, 1);
+  const plain = device();
+  put(plain, `${OURS}/hello.lua`);
+  await cli(plain, "remove");
+  assert.deepEqual(plain.midi.state.opened, [], "without --restart the port is not needed");
+});
+
 test("037/D5: --no-reload only copies, and says how to load the new script", async () => {
   const mpc = device();
   put(mpc, `${OURS}/mpcmate.lua`, "old");
@@ -443,8 +483,8 @@ function stub(
   o: { ping?: ScriptReply; reload?: ScriptReply; ready?: string[]; others?: number; installed?: boolean } = {},
 ) {
   const calls: string[] = [];
-  const midi = fakeMidi((r) => (r.cmd === "ping" ? (o.ping ?? "pong 4") : (o.reload ?? "reloading")), {
-    ready: o.ready ?? ["ready 4 b1d2c3e4"],
+  const midi = fakeMidi((r) => (r.cmd === "ping" ? (o.ping ?? "pong 5") : (o.reload ?? "reloading")), {
+    ready: o.ready ?? ["ready 5 b1d2c3e4"],
   });
   const run: SshRunner = async (_args, { input }) => {
     const text = String(input ?? "");
@@ -469,7 +509,7 @@ function stub(
 test("037/D5, D7: install of a running script pings, copies, reloads, compares the identifier and counts the others", async () => {
   const d = stub({ others: 2 });
   const out = await installAndReload(d.channel, DEFAULT_CONFIG, readBuiltScript(built()));
-  assert.deepEqual(out, { kind: "reloaded", version: 4, buildId: "b1d2c3e4", others: 2 });
+  assert.deepEqual(out, { kind: "reloaded", version: 5, buildId: "b1d2c3e4", others: 2 });
   assert.deepEqual(d.order(), ["ping", "reload"]);
   assert.deepEqual(d.calls, ["prepare", "copy", "copy", "copy", "others"]);
   assert.equal(d.midi.state.opened.length, 1, "one port for the ping and the reload");
@@ -477,7 +517,7 @@ test("037/D5, D7: install of a running script pings, copies, reloads, compares t
 });
 
 test("037/D7: a script that runs another text than the one copied is an error", async () => {
-  const d = stub({ ready: ["ready 4 00000000"] });
+  const d = stub({ ready: ["ready 5 00000000"] });
   await assert.rejects(
     installAndReload(d.channel, DEFAULT_CONFIG, readBuiltScript(built())),
     /not the one that was copied \(b1d2c3e4\)/,
@@ -522,10 +562,10 @@ test("037/D4: cli: script reload prints the ready line and the note; a failure e
   assert.equal(ok.code, 0);
   assert.equal(
     ok.stdout,
-    "Script reloaded: [mpc-mate] script 4 ready b1d2c3e4\nA reload loads every unsigned script on the MPC again, not only this one.\n",
+    "Script reloaded: [mpc-mate] script 5 ready b1d2c3e4\nA reload loads every unsigned script on the MPC again, not only this one.\n",
   );
   const alone = await cli(stub({ others: 0 }).device, "reload");
-  assert.equal(alone.stdout, "Script reloaded: [mpc-mate] script 4 ready b1d2c3e4\n");
+  assert.equal(alone.stdout, "Script reloaded: [mpc-mate] script 5 ready b1d2c3e4\n");
   const none = await cli(stub({ ready: [] }).device, "reload");
   assert.equal(none.code, 1);
   assert.match(none.stderr, /did not report within 30 seconds/);

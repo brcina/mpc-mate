@@ -8,13 +8,35 @@ import { configFile } from "../src/config.ts";
 import { clipsOf, difference, expected, type FoundClip } from "../tools/e2e/compare.ts";
 import { copyName, keepScript, E2E_ROOTS } from "../tools/e2e/device.ts";
 import { timeLines } from "../tools/e2e/report.ts";
+import { startsAttempt } from "../tools/e2e/groups.ts";
 import { envWith } from "../tools/e2e/run.ts";
+import { requestText } from "../src/channel.ts";
 import { fakeE2eMpc, TEST_PROJECT, TRACKS, type FakeOptions } from "./e2e-mpc.ts";
 import { parseProject } from "../src/parse.ts";
 import { decodeXpj } from "../src/xpj.ts";
 
-const GROUPS = ["Install", "Write", "Track types", "Copy", "Refuse", "Take back", "Screen", "Sound", "Interface"];
+const GROUPS = [
+  "Install",
+  "Write",
+  "Long clips",
+  "Track types",
+  "Copy",
+  "Refuse",
+  "Take back",
+  "Screen",
+  "Sound",
+  "Interface",
+];
 const groupLines = (lines: string[]) => lines.filter((l) => /^(ok|FAILED|not run) /.test(l));
+
+test("056/AK33: an attempt begins with a write in one message or with its first part", () => {
+  const part = (k: number) => requestText("x", "part", { k, n: 12, data: requestText("x", "write") });
+  assert.ok(startsAttempt(`${requestText("x", "write")}\n--sum x 1`));
+  assert.ok(startsAttempt(`${part(1)}\n--sum x 1`));
+  assert.ok(!startsAttempt(part(2)));
+  assert.ok(!startsAttempt(part(11)));
+  assert.ok(!startsAttempt(requestText("x", "state")));
+});
 
 async function run(o: FakeOptions = {}) {
   const mpc = fakeE2eMpc(o);
@@ -22,7 +44,7 @@ async function run(o: FakeOptions = {}) {
   return { mpc, code, text: mpc.lines.join("\n") };
 }
 
-test("038/D4, D8: all nine groups pass against a made-up MPC, and the test leaves only its project behind", async () => {
+test("038/D4, D8: all ten groups pass against a made-up MPC, and the test leaves only its project behind", async () => {
   const { mpc, code, text } = await run();
   assert.equal(code, 0, text);
   assert.deepEqual(
@@ -32,7 +54,7 @@ test("038/D4, D8: all nine groups pass against a made-up MPC, and the test leave
   assert.match(text, /^Safety copy: Internal > mpc-mate-safety > My Song 2026-12-29 /);
   assert.match(text, /Tested: script newbuild, branch test/);
   assert.match(text, /The test project is open on the MPC\./);
-  assert.match(text, /ping 10 ms, state 10 ms · write 8 notes 10 ms, 256 notes 10 ms/);
+  assert.match(text, /ping 10 ms, state 10 ms · write 8 notes 10 ms, 256 notes 10 ms · long clip with 256 notes 10 ms/);
   assert.deepEqual(mpc.ls("nvme/MPC Documents/Devices"), ["mpc-mate"]);
   // the settings of the user are only read (D11)
   assert.equal(readFileSync(configFile(mpc.env), "utf8"), JSON.stringify({ readOnly: true }));
@@ -52,7 +74,10 @@ test("--only with a name that is no group, or with none, starts nothing", async 
   for (const only of [["Scren"], []]) {
     const mpc = fakeE2eMpc();
     assert.equal(await mpc.e2e({ only }), 2);
-    assert.match(mpc.lines.join("\n"), /^Not started: --only takes these groups: Write, Track types, Copy, /);
+    assert.match(
+      mpc.lines.join("\n"),
+      /^Not started: --only takes these groups: Write, Long clips, Track types, Copy, /,
+    );
     assert.deepEqual(mpc.commands, []);
   }
 });
@@ -252,6 +277,11 @@ test("048: the script of the test and the made-up MPC know the tracks of the tes
 
 const broken: [string, FakeOptions, RegExp][] = [
   ["Write", { faults: { late: true } }, /FAILED {2}Write: Lead, scene 1, note 1: expected .*start 0.*found .*start 1/],
+  [
+    "Long clips",
+    { faults: { shortLong: true } },
+    /FAILED {2}Long clips: AK1: Lead, scene 1: expected a length of 122880 pulses.*AK1 over MCP: Lead, scene 4: expected a length/,
+  ],
   ["Copy", { faults: { noAdded: true } }, /FAILED {2}Copy: Lead 2, scene 2: expected 10 notes, found 8/],
   ["Write", { faults: { short: true } }, /FAILED {2}Write: Lead, scene 1: expected a length of 1920 pulses/],
   [
@@ -287,6 +317,32 @@ test("038/D8: a group that fails before it has saved anything leaves its project
   const { mpc, code } = await run({ answers: { write: "refused failed" } });
   assert.equal(code, 1);
   assert.ok(existsSync(join(mpc.outDir, "write.xpj")));
+});
+
+test("056: a failed check of the long clips does not keep the ones behind it from running", async () => {
+  const mpc = fakeE2eMpc({ answers: { write: "refused failed" } });
+  await mpc.e2e({ only: ["Long clips"] });
+  const text = mpc.lines.join("\n");
+  const line = /FAILED {2}Long clips: .*/.exec(text)![0];
+  for (const label of [
+    "AK1 write",
+    "AK2 write",
+    "AK3 write",
+    "AK1 over MCP write",
+    "AK5 write",
+    "AK20 write",
+    "AK20",
+    "AK1",
+    "AK2",
+    "AK3",
+    "AK5",
+    "AK33 #1 write",
+    "AK33 #20 write",
+    "AK33 #20",
+  ])
+    assert.ok(line.includes(`${label}: `), `${label} is missing in ${line}`);
+  assert.match(text, /long write 1 \(Lead, scene 5\): failed after \d+ ms, \d+ attempts?\n/);
+  assert.match(text, /long write 20 \(Keygroup 001, scene 8\): failed after /);
 });
 
 const early: [string, FakeOptions, RegExp][] = [

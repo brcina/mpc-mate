@@ -225,6 +225,8 @@ local commands = {
   open = load_project,
   again = function()
     if not is_test_project() then return "refused tracks" end
+    -- after a write of more notes than the history holds, saving alone leaves the project marked as unsaved
+    pcall(function() mpc.commandManager.Reset() end)
     return save() or load_project()
   end,
   save = function()

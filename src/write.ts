@@ -2,13 +2,26 @@
  * Writing a clip into the open project of the MPC, and taking it back. The assistant speaks in quarter notes and
  * MIDI velocity; this turns it into pulses and sends one request, and the script checks it against the matrix.
  */
-import { REFUSED_STATE, sendCommand, withPort, type CommandAnswer } from "./channel.ts";
-import { loadConfig } from "./config.ts";
+import {
+  PROTOCOL,
+  REFUSED_STATE,
+  ping,
+  sendCommand,
+  smallCommandSeconds,
+  usePort,
+  withPort,
+  writeSeconds,
+  type CommandAnswer,
+  type Progress,
+} from "./channel.ts";
+import { DEFAULT_CONFIG, configFile, loadConfig, type Config } from "./config.ts";
 import { lastCopy } from "./current.ts";
 import { FetchFailure, type WriteRefusal } from "./errors.ts";
 import { PPQ } from "./model.ts";
+import type { Port } from "./midi.ts";
 import { parsePadLabel } from "./pads.ts";
 import type { Deps } from "./source.ts";
+import { announce, refuseWhileWriting } from "./writing.ts";
 import { attemptFor, NOTE_TRACK_TYPES, type Attempt, type LastCopy } from "./targets.ts";
 
 export interface NoteInput {
@@ -29,7 +42,7 @@ export interface WriteInput {
   track: string;
   /** As the MPC shows it, from 1. */
   scene: number;
-  /** Whole beats (quarter notes), 1 to 64; not with `copyOf`. */
+  /** Whole beats (quarter notes), 1 to 40 000; not with `copyOf`. */
   beats?: number;
   name?: string;
   /** A clip to copy; the notes are added to the copy. */
@@ -37,25 +50,25 @@ export interface WriteInput {
   notes: NoteInput[];
 }
 
-/** The longest clip, in beats (035/D4). */
-export const MAX_BEATS = 64;
-/** The script refuses more (a guess until the time of a write is measured on the device). */
-export const MAX_NOTES = 256;
+/** The longest clip, in beats: the longest length tried on the MPC (056/D1); the script checks it too. */
+export const MAX_BEATS = 40000;
 const MAX_NAME = 64;
 
 const refuse = (refusal: WriteRefusal) => new FetchFailure({ kind: "refused", refusal });
 const invalid = (problem: string) => refuse({ code: "invalid", problem });
 
 /** What can be said without the matrix: types and ranges that do not depend on the project. */
-export function checkShape(input: WriteInput): void {
+export function checkShape(input: WriteInput, maxNotes: number = DEFAULT_CONFIG.maxNotes, file = ""): void {
   if (typeof input.track !== "string" || input.track === "") throw invalid("a track name is needed");
   if (!Number.isInteger(input.scene)) throw invalid("the scene must be a whole number");
   if (input.beats !== undefined && input.copyOf !== undefined)
     throw invalid("beats and a clip to copy exclude each other");
   if (input.beats === undefined && input.copyOf === undefined)
     throw invalid(`beats are needed (1 to ${MAX_BEATS}), or a clip to copy`);
-  if (input.beats !== undefined && !(Number.isInteger(input.beats) && input.beats >= 1 && input.beats <= MAX_BEATS))
+  if (input.beats !== undefined && !(Number.isInteger(input.beats) && input.beats >= 1))
     throw invalid(`beats must be a whole number from 1 to ${MAX_BEATS}`);
+  if (input.beats !== undefined && input.beats > MAX_BEATS)
+    throw invalid(`the longest clip is ${MAX_BEATS} beats, the longest length tried on the MPC`);
   if (input.copyOf !== undefined && !(typeof input.copyOf.track === "string" && Number.isInteger(input.copyOf.scene)))
     throw invalid("the clip to copy needs a track and a scene");
   if (input.name !== undefined) {
@@ -64,7 +77,7 @@ export function checkShape(input: WriteInput): void {
       throw invalid(`the name must be 1 to ${MAX_NAME} characters without control characters`);
   }
   if (!Array.isArray(input.notes) || input.notes.length === 0) throw invalid("there are no notes");
-  if (input.notes.length > MAX_NOTES) throw invalid(`at most ${MAX_NOTES} notes in one clip`);
+  if (input.notes.length > maxNotes) throw refuse({ code: "tooMany", notes: input.notes.length, max: maxNotes, file });
   checkPitches(input.notes);
 }
 
@@ -209,6 +222,9 @@ function conclude(plan: Plan, answer: CommandAnswer): string {
         });
       case "too-large":
         throw refuse({ code: "invalid", problem: "the answer of the script would be too large" });
+      case "damaged":
+      case "parts":
+        throw refuse({ code: "damaged" });
       case "failed":
         throw refuse({
           code: "failed",
@@ -221,22 +237,39 @@ function conclude(plan: Plan, answer: CommandAnswer): string {
   throw refuse({ code: "state", reason: "script is outdated" });
 }
 
+/** A script that is silent or of another protocol is found after a short wait, before the notes are sent. */
+async function pingBeforeWrite(port: Port, config: Config): Promise<void> {
+  const got = await ping(port, config, smallCommandSeconds(config));
+  if (got.kind === "failed")
+    throw refuse({
+      code: "state",
+      reason: got.reason,
+      ...(got.reason === "script does not answer" && { write: true }),
+    });
+  if (got.version !== PROTOCOL) throw outdated();
+}
+
 /**
- * Writes a clip: one request, and the script checks it against the matrix at the moment of writing. Nothing is
- * repeated: a request without an answer may have been written (008/D17).
+ * Writes a clip: the script checks it against the matrix at the moment of writing. A damaged write is sent again, up
+ * to 3 times; a request without an answer is not repeated, as it may have been written (008/D17).
  */
-export async function writeClip(deps: Deps, input: WriteInput): Promise<string> {
+export async function writeClip(deps: Deps, input: WriteInput, progress?: Progress): Promise<string> {
   const config = loadConfig(deps.env);
   if (config.readOnly) throw refuse({ code: "readOnly" });
-  checkShape(input);
+  checkShape(input, config.maxNotes, configFile(deps.env));
   const plan = planWrite(input);
   let read: { copy: LastCopy | undefined } | undefined;
   const copy = () => (read ??= { copy: lastCopy(deps) }).copy;
   let attempt = attemptFor(undefined, input, copy);
-  const answer = await withPort(deps.midi, config, async (port) => {
+  refuseWhileWriting(deps.midi, "long");
+  // announced before the wait for the port, so that nothing else is let in behind it
+  const long = writeSeconds(config, plan.notes) > config.saveSeconds + 10;
+  const done = announce(deps.midi, { notes: plan.notes, since: deps.now(), long });
+  const answer = await usePort(deps.midi, config, async (port) => {
+    await pingBeforeWrite(port, config);
     const send = () => {
       const notes = (plan.fields.notes as number[][]).map(([, ...rest], i) => [attempt.numbers[i]!, ...rest]);
-      return sendCommand(port, config, "write", { ...plan.fields, types: attempt.types, notes });
+      return sendCommand(port, config, "write", { ...plan.fields, types: attempt.types, notes }, progress);
     };
     const first = await send();
     const type = namedType(first, attempt, input);
@@ -246,7 +279,7 @@ export async function writeClip(deps: Deps, input: WriteInput): Promise<string> 
     const second = await send();
     if (second.kind === "refused" && second.reason === "track-type" && second.type) refuseOldScript(second, attempt);
     return second;
-  });
+  }).finally(done);
   const text = conclude(plan, answer);
   return attempt.remark ? `${text} ${attempt.remark}` : text;
 }
@@ -276,6 +309,7 @@ function namedType(answer: CommandAnswer, attempt: Attempt, input: WriteInput): 
 export async function takeBackClip(deps: Deps): Promise<string> {
   const config = loadConfig(deps.env);
   if (config.readOnly) throw refuse({ code: "readOnly" });
+  refuseWhileWriting(deps.midi, "any");
   const answer = await withPort(deps.midi, config, (port) => sendCommand(port, config, "takeback", {}));
   if (answer.kind === "takenBack")
     return "Taken back: the clip written last is gone and the history is as before. Redo on the MPC brings it back.";

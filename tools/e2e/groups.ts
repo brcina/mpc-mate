@@ -1,14 +1,21 @@
 /** The groups of the end-to-end test: what each does and what has to be in the saved file afterwards (038/D4, 065). */
-import { sendCommand, takeCopy, withPort, type ChannelDeps } from "../../src/channel.ts";
-import { loadConfig } from "../../src/config.ts";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { luaValue, requestText, sendCommand, takeCopy, withPort, type ChannelDeps } from "../../src/channel.ts";
+import { configFile, loadConfig, type Config } from "../../src/config.ts";
 import { FetchFailure, type WriteRefusal } from "../../src/errors.ts";
+import { encodeRequest, MAX_REQUEST_BYTES, type OpenPort, type Port } from "../../src/midi.ts";
 import { PPQ } from "../../src/model.ts";
 import { parseProject } from "../../src/parse.ts";
 import type { Deps } from "../../src/source.ts";
-import { takeBackClip, writeClip, type NoteInput } from "../../src/write.ts";
+import { notesFor, takeBackClip, writeClip, type NoteInput } from "../../src/write.ts";
 import { ssh } from "../../src/ssh.ts";
 import { decodeXpj } from "../../src/xpj.ts";
+import { callTool } from "./client.ts";
 import { clipsOf, difference, expected, type FoundClip } from "./compare.ts";
+import { textOf } from "./crash.ts";
+import type { Times } from "./report.ts";
 
 /** A group that found something else than expected. */
 export class Mismatch extends Error {}
@@ -87,11 +94,23 @@ export interface GroupContext {
   readOnly: Deps;
   /** Has the test project saved and returns the file. */
   save: () => Promise<Buffer>;
+  /** False if the app was restarted: nothing is sent to it then. */
+  alive: () => Promise<boolean>;
   /** One step of tempo, as a change by someone else. */
   change: () => Promise<void>;
   wait: (ms: number) => Promise<void>;
   /** Times for the report: the median of the answers and the time of the two writes. */
-  times: { ping?: number; state?: number; write8?: number; write256?: number };
+  times: {
+    ping?: number;
+    state?: number;
+    write8?: number;
+    write256?: number;
+    write256Long?: number;
+    write256LongAttempts?: number;
+    writeParts?: number;
+    writePartsAttempts?: number;
+    longWrites?: Times["longWrites"];
+  };
   clock: () => number;
 }
 
@@ -181,6 +200,243 @@ async function write(c: GroupContext) {
       clipsOf(await c.save()),
     ),
   );
+}
+
+/** A note in the first and one in the last beat of a clip of this length. */
+const ends = (beats: number): NoteInput[] => [
+  { note: 60, start: 0, length: 0.5, velocity: 100 },
+  { note: 67, start: beats - 1, length: 0.5, velocity: 90 },
+];
+
+/**
+ * Whether a message begins a sending of a write: the write in one message, or the first of its parts. Another attempt
+ * sends it from the start again.
+ */
+export function startsAttempt(message: string): boolean {
+  const cmd = /^return \{ id = "[^"]*", cmd = "(\w+)"/.exec(message)?.[1];
+  return cmd === "write" || (cmd === "part" && /\bk = 1\b/.test(message));
+}
+
+/** The port as it is, with every text that is handed to it shown to `seen`, whichever method sends it. */
+function watched(open: OpenPort, seen: (text: string) => void): OpenPort {
+  return async (waitMs) =>
+    new Proxy(await open(waitMs), {
+      get: (port, key) => {
+        const value: unknown = Reflect.get(port, key);
+        if (typeof value !== "function") return value;
+        return (...args: unknown[]) => {
+          for (const arg of args.flat()) if (typeof arg === "string") seen(arg);
+          return Reflect.apply(value, port, args) as unknown;
+        };
+      },
+    });
+}
+
+/** 20 free slots on tracks that take note numbers, apart from the slots of the other checks of the long clips. */
+const LONG_WRITE_SLOTS: [string, number][] = [
+  ...[5, 6, 7, 8].map((scene): [string, number] => ["Lead", scene]),
+  ...["DrmSynth", "Keygroup 001"].flatMap((track) =>
+    Array.from({ length: 8 }, (_, i): [string, number] => [track, i + 1]),
+  ),
+];
+
+/** The line with the check sum that ends every message of a write (056/D36), computed here apart from the tool. */
+function withSum(id: string, text: string, off = 0): string {
+  const body = `${text}\n`;
+  let sum = 0;
+  for (const b of Buffer.from(body, "utf8")) sum = (sum * 31 + b) % 2147483647;
+  return `${body}--sum ${id} ${sum + off}`;
+}
+
+/** Sends the script what the tool never sends and expects the refusal that ends the exchange (056/AK32). */
+async function refusedRaw(port: Port, config: Config, id: string, message: string, want: string) {
+  const reply = await port.request(id, message, config.answerSeconds * 1000);
+  const got = reply.kind === "answer" ? reply.text.trim() : reply.kind;
+  if (!got.endsWith(`answer ${id} ${want}`)) throw new Mismatch(`expected "${want}", got "${got}"`);
+}
+
+const rawFields = { track: "Lead 2", row: 4, pulses: PPQ, notes: [[60, 0, 0.5, 240]] };
+
+async function wrongSum(c: GroupContext) {
+  const config = loadConfig(c.deps.env);
+  const id = "e2e-damaged";
+  const message = withSum(id, requestText(id, "write", rawFields), 1);
+  await withPort(c.deps.midi, config, (port) => refusedRaw(port, config, id, message, "refused damaged"));
+}
+
+/** A write in three parts, sent without the second. */
+async function missingPart(c: GroupContext) {
+  const config = loadConfig(c.deps.env);
+  const id = "e2e-parts";
+  const text = requestText(id, "write", rawFields);
+  const third = Math.ceil(text.length / 3);
+  const part = (k: number) => {
+    const fields = { k, n: 3, data: text.slice((k - 1) * third, k * third) };
+    return withSum(id, requestText(id, "part", fields));
+  };
+  await withPort(c.deps.midi, config, async (port) => {
+    // the script says nothing before the last part
+    const first = await port.request(id, part(1), 1000);
+    if (first.kind !== "none")
+      throw new Mismatch(`part 1 of 3: expected no answer, got "${first.kind === "answer" ? first.text : first.kind}"`);
+    await refusedRaw(port, config, id, part(3), "refused parts");
+  });
+}
+
+/**
+ * Clips longer than the sequence of the test project, the longest one, and as many notes as one clip takes (056).
+ * Every check runs, whatever the ones before it found; the failures are reported together.
+ */
+async function longClips(c: GroupContext) {
+  // a configuration of its own: what the user has set for `maxNotes` must not count
+  const dirs: string[] = [];
+  const failures: string[] = [];
+  const configured = (maxNotes?: number): GroupContext["deps"] => {
+    let settings: Record<string, unknown> = {};
+    try {
+      settings = JSON.parse(readFileSync(configFile(c.deps.env), "utf8")) as Record<string, unknown>;
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+    }
+    delete settings.maxNotes;
+    const dir = mkdtempSync(join(tmpdir(), "mpc-mate-e2e-"));
+    dirs.push(dir);
+    mkdirSync(join(dir, "mpc-mate"));
+    writeFileSync(join(dir, "mpc-mate", "config.json"), JSON.stringify({ ...settings, maxNotes }));
+    return { ...c.deps, env: { ...c.deps.env, XDG_CONFIG_HOME: dir } };
+  };
+  try {
+    const long = 128;
+    const longest = 40_000;
+    const attempt = async (label: string, run: () => void | Promise<void>) => {
+      try {
+        await run();
+      } catch (err) {
+        failures.push(`${label}: ${textOf(err)}`);
+        if (!(await c.alive())) throw new Mismatch(failures.join("; "));
+      }
+    };
+
+    await attempt("AK2 setup", async () => {
+      const project = parseProject(decodeXpj(await c.save()));
+      const sequence = project.sequences.find((s) => s.index === project.currentSequenceIndex);
+      if (!sequence || sequence.lengthBars * 4 >= long)
+        throw new Mismatch(`the sequence of the test project has to be shorter than ${long} beats, or nothing is proven`);
+    });
+
+    const at = (label: string, track: string, scene: number, beats: number, notes: NoteInput[]) => ({
+      label,
+      input: { track, scene, beats, notes },
+      want: expected(track, scene, notes, beats),
+    });
+    const first = at("AK1", "Lead", 1, long, ends(long));
+    // notes only in the first 32 beats
+    const short = at("AK2", "Lead", 2, long, testNotes(8));
+    const huge = at("AK3", "Lead", 3, longest, ends(longest));
+    const tool = at("AK1 over MCP", "Lead", 4, long, ends(long));
+    const full = at("AK5", "Lead 2", 1, long, testNotes(256));
+    // more than one message: a velocity of 100 is a long number in the request
+    const manyNotes = testNotes(600).map((n) => ({ ...n, velocity: 100 }));
+    const many = at("AK20", "Lead 2", 3, 150, manyNotes);
+
+    for (const x of [first, short, huge])
+      await attempt(`${x.label} write`, async () => void (await writeClip(c.deps, x.input)));
+    await attempt(`${tool.label} write`, async () => {
+      const answer = await callTool(c.deps, "write_clip", tool.input);
+      if (answer.isError) throw new Mismatch(answer.text);
+    });
+    /** `deps` with every sending of a write counted. */
+    const counting = (deps: GroupContext["deps"]) => {
+      const count = { attempts: 0 };
+      const midi = watched(deps.midi, (text) => {
+        if (startsAttempt(text)) count.attempts++;
+      });
+      return { count, deps: { ...deps, midi } };
+    };
+    await attempt("AK5 write", async () => {
+      const t = counting(configured());
+      [c.times.write256Long] = await timed(c.clock, () => writeClip(t.deps, full.input));
+      c.times.write256LongAttempts = t.count.attempts;
+      // the time the tool waits for a write
+      if (c.times.write256Long! > 5000)
+        throw new Mismatch(
+          `256 notes: expected an answer within 5000 ms, it took ${Math.round(c.times.write256Long!)} ms`,
+        );
+    });
+
+    await attempt("AK20 setup", () => {
+      const bytes = encodeRequest(luaValue(notesFor(manyNotes, many.input.beats * PPQ))).length;
+      if (bytes <= MAX_REQUEST_BYTES)
+        throw new Mismatch(`the notes have to be larger than one message, they are ${bytes} bytes, or nothing is proven`);
+    });
+    await attempt("AK20 write", async () => {
+      const t = counting(configured(1024));
+      [c.times.writeParts] = await timed(c.clock, () => writeClip(t.deps, many.input));
+      c.times.writePartsAttempts = t.count.attempts;
+    });
+
+    // nothing of this may end up in a clip: "other slots" sees it
+    await attempt("AK32 check sum", () => wrongSum(c));
+    await attempt("AK32 parts", () => missingPart(c));
+
+    // every write starts a quarter beat later than the one before, so that no two clips are alike
+    const repeated = LONG_WRITE_SLOTS.map(([track, scene], i) =>
+      at(`AK33 #${i + 1}`, track, scene, Math.ceil((1024 + i) / 4), testNotes(1024, i)),
+    );
+    c.times.longWrites = [];
+    for (const x of repeated)
+      await attempt(`${x.label} write`, async () => {
+        const t = counting(configured(1024));
+        const started = c.clock();
+        let done = false;
+        try {
+          await writeClip(t.deps, x.input);
+          done = true;
+        } finally {
+          const slot = `${x.want.track}, scene ${x.want.scene}`;
+          c.times.longWrites!.push({ slot, ms: c.clock() - started, attempts: t.count.attempts, done });
+        }
+        if (t.count.attempts === 0)
+          throw new Mismatch("written, but no attempt was seen at the port: they cannot be counted");
+      });
+
+    const all = [first, short, huge, tool, full, many, ...repeated];
+    let before: FoundClip[] | undefined;
+    await attempt("saving", async () => {
+      before = clipsOf(await c.save());
+    });
+    const slot = (x: FoundClip) => `${x.track},${x.scene}`;
+    for (const x of all)
+      await attempt(x.label, () => {
+        if (!before) throw new Mismatch("not compared, there is no saved file");
+        check(
+          difference(
+            [x.want],
+            before.filter((found) => slot(found) === slot(x.want)),
+          ),
+        );
+      });
+    await attempt("other slots", () => {
+      const asked = new Set(all.map((x) => slot(x.want)));
+      check(difference([], before?.filter((found) => !asked.has(slot(found))) ?? []));
+    });
+
+    await attempt("AK6 refusal", async () => {
+      const deps = configured();
+      const answer = await callTool(deps, "write_clip", at("AK6", "Lead 2", 2, long, testNotes(257)).input);
+      if (!answer.isError) throw new Mismatch("257 notes: expected a refusal, but it was done");
+      const missing = ["maxNotes", "256", configFile(deps.env)].filter((part) => !answer.text.includes(part));
+      if (missing.length)
+        throw new Mismatch(`257 notes: expected the answer to name ${missing.join(", ")}, got: ${answer.text}`);
+    });
+    await attempt("AK6 unchanged", async () => {
+      if (!before) throw new Mismatch("not compared, there is no saved file");
+      check(difference(before, clipsOf(await c.save())));
+    });
+  } finally {
+    for (const dir of dirs) rmSync(dir, { recursive: true, force: true });
+  }
+  if (failures.length) throw new Mismatch(failures.join("; "));
 }
 
 /** One clip on each type that "Write" does not have, all of different lengths (048). */
@@ -455,6 +711,7 @@ async function scriptInterface(c: GroupContext) {
 /** The groups after Install, each on the freshly loaded test project. */
 export const GROUPS: { name: string; run: (c: GroupContext) => Promise<void> }[] = [
   { name: "Write", run: write },
+  { name: "Long clips", run: longClips },
   { name: "Track types", run: trackTypes },
   { name: "Copy", run: copy },
   { name: "Refuse", run: refuse },

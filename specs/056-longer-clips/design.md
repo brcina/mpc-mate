@@ -121,7 +121,7 @@ less exposed.`
 - The script keeps `{ id, n, pieces }`. `k = 1` starts anew; another id, `n` or a `k` that is not the next one drops everything and answers `refused parts`. Any other
   command and `OnUnload` drop it too. Before the last part there is no answer. With the last, the text is read by `parse_request`'s loader, must be a `write` with the
   same id, and goes to `handle`.
-- The tool sends the parts in one `withPort`, each on a newly opened output (below). Each part has 5 s to go out; between two parts it reads the port and gives up the event loop once. The waiting time
+- The tool sends the parts in one `withPort`, each on a newly opened output (below). Each part has 5 s to go out; between two parts it pauses for 20 ms, in which it reads the port (without the pause the MPC lost parts: 400 and more sent back to back never arrived whole, with 20 ms 15 of 15 sendings of 200 and 800 parts did; [requirements](requirements.md)). The waiting time
   starts after the last part. A part that does not go out counts as `late`, as for one message today.
 - A write that is sent again, for another track type (048) or after damage (D37), is cut again.
 
@@ -133,8 +133,8 @@ less exposed.`
 - After the open, the owner of output 0 must be this process. Else (another program holds it for a moment while it tries for the port) the output is closed and
   opened again every few ms, until the deadline of the send; then it counts as `late`.
 - `closeSync` blocks the event loop while the buffer empties, a few ms for a message of 3900 bytes (not measured).
-- **Assumed, not tried** (D39): both sides opened one by one are the first port; parts back to back arrive although nothing waits for the MPC. The end-to-end run
-  (AK33) shows it.
+- **Assumed, not tried** (D39): both sides opened one by one are the first port; parts arrive although nothing waits for the MPC. The end-to-end run
+  (AK33) shows it. Measured since: parts back to back do not all arrive, so there is a pause of 20 ms between two (above).
 
 ### Waiting and progress (D28, D31)
 
@@ -142,7 +142,7 @@ less exposed.`
 - `writeClip(deps, input, report?)`; `mcp.ts` passes `report` only if the call has `_meta.progressToken`, and sends `notifications/progress` with a counter as
   `progress` (rising over all sends, of 048 and after damage), no `total`, and the text as `message`. A failed notification is ignored.
 - Texts: `sent part 3 of 12` (only if there are parts); then every 5 s after the last part or the one message:
-  `waiting for the MPC: about 35 s passed, about 61 s expected` (expected: 15 ms per note). The timer is cleared with the answer, the end of the wait or an error.
+  `waiting for the MPC: about 35 s passed, about 61 s expected` (expected: 15 ms per note, at least 1 s). The timer is cleared with the answer, the end of the wait or an error.
 
 ### A second command during a write (D32, D34)
 

@@ -105,7 +105,7 @@ function setup(
     script: true,
     ...over,
   };
-  const midi = fakeMidi((r) => (r.cmd === "state" ? world.state : r.cmd === "ping" ? "pong 4" : world.save));
+  const midi = fakeMidi((r) => (r.cmd === "state" ? world.state : r.cmd === "ping" ? "pong 5" : world.save));
   const deps: Deps = {
     env: tempEnv({}, config),
     midi: midi.midi,

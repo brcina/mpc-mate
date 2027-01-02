@@ -7,6 +7,8 @@ export type CopyName = string;
 export type WriteRefusal =
   | { code: "readOnly" }
   | { code: "invalid"; problem: string }
+  /** More notes than "maxNotes" of the config file `file`. */
+  | { code: "tooMany"; notes: number; max: number; file: string }
   | { code: "trackUnknown"; track: string; known: string[] }
   | { code: "sceneUnknown"; scene: number; scenes: number }
   | { code: "occupied"; track: string; scene: number; free: number[]; ours: boolean }
@@ -14,7 +16,10 @@ export type WriteRefusal =
   | { code: "padsNeeded"; track: string; type: "Drum" | "CV"; copy?: CopyName }
   | { code: "noPads"; track: string; type: "Keygroup" | "Plugin" | "MIDI" | "CV"; copy?: CopyName }
   | { code: "sourceMissing"; track: string; scene: number }
-  | { code: "state"; reason: NoCopy }
+  /** `write`: the ping before a write got no answer. */
+  | { code: "state"; reason: NoCopy; write?: boolean }
+  /** The request arrived changed or incomplete in every attempt. */
+  | { code: "damaged" }
   /** The command was taken but not answered in time: it may have run. */
   | { code: "late"; takeBack?: boolean }
   | { code: "failed"; rolledBack: boolean; detail?: string }
@@ -36,6 +41,8 @@ export type FetchError =
   | { kind: "openNotFound"; name: string }
   /** The USB cable is not plugged in: no MPC among the sound cards (035). */
   | { kind: "noCable" }
+  /** A write of this process runs, so the command was not carried out. */
+  | { kind: "writing"; running: string }
   | { kind: "noPermission" }
   | { kind: "portBusy"; pid?: number }
   /** The file that says who holds the port cannot be read, so the tool cannot tell whether the port is its own. */

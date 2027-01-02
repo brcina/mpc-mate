@@ -16,6 +16,8 @@ import {
   type Device,
   type MidiEnv,
 } from "../src/midi.ts";
+import { writeClip } from "../src/write.ts";
+import { tempEnv } from "./helpers.ts";
 
 const PID = 4242;
 
@@ -73,16 +75,26 @@ function setup(owner: number | undefined = PID) {
   const { proc, hold } = fakeProc({ 0: "HDA Intel PCH", 3: "MPC Live III MIDI 1" }, owner);
   const device = new FakeDevice();
   const opened: string[] = [];
+  const events: string[] = [];
   const env: MidiEnv = {
     proc,
     dev: "/fake/dev/snd",
     pid: PID,
-    openDevice: (path) => {
+    openDevice: (path, side) => {
       opened.push(path);
-      return device;
+      if (side === "in") return { read: (b) => device.read(b), write: () => 0, close: () => device.close() };
+      events.push("open out");
+      return {
+        read: () => 0,
+        write: (data) => {
+          events.push("write");
+          return device.write(data);
+        },
+        close: () => void events.push("close out"),
+      };
     },
   };
-  return { env, device, opened, hold };
+  return { env, device, opened, events, hold };
 }
 
 const failure = async (p: Promise<unknown>): Promise<FetchError> => {
@@ -99,7 +111,7 @@ test("035/D1: the port is found by the name of the sound card, not by its number
   const { env, opened } = setup();
   assert.equal(findCard(env.proc), 3);
   await openPort(env, 100);
-  assert.deepEqual(opened, ["/fake/dev/snd/midiC3D0"]);
+  assert.deepEqual(opened, ["/fake/dev/snd/midiC3D0", "/fake/dev/snd/midiC3D0"]);
   // another MPC model counts too; the first one found is used
   const other = fakeProc({ 1: "Keystation", 2: "MPC X MIDI 1", 5: "MPC Live III MIDI 1" });
   assert.equal(findCard(other.proc), 2);
@@ -179,18 +191,16 @@ test("035: a request is one message with nothing in it that breaks Lua", async (
   assert.equal(encodeRequest("é"), "%C3%A9");
 });
 
-test("035: a request over 16 KB is not sent, and the size is named", async () => {
+test("056: a message over 3900 bytes, frame included, is not sent, and the size is named", async () => {
   const { env, device } = setup();
   const port = await openPort(env, 100);
-  const text = `return { id = "big", notes = "${"x".repeat(MAX_REQUEST_BYTES)}" }`;
-  const error = await failure(port.request("big", text, 1000));
-  assert.equal(error.kind, "requestTooLarge");
-  assert.ok(error.kind === "requestTooLarge" && error.bytes > MAX_REQUEST_BYTES && error.limit === MAX_REQUEST_BYTES);
-  assert.deepEqual(device.written, []);
-  // exactly 16 KB of the encoded body is allowed
-  const fits = `${"x".repeat(MAX_REQUEST_BYTES - 40)}`;
+  const error = await failure(port.request("big", "x".repeat(MAX_REQUEST_BYTES - 3), 1000));
+  assert.deepEqual(error, { kind: "requestTooLarge", bytes: MAX_REQUEST_BYTES + 1, limit: MAX_REQUEST_BYTES });
+  assert.equal(device.written.length, 0);
   device.reply = (m) => answer(`answer ${idOf(m)} ok`);
-  assert.equal((await port.request("fits", `id = "fits"${fits}`, 1000)).kind, "answer");
+  const fits = `id = "fits"`.padEnd(MAX_REQUEST_BYTES - 4, "x");
+  assert.equal((await port.request("fits", fits, 1000)).kind, "answer");
+  assert.equal(device.written[0]!.length, 3900);
 });
 
 test("035: an answer of several parts is put together, also over 4096 bytes", async () => {
@@ -299,13 +309,14 @@ test("035: the device file of the real default reads and writes without blocking
   const dir = mkdtempSync(join(tmpdir(), "mpc-mate-dev-"));
   const file = join(dir, "midiC9D0");
   writeFileSync(file, "");
-  const device = fileDevice(file);
-  const buffer = Buffer.alloc(16);
-  assert.equal(device.read(buffer), 0, "nothing yet is 0, not a wait");
-  assert.equal(device.write(Buffer.from([1, 2, 3])), 3);
-  device.close();
+  const input = fileDevice(file, "in");
+  assert.equal(input.read(Buffer.alloc(16)), 0, "nothing yet is 0, not a wait");
+  input.close();
+  const output = fileDevice(file, "out");
+  assert.equal(output.write(Buffer.from([1, 2, 3])), 3);
+  output.close();
   assert.deepEqual([...readFileSync(file)], [1, 2, 3]);
-  assert.throws(() => fileDevice(join(dir, "missing")), { code: "ENOENT" });
+  assert.throws(() => fileDevice(join(dir, "missing"), "in"), { code: "ENOENT" });
 });
 
 test("035: commands of one program take turns, though the owner check cannot tell them apart", async () => {
@@ -383,12 +394,12 @@ test("035: the message of a busy port also names our own earlier command", () =>
   for (const target of ["cli", "mcp"] as const) {
     assert.equal(
       describeError({ kind: "portBusy", pid: 777 }, target).message,
-      "Another program, or another command of mpc-mate, is still using the USB MIDI port of the MPC (pid 777).",
+      "Another program, or another command of mpc-mate, is still using the USB MIDI port of the MPC (pid 777). A large write may hold it for many minutes; nothing was sent. Try again later instead of writing again.",
     );
   }
   assert.match(
     describeError({ kind: "portBusy" }, "cli").message,
-    /^Another program, or another command of mpc-mate, is still using the USB MIDI port of the MPC\.$/,
+    /^Another program, or another command of mpc-mate, is still using the USB MIDI port of the MPC\. A large write/,
   );
 });
 
@@ -417,10 +428,10 @@ test("035: a /proc file that cannot be read fails at once with its own cause, an
   const { env, device } = setup();
   const file = join(env.proc, "card3", "midi0");
   const open = env.openDevice;
-  env.openDevice = (path) => {
-    rmSync(file);
+  env.openDevice = (path, side) => {
+    rmSync(file, { recursive: true, force: true });
     mkdirSync(file); // reading a folder: EISDIR
-    return open(path);
+    return open(path, side);
   };
   const started = Date.now();
   assert.deepEqual(await failure(openPort(env, 5000)), { kind: "portUnreadable", path: file, problem: "EISDIR" });
@@ -430,4 +441,152 @@ test("035: a /proc file that cannot be read fails at once with its own cause, an
     describeError({ kind: "portUnreadable", path: file, problem: "EISDIR" }, "cli").message,
     /Cannot read .*EISDIR/,
   );
+});
+
+test("056: every message goes out on a newly opened output; the input stays open until the port is closed", async () => {
+  const { env, device, events } = setup();
+  const port = await openPort(env, 100);
+  events.length = 0;
+  device.reply = (m) => (m.includes("three") ? answer("answer a ok") : []);
+  assert.equal((await port.request("a", ["one", "two", "three"], 1000)).kind, "answer");
+  const each = ["close out", "open out", "write"];
+  assert.deepEqual(events, [...each, ...each, ...each]);
+  assert.equal(device.closed, false);
+  port.close();
+  assert.equal(device.closed, true);
+});
+
+test("056/AK27: the port says after each message which one of how many it has sent", async () => {
+  const { env, device } = setup();
+  const port = await openPort(env, 100);
+  device.reply = (m) => (m.includes("two") ? answer("answer a ok") : []);
+  const said: string[] = [];
+  await port.request("a", ["one", "two"], 1000, undefined, (k, n) => said.push(`${k} of ${n}`));
+  assert.deepEqual(said, ["1 of 2", "2 of 2"]);
+});
+
+test("056/AK19: between two messages of a request there is a pause, or the MPC loses some of many", async () => {
+  const { env, device } = setup();
+  const port = await openPort(env, 100);
+  const at: number[] = [];
+  device.reply = (m) => {
+    at.push(performance.now());
+    return m.includes("three") ? answer("answer a ok") : [];
+  };
+  await port.request("a", ["one", "two", "three"], 1000);
+  const gaps = at.slice(1).map((t, i) => t - at[i]!);
+  assert.equal(gaps.length, 2);
+  // a timer may fire a millisecond early
+  assert.ok(
+    gaps.every((ms) => ms >= 19),
+    `gaps of ${gaps.map((ms) => ms.toFixed(1)).join(", ")} ms`,
+  );
+});
+
+test("056: the first answer stops the sending of parts", async () => {
+  const { env, device } = setup();
+  const port = await openPort(env, 100);
+  device.reply = () => answer("answer a refused parts");
+  const reply = await port.request("a", ["one", "two", "three"], 1000);
+  assert.deepEqual(reply, { kind: "answer", text: "answer a refused parts" });
+  assert.equal(device.written.length, 1);
+});
+
+test("056: an output that is not the first is opened again; after the deadline the send is late", async () => {
+  const { env, device, hold } = setup();
+  const port = await openPort(env, 100);
+  hold(3, 999);
+  setTimeout(() => hold(3, PID), 30);
+  device.reply = () => answer("answer a ok");
+  assert.equal((await port.request("a", "x", 1000)).kind, "answer");
+  assert.equal(device.written.length, 1);
+  hold(3, 999);
+  assert.deepEqual(await port.request("b", "x", 50), { kind: "none" });
+  assert.equal(device.written.length, 1, "nothing is written to a port that is not ours");
+});
+
+test("056: an answer that comes later than 5 s is taken when the wait is longer", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  const { env, device } = setup();
+  const port = await openPort(env, 100);
+  let reply: unknown;
+  void port.request("a", "x", 30_000).then((r) => (reply = r));
+  for (let ms = 0; ms < 8000; ms += 2) {
+    t.mock.timers.tick(2);
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+  assert.equal(reply, undefined);
+  device.incoming.push(...answer("answer a ok")[0]!);
+  for (let i = 0; i < 5 && !reply; i++) {
+    t.mock.timers.tick(2);
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+  assert.deepEqual(reply, { kind: "answer", text: "answer a ok" });
+});
+
+test("056/AK29: a write while the port is held is refused with the added text; the holder's answer is not touched", async () => {
+  const { env, device } = setup();
+  const holder = await openPort(env, 100);
+  const held = holder.request("a", "x", 2000);
+  const deps = {
+    env: tempEnv({}, { maxNotes: 5 }),
+    midi: () => openPort(env, 50),
+    now: () => new Date(),
+    run: async () => assert.fail("no SSH call"),
+  };
+  const clip = { track: "Lead", scene: 1, beats: 4, notes: [{ note: 60, start: 0, length: 1, velocity: 100 }] };
+  const error = await failure(writeClip(deps, clip));
+  assert.match(describeError(error, "cli").message, /nothing was sent\. Try again later instead of writing again\./);
+  assert.equal(device.written.length, 1, "only the holder has written");
+  device.incoming.push(...answer("answer a ok")[0]!);
+  assert.deepEqual(await held, { kind: "answer", text: "answer a ok" });
+});
+
+/** Lets `ms` of mocked time pass, 2 ms at a time. */
+async function pass(t: { mock: { timers: { tick(ms: number): void } } }, ms: number) {
+  for (let passed = 0; passed < ms; passed += 2) {
+    t.mock.timers.tick(2);
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+}
+
+test("056/AK26: the wait for a write in parts starts after the last part", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  const { env, device } = setup();
+  const port = await openPort(env, 100);
+  let reply: unknown;
+  void port.request("a", ["one", "two"], 30_000).then((r) => (reply = r));
+  await pass(t, 8000);
+  assert.equal(device.written.length, 2);
+  assert.equal(reply, undefined);
+  device.incoming.push(...answer("answer a ok")[0]!);
+  await pass(t, 10);
+  assert.deepEqual(reply, { kind: "answer", text: "answer a ok" });
+});
+
+test("056/AK26: each part has 5 s to go out, however long the wait for the answer is", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  const { env, device } = setup();
+  const port = await openPort(env, 100);
+  device.write = () => 0;
+  let reply: unknown;
+  void port.request("a", ["one", "two"], 30_000).then((r) => (reply = r));
+  await pass(t, 4900);
+  assert.equal(reply, undefined);
+  await pass(t, 200);
+  assert.deepEqual(reply, { kind: "none" });
+});
+
+test("035: a port of which another program holds only one side is busy", async () => {
+  for (const [input, output] of [
+    [777, PID],
+    [PID, 777],
+  ]) {
+    const { env } = setup();
+    writeFileSync(
+      join(env.proc, "card3", "midi0"),
+      `MPC\n\nOutput 0\n  Owner PID    : ${output}\nInput 0\n  Owner PID    : ${input}\n`,
+    );
+    assert.deepEqual(await failure(openPort(env, 50)), { kind: "portBusy", pid: 777 });
+  }
 });

@@ -145,7 +145,7 @@ with the defaults more than 2600 notes.
 - The undo history of the MPC holds 512 steps and every note is one: a large write pushes the user's own steps out (D20).
 - Until [066](../066-take-back-full-history/requirements.md) is built, `take_back_clip` may take back only a part of a write that filled the history, or nothing: the clip stays
   with some or all of its notes, the answer says that it is still there, and it is deleted by hand (D24, D29; read in the code, not tried).
-- The MPC is blocked while it writes, about 6 ms per note at least.
+- The MPC is blocked while it writes, about 3 to 15 ms per note.
 - If the tool is ended during a write, or the answer does not come in time, the port is free although the MPC may still be writing: look at the matrix before the next
   command (D34).
 - How long `take_back_clip` takes after a write of more than 256 notes is not measured; it waits as today.
@@ -168,54 +168,93 @@ all `e2e` criteria are in its group "Long clips". Numbers that are missing belon
 
 Length:
 
-- [ ] **AK1** A clip of 128 beats with a note in the first and one in the last beat: clip end and loop end are at 128 beats, both notes are there (E1; D1) · e2e.
-- [ ] **AK2** A clip of 128 beats with notes only in the first 32, in a sequence that is shorter: clip end and loop end are at 128 beats (E1; D2) · e2e.
-- [ ] **AK3** A clip of 40 000 beats is written as asked (E1; D1) · e2e, as AK1.
-- [ ] **AK4** A length the MPC does not take: the answer names the MPC as the reason; the slot is empty and all other clips are as before (E2; D4) · `npm test` with a
+- [x] **AK1** A clip of 128 beats with a note in the first and one in the last beat: clip end and loop end are at 128 beats, both notes are there (E1; D1) · e2e.
+- [x] **AK2** A clip of 128 beats with notes only in the first 32, in a sequence that is shorter: clip end and loop end are at 128 beats (E1; D2) · e2e.
+- [x] **AK3** A clip of 40 000 beats is written as asked (E1; D1) · e2e, as AK1.
+- [x] **AK4** A length the MPC does not take: the answer names the MPC as the reason; the slot is empty and all other clips are as before (E2; D4) · `npm test` with a
       simulated MPC that raises an error, as the real one gives no occasion (T1).
-- [ ] **AK5** A clip of 128 beats with 256 notes (over SysEx): all are in the copy and the answer came within 5 s (E1) · e2e, the time is in the report.
-- [ ] **AK6** One note more than `maxNotes`, with the default setting: refused, the answer names the key, 256 and the configuration file; the project is unchanged (E2; D25) · e2e.
-- [ ] **AK7** 0 beats, 1.5 beats, 40 001 beats and a note that ends after beat 128 of a clip of 128 beats are refused, and nothing is sent; for 40 001 the
+- [x] **AK5** A clip of 128 beats with 256 notes (over SysEx): all are in the copy and the answer came within 5 s (E1) · e2e, the time is in the report.
+- [x] **AK6** One note more than `maxNotes`, with the default setting: refused, the answer names the key, 256 and the configuration file; the project is unchanged (E2; D25) · e2e.
+- [x] **AK7** 0 beats, 1.5 beats, 40 001 beats and a note that ends after beat 128 of a clip of 128 beats are refused, and nothing is sent; for 40 001 the
       answer names 40 000 as the longest length tried on the MPC (E1, E2; D1, D4) · `npm test`. The script refuses 40 001 beats too · `npm test` with a simulated MPC.
-- [ ] **AK8** No text for the assistant or the user names 64 beats as the longest clip, 256 notes as a fixed limit, or says that every write takes well under a second;
+- [x] **AK8** No text for the assistant or the user names 64 beats as the longest clip, 256 notes as a fixed limit, or says that every write takes well under a second;
       they name `maxNotes`; none promises that every write can be taken back (E1, E2) · `npm test` for the tool description and the help; usage, setup and the limits there are read in the review.
-- [ ] **AK9** A script and a tool of different protocol numbers: the answer says that the script is outdated, not that the request is malformed; nothing
+- [x] **AK9** A script and a tool of different protocol numbers: the answer says that the script is outdated, not that the request is malformed; nothing
       is written; the same for a request in parts: no part is sent (D5, D35) · `npm test` with a simulated MPC.
 
 Number of notes:
 
-- [ ] **AK19** A request larger than one message arrives in parts and the script writes only after the last, also with 65 536 notes; with a part missing before the last, out
+- [x] **AK19** A request larger than one message arrives in parts and the script writes only after the last, also with 65 536 notes; with a part missing before the last, out
       of place or of another request nothing is written from it and the script says so; without the last part nothing is written and the answer is "no answer in time"; the next
       request is not affected (E3; D27, D34) · `npm test` with a simulated MPC.
-- [ ] **AK32** A write, in one message or in parts, with a byte changed or dropped, or a part missing before the last: the script writes nothing from it; the tool sends
+- [x] **AK32** A write, in one message or in parts, with a byte changed or dropped, or a part missing before the last: the script writes nothing from it; the tool sends
       again and the notes are written once, as asked; damaged three times: the answer says so and that nothing was changed; no answer in time is not sent again.
       A message that leaves no readable id gets no answer, like a lost last part (AK19) (E3; D36, D37) · `npm test` with a simulated MPC. A wrong sum and a missing
       part, sent straight to the script: refused, no clip · e2e.
-- [ ] **AK20** With `maxNotes` above their number, notes whose request is larger than one message: all are in the copy, the answer is not "late" (E3, E4; D27, D28) ·
+- [x] **AK20** With `maxNotes` above their number, notes whose request is larger than one message: all are in the copy, the answer is not "late" (E3, E4; D27, D28) ·
       e2e, the time is in the report.
-- [ ] **AK33** Many long writes arrive unchanged: 20 writes of 1024 notes in a row, each into a slot of its own, with notes that differ in start, length and velocity:
+- [x] **AK33** Many long writes arrive unchanged: 20 writes of 1024 notes in a row, each into a slot of its own, with notes that differ in start, length and velocity:
       every note is in the copy as sent (E3; D38) · e2e, the report names for each write the time until its answer and the number of attempts.
-- [ ] **AK25** `maxNotes`: as many notes as the setting are sent, one more is refused with nothing sent; with `copyOf` only the added notes count; 0, 1.5, 65 537 and a
+- [x] **AK25** `maxNotes`: as many notes as the setting are sent, one more is refused with nothing sent; with `copyOf` only the added notes count; 0, 1.5, 65 537 and a
       text are reported as a wrong configuration; the script refuses more than 65 536, the same number as in the tool (E2; D26) · `npm test`.
-- [ ] **AK26** The time the tool waits is that of D28: an answer that comes within it is taken, also later than 5 s (E4) · `npm test` with a simulated MPC.
-- [ ] **AK31** A script that does not answer and a write of any size, also one in parts: the answer comes after the wait of a small request, says that the script does
+- [x] **AK26** The time the tool waits is that of D28: an answer that comes within it is taken, also later than 5 s (E4) · `npm test` with a simulated MPC.
+- [x] **AK31** A script that does not answer and a write of any size, also one in parts: the answer comes after the wait of a small request, says that the script does
       not answer and that nothing was changed; no write and no part is sent (E4; D35) · `npm test` with a simulated MPC.
-- [ ] **AK27** A write in n parts whose answer comes late, with a client that asks for progress: "part 1 of n" to "part n of n" in order, then about every 5 s the time passed
+- [x] **AK27** A write in n parts whose answer comes late, with a client that asks for progress: "part 1 of n" to "part n of n" in order, then about every 5 s the time passed
       and the time expected (15 ms per note), with a value that only rises, nothing after the answer; with a client that does not ask, no notification and the same
       answer (E4; D31) · `npm test` with a simulated MPC. What Claude Code shows of it is not checked (D33).
 
 A second command:
 
-- [ ] **AK28** While a long write runs in the MCP server: `write_clip`, `take_back_clip` and `get_current_state` are refused at once with the answer of D32, nothing
+- [x] **AK28** While a long write runs in the MCP server: `write_clip`, `take_back_clip` and `get_current_state` are refused at once with the answer of D32, nothing
       of them is sent, and the write ends with the same answer as without them. `take_back_clip` is refused like this during a short write too; a second `write_clip`
       during a short one is carried out after it. The same while the long write still waits for the port. A reading tool with a copy that may be used again answers from
       it and, where it names the current state, says that a write is running (E4; D32, D34) · `npm test` with a simulated MPC.
-- [ ] **AK29** While another program holds the port longer than the wait: the command is refused with the added text, and the holder's write ends as without it
+- [x] **AK29** While another program holds the port longer than the wait: the command is refused with the added text, and the holder's write ends as without it
       (E4; D32) · `npm test` with a simulated MPC.
-- [ ] **AK30** `script remove --restart` while the port is in use: the script stays and the app is not restarted; without a cable, or with a port that cannot be opened for another reason, both happen as before (E4; D32) ·
+- [x] **AK30** `script remove --restart` while the port is in use: the script stays and the app is not restarted; without a cable, or with a port that cannot be opened for another reason, both happen as before (E4; D32) ·
       `npm test`.
 
 ## Outcome
 
-_After the build: for each expectation the proof or "not verified", findings, deviations. The length: build of 2027-01-01 on the branch, its outcome and
-AI review (`review.md`) are there._
+_After the build: for each expectation the proof or "not verified", findings, deviations._
+
+### The length
+
+Build of 2027-01-01, script 4665679a; AI review in [review.md](review.md). `npm test`: 752 pass. On the MPC only the group "Long clips" ran (with "Install"): it passes.
+
+- **E1** Met for the length: AK1 to AK3 and AK5 on the MPC, compared by the saved copy, AK1 also over `write_clip` as an MCP client. 256 notes into a clip of
+  128 beats were answered after 433 ms.
+- **E2** Met as far as it can be shown for the length: a longer clip is refused with the longest length tried (AK7, `npm test`); an error of the MPC leaves no clip
+  and is named (AK4, simulated MPC only, as the real one gives no occasion).
+- **Not verified:** how a clip of this length looks on the screen and plays; an error of the real MPC for a length.
+- **After the review:** its five findings are fixed on the branch. The texts now say "256 notes: up to about 3" seconds. The script has changed since the run on
+  the MPC, in a comment only, so its id is another.
+- **Way back** ([design.md](design.md), not tried before): the tool of the branch installed the script of `develop` (89b6f55b); the reload was accepted and
+  `ping` and `state` of `develop` answer again. It works.
+
+### The number of notes
+
+Build of 2027-01-02, script 342bd25a, protocol 5. `npm test`: 778 pass; typecheck, format and links green. On the MPC (2027-01-02) the whole end-to-end test ran
+once: nine of ten groups passed, "Screen" failed (below). After the pause between messages (below) "Screen" and "Long clips" ran again and pass.
+
+- **E2** Met: one note more than `maxNotes` is refused with the key, 256 and the file, on the MPC (AK6); the setting and the texts: AK8, AK25, `npm test`.
+- **E3** Met up to what was run on the MPC: 600 notes in parts (AK20) and 20 writes of 1024 notes, every note compared with the saved copy (AK33), each at the
+  first attempt; a wrong check sum and a missing part write nothing (AK32, e2e). Also 65 536 notes: `npm test` only (AK19).
+- **E4** Met: waiting time, progress and second command: AK26 to AK31, `npm test`.
+- **Times:** 256 notes into a clip of 128 beats 1175 ms, 600 notes 2285 ms, 1024 notes 3.1 to 7.3 s.
+- **Check sum** ([design](design.md#testing), stage 1; pings and unfinished writes only, nothing written): one message of 3888 bytes took 50.6 ms with the sum
+  and 48.2 ms without (median of 50; about 2 ms, close to the noise). 800 parts take 17 s to send, nearly all of it the pause, and the script keeps up.
+- **Found by that measurement and fixed:** parts sent back to back are lost on the MPC. 100 and 200 parts arrived whole in most runs, 400 and 800 never; the
+  script refused them and wrote nothing, but a write that large could not work. With 20 ms between two messages 15 of 15 sendings of 200 and 800 parts arrived;
+  5 ms was too little (2 of 3). The test failed before the fix.
+- **"Screen" failure:** not from 056 as far as it can be told. The group relies on what the MPC remembers of its screen: Main Mode had the tab "Arrangement"
+  selected and Track Settings was scrolled down. With the track tab selected and the list at the top the group passes, its code being that of `develop`. The first
+  failure (the menu did not open at the first tap) is the one already known ([BACKLOG](../../BACKLOG.md#the-first-tap-on-the-menu-button-sometimes-has-no-effect))
+  and did not come again.
+- **Pictures** of "Screen", looked at on 2027-01-02: the four strips are readable as Drums, DrmSynth, Lead and Lead 2: yes. The strip picture shows "Lead 2"
+  alone: yes. Its fader is clearly lower than that of "Lead": yes.
+- **Not verified:** a write of 65 536 notes by the real script on the MPC; a message changed on the way (cannot be provoked); what Claude Code shows of the
+  progress (D33); usage and setup texts of AK8 were searched by the builder and are still to be read in the AI review.
+- **Deviation:** the unit tests of stages 1 and 2 were not seen failing before the code; those of stages 3 and 4 and of the fix were.
+- **After the reviews of the stages:** their fixes also rearranged `tools/e2e/groups.ts`; no group ran on the MPC after that.

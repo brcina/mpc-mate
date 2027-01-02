@@ -53,13 +53,18 @@ Optional configuration in `~/.config/mpc-mate/config.json`; every key has a defa
 | `connectTimeoutSeconds` | `5`                       | SSH connect timeout                               |
 | `copyMaxAgeSeconds`     | `30`                      | How long a copy is used again; `0` saves always   |
 | `readOnly`              | `false`                   | Read the open project from its file (no copy)     |
+| `maxNotes`              | `256`                     | Most notes in one write, 1 to 65 536              |
 | `answerSeconds`         | `2`                       | Wait for the answer of the script over USB MIDI   |
 | `saveSeconds`           | `60`                      | Wait for the save of the copy; also the port wait |
 | `reloadSeconds`         | `30`                      | Wait for `ready` after a reload or restart        |
 | `sshSeconds`            | `30`                      | Limit for every SSH call                          |
 | `sshKeepSeconds`        | `60`                      | How long the shared SSH connection stays open     |
 
-Writing and taking back a clip wait at least 5 s, also with a lower `answerSeconds`: the MPC takes a few seconds for many notes.
+Writing and taking back a clip wait at least 5 s, also with a lower `answerSeconds`; a write waits 25 ms more for each note.
+
+Above a few hundred notes in one write ([limits in usage](usage.md#writing-clips)): the MPC is blocked while it writes,
+your undo steps are pushed out, and taking the write back is not promised. Claude Code gives up a call after 30 minutes
+without answer or progress; the longest write tried takes about 17 minutes.
 
 Projects are searched in `Projects/` on every mounted drive and in `/nvme/MPC Documents`. The tool reads
 only when a command runs (no polling). It writes with `script install` and `script remove`, and reading the open

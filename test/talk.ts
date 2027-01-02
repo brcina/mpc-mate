@@ -12,7 +12,7 @@ const open = "/media/a/Projects/Berlin-35.xpj";
 const now = Math.floor(Date.now() / 1000);
 
 const midi = fakeMidi((r) => {
-  if (r.cmd === "ping") return "pong 4";
+  if (r.cmd === "ping") return "pong 5";
   if (r.cmd === "state") return "refused outdated";
   if (r.cmd !== "write") return "saved";
   appendFileSync(process.env.TALK_LOG!, `${r.text}\n`);

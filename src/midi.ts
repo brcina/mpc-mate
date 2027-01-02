@@ -2,8 +2,20 @@
 import { closeSync, constants, openSync, readdirSync, readFileSync, readSync, writeSync } from "node:fs";
 import { FetchFailure } from "./errors.ts";
 
-/** The most a request may hold, as sent (percent-encoded); what 039 tried. */
-export const MAX_REQUEST_BYTES = 16384;
+/**
+ * The most a message may hold, frame included: longer ones arrived with changed bytes, most likely from the 4096-byte
+ * ALSA ring of the computer (056, T11).
+ */
+export const MAX_REQUEST_BYTES = 3900;
+/** How long one part of a request may take to go out. */
+const PART_SEND_MS = 5000;
+/**
+ * Between two messages of one request. Sent back to back on one open port, some of many were lost: 800 parts never
+ * arrived whole, with 20 ms they did (056, measured on the device). Where they were lost is not known.
+ */
+const PART_PAUSE_MS = 20;
+/** The frame of a message: `F0`, manufacturer, kind and `F7`. */
+const FRAME_BYTES = 4;
 
 /** The two letters after the manufacturer id: a request to the script, an answer from it. */
 export const REQUEST = 0x71;
@@ -20,6 +32,8 @@ export interface Device {
   close(): void;
 }
 
+export type Side = "in" | "out";
+
 export interface MidiEnv {
   /** `/proc/asound`: the sound cards and who holds their ports. */
   proc: string;
@@ -27,12 +41,13 @@ export interface MidiEnv {
   dev: string;
   /** This process, for the owner check. */
   pid: number;
-  openDevice: (path: string) => Device;
+  /** One side of the port; ALSA gives the input and the output of the MPC each on their own. */
+  openDevice: (path: string, side: Side) => Device;
 }
 
 /** The device file as the kernel gives it: non-blocking, so that "nothing yet" is a result and not a wait. */
-export function fileDevice(path: string): Device {
-  const fd = openSync(path, constants.O_RDWR | constants.O_NONBLOCK);
+export function fileDevice(path: string, side: Side): Device {
+  const fd = openSync(path, (side === "in" ? constants.O_RDONLY : constants.O_WRONLY) | constants.O_NONBLOCK);
   const codeOf = (err: unknown) => (err as NodeJS.ErrnoException).code;
   return {
     read(into) {
@@ -65,12 +80,16 @@ export const REAL_MIDI_ENV: MidiEnv = {
 /** What came back for a request: the text of the answer, nothing, or a part of it. */
 export type Reply = { kind: "answer"; text: string } | { kind: "none" } | { kind: "cut" };
 
+export type Sent = (k: number, n: number) => void;
+
 export interface Port {
   /**
    * Sends the request and waits for the message that carries `answer <id> …`; other answers are dropped. `kind` is the
-   * letter of the message: another script listens for its own.
+   * letter of the message: another script listens for its own. Several texts are the parts of one request: they go out
+   * one after another until an answer comes, and the wait starts after the last. `sent` is told after each which one of
+   * how many has gone.
    */
-  request(id: string, text: string, timeoutMs: number, kind?: number): Promise<Reply>;
+  request(id: string, text: string | string[], timeoutMs: number, kind?: number, sent?: Sent): Promise<Reply>;
   /** Waits for a message that was not asked for (`ready`) and that `match` accepts. */
   waitFor(match: (text: string) => boolean, timeoutMs: number): Promise<string | undefined>;
   /** Throws away what lies in the port: a message from before is not an answer to what comes next. */
@@ -93,11 +112,14 @@ export function encodeRequest(text: string): string {
   return out;
 }
 
+/** How many bytes the message of a text has, frame included. */
+export const messageBytes = (text: string): number => encodeRequest(text).length + FRAME_BYTES;
+
 /** The whole message for a request, or a refusal that names the size. Nothing is written here. */
 export function requestMessage(text: string, kind: number = REQUEST): Buffer {
   const body = encodeRequest(text);
-  if (body.length > MAX_REQUEST_BYTES)
-    throw new FetchFailure({ kind: "requestTooLarge", bytes: body.length, limit: MAX_REQUEST_BYTES });
+  const bytes = body.length + FRAME_BYTES;
+  if (bytes > MAX_REQUEST_BYTES) throw new FetchFailure({ kind: "requestTooLarge", bytes, limit: MAX_REQUEST_BYTES });
   return Buffer.concat([Buffer.from([0xf0, MANUFACTURER, kind]), Buffer.from(body, "latin1"), Buffer.from([0xf7])]);
 }
 
@@ -185,11 +207,22 @@ class MidiPort implements Port {
   private inbox: string[] = [];
   private readonly chunk = Buffer.alloc(4096);
 
-  private readonly device: Device;
+  /** Held open for as long as the port is: it takes the answers and keeps other programs out. */
+  private readonly input: Device;
+  /** Opened anew for each message, so that none carries more than one. */
+  private output: Device | undefined;
+  private readonly openOutput: (deadline: number) => Promise<Device | undefined>;
   private readonly release: () => void;
 
-  constructor(device: Device, release: () => void) {
-    this.device = device;
+  constructor(
+    input: Device,
+    output: Device,
+    openOutput: (deadline: number) => Promise<Device | undefined>,
+    release: () => void,
+  ) {
+    this.input = input;
+    this.output = output;
+    this.openOutput = openOutput;
     this.release = release;
   }
 
@@ -211,7 +244,7 @@ class MidiPort implements Port {
 
   /** Reads what is there once; true if anything was read. */
   private poll(): boolean {
-    const n = this.guard(() => this.device.read(this.chunk));
+    const n = this.guard(() => this.input.read(this.chunk));
     if (n <= 0) return false;
     for (const message of this.reader.push(this.chunk.subarray(0, n))) {
       const text = this.assembler.push(message);
@@ -224,11 +257,25 @@ class MidiPort implements Port {
     return true;
   }
 
-  /** False when the device did not take the whole message before the deadline: a send timeout, not a missing cable. */
+  /** Closing returns when the computer has sent what the output held. */
+  private closeOutput(): void {
+    try {
+      this.output?.close();
+    } catch {
+      // a device that is gone is noticed when it is opened again
+    }
+    this.output = undefined;
+  }
+
+  /** False when the message did not go out before the deadline: a send timeout, not a missing cable. */
   private async send(message: Buffer, deadline: number): Promise<boolean> {
+    this.closeOutput();
+    const output = await this.openOutput(deadline);
+    if (!output) return false;
+    this.output = output;
     let sent = 0;
     while (sent < message.length) {
-      const n = this.guard(() => this.device.write(message.subarray(sent)));
+      const n = this.guard(() => output.write(message.subarray(sent)));
       sent += n;
       if (n === 0) {
         if (Date.now() > deadline) return false;
@@ -238,20 +285,37 @@ class MidiPort implements Port {
     return true;
   }
 
-  async request(id: string, text: string, timeoutMs: number, kind?: number): Promise<Reply> {
-    const message = requestMessage(text, kind);
+  /** The answer to `id` if it is there; an answer to another request is dropped, what was not asked for stays. */
+  private answerTo(id: string): Reply | undefined {
+    const index = this.inbox.findIndex((t) => isAnswerTo(t, id));
+    const mine = index < 0 ? undefined : this.inbox[index];
+    this.inbox = this.inbox.filter((t, i) => i !== index && !isAnswer(t));
+    return mine === undefined ? undefined : { kind: "answer", text: mine };
+  }
+
+  async request(id: string, text: string | string[], timeoutMs: number, kind?: number, sent?: Sent): Promise<Reply> {
+    const messages = (typeof text === "string" ? [text] : text).map((t) => requestMessage(t, kind));
+    const several = messages.length > 1;
     // what is lying there is from before: another program's answer, or one that came too late
     this.drain();
-    const deadline = Date.now() + timeoutMs;
-    // a message that did not go out is as good as no answer; part of it may have gone, so the caller says "late"
-    if (!(await this.send(message, deadline))) return { kind: "none" };
+    let deadline = 0;
+    for (const [i, message] of messages.entries()) {
+      if (i > 0) {
+        await sleep(PART_PAUSE_MS);
+        for (let n = 0; n < 100 && this.poll(); n++);
+        const early = this.answerTo(id);
+        if (early) return early;
+      }
+      deadline = Date.now() + (several ? PART_SEND_MS : timeoutMs);
+      // a message that did not go out is as good as no answer; part of it may have gone, so the caller says "late"
+      if (!(await this.send(message, deadline))) return { kind: "none" };
+      sent?.(i + 1, messages.length);
+    }
+    if (several) deadline = Date.now() + timeoutMs;
     for (;;) {
       this.poll();
-      const index = this.inbox.findIndex((t) => isAnswerTo(t, id));
-      const mine = index < 0 ? undefined : this.inbox[index];
-      // an answer to another request is dropped; what was not asked for stays for `waitFor`
-      this.inbox = this.inbox.filter((t, i) => i !== index && !isAnswer(t));
-      if (mine !== undefined) return { kind: "answer", text: mine };
+      const answer = this.answerTo(id);
+      if (answer) return answer;
       if (Date.now() >= deadline) return this.assembler.incomplete ? { kind: "cut" } : { kind: "none" };
       await sleep(2);
     }
@@ -275,7 +339,8 @@ class MidiPort implements Port {
     if (this.closed) return;
     this.closed = true;
     try {
-      this.device.close();
+      this.closeOutput();
+      this.input.close();
     } catch {
       // closing a device that is gone is no problem
     } finally {
@@ -379,46 +444,94 @@ export async function openPort(env: MidiEnv, waitMs: number): Promise<Port> {
   }
 }
 
+/** Who holds the first port; without this file nobody can tell, so that fails at once with its reason. */
+function owners(procFile: string): { output?: number; input?: number } {
+  try {
+    return portOwners(readFileSync(procFile, "utf8"));
+  } catch (err) {
+    throw procFailure(err, procFile);
+  }
+}
+
+/** One side of the port; undefined when the kernel says it is busy. */
+function openSide(env: MidiEnv, path: string, side: Side): Device | undefined {
+  try {
+    return env.openDevice(path, side);
+  } catch (err) {
+    const failure = openFailure(err);
+    if (failure === undefined) throw err;
+    if (failure !== "busy") throw failure;
+    return undefined;
+  }
+}
+
+const closeQuietly = (device: Device | undefined) => {
+  try {
+    device?.close();
+  } catch {
+    // already gone
+  }
+};
+
+/**
+ * A new output that is the first one: another program may hold it for a moment while it tries for the port. Undefined
+ * when it was not had by the deadline.
+ */
+async function ownedOutput(
+  env: MidiEnv,
+  path: string,
+  procFile: string,
+  deadline: number,
+): Promise<Device | undefined> {
+  for (;;) {
+    // no `await` between open and check, see `openFirst`
+    const device = openSide(env, path, "out");
+    let mine = false;
+    try {
+      mine = device !== undefined && owners(procFile).output === env.pid;
+    } finally {
+      if (!mine) closeQuietly(device);
+    }
+    if (mine) return device;
+    if (Date.now() >= deadline) return undefined;
+    await sleep(3);
+  }
+}
+
 async function openFirst(env: MidiEnv, card: number, deadline: number, release: () => void): Promise<Port> {
   const path = `${env.dev}/midiC${card}D0`;
   const procFile = `${env.proc}/card${card}/midi0`;
   let holder: number | undefined;
   for (;;) {
-    let device: Device | undefined;
+    let input: Device | undefined;
+    let output: Device | undefined;
+    let held: { output?: number; input?: number } = {};
     try {
-      // this open must stay synchronous: ALSA stores the id of the calling thread as the owner, and the check below
+      // these opens must stay synchronous: ALSA stores the id of the calling thread as the owner, and the check below
       // compares it with the process id (an `await` between open and check could move us to another thread)
-      device = env.openDevice(path);
+      input = openSide(env, path, "in");
+      output = openSide(env, path, "out");
+      held = owners(procFile);
     } catch (err) {
-      const failure = openFailure(err);
-      if (failure === undefined) throw err;
-      if (failure !== "busy") throw failure;
+      closeQuietly(input);
+      closeQuietly(output);
+      throw err;
     }
-    let owners: { output?: number; input?: number } = {};
-    try {
-      owners = portOwners(readFileSync(procFile, "utf8"));
-    } catch (err) {
-      // without this file nobody can tell whose the port is: fail now, with the reason, not after the whole wait
-      device?.close();
-      throw procFailure(err, procFile);
-    }
-    if (device && owners.output === env.pid && owners.input === env.pid) {
-      const port = new MidiPort(device, release);
+    if (input && output && held.output === env.pid && held.input === env.pid) {
+      const port = new MidiPort(input, output, (by) => ownedOutput(env, path, procFile, by), release);
       try {
         port.drain();
       } catch (err) {
-        // the device would stay open for as long as this process runs
-        try {
-          device.close();
-        } catch {
-          // already gone
-        }
+        // the devices would stay open for as long as this process runs
+        closeQuietly(input);
+        closeQuietly(output);
         throw err;
       }
       return port;
     }
-    device?.close();
-    holder = [owners.output, owners.input].find((p) => p !== undefined && p !== env.pid) ?? holder;
+    closeQuietly(input);
+    closeQuietly(output);
+    holder = [held.output, held.input].find((p) => p !== undefined && p !== env.pid) ?? holder;
     if (Date.now() >= deadline)
       throw new FetchFailure({ kind: "portBusy", ...(holder !== undefined && { pid: holder }) });
     await sleep(100);

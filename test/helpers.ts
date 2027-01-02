@@ -75,6 +75,8 @@ export interface ScriptRequest {
   fields: Record<string, unknown>;
   text: string;
   timeoutMs: number;
+  /** The messages as the port got them. */
+  messages: string[];
 }
 
 /** Reads a Lua table of numbers, strings, booleans and tables, as `luaValue` writes it. */
@@ -136,36 +138,99 @@ export type ScriptReply =
   /** The words after `answer <id>`. */
   string | { words: string; state?: string } | { reply: "none" | "cut" } | { throws: FetchError };
 
+/** The sum the script expects at the end of a message of a write. */
+export function lineSum(text: string): number {
+  let sum = 0;
+  for (const b of Buffer.from(text, "utf8")) sum = (sum * 31 + b) % 2147483647;
+  return sum;
+}
+
+/** What the script makes of one message: a request to carry out, a refusal, or nothing yet (a part). */
+export type ScriptRead = { text: string; fields: Record<string, unknown> } | { refused: string } | undefined;
+
+/** Reads messages as the script does: checks the line of the sum and puts the parts together. */
+export function scriptReader(): (message: string) => ScriptRead {
+  let parts: { id: unknown; n: number; data: string[] } | undefined;
+  const parse = (text: string) => parseLua(text.replace(/^return /, "")) as Record<string, unknown>;
+  return (message) => {
+    const line = /^([\s\S]*\n)--sum ([\w-]+) (\d+)$/.exec(message);
+    if (line && lineSum(line[1]!) !== Number(line[3])) {
+      parts = undefined;
+      return { refused: "damaged" };
+    }
+    const text = line ? line[1]!.slice(0, -1) : message;
+    const fields = parse(text);
+    if (!line && (fields.cmd === "write" || fields.cmd === "part")) return { refused: "damaged" };
+    if (fields.cmd !== "part") {
+      parts = undefined;
+      return { text, fields };
+    }
+    const k = Number(fields.k);
+    if (k === 1) parts = { id: fields.id, n: Number(fields.n), data: [] };
+    if (!parts || parts.id !== fields.id || parts.n !== Number(fields.n) || k !== parts.data.length + 1) {
+      parts = undefined;
+      return { refused: "parts" };
+    }
+    parts.data.push(String(fields.data));
+    if (k < parts.n) return undefined;
+    const whole = parts.data.join("");
+    parts = undefined;
+    return { text: whole, fields: parse(whole) };
+  };
+}
+
 /**
  * A made-up port with a made-up script behind it: `script` sees every request and says what comes back. Nothing
  * touches a real device. `ready` are the messages the script sends on its own (`waitFor`).
  */
 export function fakeMidi(
-  script: (request: ScriptRequest) => ScriptReply = () => ({ reply: "none" }),
-  options: { ready?: string[]; openError?: FetchError; onDrain?: () => void } = {},
+  /** May answer later: a promise holds the request back. */
+  script: (request: ScriptRequest) => ScriptReply | Promise<ScriptReply> = () => ({ reply: "none" }),
+  /** `ping`: the script answers the ping with these words, without asking `script` and without noting a request. */
+  options: {
+    ready?: string[];
+    openError?: FetchError;
+    onDrain?: () => void;
+    ping?: ScriptReply;
+    takeTurns?: boolean;
+  } = {},
 ) {
   const requests: ScriptRequest[] = [];
+  const pings: ScriptRequest[] = [];
+  const read = scriptReader();
   const state = {
     opened: [] as number[],
     closed: 0,
     drained: 0,
     ready: [...(options.ready ?? [])],
     waited: [] as number[],
+    pings,
   };
   let closed = false;
   const port: Port = {
-    async request(id, text, timeoutMs): Promise<Reply> {
-      const fields = parseLua(text.replace(/^return /, "")) as Record<string, unknown>;
+    async request(id, text, timeoutMs, _kind, sent): Promise<Reply> {
+      const messages = typeof text === "string" ? [text] : text;
+      let got: ScriptRead;
+      for (const [i, message] of messages.entries()) {
+        got = read(message);
+        sent?.(i + 1, messages.length);
+        if (got) break;
+      }
+      if (!got) return { kind: "none" };
+      if ("refused" in got) return { kind: "answer", text: `answer ${id} refused ${got.refused}` };
+      const { fields } = got;
       const request: ScriptRequest = {
         id,
         cmd: String(fields.cmd),
         protocol: Number(fields.protocol),
         fields,
-        text,
+        text: got.text,
         timeoutMs,
+        messages,
       };
-      requests.push(request);
-      const reply = script(request);
+      const own = request.cmd === "ping" ? options.ping : undefined;
+      (own === undefined ? requests : pings).push(request);
+      const reply = own ?? (await script(request));
       if (typeof reply === "object" && "throws" in reply) throw new FetchFailure(reply.throws);
       if (typeof reply === "object" && "reply" in reply) return { kind: reply.reply };
       const { words, state: line } = typeof reply === "string" ? { words: reply, state: undefined } : reply;
@@ -186,10 +251,17 @@ export function fakeMidi(
       closed = true;
     },
   };
+  // with `takeTurns` a second caller waits until the port is closed, as with the real one
+  let turn = Promise.resolve();
   const midi: OpenPort = async (waitMs) => {
     if (options.openError) throw new FetchFailure(options.openError);
     state.opened.push(waitMs);
-    return port;
+    if (!options.takeTurns) return port;
+    const before = turn;
+    let release!: () => void;
+    turn = new Promise<void>((resolve) => (release = resolve));
+    await before;
+    return { ...port, close: () => (port.close(), release()) };
   };
   return { midi, requests, state };
 }

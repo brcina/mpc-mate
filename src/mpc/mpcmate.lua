@@ -1,19 +1,20 @@
 -- mpc-mate: takes a command the computer sends as SysEx over USB MIDI, runs it once and answers the same way.
---   request: 7D 71 <percent-encoded text>   return { id = "1", cmd = "ping" | "save" | "write" | "takeback" | "reload" | "state", protocol = 4, ... }
+--   request: 7D 71 <percent-encoded text>   return { id = "1", cmd = "ping" | "save" | "write" | "takeback" | "reload" | "state", protocol = 5, ... }
 --   answer:  7D 61 <k> <n> <text>           part k of n; the text has the lines `state <id> …` (state only) and `answer <id> …`
 -- `write` makes a clip with notes in an empty slot of the track with the given name. `reload` switches "Unverified
 -- Controller Scripts" off and on, so that the app loads the files of the script again (and those of every other
 -- unsigned script). `state` says what is selected and what the MPC does.
 -- What happens is also printed to the journal (`journalctl -u acvs`), for debugging; the tool does not read it.
 
-local VERSION = 4 -- of the protocol between this script and the tool
+local VERSION = 5 -- of the protocol between this script and the tool
 local BUILD_ID = "dev" -- the build puts a short hash of this source here; `ready` names it (037/D7)
 -- The one setting this script ever writes, and only to reload itself (037/D3).
 local RELOAD_KEY = "Enhancements.UnverifiedControllerScripts"
 local COPY = "/nvme/mpc-mate/copy.xpj" -- the only file the script ever writes, by way of Save; on the SSD, not in memory
 local TAG = "[mpc-mate] "
 
-local MAX_NOTES = 256 -- a guess until the time of a write is measured on the device (008, open points)
+local MAX_NOTES = 65536 -- the tool sets the limit the user has; this one only protects the script
+local MAX_BEATS = 40000 -- the longest length tried on the MPC (056/D1); the tool has the same number
 local TRACK_NAME_BASE = 0 -- what GetTrackName takes for the first column: not yet measured (008, open points)
 
 -- Messages: manufacturer id 7D (non-commercial), then a letter for the kind. The device cuts a message after 4096 bytes
@@ -26,6 +27,7 @@ local MAX_PARTS = 127
 
 local reload_pending = false -- set by the command `reload`, done by HandleTimer after the answer is sent
 local record = nil -- the last write, for taking it back: { column, row, before, after, events }
+local parts = nil -- of a request that comes in parts: its id, their number and the pieces so far
 
 -- One line in the journal of the MPC (`journalctl -u acvs`). The journal stamps every line with its time itself, and a
 -- script has no `os`, so there is no clock to read here.
@@ -55,17 +57,40 @@ local function valid_id(id)
   return type(id) == "string" and id:match("^[%w-]+$") ~= nil
 end
 
--- A message to the script holds the bytes of the text as %XX where they would break the message (the app pastes it into
--- Lua source text). Decoded, it is data only: no names to call.
-local function parse_request(chars)
-  if type(chars) ~= "string" or chars:sub(1, 2) ~= MANUFACTURER .. REQUEST then return nil end
-  local text = chars:sub(3):gsub("%%(%x%x)", function(hex) return string.char(tonumber(hex, 16)) end)
+local function evaluate(text)
   local chunk = load(text, "request", "t", {})
   if not chunk then return nil end
   local ok, request = pcall(chunk)
   if not ok or type(request) ~= "table" then return nil end
   if not valid_id(request.id) then return nil end
   return request
+end
+
+local function checksum(text)
+  local sum = 0
+  for i = 1, #text do sum = (sum * 31 + text:byte(i)) % 2147483647 end
+  return sum
+end
+
+-- A message to the script holds the bytes of the text as %XX where they would break the message (the app pastes it into
+-- Lua source text). Decoded, it is data only: no names to call. A write and each of its parts end with a line
+-- `--sum <id> <sum>`, which is compared before anything is read. Returns the request, or the ids to refuse and why.
+local function parse_request(chars)
+  if type(chars) ~= "string" or chars:sub(1, 2) ~= MANUFACTURER .. REQUEST then return nil end
+  local text = chars:sub(3):gsub("%%(%x%x)", function(hex) return string.char(tonumber(hex, 16)) end)
+  local first = text:match('^return { id = "([%w-]+)"')
+  local body, id, sum = text:match("^(.*\n)%-%-sum ([%w-]+) (%d+)$")
+  if body and (checksum(body) ~= tonumber(sum) or (first and first ~= id)) then
+    return nil, { id, first ~= id and first or nil }, "damaged"
+  end
+  local request = evaluate(text)
+  if body then return request end
+  -- no line that fits: a write and a part must have one, and a damaged one must not switch the check off
+  local cmd = request and request.cmd or text:match('^return { id = "[%w-]+", cmd = "(%a+)"')
+  if cmd ~= "write" and cmd ~= "part" then return request end
+  local protocol
+  if request then protocol = request.protocol else protocol = tonumber(text:match("protocol = (%d+)")) end
+  return nil, { request and request.id or first }, (protocol and protocol ~= VERSION) and "outdated" or "damaged"
 end
 
 -- Sends text to the tool as one message or in parts. Nothing is lost when the port is not there: the tool times out.
@@ -114,7 +139,7 @@ local function well_formed(r)
   end
   if r.from ~= nil then
     if type(r.from) ~= "table" or type(r.from.track) ~= "string" or not whole(r.from.row) then return false end
-  elseif not (whole(r.pulses) and r.pulses >= 960 and r.pulses <= 61440) then -- 1 to 64 beats
+  elseif not (whole(r.pulses) and r.pulses >= 960 and r.pulses <= MAX_BEATS * 960) then
     return false
   end
   if type(r.notes) ~= "table" or #r.notes < 1 or #r.notes > MAX_NOTES then return false end
@@ -400,6 +425,29 @@ local function answer_to(request)
   return "refused outdated" -- a command of a later tool
 end
 
+local function refuse(id, reason)
+  log("answer " .. id .. " refused " .. reason)
+  send("answer " .. id .. " refused " .. reason)
+end
+
+-- A request too long for one message comes as the pieces of its text. Returns the request after the last of them.
+local function take_part(r)
+  local collected = parts
+  parts = nil
+  if r.protocol ~= VERSION then return refuse(r.id, "outdated") end
+  if not (whole(r.k) and whole(r.n) and r.k >= 1 and r.k <= r.n and type(r.data) == "string") then return refuse(r.id, "parts") end
+  if r.k == 1 then collected = { id = r.id, n = r.n } end
+  if not collected or collected.id ~= r.id or collected.n ~= r.n or r.k ~= #collected + 1 then return refuse(r.id, "parts") end
+  collected[r.k] = r.data
+  if r.k < r.n then
+    parts = collected
+    return nil
+  end
+  local request = evaluate(table.concat(collected))
+  if not request or request.cmd ~= "write" or request.id ~= r.id then return refuse(r.id, "parts") end
+  return request
+end
+
 -- Takes one command, runs it once and answers it. The state is read before the command runs, as that may change what is
 -- selected, and goes out in the same message, before the answer.
 local function handle(request)
@@ -422,8 +470,20 @@ local function handle(request)
 end
 
 function mpcmate.HandleMIDISysex(chars)
-  local ok, request = pcall(parse_request, chars)
-  if not ok or not request then return end
+  local ok, request, ids, reason = pcall(parse_request, chars)
+  if not ok then return end
+  if ids then
+    parts = nil
+    for _, id in ipairs(ids) do refuse(id, reason) end
+    return
+  end
+  if not request then return end
+  if request.cmd == "part" then
+    request = take_part(request)
+    if not request then return end
+  else
+    parts = nil
+  end
   handle(request)
 end
 
@@ -452,6 +512,7 @@ function mpcmate.OnUnload()
   pcall(function() mpcmate.mappings.script.SetHandleSysex(false) end)
   mpcmate.timer.Stop()
   record = nil
+  parts = nil
   reload_pending = false
   log("script unloaded")
 end

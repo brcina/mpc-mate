@@ -107,21 +107,32 @@ quarter notes from the start of the clip, velocity 1 to 127. On a drum track a n
 - Which note a pad has, comes from the copy of the song read last, whichever song that is: read the song again after
   changing its pad note map or the type of a CV track. Without such a copy the usual layout is used (drum kit
   A01 = note 36, CV A01 = note 0), and the answer says so. It also names pads that have no sound.
-- 1 to 64 beats (`--beats`, whole numbers). A new clip is checked against its length: every note starts and ends inside it. A copy (`--copy-of`) has a length the tool does not know, so notes after its end are not heard.
-- Only while the MPC stands still (no playback, recording or dialog); a write needs no copy and takes well under a second.
+- 1 to 40 000 beats (`--beats`, whole numbers; 40 000 is the longest length tried on the MPC). A new clip is checked against its length: every note starts and ends inside it. A copy (`--copy-of`) has a length the tool does not know, so notes after its end are not heard.
+- Only while the MPC stands still (no playback, recording or dialog); a write needs no copy.
+- At most `maxNotes` notes in one write ([config](setup.md), default 256, up to 65 536); with `--copy-of` only the added
+  notes count. A write with many notes takes seconds or longer and blocks the MPC, about 3 to 15 ms per note. The tool
+  waits 25 ms per note on top of the usual wait: look at the matrix before the next command if it was ended early or no
+  answer came in time, as the MPC may still be writing.
+- While it runs, the assistant's client is told which part has been sent and then every 5 s how long the MPC has been
+  waited for, if it asks for progress.
+- The undo history of the MPC holds 512 steps and every note is one: a large write pushes your own steps out.
 - The selection on the MPC is put back afterwards; the view may switch.
 - `take-back` removes the last write in one step, but only when nothing else happened since (no Undo, no other change,
   no restart of the app); otherwise undo it by hand on the MPC. It is best effort, see
-  [008/D15](../specs/008-write-notes/requirements.md).
+  [008/D15](../specs/008-write-notes/requirements.md). After a write of several hundred notes taking back is not
+  promised: it may take back only a part or nothing; the clip then stays, the answer says so, and you delete it by hand.
 - Not in the [read-only mode](#read-only-mode).
 
-The script on the MPC has to be the current one (protocol 4): install it again after an update of mpc-mate (`npm run install-script`).
+The script on the MPC has to be the current one (protocol 5): install it again after an update of mpc-mate (`npm run install-script`).
 
 ## USB cable
 
 State, write, saving the copy and reload go over the USB cable (MIDI), not over SSH. Needs **Linux**, the cable to the
 MPC and the user in the `audio` group. One command runs at a time: a second one waits for the port (up to the save time
-plus 10 seconds), then says that another program holds it. Two MPCs on one computer are not supported. Without the
+plus 10 seconds), then says that another program holds it: a large write may hold it for many minutes, so try again
+later instead of writing again. While a long write runs in the MCP server (more than about 2600 notes), the server
+refuses every other command for the MPC at once (reading still answers from a young copy), and `take_back_clip` during any write. `script remove --restart` does
+nothing while the port is in use. Two MPCs on one computer are not supported. Without the
 cable the commands say so; reading saved projects over SSH still works. While the MPC records, an answer may take
 longer than `answerSeconds` (not measured).
 

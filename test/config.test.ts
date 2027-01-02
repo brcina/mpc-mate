@@ -39,6 +39,7 @@ test("003/D13: keys are read, the rest keeps defaults", () => {
       extraProjectDirs: ["/x/y"],
       connectTimeoutSeconds: 5,
       copyMaxAgeSeconds: 30,
+      maxNotes: 256,
       readOnly: false,
       answerSeconds: 2,
       saveSeconds: 60,
@@ -107,5 +108,16 @@ test("035: a time limit is at most a day, and the message names the cap", () => 
   for (const key of ["answerSeconds", "saveSeconds", "reloadSeconds", "sshSeconds", "sshKeepSeconds"]) {
     assert.equal(loadConfig(withConfig(JSON.stringify({ [key]: 86400 })))[key as "answerSeconds"], 86400);
     assert.match(problem(withConfig(JSON.stringify({ [key]: 86401 })))!.problem, new RegExp(`"${key}" must be .*86400`));
+  }
+});
+
+test("056/AK25: maxNotes is a whole number from 1 to 65 536, 256 if not given", () => {
+  assert.equal(loadConfig(tempEnv({}, null)).maxNotes, 256);
+  for (const good of [1, 65_536]) assert.equal(loadConfig(tempEnv({}, { maxNotes: good })).maxNotes, good);
+  for (const bad of [0, 1.5, 65_537, "300"]) {
+    assert.throws(
+      () => loadConfig(tempEnv({}, { maxNotes: bad })),
+      (e: unknown) => e instanceof FetchFailure && e.error.kind === "config" && e.error.problem.includes('"maxNotes"'),
+    );
   }
 });

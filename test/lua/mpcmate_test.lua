@@ -131,7 +131,7 @@ local function encode(text) return (text:gsub("[^%w]", function(c) return string
 local function request(text) mpcmate.HandleMIDISysex("\x7D\x71" .. encode(text)) end
 
 local function send(id, cmd, protocol)
-  request(string.format('return { id = "%s", cmd = "%s", protocol = %d }', id, cmd, protocol or 4))
+  request(string.format('return { id = "%s", cmd = "%s", protocol = %d }', id, cmd, protocol or 5))
 end
 
 local function count(text)
@@ -142,10 +142,10 @@ end
 local function check(name, ok) assert(ok, name .. "\n" .. table.concat(lines, "\n")); real_print("ok  " .. name) end
 
 start()
-check("says that it is ready, in the journal and over MIDI", count("script 4 ready dev") == 1 and messages()[1] == "ready 4 dev" and sysex == true)
+check("says that it is ready, in the journal and over MIDI", count("script 5 ready dev") == 1 and messages()[1] == "ready 5 dev" and sysex == true)
 check("without a command nothing is answered", #lines == 1 and #sent == 1)
 send("a", "ping")
-check("ping is taken and answered once", count("taken a") == 1 and count("answer a pong 4") == 1 and said("a") == "answer a pong 4")
+check("ping is taken and answered once", count("taken a") == 1 and count("answer a pong 5") == 1 and said("a") == "answer a pong 5")
 
 send("b", "save")
 check("save goes to the one place", said("b") == "answer b saved" and #saved == 1 and saved[1] == "/nvme/mpc-mate/copy.xpj")
@@ -170,15 +170,15 @@ check("another protocol and unknown commands are refused",
   and said("h") == "answer h refused outdated") -- protocol 1 saved to /tmp, the first build
 
 start()
-for _, text in ipairs({ "return {", "os.exit(1)", "return { id = 5 }", 'return { id = "a b", cmd = "save" }', 'return { id = "x", cmd = "save", protocol = 4, n = os.exit(1) }' }) do
+for _, text in ipairs({ "return {", "os.exit(1)", "return { id = 5 }", 'return { id = "a b", cmd = "save" }', 'return { id = "x", cmd = "save", protocol = 5, n = os.exit(1) }' }) do
   request(text)
 end
-mpcmate.HandleMIDISysex("\x7D\x71%ZZ"); mpcmate.HandleMIDISysex("\x7D\x72return { id = 'a', cmd = 'ping', protocol = 4 }"); mpcmate.HandleMIDISysex(nil)
+mpcmate.HandleMIDISysex("\x7D\x71%ZZ"); mpcmate.HandleMIDISysex("\x7D\x72return { id = 'a', cmd = 'ping', protocol = 5 }"); mpcmate.HandleMIDISysex(nil)
 check("a message that is no command does nothing, and nothing can be called from it", #saved == 0 and #lines == 1 and #sent == 1)
 
 -- a raw text, as the tool sends it: only the bytes that could break Lua are encoded
-mpcmate.HandleMIDISysex('\x7D\x71return { id = "raw1", cmd = "ping", protocol = 4 } -- 100%25')
-check("a text with spaces and a %XX is read as it stands", said("raw1") == "answer raw1 pong 4")
+mpcmate.HandleMIDISysex('\x7D\x71return { id = "raw1", cmd = "ping", protocol = 5 } -- 100%25')
+check("a text with spaces and a %XX is read as it stands", said("raw1") == "answer raw1 pong 5")
 
 -- 008: writing clips ------------------------------------------------------------------------------------------------
 
@@ -192,9 +192,18 @@ local function lit(v)
 end
 
 local notes = { { 60, 0, 0.25, 240 }, { 64, 960, 0.5, 480 }, { 67, 1920, 1.0, 960 } }
+local function sum_of(text)
+  local sum = 0
+  for i = 1, #text do sum = (sum * 31 + text:byte(i)) % 2147483647 end
+  return sum
+end
+-- A message of a write as the tool sends it: the text and the line of its sum.
+local function summed(id, text) return text .. "\n--sum " .. id .. " " .. sum_of(text .. "\n") end
 local function command(id, fields)
-  fields.id, fields.protocol = id, fields.protocol or 4
-  request("return " .. lit(fields))
+  fields.id, fields.protocol = id, fields.protocol or 5
+  local text = "return " .. lit(fields)
+  if fields.cmd == "write" or fields.cmd == "part" then text = summed(id, text) end
+  request(text)
 end
 local function write(id, extra)
   local r = { cmd = "write", row = 2, track = "Lead", pulses = 7680, name = "Idea", notes = notes }
@@ -255,12 +264,16 @@ for i, bad in ipairs({ { { 128, 0, 0.5, 10 } }, { { 60, 0, 0, 10 } }, { { 60, 0,
 end
 start(); write("p1", { protocol = 2 })
 check("another protocol is refused", answered("p1", "refused outdated") and #dev.calls == 0)
-for i, bad in ipairs({ { pulses = 959 }, { pulses = 61441 }, { pulses = 960.5 }, { row = "2" }, { track = 5 }, { name = 5 } }) do
+for i, bad in ipairs({ { pulses = 959 }, { pulses = 38400001 }, { pulses = 960.5 }, { row = "2" }, { track = 5 }, { name = 5 } }) do
   start(); write("v" .. i, bad)
   check("a request that is not well formed is refused " .. i, answered("v" .. i, "refused invalid") and #dev.calls == 0)
 end
-start(); write("v9", { pulses = 960 }); write("v10", { pulses = 61440, row = 3 })
-check("1 and 64 beats are written", answered("v9", "written") and answered("v10", "written") and dev.clips["3,3"].stop == 61440)
+start(); write("v9", { pulses = 960 }); write("v10", { pulses = 38400000, row = 3 })
+check("1 and 40000 beats are written", answered("v9", "written") and answered("v10", "written") and dev.clips["3,3"].stop == 38400000)
+start(); write("v11", { pulses = 40001 * 960 })
+check("40001 beats are refused without a call to the MPC", answered("v11", "refused invalid") and #dev.calls == 0)
+start(); write("v12", { pulses = 128 * 960, protocol = 4 })
+check("128 beats of a tool of protocol 4 are outdated, not invalid", answered("v12", "refused outdated") and #dev.calls == 0)
 
 start(); dev.clips["3,1"] = { events = { "a", "b" }, name = "Lead 1", stop = 7680 }
 write("c1", { track = "Lead 2", row = 1, pulses = false, from = { row = 1, track = "Lead" }, name = "Copy" })
@@ -303,6 +316,13 @@ check("the target is checked before the source", answered("c7", "refused occupie
 start(); dev.fail.CreateNoteEvent = true; write("f1")
 check("a failure in the middle goes back to the state before", answered("f1", "refused failed rolled-back") and next(dev.clips) == nil and dev.selected[1] == 4)
 check("a failure in the middle carries the error of the MPC", said("f1"):find("fails%3A%20CreateNoteEvent", 1, true) ~= nil)
+for i, call in ipairs({ "SetClipEnd", "SetClipLoopEnd" }) do
+  start(); dev.clips["3,1"] = { events = { "a" }, name = "Lead 1", stop = 7680 }
+  dev.fail[call] = true; write("l" .. i, { pulses = 128 * 960 })
+  check("an error of the MPC in " .. call .. " leaves no clip and the others as before",
+    answered("l" .. i, "refused failed rolled-back") and dev.clips["3,2"] == nil and #dev.clips["3,1"].events == 1 and dev.clips["3,1"].stop == 7680)
+  check("the error of " .. call .. " is in the answer", said("l" .. i):find("fails%3A%20" .. call, 1, true) ~= nil)
+end
 start(); dev.fail.SetClipName = true; write("f2")
 check("a name that cannot be set is said and the clip stays", answered("f2", "written slot=3,2 notes=3 events=3 selection=restored name=failed") and dev.clips["3,2"] ~= nil)
 check("a name that cannot be set carries the error of the MPC", said("f2"):find("fails%3A%20SetClipName", 1, true) ~= nil)
@@ -333,7 +353,7 @@ check("no take back while playing", answered("b14", "refused playing") and dev.c
 start(); write("b15"); start(); command("b16", { cmd = "takeback" })
 check("a restart of the script loses the record", answered("b16", "refused nothing-to-take-back"))
 
-start(); request('return { id = "e1", cmd = "write", protocol = 4, row = 2, track = "Lead", pulses = 7680, notes = { { 60, 0, 0.5, 10 } }, name = os.exit(1) }')
+start(); request(summed("e1", 'return { id = "e1", cmd = "write", protocol = 5, row = 2, track = "Lead", pulses = 7680, notes = { { 60, 0, 0.5, 10 } }, name = os.exit(1) }'))
 check("a request cannot call anything", #dev.calls == 0 and next(dev.clips) == nil and #sent == 1)
 
 -- names with the bytes that break a message, and answers in parts (039)
@@ -381,7 +401,7 @@ start(); setting_fails = 1; send("r3", "reload"); mpcmate.HandleTimer()
 check("a failing first write is logged and said, and the script stays", said("r3") == "answer r3 reloading" and count("reload failed first") == 1 and #settings == 1
   and messages()[#messages()]:find("^reload failed first reason=") ~= nil)
 send("r3b", "ping")
-check("after a failed first write the script still answers", said("r3b") == "answer r3b pong 4")
+check("after a failed first write the script still answers", said("r3b") == "answer r3b pong 5")
 start(); setting_fails = 2; send("r4", "reload"); mpcmate.HandleTimer()
 check("a failing second write is logged and said", count("reload failed second") == 1 and #settings == 2 and messages()[#messages()]:find("^reload failed second reason=") ~= nil)
 start(); send("r6", "reload"); mpcmate.HandleTimer()
@@ -484,16 +504,108 @@ mpcmate.OnUnload()
 check("unloading stops the timer, gives SysEx back and says so", stopped == true and sysex == false and count("script unloaded") == 1)
 check("all seven callbacks exist", mpcmate.HandleMIDINoteOn and mpcmate.HandleMIDINoteOff and mpcmate.HandleMIDICC and mpcmate.HandleMIDISysex and mpcmate.HandleTimer and mpcmate.OnLoad and mpcmate.OnUnload)
 start(); write("w9"); start(); command("b16", { cmd = "takeback" })
-check("loading again starts clean and ready, with the record forgotten", count("script 4 ready dev") == 1 and messages()[1] == "ready 4 dev" and answered("b16", "refused nothing-to-take-back"))
+check("loading again starts clean and ready, with the record forgotten", count("script 5 ready dev") == 1 and messages()[1] == "ready 5 dev" and answered("b16", "refused nothing-to-take-back"))
 start(function() mpcmate.mappings.script.SetHandleSysex = function() error("no SysEx here") end end)
-check("without SysEx the script does not say ready, and says why in the journal", #sent == 0 and count("no SysEx, not ready") == 1 and count("script 4 ready dev") == 0)
+check("without SysEx the script does not say ready, and says why in the journal", #sent == 0 and count("no SysEx, not ready") == 1 and count("script 5 ready dev") == 0)
 start(); mpcmate.midiOut = nil; send("m1", "ping")
-check("a port that is not there does not stop the script", count("answer m1 pong 4") == 1)
+check("a port that is not there does not stop the script", count("answer m1 pong 5") == 1)
+
+-- 056: check sum and parts -----------------------------------------------------------------------------------------
+
+local function write_text(id, extra)
+  local fields = { id = id, cmd = "write", protocol = 5, row = 2, track = "Lead", pulses = 7680, notes = notes }
+  for k, v in pairs(extra or {}) do fields[k] = v end
+  return string.format('return { id = "%s", cmd = "write", protocol = %d, %s', id, fields.protocol,
+    lit({ row = fields.row, track = fields.track, pulses = fields.pulses, notes = fields.notes }):sub(2))
+end
+local function untouched() return next(dev.clips) == nil end
+local function swap(s, at, new) return s:sub(1, at - 1) .. new .. s:sub(at + 1) end
+
+local good = summed("d1", write_text("d1"))
+start(); request(good)
+check("a write with the right sum is written", answered("d1", "written slot=3,2 notes=3 events=3"))
+for name, bad in pairs({
+  ["a changed byte in the data"] = (good:gsub("7680", "7681")),
+  ["a dropped byte in the data"] = (good:gsub("7680", "760")),
+  ["a changed byte in cmd"] = (good:gsub('"write"', '"wrIte"')),
+  ["a changed byte in the sum"] = swap(good, #good, good:sub(-1) == "1" and "2" or "1"),
+  ["a sum that is no number"] = swap(good, #good, "x"),
+  ["a damaged line of the sum"] = (good:gsub("%-%-sum", "--sun")),
+  ["a line that breaks the text"] = (good:gsub("%-%-sum", "-sum")),
+  ["no line of the sum"] = write_text("d1"),
+}) do
+  start(); request(bad)
+  check("nothing is written: " .. name, untouched() and said("d1") == "answer d1 refused damaged")
+end
+start(); request((good:gsub('id = "d1"', 'id = "d7"')))
+check("a changed byte in the id of the text is answered for both", untouched() and said("d1") == "answer d1 refused damaged" and said("d7") == "answer d7 refused damaged")
+start(); request((good:gsub("%-%-sum d1", "--sum d7")))
+check("a changed byte in the id of the line is answered for both", untouched() and said("d1") == "answer d1 refused damaged" and said("d7") == "answer d7 refused damaged")
+start(); request(write_text("o1", { protocol = 4 }))
+check("a write without a sum of another protocol is outdated", untouched() and said("o1") == "answer o1 refused outdated")
+
+local function pieces(text, n)
+  local size, out = math.ceil(#text / n), {}
+  for k = 1, n do out[k] = text:sub((k - 1) * size + 1, k * size) end
+  return out
+end
+local function part(id, k, n, data, protocol)
+  return summed(id, string.format('return { id = "%s", cmd = "part", protocol = %d, k = %d, n = %d, data = %s }', id, protocol or 5, k, n,
+    (string.format("%q", data))))
+end
+local cut = pieces(write_text("p1"), 3)
+start(); request(part("p1", 1, 3, cut[1])); request(part("p1", 2, 3, cut[2]))
+check("before the last part nothing is written or answered", untouched() and #sent == 1)
+request(part("p1", 3, 3, cut[3]))
+check("with the last part the write is carried out", answered("p1", "written slot=3,2 notes=3 events=3"))
+local last = part("p1", 3, 3, cut[3])
+start(); request(part("p1", 1, 3, cut[1])); request(part("p1", 2, 3, cut[2]))
+request(swap(last, #last, last:sub(-1) == "1" and "2" or "1"))
+check("a part with a damaged line of the sum is refused and nothing is written", untouched() and said("p1") == "answer p1 refused damaged")
+for name, wrong in pairs({
+  ["a part missing"] = { part("p1", 1, 3, cut[1]), part("p1", 3, 3, cut[3]) },
+  ["a part of another id"] = { part("p1", 1, 3, cut[1]), part("p2", 2, 3, cut[2]) },
+  ["another number of parts"] = { part("p1", 1, 3, cut[1]), part("p1", 2, 4, cut[2]) },
+  ["the first part missing"] = { part("p1", 2, 3, cut[2]) },
+  ["a part twice"] = { part("p1", 1, 3, cut[1]), part("p1", 1, 3, cut[1]), part("p1", 3, 3, cut[3]) },
+}) do
+  start()
+  for _, m in ipairs(wrong) do request(m) end
+  local id = name == "a part of another id" and "p2" or "p1"
+  check("nothing is written: " .. name, untouched() and said(id) == "answer " .. id .. " refused parts")
+end
+start(); request(part("p1", 1, 3, cut[1])); request((part("p1", 2, 3, cut[2]):gsub("k = 2", "k = 3")))
+check("a damaged part is said", said("p1") == "answer p1 refused damaged")
+request(part("p1", 2, 3, cut[2])); request(part("p1", 3, 3, cut[3]))
+check("and drops what was collected", untouched() and said("p1") == "answer p1 refused damaged")
+start(); request(part("p1", 1, 3, cut[1])); send("between", "ping"); request(part("p1", 2, 3, cut[2]))
+check("another command drops what was collected", untouched() and said("p1") == "answer p1 refused parts")
+start(); request(part("p1", 1, 3, cut[1])); mpcmate.OnUnload(); request(part("p1", 2, 3, cut[2]))
+check("unloading drops what was collected", untouched() and said("p1") == "answer p1 refused parts")
+start(); request(part("p1", 1, 3, cut[1])); request(part("p1", 2, 3, cut[2])); write("after")
+check("without the last part nothing is written and the next write works", answered("after", "written"))
+start(); request(part("p1", 1, 1, write_text("p1"), 4))
+check("a part of another protocol is outdated", untouched() and said("p1") == "answer p1 refused outdated")
+start(); request(part("p1", 1, 1, write_text("zz")))
+check("the text of the parts must be the write of the same id", untouched() and said("p1") == "answer p1 refused parts")
+
+start()
+local over = {}
+for i = 1, 65537 do over[i] = { 60, 0, 0.5, 10 } end
+write("m1", { notes = over })
+check("more than 65536 notes are refused", answered("m1", "refused invalid") and next(dev.clips) == nil)
+
+local parts_file = arg and arg[2]
+if parts_file then
+  start(); dev.matrix.SetClipName = function() end
+  for line in io.lines(parts_file) do mpcmate.HandleMIDISysex("\x7D\x71" .. line) end
+  check("65536 notes in parts from the real encoder are written", answered("contract2", "written slot=3,3 notes=65536 events=65536"))
+end
 
 -- the contract with the tool: a request as the real encoder of the tool wrote it into a file (test/mpcmate.test.ts) ------
 -- The name has a quote, a backslash, both line breaks, a percent sign, a double quote and an umlaut, as in the test of the tool.
 local contract_file = arg and arg[1]
-if contract_file then
+if contract_file and contract_file ~= "-" then
   local name = "a'b\\c\n\r%\"\xC3\xBC"
   local file = assert(io.open(contract_file, "rb"))
   local body = file:read("a")

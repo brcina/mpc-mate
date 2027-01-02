@@ -65,7 +65,7 @@ The CLI and the MCP server are two entrances to the same functions.
 | `script install --restart` | –                              | waits for `ready`                | copy the script, restart          | closes the open project             |
 | `script reload`            | –                              | `reload`                         | look for other scripts            | loads the script again              |
 | `script remove`            | –                              | –                                | delete the script                 | removes it                          |
-| `script remove --restart`  | –                              | –                                | delete the script, restart        | removes it, closes the open project |
+| `script remove --restart`  | –                              | holds the port                   | delete the script, restart        | removes it, closes the open project |
 
 With a copy younger than `copyMaxAgeSeconds`, reading takes no new one: no `save` and no fetch. A project that is named but
 open on the MPC is read like the open one.
@@ -133,6 +133,7 @@ flowchart TB
   write["write.ts<br/>write, take back"]
   install["install.ts<br/>install, reload"]
   channel["channel.ts<br/>commands and answers"]
+  writing["writing.ts<br/>which write runs"]
   midi["midi.ts<br/>port, SysEx"]
   ssh["device.ts, ssh.ts<br/>files"]
   mpc[("MPC")]
@@ -150,6 +151,8 @@ flowchart TB
   source --> channel
   state --> channel
   write --> channel
+  write --> writing
+  channel --> writing
   install --> channel
   install --> ssh
   channel --> midi
@@ -159,7 +162,7 @@ flowchart TB
 
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef device fill:#22c55e,stroke:#14532d,color:#000
-  class cli,views,current,parse,source,presets,state,write,install,channel,midi,ssh ai
+  class cli,views,current,parse,source,presets,state,write,install,channel,writing,midi,ssh ai
   class mpc device
 ```
 
@@ -207,8 +210,8 @@ gets one answer.
 
 ```mermaid
 flowchart TB
-  msg["SysEx message"] --> parse{"parse_request<br/>for us and readable?"}
-  parse -- no --> drop["ignored, no answer"]
+  msg["SysEx message"] --> parse{"parse_request<br/>for us, sum right,<br/>all parts there?"}
+  parse -- no --> drop["no answer, or<br/>refused damaged, parts"]
   parse -- yes --> handle["handle, answer_to"]
   handle --> read["ping: version<br/>state: current_state"]
   handle --> busy{"busy?<br/>plays, records, dialog"}
@@ -269,7 +272,7 @@ sequenceDiagram
   participant N as New script
 
   M->>O: MIDI: ping
-  O-->>M: pong 4
+  O-->>M: pong 5
   M->>P: SSH: copy mpcmate.lua and .ini
   M->>O: MIDI: reload
   O-->>M: reloading
@@ -277,7 +280,7 @@ sequenceDiagram
   P->>O: OnUnload
   O->>P: … and on
   P->>N: load the files, OnLoad
-  N-->>M: MIDI: ready 4 and build id
+  N-->>M: MIDI: ready 5 and build id
   Note over M: is it the build that was copied?
 ```
 

@@ -24,7 +24,7 @@ import { sdkNames } from "../tools/e2e/interface.ts";
 import { connectScreen } from "../tools/e2e/screen.ts";
 import { seconds } from "../tools/e2e/sound.ts";
 import { readCalls, readSdk } from "../tools/e2e/script.ts";
-import { makeXpj, parseLua, tempEnv } from "./helpers.ts";
+import { makeXpj, scriptReader, tempEnv, type ScriptRead } from "./helpers.ts";
 import { screenServer, RATE, type Input, type ScreenServerOptions } from "./screen-server.ts";
 
 export const TEST_PROJECT = "/nvme/mpc-mate-e2e/mpc-mate-test.xpj";
@@ -48,6 +48,8 @@ export const DUMP = "data/sentry/.sentry-db/pending/1a2b.dmp";
 export interface Faults {
   /** A written clip is one pulse short. */
   short?: boolean;
+  /** Only a clip of more than 64 beats gets too short (056). */
+  shortLong?: boolean;
   /** Notes start one pulse later than asked. */
   late?: boolean;
   /** The notes added to a copy are left out. */
@@ -353,7 +355,7 @@ esac`,
     makeXpj({
       tracks: app.names.map((name, i) => ({ name, program: { name, type: PROGRAM_TYPES[TYPES[i]!] } })),
       samples: (o.samples?.named ?? []).map((path) => ({ name: path, path })),
-      sequences: [],
+      sequences: [{ key: 0, value: { lengthBars: 4 } }],
       sharedClipMatrixData: Array.from({ length: 8 }, (_, i) => ({
         clips: [...clips.values()]
           .filter((c) => c.row === i + 1)
@@ -398,19 +400,20 @@ esac`,
     if (from && !source) return "refused source-missing";
     const base = source?.notes ?? [];
     const pulses = (source?.pulses ?? (r.pulses as number)) - (o.faults?.short ? 1 : 0);
+    const cut = o.faults?.shortLong && pulses > 64 * PPQ ? 1 : 0;
     const added = (from && o.faults?.noAdded ? [] : notes).map((n): Note => [
       n[0] + (o.faults?.wrongPad && !from && track === "Drums" ? 1 : 0),
       n[1] + (o.faults?.late ? 1 : 0),
       n[2],
       n[3],
     ]);
-    clips.set(key, { track, row, notes: [...base, ...added], pulses });
+    clips.set(key, { track, row, notes: [...base, ...added], pulses: pulses - cut });
     record = { key, history: ++history };
     return `written slot=0,${row} notes=${notes.length} events=${notes.length} selection=restored name=none steps=${history - 1}-${history}`;
   };
 
   const mpcMate = (cmd: string, r: Record<string, unknown>): string => {
-    if (cmd === "ping") return "pong 4";
+    if (cmd === "ping") return "pong 5";
     if (cmd === "save") {
       put("nvme/mpc-mate/copy.xpj", xpj());
       for (const s of o.samples?.there ?? []) put(`nvme/mpc-mate/copy_[ProjectData]/${s}`, "wav");
@@ -511,9 +514,14 @@ esac`,
 
   let reloads = 0;
   let ignored = false;
+  const readMessage = scriptReader();
   const port: Port = {
     async request(id, text, _timeout, kind) {
-      const r = parseLua(text.replace(/^return /, "")) as Record<string, unknown>;
+      let got: ScriptRead;
+      for (const message of typeof text === "string" ? [text] : text) if ((got = readMessage(message))) break;
+      if (!got) return { kind: "none" };
+      if ("refused" in got) return { kind: "answer", text: `answer ${id} refused ${got.refused}` };
+      const r = got.fields;
       const cmd = String(r.cmd);
       const test = kind === E2E_REQUEST;
       const name = test ? `e2e:${cmd}` : cmd;
@@ -573,7 +581,7 @@ esac`,
     },
     async waitFor(match) {
       const again = reloads++ > 0;
-      const ready = o.faults?.otherSecond && again ? "ready 4 oldbuild" : "ready 4 newbuild";
+      const ready = o.faults?.otherSecond && again ? "ready 5 oldbuild" : "ready 5 newbuild";
       const deaf = o.faults?.noReady || (o.faults?.noSecondReady && again);
       return !deaf && match(ready) ? ready : undefined;
     },

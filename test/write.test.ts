@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { cacheDir } from "../src/config.ts";
+import { MAX_NOTES, cacheDir, configFile } from "../src/config.ts";
 import { scriptCopyPath, writeScriptCopy } from "../src/copy.ts";
 import { runCli } from "../src/cli.ts";
 import { INSTRUCTIONS, TOOL_TEXTS, toolHandlers } from "../src/mcp.ts";
@@ -15,7 +15,7 @@ import { FetchFailure, type WriteRefusal } from "../src/errors.ts";
 import { describeRefusal } from "../src/messages.ts";
 import { parseProject } from "../src/parse.ts";
 import type { RawProject } from "../src/raw.ts";
-import { MAX_NOTES, checkShape, notesFor, planWrite, takeBackClip, writeClip, type WriteInput } from "../src/write.ts";
+import { checkShape, notesFor, planWrite, takeBackClip, writeClip, type WriteInput } from "../src/write.ts";
 import { decodeXpj } from "../src/xpj.ts";
 import { fakeMidi, local, makeXpj, noMidi, tempEnv, type ScriptReply } from "./helpers.ts";
 
@@ -154,9 +154,9 @@ test("008/D9, 035/D4, D14: the shape of the request", () => {
   const code = (i: WriteInput) => refusal(() => checkShape(i))?.code;
   assert.equal(code(input()), undefined);
   assert.equal(code(input({ beats: 1 })), undefined);
-  assert.equal(code(input({ beats: 64 })), undefined);
+  assert.equal(code(input({ beats: 40000 })), undefined);
   assert.equal(code(input({ beats: 0 })), "invalid");
-  assert.equal(code(input({ beats: 65 })), "invalid");
+  assert.equal(code(input({ beats: 40001 })), "invalid");
   assert.equal(code(input({ beats: 1.5 })), "invalid");
   assert.equal(code(input({ beats: undefined })), "invalid");
   assert.equal(code(input({ copyOf: { track: "Lead", scene: 1 } })), "invalid");
@@ -240,7 +240,7 @@ interface World {
 
 function mpc(world: World, config: object | null = null) {
   let answered = 0;
-  const midi = fakeMidi(() => world.answers[Math.min(answered++, world.answers.length - 1)]!);
+  const midi = fakeMidi(() => world.answers[Math.min(answered++, world.answers.length - 1)]!, { ping: "pong 5" });
   const run: Deps["run"] = async () => {
     throw new Error("a write needs no SSH call");
   };
@@ -260,9 +260,9 @@ test("035/D4: a write is one request with the notes: no copy, no SSH call", asyn
   assert.ok(t.commands().every((r) => r.cmd === "write"));
   assert.match(
     t.commands()[0]!.text,
-    /cmd = "write", protocol = 4, track = "Lead", row = 3, pulses = 7680, name = "Lead idea", notes = \{ \{ 60, 0, 0\.78/,
+    /cmd = "write", protocol = 5, track = "Lead", row = 3, pulses = 7680, name = "Lead idea", notes = \{ \{ 60, 0, 0\.78/,
   );
-  assert.equal(t.commands()[0]!.timeoutMs, 5000);
+  assert.equal(t.commands()[0]!.timeoutMs, 5050);
 });
 
 test("035: the name that the MPC refuses is said with the reason of the MPC", async () => {
@@ -389,8 +389,8 @@ test("008/D17: no answer in time, an answer that arrives cut, or a cable that go
   );
 });
 
-test("035: a request over 16 KB is not sent, and its size is told", async () => {
-  const t = mpc({ answers: [{ throws: { kind: "requestTooLarge", bytes: 18 * 1024, limit: 16384 } }] });
+test("035: a message that is too long is not sent, and its size is told", async () => {
+  const t = mpc({ answers: [{ throws: { kind: "requestTooLarge", bytes: 18 * 1024, limit: 3900 } }] });
   const error = await writeClip(t.deps, input()).catch((e) => e.error);
   assert.equal(error.kind, "requestTooLarge");
   let err = "";
@@ -401,21 +401,42 @@ test("035: a request over 16 KB is not sent, and its size is told", async () => 
   assert.equal(code, 1);
   assert.equal(
     err,
-    "Not sent: the request has 18 KB, at most 16 KB fit into one message. Write fewer notes at once.\n",
+    "Not sent: the request has 18432 bytes, at most 3900 fit into one message.\n",
   );
 });
 
-test("008/D20: more notes than the script takes are refused before anything is sent", async () => {
-  const many = Array.from({ length: MAX_NOTES + 1 }, (_, i) => ({
-    note: 60,
-    start: i / 64,
-    length: 1 / 64,
-    velocity: 90,
-  }));
-  const t = mpc({ answers: [WRITTEN] });
-  assert.equal((await writeClip(t.deps, input({ notes: many })).catch((e) => e.error.refusal)).code, "invalid");
-  assert.equal(t.commands().length, 0);
-  assert.equal(t.midi.state.opened.length, 0);
+/** So many notes, all inside a clip of 8 beats. */
+const many = (n: number) =>
+  input({ notes: Array.from({ length: n }, (_, i) => ({ note: 60, start: (i % 500) / 64, length: 0.01, velocity: 90 })) });
+
+test("056/AK25: as many notes as maxNotes are sent, one more is refused with nothing sent", async () => {
+  for (const [config, max] of [
+    [null, 256],
+    [{ maxNotes: 600 }, 600],
+  ] as const) {
+    const t = mpc({ answers: [WRITTEN] }, config);
+    await writeClip(t.deps, many(max));
+    assert.equal(t.commands().length, 1);
+    const u = mpc({ answers: [WRITTEN] }, config);
+    const error = await writeClip(u.deps, many(max + 1)).catch((e) => e.error.refusal);
+    const file = configFile(u.deps.env);
+    assert.deepEqual(error, { code: "tooMany", notes: max + 1, max, file });
+    assert.equal(u.midi.state.opened.length, 0);
+    assert.equal(
+      describeRefusal(error as WriteRefusal, "mcp"),
+      `Not written: ${max + 1} notes, at most ${max} in one write. The limit is "maxNotes" (${max}) in ${file}; it can be raised up to 65536. Nothing on the MPC was changed.`,
+    );
+  }
+});
+
+test("056/AK25: with copyOf only the added notes count", async () => {
+  const t = mpc({ answers: [WRITTEN] }, { maxNotes: 2 });
+  const copy = { beats: undefined, copyOf: { track: "Lead", scene: 1 } };
+  await writeClip(t.deps, input(copy));
+  assert.equal(t.commands().length, 1);
+  const error = await writeClip(t.deps, input({ ...copy, notes: [...notes, notes[0]!] })).catch((e) => e.error.refusal);
+  assert.equal(error.code, "tooMany");
+  assert.equal(t.commands().length, 1);
 });
 
 test("008/D17: a request that is not well formed is refused by the script; that is not a failed write", async () => {
@@ -545,9 +566,9 @@ test("008/D16: the MCP tools say what they change and no longer that the user en
   const done = await h.write_clip({ track: "Lead", scene: 3, beats: 8, notes });
   assert.equal(done.isError, undefined);
   assert.match(done.content[0]!.text, /^Written: 2 notes into Lead, scene 3/);
-  const bad = await h.write_clip({ track: "Lead", scene: 3, beats: 65, notes });
+  const bad = await h.write_clip({ track: "Lead", scene: 3, beats: 40001, notes });
   assert.equal(bad.isError, true);
-  assert.match(bad.content[0]!.text, /beats must be a whole number from 1 to 64/);
+  assert.match(bad.content[0]!.text, /the longest clip is 40000 beats, the longest length tried on the MPC/);
   const ro = toolHandlers(() => Promise.reject(new Error("x")), mpc({ answers: [WRITTEN] }, { readOnly: true }).deps);
   assert.match((await ro.take_back_clip()).content[0]!.text, /read-only mode is on/);
 });
@@ -770,4 +791,117 @@ test("048: the texts for the assistant and the user name the track types and the
   const { note, pad: padParam } = TOOL_TEXTS.write_clip.schema.shape.notes.element.shape;
   for (const param of [note, padParam]) assert.match(param.description!, /CV track of type Drum/);
   assert.match(INSTRUCTIONS, /by pad and sound \(`?A01 Kick`?\), never by note number/);
+});
+
+test("056/AK1, AK3: 40000 beats are sent as pulses", async () => {
+  const t = mpc({ answers: [WRITTEN] });
+  await writeClip(t.deps, input({ beats: 40000 }));
+  assert.match(t.commands()[0]!.text, /pulses = 38400000,/);
+});
+
+test("056/AK7: a length the tool does not take is refused before anything is sent", async () => {
+  const past = { note: 60, start: 127.5, length: 1, velocity: 100 };
+  for (const wrong of [{ beats: 0 }, { beats: 1.5 }, { beats: 40001 }, { beats: 128, notes: [past] }]) {
+    const t = mpc({ answers: [WRITTEN] });
+    await assert.rejects(writeClip(t.deps, input(wrong)));
+    assert.equal(t.commands().length, 0);
+  }
+  const problem = (beats: number) => {
+    const r = refusal(() => checkShape(input({ beats })));
+    return r?.code === "invalid" ? r.problem : r?.code;
+  };
+  assert.equal(problem(40001), "the longest clip is 40000 beats, the longest length tried on the MPC");
+  assert.equal(problem(1.5), "beats must be a whole number from 1 to 40000");
+});
+
+test("056/AK9: a script of another protocol is called outdated, not the request malformed", async () => {
+  const t = mpc({ answers: ["refused outdated"] });
+  const h = toolHandlers(() => Promise.reject(new Error("not used")), t.deps);
+  const answer = await h.write_clip({ track: "Lead", scene: 3, beats: 128, notes });
+  assert.equal(answer.isError, true);
+  assert.match(answer.content[0]!.text, /outdated|must be replaced/);
+  assert.doesNotMatch(answer.content[0]!.text, /malformed|invalid/);
+});
+
+test("056/AK4: an error of the MPC for a length names the MPC as the reason", async () => {
+  const t = mpc({ answers: ["refused failed rolled-back reason=length%20not%20taken"] });
+  const h = toolHandlers(() => Promise.reject(new Error("not used")), t.deps);
+  const answer = await h.write_clip({ track: "Lead", scene: 3, beats: 128, notes });
+  assert.equal(answer.isError, true);
+  assert.match(answer.content[0]!.text, /taken out again.*The MPC says: length not taken/);
+});
+
+test("056/AK8: description, help and messages name 40000 beats and maxNotes, not 64, 256 notes or under a second", async () => {
+  const help = (await cli(["write", "--help"], mpc({ answers: [] }).deps)).stdout.replace(/\s+/g, " ");
+  for (const text of [TOOL_TEXTS.write_clip.description, help]) {
+    assert.match(text, /1 to 40000/);
+    assert.match(text, /maxNotes/);
+    assert.match(text, /256/);
+    assert.doesNotMatch(text, /1 to 64\b|(well under|within) a second|at most 256 notes/);
+  }
+  assert.match(help, /block the MPC/);
+  assert.match(TOOL_TEXTS.write_clip.description, /blocks the MPC/);
+  assert.match(TOOL_TEXTS.write_clip.description, /not promised/);
+  const takeBack = (await cli(["take-back", "--help"], mpc({ answers: [] }).deps)).stdout.replace(/\s+/g, " ");
+  for (const text of [TOOL_TEXTS.take_back_clip.description, INSTRUCTIONS, takeBack])
+    assert.match(text, /several hundred notes[^.]*only a part or nothing/);
+});
+
+/** A write against a script that answers the ping with `pong` and the sendings with `answers`, one after another. */
+function talking(pong: ScriptReply, answers: ScriptReply[] = [WRITTEN]) {
+  let sent = 0;
+  const midi = fakeMidi(() => answers[Math.min(sent++, answers.length - 1)]!, { ping: pong });
+  const run: Deps["run"] = async () => {
+    throw new Error("a write needs no SSH call");
+  };
+  const deps: Deps = { env: tempEnv({}, null), midi: midi.midi, now: () => new Date(START * 1000), run };
+  return { deps, midi };
+}
+test("056: a script that does not answer gets no write and no part, after the wait of a small request", async () => {
+  for (const notes of [2, 256]) {
+    const t = talking({ reply: "none" });
+    const error = await writeClip(t.deps, many(notes)).catch((e) => e.error.refusal);
+    assert.deepEqual(error, { code: "state", reason: "script does not answer", write: true });
+    assert.equal(t.midi.requests.length, 0);
+    assert.equal(t.midi.state.pings[0]!.timeoutMs, 5000);
+    const text = describeRefusal(error as WriteRefusal, "mcp");
+    assert.match(text, /does not answer/);
+    assert.match(text, /If a large write was just sent, the MPC may still be writing it: wait\./);
+    assert.match(text, /Nothing on the MPC was changed/);
+  }
+});
+
+test("056: a script of another protocol is outdated at the ping, and no part is sent", async () => {
+  const t = talking("pong 4");
+  const error = await writeClip(t.deps, many(256)).catch((e) => e.error.refusal);
+  assert.deepEqual(error, { code: "state", reason: "script is outdated" });
+  assert.equal(t.midi.requests.length, 0);
+});
+
+test("056: a damaged or incomplete write goes again with a new id, without a new ping", async () => {
+  for (const reason of ["damaged", "parts"]) {
+    const t = talking("pong 5", [`refused ${reason}`, WRITTEN]);
+    assert.match(await writeClip(t.deps, many(256)), /^Written/);
+    const [first, second] = t.midi.requests;
+    assert.equal(t.midi.requests.length, 2);
+    assert.notEqual(first!.id, second!.id);
+    assert.ok(second!.messages.length > 1);
+    assert.equal(t.midi.state.pings.length, 1);
+  }
+});
+
+test("056: after three damaged attempts the answer says so; no answer is not sent again", async () => {
+  for (const reason of ["damaged", "parts"]) {
+    const t = talking("pong 5", [`refused ${reason}`]);
+    const error = await writeClip(t.deps, input()).catch((e) => e.error.refusal);
+    assert.deepEqual(error, { code: "damaged" });
+    assert.equal(t.midi.requests.length, 3);
+    assert.match(
+      describeRefusal(error as WriteRefusal, "cli"),
+      /^Not written: .*changed or incomplete in 3 attempts\. Nothing on the MPC/,
+    );
+  }
+  const u = talking("pong 5", [{ reply: "none" }]);
+  await writeClip(u.deps, input()).catch(() => {});
+  assert.equal(u.midi.requests.length, 1);
 });

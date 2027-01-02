@@ -12,6 +12,8 @@ import {
   ping,
   PROTOCOL,
   sendCommand,
+  writeMessages,
+  writeSeconds,
   sendReload,
   sendState,
   takeCopy,
@@ -31,7 +33,9 @@ import {
   wavHeader,
   type ScriptReply,
   type ScriptRequest,
+  scriptReader,
 } from "./helpers.ts";
+import { MAX_REQUEST_BYTES, requestMessage } from "../src/midi.ts";
 
 const NOW = new Date(1_700_000_000_000);
 const xpj = makeXpj();
@@ -57,17 +61,17 @@ function deps(script?: Parameters<typeof fakeMidi>[0], stream?: Buffer) {
 const withPong =
   (script: (r: ScriptRequest) => ScriptReply): ((r: ScriptRequest) => ScriptReply) =>
   (r) =>
-    r.cmd === "ping" ? "pong 4" : script(r);
+    r.cmd === "ping" ? "pong 5" : script(r);
 
 test("035: a request is a Lua table of the protocol, and the port is open only while it is used", async () => {
-  const { channel, midi } = deps(() => "pong 4");
+  const { channel, midi } = deps(() => "pong 5");
   assert.deepEqual(await withPort(channel.midi, DEFAULT_CONFIG, (port) => ping(port, DEFAULT_CONFIG)), {
     kind: "pong",
-    version: 4,
+    version: 5,
   });
-  assert.equal(PROTOCOL, 4);
+  assert.equal(PROTOCOL, 5);
   const r = midi.requests[0]!;
-  assert.match(r.text, /^return \{ id = "[\w-]+", cmd = "ping", protocol = 4 \}$/);
+  assert.match(r.text, /^return \{ id = "[\w-]+", cmd = "ping", protocol = 5 \}$/);
   assert.equal(r.timeoutMs, 2000, "answerSeconds");
   assert.deepEqual(midi.state.opened, [70_000], "saveSeconds plus 10 s for another program that holds the port");
   assert.equal(midi.state.closed, 1);
@@ -82,7 +86,7 @@ test("035: the port is given back when the work fails, and a missing cable stops
     /boom/,
   );
   assert.equal(midi.state.closed, 1);
-  const none = fakeMidi(() => "pong 4", { openError: { kind: "noCable" } });
+  const none = fakeMidi(() => "pong 5", { openError: { kind: "noCable" } });
   await assert.rejects(
     withPort(none.midi, DEFAULT_CONFIG, (port) => ping(port, DEFAULT_CONFIG)),
     (e: unknown) => e instanceof FetchFailure && e.error.kind === "noCable",
@@ -257,11 +261,11 @@ test("008/D9, D17: a write request reaches the script as written, the answer com
   const text = midi.requests[0]!.text;
   assert.match(
     text,
-    /cmd = "write", protocol = 4, track = "Lead's", row = 2, name = "Say \\"hi\\"\\\\", notes = \{ \{ 60, 0, 0\.5, 240 \} \} \}$/,
+    /cmd = "write", protocol = 5, track = "Lead's", row = 2, name = "Say \\"hi\\"\\\\", notes = \{ \{ 60, 0, 0\.5, 240 \} \} \}$/,
   );
   assert.doesNotMatch(text, /skipped/);
   assert.deepEqual(midi.requests[0]!.fields.notes, [[60, 0, 0.5, 240]]);
-  assert.equal(midi.requests[0]!.timeoutMs, 5000);
+  assert.equal(midi.requests[0]!.timeoutMs, 5025);
 });
 
 test("008/D17: a command without an answer, cut, or on a cable that went away is late, not lost; one too large is refused", async () => {
@@ -282,7 +286,9 @@ test("008/D17: a command without an answer, cut, or on a cable that went away is
 test("035: what the MPC said is taken from the end of an answer", () => {
   const failed = parseCommandAnswer("refused failed rolled-back reason=fails%3A%20CreateNoteEvent");
   assert.equal(failed.kind === "refused" && failed.detail, "fails: CreateNoteEvent");
-  const named = parseCommandAnswer("written slot=3,2 notes=3 events=3 selection=restored name=failed steps=1-4 reason=bad%20name");
+  const named = parseCommandAnswer(
+    "written slot=3,2 notes=3 events=3 selection=restored name=failed steps=1-4 reason=bad%20name",
+  );
   assert.equal(named.kind === "written" && named.nameReason, "bad name");
 });
 
@@ -343,8 +349,8 @@ const reload = async (script: (r: { cmd: string }) => ScriptReply, ready: string
 };
 
 test("037/D3, D7: reload: after the answer the `ready` of the new script with its identifier is the result", async () => {
-  const { result, midi } = await reload(() => "reloading", ["ready 4 abc12345"]);
-  assert.deepEqual(result, { kind: "reloaded", version: 4, buildId: "abc12345" });
+  const { result, midi } = await reload(() => "reloading", ["ready 5 abc12345"]);
+  assert.deepEqual(result, { kind: "reloaded", version: 5, buildId: "abc12345" });
   assert.deepEqual(midi.state.waited, [30_000], "reloadSeconds");
 });
 
@@ -373,7 +379,7 @@ test("037/D4: reload: no ready, a failed write of the script, and a script that 
     kind: "failed",
     reason: "script does not answer",
   });
-  assert.deepEqual((await reload(() => "pong 4")).result, { kind: "failed", reason: "script does not answer" });
+  assert.deepEqual((await reload(() => "pong 5")).result, { kind: "failed", reason: "script does not answer" });
 });
 
 const asState = async (script: () => ScriptReply) => {
@@ -489,4 +495,28 @@ test("009/D4: `at` of a state is the clock of the computer when the answer arriv
     sendState(port, DEFAULT_CONFIG, () => new Date(1_800_000_123_456)),
   );
   assert.equal(answer.kind === "state" && answer.state.at, 1_800_000_123);
+});
+
+test("056: a large write goes in parts that all fit, and their data is the text of the request", () => {
+  const name = `"\\'%`.repeat(16);
+  const notes = Array.from({ length: 2000 }, (_, i) => [i % 128, i * 10, 0.5, 5]);
+  const messages = writeMessages("id-1", { track: name, row: 1, pulses: 20_000, name, notes });
+  assert.ok(Array.isArray(messages));
+  const read = scriptReader();
+  const got = messages.map((m) => {
+    assert.ok(requestMessage(m).length <= MAX_REQUEST_BYTES);
+    return read(m);
+  });
+  assert.ok(requestMessage(messages[0]!).length > MAX_REQUEST_BYTES - 20, "parts are filled");
+  assert.deepEqual(got.slice(0, -1).filter(Boolean), []);
+  const last = got.at(-1);
+  assert.ok(last && "fields" in last);
+  assert.equal(last.fields.name, name);
+  assert.equal(Object.keys(last.fields.notes as object).length, 2000);
+  assert.equal(typeof writeMessages("id-2", { track: "Lead", row: 1, notes: [[1, 0, 0.5, 5]] }), "string");
+});
+
+test("056: the wait for a write grows with its notes", () => {
+  assert.equal(writeSeconds(DEFAULT_CONFIG, 256), 5 + 6.4);
+  assert.equal(writeSeconds({ ...DEFAULT_CONFIG, answerSeconds: 20 }, 1000), 45);
 });

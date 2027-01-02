@@ -22,9 +22,18 @@ export interface Times {
   state?: number;
   write8?: number;
   write256?: number;
+  /** 256 notes in a clip of 128 beats (056). */
+  write256Long?: number;
+  write256LongAttempts?: number;
+  /** 600 notes, a request of more than one message (056). */
+  writeParts?: number;
+  writePartsAttempts?: number;
+  /** Each of the writes of 1024 notes in a row (056). */
+  longWrites?: { slot: string; ms: number; attempts: number; done: boolean }[];
 }
 
 const ms = (n: number) => `${Math.round(n)} ms`;
+const tries = (n = 0) => `${n} ${n === 1 ? "attempt" : "attempts"}`;
 
 export function groupLine(g: GroupResult): string {
   const mark = { ok: "ok     ", failed: "FAILED ", "not run": "not run" }[g.outcome];
@@ -37,7 +46,14 @@ export function timeLines(t: Times): string[] {
   if (t.ping !== undefined && t.state !== undefined) parts.push(`ping ${ms(t.ping)}, state ${ms(t.state)}`);
   if (t.write8 !== undefined)
     parts.push(`write 8 notes ${ms(t.write8)}${t.write256 === undefined ? "" : `, 256 notes ${ms(t.write256)}`}`);
+  if (t.write256Long !== undefined)
+    parts.push(`long clip with 256 notes ${ms(t.write256Long)}, ${tries(t.write256LongAttempts)}`);
+  if (t.writeParts !== undefined) parts.push(`600 notes in parts ${ms(t.writeParts)}, ${tries(t.writePartsAttempts)}`);
   const lines = parts.length ? [parts.join(" · ")] : [];
+  for (const [i, w] of (t.longWrites ?? []).entries()) {
+    const attempts = tries(w.attempts);
+    lines.push(`long write ${i + 1} (${w.slot}): ${w.done ? "answered" : "failed"} after ${ms(w.ms)}, ${attempts}`);
+  }
   const slow = (["ping", "state"] as const).filter((k) => (t[k] ?? 0) >= SLOW_MS);
   if (slow.length)
     lines.push(

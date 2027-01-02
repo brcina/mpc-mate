@@ -3,14 +3,16 @@
  * and two that change it: writing a clip and taking the last write back. stdout carries the protocol only.
  */
 import { readFileSync } from "node:fs";
-import { McpServer } from "@modelcontextprotocol/server";
+import { McpServer, type Transport } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import * as z from "zod";
 import { loadCurrentProject, type CurrentProject } from "./current.ts";
 import { FetchFailure, localError } from "./errors.ts";
 import { stateText, readCurrentState } from "./state.ts";
 import { describeError } from "./messages.ts";
-import { takeBackClip, writeClip, MAX_BEATS, MAX_NOTES } from "./write.ts";
+import { DEFAULT_CONFIG } from "./config.ts";
+import type { Progress } from "./channel.ts";
+import { takeBackClip, writeClip, MAX_BEATS } from "./write.ts";
 import type { Project } from "./model.ts";
 import type { Deps } from "./source.ts";
 import { materialText, overviewText, sequenceText, type ViewResult } from "./views.ts";
@@ -49,7 +51,7 @@ export const INSTRUCTIONS = [
     "conversation that you see only what is saved, so unsaved changes are invisible and you cannot write clips. " +
     "Explain ideas in plain words. To put an idea on the MPC, say first what you plan (track, scene, beats, the notes in " +
     "words) and write it only after the user agrees: write_clip makes a new clip in an empty slot and never changes a " +
-    "clip of the user (a variation is a copy), take_back_clip removes the last write if nothing else happened since. " +
+    "clip of the user (a variation is a copy), take_back_clip removes the last write if nothing else happened since (after several hundred notes only a part or nothing). " +
     "The MPC must stand still for both; a refusal names the reason.",
   // Beats
   "Before you suggest a beat for a drum kit, look up in the song which sound lies on which pad, and suggest it by pad " +
@@ -166,8 +168,8 @@ export const TOOL_TEXTS = {
     title: "Write a clip",
     description:
       "Changes the MPC: makes a NEW clip with notes in an EMPTY slot of the open project (drum, keygroup, plugin, MIDI and CV tracks, not audio); it never changes a clip of the user, and an occupied slot is refused. Ask the user first and say what you will write. The MPC must stand still (no playback, recording or dialog). " +
-      `Give beats (1 to ${MAX_BEATS}; a bar of 4/4 is 4 beats) for a new clip, or copyOf to add the notes to a copy of an existing clip (it keeps that clip's length, which the tool does not know: notes after its end are not heard; the copy gets its own name). Notes: pad (A01 to H16) on drum kits and on CV tracks of type Drum, note (number 0 to 127) on all others, drum plugins included; start and length in quarter notes from the start of the clip (fractions allowed: 0.5, 1.5; a triplet eighth is 1/3), velocity 1 to 127, at most ${MAX_NOTES} notes; every note must start and end inside a new clip. ` +
-      "The result says what was written or why not. Answers in well under a second; right afterwards the user can have it taken back with take_back_clip.",
+      `Give beats (1 to ${MAX_BEATS}; a bar of 4/4 is 4 beats) for a new clip, or copyOf to add the notes to a copy of an existing clip (it keeps that clip's length, which the tool does not know: notes after its end are not heard; the copy gets its own name). Notes: pad (A01 to H16) on drum kits and on CV tracks of type Drum, note (number 0 to 127) on all others, drum plugins included; start and length in quarter notes from the start of the clip (fractions allowed: 0.5, 1.5; a triplet eighth is 1/3), velocity 1 to 127, at most "maxNotes" notes (a setting of the user's config file, default ${DEFAULT_CONFIG.maxNotes}); every note must start and end inside a new clip. ` +
+      "The result says what was written or why not. A write with many notes takes seconds or longer and blocks the MPC for that time: wait for the answer, do not write again. Right afterwards the user can have it taken back with take_back_clip; after a write of several hundred notes that is not promised.",
     schema: z.strictObject({
       track: z.string().describe("Exact name of the track, as the overview shows it."),
       scene: z.number().describe("Scene by number as the MPC shows it, from 1."),
@@ -186,8 +188,14 @@ export const TOOL_TEXTS = {
       notes: z
         .array(
           z.strictObject({
-            note: z.number().optional().describe("MIDI note number 0 to 127; not on a drum track or a CV track of type Drum."),
-            pad: z.string().optional().describe("Pad A01 to H16, on a drum track or a CV track of type Drum; instead of note."),
+            note: z
+              .number()
+              .optional()
+              .describe("MIDI note number 0 to 127; not on a drum track or a CV track of type Drum."),
+            pad: z
+              .string()
+              .optional()
+              .describe("Pad A01 to H16, on a drum track or a CV track of type Drum; instead of note."),
             start: z.number().describe("Quarter notes from the start of the clip, from 0."),
             length: z.number().describe("Quarter notes, more than 0."),
             velocity: z.number().describe("MIDI velocity 1 to 127."),
@@ -199,7 +207,7 @@ export const TOOL_TEXTS = {
   take_back_clip: {
     title: "Take the last write back",
     description:
-      "Changes the MPC: removes the clip that write_clip made last by undoing exactly the steps of that write (like Undo on the MPC; Redo there brings it back), but only if nothing else happened on the MPC since (no Undo, no other change, no restart of the app); otherwise it refuses and says why, and the user can undo by hand. Ask the user first. The MPC must stand still.",
+      "Changes the MPC: removes the clip that write_clip made last by undoing exactly the steps of that write (like Undo on the MPC; Redo there brings it back), but only if nothing else happened on the MPC since (no Undo, no other change, no restart of the app); otherwise it refuses and says why, and the user can undo by hand. After a write of several hundred notes it may take back only a part or nothing. Ask the user first. The MPC must stand still.",
     schema: z.strictObject({}),
   },
 } as const;
@@ -217,8 +225,8 @@ async function act(action: () => Promise<string>): Promise<ToolResult> {
 /** The tool handlers as plain functions, so tests can call them with a fake loader and fake SSH. */
 export function toolHandlers(load: Loader, deps?: Deps) {
   return {
-    write_clip: (args: z.infer<typeof TOOL_TEXTS.write_clip.schema>) =>
-      act(() => (deps ? writeClip(deps, args) : Promise.reject(new Error("no connection to the MPC")))),
+    write_clip: (args: z.infer<typeof TOOL_TEXTS.write_clip.schema>, progress?: Progress) =>
+      act(() => (deps ? writeClip(deps, args, progress) : Promise.reject(new Error("no connection to the MPC")))),
     take_back_clip: () =>
       act(() => (deps ? takeBackClip(deps) : Promise.reject(new Error("no connection to the MPC")))),
     get_overview: () => run(load, overviewText, true),
@@ -264,7 +272,16 @@ function createServer(load: Loader, deps?: Deps): McpServer {
       annotations: writing,
       inputSchema: write_clip.schema,
     },
-    (args) => handlers.write_clip(args),
+    (args, ctx) => {
+      const token = ctx.mcpReq._meta?.progressToken;
+      if (token === undefined) return handlers.write_clip(args);
+      let progress = 0;
+      return handlers.write_clip(args, (message) => {
+        const params = { progressToken: token, progress: ++progress, message };
+        // a notification that cannot be sent changes nothing about the write
+        void ctx.mcpReq.notify({ method: "notifications/progress", params }).catch(() => {});
+      });
+    },
   );
   server.registerTool(
     "take_back_clip",
@@ -279,12 +296,12 @@ function createServer(load: Loader, deps?: Deps): McpServer {
   return server;
 }
 
-/** Serves until the client closes stdin. */
-export async function startMcpServer(deps: Deps): Promise<void> {
+/** Serves until the client closes stdin, or the given transport. */
+export async function startMcpServer(deps: Deps, transport: Transport = new StdioServerTransport()): Promise<void> {
   const server = createServer((options) => loadCurrentProject(deps, options), deps);
   const closed = new Promise<void>((resolve) => {
     server.server.onclose = resolve;
   });
-  await server.connect(new StdioServerTransport());
+  await server.connect(transport);
   await closed;
 }

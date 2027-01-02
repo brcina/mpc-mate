@@ -50,7 +50,7 @@ function setup(over: Partial<World> = {}, config?: object) {
     script: true,
     app: "start-1",
     words: "saved",
-    ping: "pong 4",
+    ping: "pong 5",
     savedMtime: local(2026, 11, 28, 11, 21),
     ...over,
   };
@@ -208,7 +208,7 @@ test("007/D11: ping says whether the script answers", async () => {
     const code = await runCli(["ping"], t.deps, { stdout: (s) => (out += s), stderr: (s) => (out += s) });
     return [code, out];
   };
-  assert.deepEqual(await ping("pong 4"), [0, "The script on the MPC answers, script version 4.\n"]);
+  assert.deepEqual(await ping("pong 5"), [0, "The script on the MPC answers, script version 5.\n"]);
   const fails = async (answer: typeof t.world.ping, text: RegExp) => {
     const [code, out] = await ping(answer);
     assert.equal(code, 1);
@@ -217,7 +217,7 @@ test("007/D11: ping says whether the script answers", async () => {
   // 035/D1: an older script never answers over MIDI, so the message names it as a cause and what to do
   await fails(
     { reply: "none" },
-    /^No answer from the MPC: script does not answer\. .*version 4\?.*mpc-mate script install <file> --restart\.\n$/,
+    /^No answer from the MPC: script does not answer\. .*version 5\?.*mpc-mate script install <file> --restart\.\n$/,
   );
   await fails({ reply: "cut" }, /^No answer from the MPC: answer cut\. .*Ask again\.\n$/);
   await fails(

@@ -56,7 +56,10 @@ class Stop extends Error {}
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 const TOO_OLD =
-  "the script on the MPC is too old for the safety copy. Install the one of this checkout first: npm run install-script";
+  "the script on the MPC is too old for the safety copy, or its protocol number is another than the one of this checkout. " +
+  "Install the one of this checkout first: npm run install-script. If the protocol number differs, install it with a tool " +
+  "that has the number of the script on the MPC: npm run build-script here, then node src/cli.ts script install " +
+  "<this folder>/build/mpcmate.lua in the checkout of that tool";
 
 /** The settings of the user with `readOnly` set as the test needs it; the file of the user is only read. */
 export function envWith(env: Deps["env"], readOnly: boolean): { env: Deps["env"]; dir: string } {
@@ -220,11 +223,12 @@ async function tested(r: Run): Promise<0 | 1 | 2> {
   const port: Port = {
     async request(...args) {
       if (crashed) return { kind: "none" };
-      if (!silent) lastRequest = args[1];
+      const first = [args[1]].flat()[0]!;
+      if (!silent) lastRequest = first;
       const reply = await r.port.request(...args);
       silent = reply.kind !== "answer";
       if (silent) await sameProcess();
-      else lastRequest = args[1];
+      else lastRequest = first;
       return reply;
     },
     waitFor: (...args) => r.port.waitFor(...args),
@@ -300,6 +304,7 @@ async function tested(r: Run): Promise<0 | 1 | 2> {
       saved = await transfer(d.run, config, device.savedProject(d.roots));
       return saved;
     },
+    alive: sameProcess,
     change: async () => {
       const words = await call("change", config.answerSeconds);
       if (words !== "changed") throw new Mismatch(`the change could not be made (${words ?? "no answer"})`);

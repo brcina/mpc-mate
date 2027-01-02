@@ -25,7 +25,7 @@ is loaded by `mpc-mate script install <file>` without a restart, the open projec
 on the MPC again. MPC 3.10 only reads projects. Details: [docs/script.md](docs/script.md).
 
 **Commands over USB:** the commands to the script (state, write, saving the copy of the open project, reload) go over
-the **USB cable** as MIDI, in well under a second. They need the cable and **Linux** (the user in the `audio` group).
+the **USB cable** as MIDI, in well under a second, except a write with many notes. They need the cable and **Linux** (the user in the `audio` group).
 On macOS and Windows only saved projects can be read. SSH only moves files.
 
 ## Why this project exists

@@ -9,6 +9,8 @@ export interface Config {
   connectTimeoutSeconds: number;
   /** A copy younger than this is used again; 0 saves on every read. */
   copyMaxAgeSeconds: number;
+  /** The most notes one write may hold. */
+  maxNotes: number;
   /** The open project is read from its saved file, and no copy is asked for. */
   readOnly: boolean;
   /** The answer of the script to `ping`, `state`, `write`, `takeback` and `reload`. */
@@ -30,6 +32,7 @@ export const DEFAULT_CONFIG: Config = {
   extraProjectDirs: [],
   connectTimeoutSeconds: 5,
   copyMaxAgeSeconds: 30,
+  maxNotes: 256,
   readOnly: false,
   answerSeconds: 2,
   saveSeconds: 60,
@@ -37,6 +40,9 @@ export const DEFAULT_CONFIG: Config = {
   sshSeconds: 30,
   sshKeepSeconds: 60,
 };
+
+/** The highest "maxNotes"; the script refuses more, whatever the setting. */
+export const MAX_NOTES = 65536;
 
 type Env = Record<string, string | undefined>;
 
@@ -147,6 +153,13 @@ export function loadConfig(env: Env): Config {
         );
       }
       config[key] = value as number;
+    }
+    const notes = obj.maxNotes;
+    if (notes !== undefined) {
+      if (typeof notes !== "number" || !Number.isInteger(notes) || notes < 1 || notes > MAX_NOTES) {
+        bad(`"maxNotes" must be a whole number from 1 to ${MAX_NOTES}`);
+      }
+      config.maxNotes = notes as number;
     }
     if (obj.readOnly !== undefined) {
       if (typeof obj.readOnly !== "boolean") bad(`"readOnly" must be true or false`);

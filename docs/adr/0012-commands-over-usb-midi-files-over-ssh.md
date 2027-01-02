@@ -10,8 +10,8 @@ plays. SSH remains the only way to move files.
 
 ## Decision
 
-- Requests and answers go over USB MIDI as SysEx (manufacturer id `7D`), protocol 4. Request text is a percent-encoded
-  Lua table (at most 16384 bytes); an answer comes in parts of at most 4000 bytes.
+- Requests and answers go over USB MIDI as SysEx (manufacturer id `7D`), protocol 5. Request text is a percent-encoded
+  Lua table (at most 3900 bytes per message, a larger write in parts); an answer comes in parts of at most 4000 bytes.
 - SSH only moves files: reading the `.xpj`, fetching the copy, sample headers, deploy, remove, restart. One shared
   connection (`ControlMaster`/`ControlPersist`); every call has a time limit.
 - Linux only, no new dependency: the port is the first `/proc/asound/card*/midi0` of an `MPC`, opened as `/dev/snd/midiC*D0`.

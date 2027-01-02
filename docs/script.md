@@ -19,13 +19,22 @@ younger than `copyMaxAgeSeconds` is used again, so several reads for one questio
 again or the app has started again, older copies are not used.
 
 Commands reach the script over **USB MIDI** as SysEx (manufacturer id `7D`), no polling: the script only runs when a
-message comes. Request: `F0 7D 71 <Lua table text, percent-encoded> F7`, at most 16384 bytes encoded. Answer:
+message comes. Request: `F0 7D 71 <Lua table text, percent-encoded> F7`, at most 3900 bytes as a whole. Answer:
 `F0 7D 61 <k> <n> <text> F7`, part `k` of `n`, each part at most 4000 bytes, at most 127 parts. The text is lines
 `state <id> …` (only for `state`) and `answer <id> …`. Unasked messages: `ready <protocol> <buildId>` when the script
 loads, and `reload failed first|second`. The commands are `ping`, `state`, `save`, `write`, `takeback` and `reload`
-(protocol 4). Without the USB cable there are no commands and the tool says so. One command at a time per computer:
+(protocol 5). Without the USB cable there are no commands and the tool says so. One command at a time per computer:
 the port is locked while a command runs. What saving large projects costs the MPC is not measured yet
 ([031](../specs/031-load-test/requirements.md)).
+
+A `write` message ends with a line of its own, `--sum <id> <sum>`: the sum `(sum * 31 + byte) % 2147483647`, from 0, over
+every byte of the text before that line, its line break included. The script compares it before it reads the message and
+answers `refused damaged` if it differs or is missing. A write too long for one message goes as parts
+`{ id = …, cmd = "part", protocol = 5, k = 1, n = 12, data = "<piece of the text>" }`, each with its line: the script puts
+the pieces together and handles the result as one `write`, answers only when it is done or something is wrong
+(`refused parts`: a part missing, out of place or of another request), and drops what it has collected on any other
+command. After `damaged` or `parts` the tool sends the whole write again, 3 attempts in all. The tool opens its output
+anew for each message and keeps the input open, which holds the port.
 
 `write` names the track (exact name) and the scene (the row, from 1); the script finds the column itself and refuses
 with `track-unknown`, `row-unknown`, `track-type`, `occupied` (with the free scenes), `source-missing` or `too-large`.
@@ -46,14 +55,14 @@ Building is a step of the development and not part of the CLI: `npm run build-sc
 template `mpcmate.ini.in` into `build/mpcmate.lua` and `build/mpcmate.ini`, without touching the MPC. `npm run install-script`
 builds and then calls `script install` with that file; options go after `--`. No signature: the script needs no key. The source holds the line
 `local BUILD_ID = "dev"`; the build puts a short hash of the source there, and the script says it in its `ready` message
-(`script 4 ready <id>`), so the tool can tell which text runs. The `.ini` names the port `USB MIDI Port 1` (`input=` and
+(`script 5 ready <id>`), so the tool can tell which text runs. The `.ini` names the port `USB MIDI Port 1` (`input=` and
 `output=`), over which the commands come. A `checksum=` line is refused. The build refuses what the loader would skip silently (a wrong
 `scriptVersion`, a missing `[info]` line) and checks the syntax with `luac` when it is installed.
 
 `script install <name.lua>` copies the finished script and the `.ini` next to it to the internal drive of the MPC, into `MPC Documents/Devices/mpc-mate/`.
 That folder holds one script: whatever was in it before is deleted first. It pings the running script first, copies, and
 then has the script **reload**: the app loads the files again, the open project stays open, and the command prints
-`Script reloaded: [mpc-mate] script 4 ready <id>`. `--no-reload` only copies. `script reload` does just the reload.
+`Script reloaded: [mpc-mate] script 5 ready <id>`. `--no-reload` only copies. `script reload` does just the reload.
 No reload happens while the MPC plays or records or a dialog is open (the files stay copied; run `script reload`
 later), and the first install of a script (nothing running yet) needs one start: save the project, then add `--restart`
 (`script install --restart` waits up to `reloadSeconds` for the `ready` of the script and shows it), or switch **Unverified

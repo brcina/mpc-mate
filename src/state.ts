@@ -16,11 +16,17 @@ export async function readCurrentState(deps: Deps): Promise<string> {
 
 /** The state for an overview that rests on an earlier copy. No cable is an error, as for any command of the overview. */
 export async function stateForOverview(deps: Deps, config: Config): Promise<StateAnswer> {
-  return withPort(deps.midi, config, (port) => sendState(port, config, deps.now));
+  try {
+    return await withPort(deps.midi, config, (port) => sendState(port, config, deps.now));
+  } catch (err) {
+    if (!(err instanceof FetchFailure) || err.error.kind !== "writing") throw err;
+    return { kind: "writing", running: err.error.running };
+  }
 }
 
 /** One line for the head of the overview: the state, or why there is none. */
 export function stateText(answer: StateAnswer): string {
+  if (answer.kind === "writing") return `Current state not available: ${answer.running}; it has not failed.`;
   return answer.kind === "state" ? describeState(answer.state) : `Current state not available: ${answer.reason}.`;
 }
 
