@@ -312,7 +312,7 @@ for (const [name, options, reason] of early) {
     assert.equal(code, 2, text);
     assert.match(text, reason);
     assert.match(text, /not run Take back/);
-    assert.match(text, /The tested script is still on the MPC; back to the one of main/);
+    assert.match(text, /The tested script is still on the MPC; back to the one of develop/);
     assert.deepEqual(mpc.ls("nvme/MPC Documents/Devices"), ["mpc-mate"]);
   });
 }
@@ -336,7 +336,7 @@ test("038/D11: when copying the script fails, the report does not claim that it 
   });
   assert.equal(code, 2, text);
   assert.match(text, /^Perhaps installed: script newbuild/m);
-  assert.match(text, /The tested script may be on the MPC; back to the one of main/);
+  assert.match(text, /The tested script may be on the MPC; back to the one of develop/);
 });
 
 test("038/D11: a song the user has opened meanwhile is not loaded over", async () => {

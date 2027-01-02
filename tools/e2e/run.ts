@@ -56,7 +56,7 @@ class Stop extends Error {}
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 const TOO_OLD =
-  "the script on the MPC is too old for the safety copy. Install the one of main first: npm run install-script in a checkout of main";
+  "the script on the MPC is too old for the safety copy. Install the one of this checkout first: npm run install-script";
 
 /** The settings of the user with `readOnly` set as the test needs it; the file of the user is only read. */
 export function envWith(env: Deps["env"], readOnly: boolean): { env: Deps["env"]; dir: string } {
@@ -451,7 +451,7 @@ async function tested(r: Run): Promise<0 | 1 | 2> {
   if (failed > 0) closing.push(`${failed} of ${results.length} groups failed.`);
   if (installed !== "no" && (failed > 0 || ended !== undefined))
     closing.push(
-      `The tested script ${installed === "yes" ? "is still" : "may be"} on the MPC; back to the one of main: npm run install-script in a checkout of main`,
+      `The tested script ${installed === "yes" ? "is still" : "may be"} on the MPC; back to the one of develop: npm run install-script in a checkout of develop`,
     );
   if (closing.length) o.out(closing.join(" "));
   if (loaded && !crashed) o.out("The test project is open on the MPC.");

@@ -400,6 +400,12 @@ Important, probably a bug: to be taken up as a spec of kind `bug`. After `mpc.pr
 when a song is opened by hand after a copy, and whether AutoSave still runs. If it does not ask, the user has to be told; the
 end-to-end test, too, says nothing when it stops after its safety copy (AI review of 038, 2026-12-29).
 
+### End-to-end run: save to a file of its own before the first loading
+
+Low priority. A run can stop at the dialog of the MPC about unsaved changes (048, first run). Before its first loading the test script should save
+to a file of its own that is kept, so that nothing is thrown away. Throwing the changes away was tried (`4964431`) and reverted (`49c034f`): it also
+lost what was changed after the safety copy (user, 2027-01-02).
+
 ### Presets with a space at the end of the name
 
 Some preset files have a space before `.xpl` (`0154-Keys-Crystal Breath .xpl`, most of them in OPx-4). Not checked: whether the project stores
