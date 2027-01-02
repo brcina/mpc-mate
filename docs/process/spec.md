@@ -141,7 +141,7 @@ reports it as a short list (met or not), with the acceptance criteria and the no
 5. `design.md` covers every criterion. Under "Chosen way" it says why this way is clean, not a hack, and what else was
    considered. With more than one stage, each has its [card](build.md#stages).
 6. Questions about the device are checked on the device, or marked `unknown`. A question whose answer could change the way
-   or an expectation is checked before the design and is never `unknown` (user, 2026-12-30).
+   or an expectation is never `unknown` (user, 2026-12-30): the [loop](#design-and-trials-in-a-loop) has answered it.
 7. No conflict with other specs.
 
 ## Research
@@ -182,6 +182,18 @@ without a pull request, with these steps:
 
 Then the spec goes on where it stopped. If several specs wait for the same answer, the research gets
 a spec of its own, without design and build (example: [006](../../specs/006-probe-exporter-save/requirements.md)).
+
+## Design and trials in a loop
+
+The card stays in "Design" until nothing that carries the way is merely assumed (user, 2027-01-02):
+
+1. List under "Research" in `requirements.md` every assumption of requirements and design that would overturn the way if it were wrong, with the proof. The
+   proof must show exactly this: T5 of 056 counted the notes, but did not show that each arrived unchanged.
+2. Try out all open ones together, in a context of their own that reports only the result. What would make the whole design worthless is tried before it is written.
+3. Correct only the sections concerned, then look again for new assumptions. None open: on to "E2E checks".
+
+If an expectation cannot be met or an assumption cannot be checked, or something is still open after two rounds, the user decides. The conversation that wrote the
+design makes the corrections, as long as its last call is less than an hour ago and its context is below 250k; otherwise a fresh one.
 
 ## Working on the MPC without asking
 
