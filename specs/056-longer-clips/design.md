@@ -1,12 +1,12 @@
 # 056 Design
 
-How [requirements.md](requirements.md) is built. **Status:** ready 2027-01-02. The length (D1 to D8) is built on the branch `spec/056-longer-clips`; the rest (D24 to D34) is to
+How [requirements.md](requirements.md) is built. **Status:** ready 2027-01-02, changed the same day after T9 (D36, D37). The length (D1 to D8) is built on the branch `spec/056-longer-clips`; the rest (D24 to D37) is to
 be built on top of it.
 
 ## Chosen way
 
-A write stays one request that the script checks and carries out in one call. Five things are added around it, none changes it: a setting the tool checks before
-anything is sent, a ping before the write, a request cut into parts when it does not fit into one message, a longer wait with progress, and a note in the MCP server that a write is running.
+A write stays one request that the script checks and carries out in one call. Six things are added around it, none changes it: a setting the tool checks before
+anything is sent, a ping before the write, a request cut into parts when it does not fit into one message, a check sum on every message of a write, a longer wait with progress, and a note in the MCP server that a write is running.
 
 ```mermaid
 flowchart TD
@@ -19,18 +19,20 @@ flowchart TD
   ping -- yes --> fit{"Request at most<br/>16 384 bytes?"}
   fit -- yes --> one["One message, as before"]
   fit -- no --> parts["Parts 1 to n,<br/>same id, port kept"]
-  parts --> collect["Script collects,<br/>silent until the last"]
-  collect -- "part out of place" --> miss["Answer: refused parts,<br/>nothing written"]
-  collect -- "all there" --> check
-  one --> check["Script: same checks and write<br/>as today, up to 65 536 notes"]
+  one --> sum{"Script: check sum<br/>of each message right?"}
+  parts --> sum
+  sum -- "no, or part missing" --> miss["Answer: damaged or parts,<br/>nothing written"]
+  miss -- "under 3 attempts" --> fit
+  miss -- "third time" --> failed["Error: nothing written"]
+  sum -- "yes, all there" --> check["Script: same checks and write<br/>as today, up to 65 536 notes"]
   check --> wait["Tool waits max(answerSeconds, 5 s)<br/>+ 25 ms per note, reports progress"]
 
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef device fill:#22c55e,stroke:#14532d,color:#000
   classDef side fill:#9ca3af,stroke:#374151,color:#000
   class ask,run,max,ping,fit,one,parts,wait ai
-  class collect,check device
-  class busy,refused,miss side
+  class sum,check device
+  class busy,refused,miss,failed side
 ```
 
 **Why this way is clean:**
@@ -40,6 +42,8 @@ flowchart TD
 - The ping is there already and answers from every script that speaks MIDI, with its number: a silent or older script costs one short wait, not the long one (D35).
 - A part is an ordinary request with a command of its own (`part`). All parts carry the id of the request, and the script answers only when it is done or something is
   wrong. The tool reads between the parts and stops at the first answer.
+- The check sum sits on the message, not on the parts: one check for both ways, before anything is read. A refusal for damage means nothing was written, so sending
+  again is safe (D36, D37).
 - The port stays the lock between programs. The note in the server only makes the answer quicker and exact; if it were wrong, the port would still protect the write.
 - The length: the limit was only a number of ours, so it is changed where it is checked. The protocol number and the removal of the clip after a failed call are used as
   they are.
@@ -48,6 +52,7 @@ flowchart TD
 
 - An answer of the script to every part: a second kind of message only for the display, and about 200 more of them (D27, D31).
 - Cutting the notes instead of the text, each part a request of its own with some notes: the script would have to put requests together and check that they agree.
+- Check sum only per part, or over the whole text; an error instead of sending again (D36, D37).
 - Instead of the ping: an answer of the script to the first part, or to every write before it is carried out (D35).
 - The running write kept in the port layer for every command, or a marker file for other programs: the first would also hold back short writes that wait their turn
   today, the second stays behind after a crash (D32).
@@ -58,22 +63,22 @@ flowchart TD
 
 What is to be done on top of the branch.
 
-| File                           | Change                                                                                                                                                                                 |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/config.ts`                | key `maxNotes` (default 256, whole number 1 to `MAX_NOTES` = 65 536, else wrong configuration); `MAX_NOTES` moves here                                                                 |
-| `src/write.ts`                 | `checkShape(input, maxNotes)`; refusal `tooMany`; `writeClip` pings first, takes a progress callback and announces itself; `takeBackClip` asks first; `conclude` knows `refused parts` |
-| `src/errors.ts`, `messages.ts` | refusal `tooMany`, error `writing`; the added sentence for `portBusy`; `requestTooLarge` drops "Write fewer notes at once"                                                             |
-| `src/writing.ts` (new)         | which write runs in this process, and the refusals that follow from it                                                                                                                 |
-| `src/channel.ts`               | `withPort` refuses during a long write; `writeSeconds`; cuts a large request into parts                                                                                                |
-| `src/midi.ts`                  | `Port.request` takes one text or several, stops at the first answer, says after each what was sent                                                                                     |
-| `src/state.ts`                 | `stateForOverview`: during a long write the state is "a write is running" instead of an error                                                                                          |
-| `src/mcp.ts`                   | `write_clip` passes progress notifications on; its description: `maxNotes` and 256, takes seconds or longer, blocks the MPC, taking back not promised for several hundred notes        |
-| `src/cli.ts`                   | `script remove --restart` takes the port first and keeps it; help of `write` names `maxNotes`                                                                                          |
-| `src/mpc/mpcmate.lua`          | `MAX_NOTES` 65 536 (comment: D26); command `part`                                                                                                                                      |
-| `docs/`, `README.md`           | `usage.md` and `setup.md`: `maxNotes` and the limits of the requirements; `script.md`: protocol 5 everywhere, parts; `architecture.md`                                                 |
-| `tools/e2e/`                   | group "Long clips": a config of its own, AK20; report                                                                                                                                  |
+| File                           | Change                                                                                                                                                                                               |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/config.ts`                | key `maxNotes` (default 256, whole number 1 to `MAX_NOTES` = 65 536, else wrong configuration); `MAX_NOTES` moves here                                                                               |
+| `src/write.ts`                 | `checkShape(input, maxNotes)`; refusal `tooMany`; `writeClip` pings first, takes a progress callback and announces itself; `takeBackClip` asks first; `conclude` knows `refused parts` and `damaged` |
+| `src/errors.ts`, `messages.ts` | refusal `tooMany`, error `writing`; the added sentence for `portBusy`; `requestTooLarge` drops "Write fewer notes at once"                                                                           |
+| `src/writing.ts` (new)         | which write runs in this process, and the refusals that follow from it                                                                                                                               |
+| `src/channel.ts`               | `withPort` refuses during a long write; `writeSeconds`; cuts a large request into parts; adds the check sum; up to 3 attempts                                                                        |
+| `src/midi.ts`                  | `Port.request` takes one text or several, stops at the first answer, says after each what was sent                                                                                                   |
+| `src/state.ts`                 | `stateForOverview`: during a long write the state is "a write is running" instead of an error                                                                                                        |
+| `src/mcp.ts`                   | `write_clip` passes progress notifications on; its description: `maxNotes` and 256, takes seconds or longer, blocks the MPC, taking back not promised for several hundred notes                      |
+| `src/cli.ts`                   | `script remove --restart` takes the port first and keeps it; help of `write` names `maxNotes`                                                                                                        |
+| `src/mpc/mpcmate.lua`          | `MAX_NOTES` 65 536 (comment: D26); command `part`; check sum before `load`                                                                                                                           |
+| `docs/`, `README.md`           | `usage.md` and `setup.md`: `maxNotes` and the limits of the requirements; `script.md`: protocol 5 everywhere, parts, sum; `architecture.md`                                                          |
+| `tools/e2e/`                   | group "Long clips": a config of its own, AK20; report                                                                                                                                                |
 
-`assistant-interface.md` is generated (`npm run docs`). ADR 0012 stays as a record of its day; no new ADR, the parts are described in `docs/script.md`.
+`assistant-interface.md` is generated (`npm run docs`). ADR 0012 stays as a record of its day; no new ADR, the parts and the sum are described in `docs/script.md`.
 
 ## Interfaces and data
 
@@ -91,19 +96,30 @@ In the `withPort` of the write, before the first send, once also with the second
 `state`, "script does not answer", with one sentence more for a write: `If a large write was just sent, the MPC may still be writing it: wait.` A `pong` with another
 number than `PROTOCOL`: "script is outdated".
 
+### Check sum (D36, D37)
+
+The text of a `write` or `part` message ends with a line of its own: `--sum <id> <sum>`, the sum `(sum * 31 + byte) % 2147483647`, from 0, over every byte of the
+text before that line (before percent encoding; `luaValue` leaves only ASCII). The text put together from the parts has no such line: its pieces are checked.
+
+- `parse_request` cuts the line off and compares before `load`. A difference: nothing is loaded, what was collected is dropped, `answer <id> refused damaged` with
+  the id of the line. A `write` or `part` without the line is answered the same. A message that is lost, or damaged so that no id is left, gets no answer, as today.
+- `sendCommand`: on `refused damaged` or `refused parts` the whole request goes again with a new id, in the same `withPort`, without a new ping; 3 attempts for each
+  send of 048. Parts are counted from 1 again. No answer in time is never sent again.
+- After the third attempt: `Not written: the request arrived changed or incomplete in 3 attempts. Nothing on the MPC was changed. Fewer notes in one write are
+less exposed.`
+
 ### Parts (D27, D34)
 
 `return { id = "<id of the request>", cmd = "part", protocol = 5, k = 3, n = 12, data = "<piece of the request text>" }`
 
-- Cut only if the encoded request is longer than `MAX_REQUEST_BYTES`. The cutter counts what each character costs after `luaValue` and `encodeRequest` (a `"` or `\` of
-  a name costs more than one byte), so that every part fits.
+- Cut only if the encoded message, with the line of the sum, is longer than `MAX_REQUEST_BYTES`. The cutter counts what each character costs after `luaValue` and `encodeRequest` (a `"` or `\` of
+  a name costs more than one byte), so that every part fits with its sum.
 - The script keeps `{ id, n, pieces }`. `k = 1` starts anew; another id, `n` or a `k` that is not the next one drops everything and answers `refused parts`. Any other
   command and `OnUnload` drop it too. Before the last part there is no answer. With the last, the text is read by `parse_request`'s loader, must be a `write` with the
   same id, and goes to `handle`.
-- `refused parts` reads: `Not written: not all parts of the request arrived. Nothing on the MPC was changed.`
 - The tool sends the parts in one `withPort`. Each part has 5 s to go out; between two parts it reads the port and gives up the event loop once. The waiting time
   starts after the last part. A part that does not go out counts as `late`, as for one message today.
-- A write that is sent a second time for another track type (048) is cut again.
+- A write that is sent again, for another track type (048) or after damage (D37), is cut again.
 
 ### Waiting and progress (D28, D31)
 
@@ -135,6 +151,7 @@ number than `PROTOCOL`: "script is outdated".
 | Criterion | Test                                                                                                                                                                                                                                                                                     |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | AK19      | `mpcmate_test.lua` with the real encoder: parts up to 65 536 notes, written only after the last; part missing, out of place, of another id; without the last nothing is written and the next request works. `midi.test.ts`, `channel.test.ts`: every part fits, `none` without an answer |
+| AK32      | `mpcmate_test.lua`: a changed and a dropped byte in data, `cmd`, sum and id line; `write` and `part` without a line. `write.test.ts`: second attempt written with a new id, a stale answer ignored, after 3 attempts the text, no answer is not sent again                               |
 | AK9       | a script of protocol 4 answers the ping `pong 4`: "script is outdated", no part sent                                                                                                                                                                                                     |
 | AK31      | `write.test.ts`: no answer to the ping; one message and parts                                                                                                                                                                                                                            |
 | AK25      | `config.test.ts`, `write.test.ts` (nothing sent; `copyOf`), `mpcmate_test.lua` 65 537; `mpcmate.test.ts`: same number in tool and script                                                                                                                                                 |
@@ -160,12 +177,20 @@ port as `takeTurn` does: today each one gets it at once, and AK28 needs the orde
 No check with 65 536 notes (user, 2027-01-02): T5 ([device/t5.md](device/t5.md)) showed on the MPC that they arrive, and `npm test` covers the parts of the
 real script (AK19).
 
-**Not verified:** 65 536 notes written by the real script on the MPC (T5 did it with a trial script); a part that gets lost on the real MPC; what Claude Code shows of the
+**Open, to be measured on the MPC** (not in this step; neither changes the way):
+
+- The time of the check sum in the script, for one message of 16 384 bytes and for about 200 parts, and whether computing it between the parts changes how often
+  messages are damaged (the trial of T9 computed it too).
+- Whether writes of today, in one message, arrive changed. The released tool has no check; the design protects them either way.
+
+**Not verified:** 65 536 notes written by the real script on the MPC (T5 did it with a trial script); a lost or changed part with the real script (it cannot be
+provoked, so no end-to-end check); what Claude Code shows of the
 progress (D33); whether the SSH calls of a reading tool are slower while the MPC writes.
 
 ## The protocol goes to 5
 
-Length and parts share the number (D29). No released script has 5 yet; one built from the branch before stage 1 has no `part` and answers it as "outdated".
+Length and parts share the number (D29). No released script has 5 yet; one built from the branch before stage 1 has no `part` and answers it as "outdated",
+and it ignores the sum of a write in one message.
 
 An installed script of protocol 4 refuses **every** command of the new tool except `ping`. The answer is "script is outdated" with the command to install it. As the reload
 is refused too, `script install` copies the files and then says to switch Unverified Controller Scripts off and on once, or to use `--restart`.
@@ -195,14 +220,14 @@ node src/cli.ts script install <develop>/build/mpcmate.lua        # in the workt
 
 ## Stages
 
-The length is built (AK1 to AK5, AK7). Before stage 1: T9. The checks of AK6 and AK20 are on the branch already, so their tests in `test/e2e.test.ts` (12) and
+The length is built (AK1 to AK5, AK7). The checks of AK6 and AK20 are on the branch already, so their tests in `test/e2e.test.ts` (12) and
 `test/e2e-interface.test.ts` (4) stay red until stage 2; everything else is green after each stage.
 
-| Stage | What                                                                 | Criteria              | Proven by                      |
-| ----- | -------------------------------------------------------------------- | --------------------- | ------------------------------ |
-| 1     | Parts and waiting time (ping, `midi`, `channel`, script)             | AK9, AK19, AK26, AK31 | `npm test`                     |
-| 2     | `maxNotes`, texts and docs, end-to-end group                         | AK6, AK8, AK20, AK25  | `npm test`, group "Long clips" |
-| 3     | Progress                                                             | AK27                  | `npm test`                     |
-| 4     | Second command (`writing.ts`, `portBusy`, `script remove --restart`) | AK28, AK29, AK30      | `npm test`                     |
+| Stage | What                                                                 | Criteria                    | Proven by                      |
+| ----- | -------------------------------------------------------------------- | --------------------------- | ------------------------------ |
+| 1     | Parts, sum and waiting time (ping, `midi`, `channel`, script)        | AK9, AK19, AK26, AK31, AK32 | `npm test`                     |
+| 2     | `maxNotes`, texts and docs, end-to-end group                         | AK6, AK8, AK20, AK25        | `npm test`, group "Long clips" |
+| 3     | Progress                                                             | AK27                        | `npm test`                     |
+| 4     | Second command (`writing.ts`, `portBusy`, `script remove --restart`) | AK28, AK29, AK30            | `npm test`                     |
 
 Until stage 2 the limit stays at 256, so no stage leaves a write that does not fit.

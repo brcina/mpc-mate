@@ -32,7 +32,7 @@ On the laptop, 2026-12-30 (length) and 2027-01-01 (many notes): code, API refere
 
 ## Open questions
 
-None for the user. The client waits long enough (D33). **For the device, before stage 1:** T9. **Not checked:** whether Claude Code shows progress messages of a call
+None for the user. The client waits long enough (D33). **For the device, not blocking** ([design](design.md#testing)): the time of the check sum, and whether today's writes arrive changed. **Not checked:** whether Claude Code shows progress messages of a call
 it has moved to the background; other MCP clients. Neither blocks the design.
 
 ## Device checks
@@ -71,7 +71,7 @@ A take back that fails with a full history, seen on the side, is [066](../066-ta
 ### T9 Does the script load the whole request in one piece? (E3)
 
 **Result** (2027-01-02): yes, up to 2.93 MB of text (65 536 notes), [decisions.md](decisions.md#t9-device-2027-01-02). There too: pieces do not always arrive as
-sent, open for the design.
+sent (D36, D37).
 
 ## Requirements
 
@@ -95,8 +95,14 @@ Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D11 (bars and
 - A request of at most 16 384 bytes goes in one message, as today. A larger one goes in parts of at most that size.
 - The script writes only after it has all parts of one request, and then as for a request in one message: the same checks, clip, answer and taking back.
 - As many parts as 65 536 notes need, about 200.
-- A part missing before the last, out of place or of another request: nothing is written, and the answer says so. If the last part does not arrive, nothing is written
+- A part missing before the last, out of place or of another request: nothing is written from it, and the script says so. If the last part does not arrive, nothing is written
   either, but the script cannot know that it is missing: the tool gets no answer in time and says so as today (D34). What was collected does not reach into a later request.
+
+**Changed or lost bytes** (E3; D36, D37)
+
+- Every message of a write, each part and a write in one message, carries a check sum. If it does not match, the script writes nothing and says so.
+- After that answer, or after "a part is missing", the tool sends the whole request again by itself, 3 attempts in all. After the third the answer says that the
+  request arrived changed or incomplete and that nothing was changed. No answer in time is not sent again: the MPC may have written.
 
 **Waiting** (E4; D28)
 
@@ -178,8 +184,11 @@ Length:
 Number of notes:
 
 - [ ] **AK19** A request larger than one message arrives in parts and the script writes only after the last, also with 65 536 notes; with a part missing before the last, out
-      of place or of another request nothing is written and the answer says so; without the last part nothing is written and the answer is "no answer in time"; the next
+      of place or of another request nothing is written from it and the script says so; without the last part nothing is written and the answer is "no answer in time"; the next
       request is not affected (E3; D27, D34) · `npm test` with a simulated MPC.
+- [ ] **AK32** A write, in one message or in parts, with a byte changed or dropped, or a part missing: the script writes nothing from it; the tool sends again and
+      the notes are written once, as asked; damaged three times: the answer says so and that nothing was changed; no answer in time is not sent again (E3; D36, D37) ·
+      `npm test` with a simulated MPC. On the MPC it cannot be provoked.
 - [ ] **AK20** With `maxNotes` above their number, notes whose request is larger than one message: all are in the copy, the answer is not "late" (E3, E4; D27, D28) ·
       e2e, the time is in the report.
 - [ ] **AK25** `maxNotes`: as many notes as the setting are sent, one more is refused with nothing sent; with `copyOf` only the added notes count; 0, 1.5, 65 537 and a
