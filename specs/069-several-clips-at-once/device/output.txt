@@ -1,0 +1,264 @@
+Jan 01 21:42:58.845677 mpc-live-iii az01-launch-MPC[488]: [probe] ready
+Jan 01 21:43:02.602205 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224302.xpj
+Jan 01 21:43:02.891312 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224302.xpj -> true
+Jan 01 21:43:02.891312 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:05.161256 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=2 canredo=false
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drum clips=0 name=Drums
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 Plugin clips=0 name=DrmSynth
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Plugin clips=0 name=Lead
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Plugin clips=0 name=Lead 2
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup clips=0 name=Keygroup 001
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI clips=0 name=MIDI 001
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV clips=0 name=CV 001
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio clips=0 name=Audio 001
+Jan 01 21:43:05.162002 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 01 21:43:28.684448 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224328.xpj
+Jan 01 21:43:28.977929 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224328.xpj -> true
+Jan 01 21:43:28.977929 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:30.685011 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s0/p.xpj
+Jan 01 21:43:30.963872 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s0/p.xpj -> true
+Jan 01 21:43:30.963872 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:33.334746 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224332.xpj
+Jan 01 21:43:33.625555 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224332.xpj -> true
+Jan 01 21:43:33.625555 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:35.394697 mpc-live-iii az01-launch-MPC[488]: [probe] step addrows 1
+Jan 01 21:43:35.404799 mpc-live-iii az01-launch-MPC[488]: [probe] InsertRows 9 1 -> nil
+Jan 01 21:43:35.404799 mpc-live-iii az01-launch-MPC[488]: [probe] rows=10 selected=1,0 commands=3 canredo=false
+Jan 01 21:43:35.404799 mpc-live-iii az01-launch-MPC[488]: [probe] done addrows
+Jan 01 21:43:38.700797 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224338.xpj
+Jan 01 21:43:38.973844 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224338.xpj -> true
+Jan 01 21:43:38.973844 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:40.891985 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s1/p.xpj
+Jan 01 21:43:41.187424 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s1/p.xpj -> true
+Jan 01 21:43:41.187424 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:43.594982 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224343.xpj
+Jan 01 21:43:43.903969 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224343.xpj -> true
+Jan 01 21:43:43.903969 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:45.555056 mpc-live-iii az01-launch-MPC[488]: [probe] step select 2 9
+Jan 01 21:43:45.594164 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 01 21:43:45.594164 mpc-live-iii az01-launch-MPC[488]: [probe] rows=10 selected=2,9 commands=3 canredo=false
+Jan 01 21:43:45.594164 mpc-live-iii az01-launch-MPC[488]: [probe] done select
+Jan 01 21:43:47.215209 mpc-live-iii az01-launch-MPC[488]: [probe] step delrows 9
+Jan 01 21:43:47.225335 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteRow 9 -> nil
+Jan 01 21:43:47.225335 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=2,9 commands=4 canredo=false
+Jan 01 21:43:47.225335 mpc-live-iii az01-launch-MPC[488]: [probe] done delrows
+Jan 01 21:43:50.466248 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224350.xpj
+Jan 01 21:43:50.763613 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224350.xpj -> true
+Jan 01 21:43:50.763613 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:52.426321 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s2/p.xpj
+Jan 01 21:43:52.720383 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s2/p.xpj -> true
+Jan 01 21:43:52.720383 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:55.123691 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224354.xpj
+Jan 01 21:43:55.441977 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224354.xpj -> true
+Jan 01 21:43:55.441977 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:43:57.099465 mpc-live-iii az01-launch-MPC[488]: [probe] step addrows 4
+Jan 01 21:43:57.131079 mpc-live-iii az01-launch-MPC[488]: [probe] InsertRows 9 4 -> nil
+Jan 01 21:43:57.131079 mpc-live-iii az01-launch-MPC[488]: [probe] rows=13 selected=2,9 commands=5 canredo=false
+Jan 01 21:43:57.131079 mpc-live-iii az01-launch-MPC[488]: [probe] done addrows
+Jan 01 21:43:59.707555 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224359.xpj
+Jan 01 21:43:59.999611 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224359.xpj -> true
+Jan 01 21:43:59.999611 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:44:01.761999 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s3/p.xpj
+Jan 01 21:44:02.046902 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s3/p.xpj -> true
+Jan 01 21:44:02.046902 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:44:04.464202 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224404.xpj
+Jan 01 21:44:04.759149 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224404.xpj -> true
+Jan 01 21:44:04.759149 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:44:06.462293 mpc-live-iii az01-launch-MPC[488]: [probe] step select 2 12
+Jan 01 21:44:06.468338 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 01 21:44:06.468338 mpc-live-iii az01-launch-MPC[488]: [probe] rows=13 selected=2,12 commands=5 canredo=false
+Jan 01 21:44:06.468338 mpc-live-iii az01-launch-MPC[488]: [probe] done select
+Jan 01 21:44:08.116322 mpc-live-iii az01-launch-MPC[488]: [probe] step delrows 9
+Jan 01 21:44:08.124159 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteRow 12 -> nil
+Jan 01 21:44:08.130968 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteRow 11 -> nil
+Jan 01 21:44:08.137702 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteRow 10 -> nil
+Jan 01 21:44:08.144412 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteRow 9 -> nil
+Jan 01 21:44:08.144412 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=2,12 commands=9 canredo=false
+Jan 01 21:44:08.144412 mpc-live-iii az01-launch-MPC[488]: [probe] done delrows
+Jan 01 21:44:10.720404 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224410.xpj
+Jan 01 21:44:11.026204 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224410.xpj -> true
+Jan 01 21:44:11.026204 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:44:12.990178 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s4/p.xpj
+Jan 01 21:44:13.245957 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s4/p.xpj -> true
+Jan 01 21:44:13.245957 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:44:36.110235 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224435.xpj
+Jan 01 21:44:36.412167 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224435.xpj -> true
+Jan 01 21:44:36.412167 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:44:38.085552 mpc-live-iii az01-launch-MPC[488]: [probe] step select 1 0
+Jan 01 21:44:38.120928 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 01 21:44:38.120928 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=9 canredo=false
+Jan 01 21:44:38.120928 mpc-live-iii az01-launch-MPC[488]: [probe] done select
+Jan 01 21:44:39.748200 mpc-live-iii az01-launch-MPC[488]: [probe] step load /tmp/mpc069/t4/list
+Jan 01 21:44:39.749702 mpc-live-iii az01-launch-MPC[488]: [probe] step failed /nvme/MPC Documents/Devices/mpc-mate-probe/mpcprobe.lua:88: attempt to index a nil value (global 'io')
+Jan 01 21:44:39.749702 mpc-live-iii az01-launch-MPC[488]: [probe] done load
+Jan 01 21:44:42.351034 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224441.xpj
+Jan 01 21:44:42.663368 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224441.xpj -> true
+Jan 01 21:44:42.663368 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:44:44.370691 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s5/p.xpj
+Jan 01 21:44:44.674149 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s5/p.xpj -> true
+Jan 01 21:44:44.674149 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:44:58.476223 mpc-live-iii az01-launch-MPC[488]: [probe] ready
+Jan 01 21:45:02.682599 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224502.xpj
+Jan 01 21:45:02.972055 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224502.xpj -> true
+Jan 01 21:45:02.972055 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:04.693087 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=9 canredo=false
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drum clips=0 name=Drums
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 Plugin clips=0 name=DrmSynth
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Plugin clips=0 name=Lead
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Plugin clips=0 name=Lead 2
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup clips=0 name=Keygroup 001
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI clips=0 name=MIDI 001
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV clips=0 name=CV 001
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio clips=0 name=Audio 001
+Jan 01 21:45:04.693816 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 01 21:45:07.030266 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224506.xpj
+Jan 01 21:45:07.278389 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224506.xpj -> true
+Jan 01 21:45:07.278389 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:09.339852 mpc-live-iii az01-launch-MPC[488]: [probe] step load 0:1:/tmp/mpc069/t4/T4-0-1.mpcpattern:4:61440 1:1:/tmp/mpc069/t4/T4-1-1.mpcpattern:4:5760 2:1:/tmp/mpc069/t4/T4-2-1.mpcpattern:4:1920 3:1:/tmp/mpc069/t4/T4-3-1.mpcpattern:4:245760
+Jan 01 21:45:09.341568 mpc-live-iii az01-launch-MPC[488]: [probe] load start 4
+Jan 01 21:45:09.459784 mpc-live-iii az01-launch-MPC[488]: [probe] load end good=4/4
+Jan 01 21:45:09.459784 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=21 canredo=false
+Jan 01 21:45:09.459784 mpc-live-iii az01-launch-MPC[488]: [probe] done load
+Jan 01 21:45:11.961894 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224511.xpj
+Jan 01 21:45:12.245300 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224511.xpj -> true
+Jan 01 21:45:12.245300 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:13.947985 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s5/p.xpj
+Jan 01 21:45:14.218565 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s5/p.xpj -> true
+Jan 01 21:45:14.218565 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:24.782400 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224524.xpj
+Jan 01 21:45:25.054384 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224524.xpj -> true
+Jan 01 21:45:25.054384 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:26.766224 mpc-live-iii az01-launch-MPC[488]: [probe] step undo 9
+Jan 01 21:45:26.775568 mpc-live-iii az01-launch-MPC[488]: [probe] UndoToIndex 9 -> nil
+Jan 01 21:45:26.775568 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=21 canredo=true
+Jan 01 21:45:26.775568 mpc-live-iii az01-launch-MPC[488]: [probe] done undo
+Jan 01 21:45:29.324704 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224528.xpj
+Jan 01 21:45:29.600684 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224528.xpj -> true
+Jan 01 21:45:29.600684 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:31.803315 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s6/p.xpj
+Jan 01 21:45:32.080042 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s6/p.xpj -> true
+Jan 01 21:45:32.080042 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:35.184451 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224534.xpj
+Jan 01 21:45:35.462127 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224534.xpj -> true
+Jan 01 21:45:35.462127 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:37.164298 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=21 canredo=true
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drum clips=0 name=Drums
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 Plugin clips=0 name=DrmSynth
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Plugin clips=0 name=Lead
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Plugin clips=0 name=Lead 2
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup clips=0 name=Keygroup 001
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI clips=0 name=MIDI 001
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV clips=0 name=CV 001
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio clips=0 name=Audio 001
+Jan 01 21:45:37.165013 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 01 21:45:39.479860 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224539.xpj
+Jan 01 21:45:39.772689 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224539.xpj -> true
+Jan 01 21:45:39.772928 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:41.925537 mpc-live-iii az01-launch-MPC[488]: [probe] step load 0:1:/tmp/mpc069/t3n64/T3-0-1.mpcpattern:64:15360 1:1:/tmp/mpc069/t3n64/T3-1-1.mpcpattern:64:15360 2:1:/tmp/mpc069/t3n64/T3-2-1.mpcpattern:64:15360 3:1:/tmp/mpc069/t3n64/T3-3-1.mpcpattern:64:15360 4:1:/tmp/mpc069/t3n64/T3-4-1.mpcpattern:64:15360 5:1:/tmp/mpc069/t3n64/T3-5-1.mpcpattern:64:15360 6:1:/tmp/mpc069/t3n64/T3-6-1.mpcpattern:64:15360 0:2:/tmp/mpc069/t3n64/T3-0-2.mpcpattern:64:15360 1:2:/tmp/mpc069/t3n64/T3-1-2.mpcpattern:64:15360 2:2:/tmp/mpc069/t3n64/T3-2-2.mpcpattern:64:15360 3:2:/tmp/mpc069/t3n64/T3-3-2.mpcpattern:64:15360 4:2:/tmp/mpc069/t3n64/T3-4-2.mpcpattern:64:15360 5:2:/tmp/mpc069/t3n64/T3-5-2.mpcpattern:64:15360 6:2:/tmp/mpc069/t3n64/T3-6-2.mpcpattern:64:15360 0:3:/tmp/mpc069/t3n64/T3-0-3.mpcpattern:64:15360 1:3:/tmp/mpc069/t3n64/T3-1-3.mpcpattern:64:15360 2:3:/tmp/mpc069/t3n64/T3-2-3.mpcpattern:64:15360 3:3:/tmp/mpc069/t3n64/T3-3-3.mpcpattern:64:15360 4:3:/tmp/mpc069/t3n64/T3-4-3.mpcpattern:64:15360 5:3:/tmp/mpc069/t3n64/T3-5-3.mpcpattern:64:15360 6:3:/tmp/mpc069/t3n64/T3-6-3.mpcpattern:64:15360 0:4:/tmp/mpc069/t3n64/T3-0-4.mpcpattern:64:15360 1:4:/tmp/mpc069/t3n64/T3-1-4.mpcpattern:64:15360 2:4:/tmp/mpc069/t3n64/T3-2-4.mpcpattern:64:15360 3:4:/tmp/mpc069/t3n64/T3-3-4.mpcpattern:64:15360 4:4:/tmp/mpc069/t3n64/T3-4-4.mpcpattern:64:15360 5:4:/tmp/mpc069/t3n64/T3-5-4.mpcpattern:64:15360 6:4:/tmp/mpc069/t3n64/T3-6-4.mpcpattern:64:15360 0:5:/tmp/mpc069/t3n64/T3-0-5.mpcpattern:64:15360 1:5:/tmp/mpc069/t3n64/T3-1-5.mpcpattern:64:15360 2:5:/tmp/mpc069/t3n64/T3-2-5.mpcpattern:64:15360 3:5:/tmp/mpc069/t3n64/T3-3-5.mpcpattern:64:15360
+Jan 01 21:45:41.927396 mpc-live-iii az01-launch-MPC[488]: [probe] load start 32
+Jan 01 21:45:42.526806 mpc-live-iii az01-launch-MPC[488]: [probe] load end good=32/32
+Jan 01 21:45:42.526806 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=105 canredo=false
+Jan 01 21:45:42.526806 mpc-live-iii az01-launch-MPC[488]: [probe] done load
+Jan 01 21:45:44.484935 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224544.xpj
+Jan 01 21:45:44.856625 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224544.xpj -> true
+Jan 01 21:45:44.856625 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:46.415182 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s7n64/p.xpj
+Jan 01 21:45:46.789960 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s7n64/p.xpj -> true
+Jan 01 21:45:46.789960 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:49.202361 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224548.xpj
+Jan 01 21:45:49.572198 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224548.xpj -> true
+Jan 01 21:45:49.572198 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:51.185830 mpc-live-iii az01-launch-MPC[488]: [probe] step undo 21
+Jan 01 21:45:51.219287 mpc-live-iii az01-launch-MPC[488]: [probe] UndoToIndex 21 -> nil
+Jan 01 21:45:51.219287 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=105 canredo=true
+Jan 01 21:45:51.219287 mpc-live-iii az01-launch-MPC[488]: [probe] done undo
+Jan 01 21:45:54.792507 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224554.xpj
+Jan 01 21:45:55.100574 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224554.xpj -> true
+Jan 01 21:45:55.100574 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:45:56.801566 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 01 21:45:56.801566 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=105 canredo=true
+Jan 01 21:45:56.802106 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drum clips=0,1 name=Drums
+Jan 01 21:45:56.802106 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 Plugin clips=0,1 name=DrmSynth
+Jan 01 21:45:56.802106 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Plugin clips=0,1 name=Lead
+Jan 01 21:45:56.802106 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Plugin clips=0,1 name=Lead 2
+Jan 01 21:45:56.802106 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup clips=0 name=Keygroup 001
+Jan 01 21:45:56.802106 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI clips=0 name=MIDI 001
+Jan 01 21:45:56.802106 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV clips=0 name=CV 001
+Jan 01 21:45:56.802106 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio clips=0 name=Audio 001
+Jan 01 21:45:56.802106 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 01 21:45:59.207343 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224558.xpj
+Jan 01 21:45:59.491363 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224558.xpj -> true
+Jan 01 21:45:59.491363 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:01.142915 mpc-live-iii az01-launch-MPC[488]: [probe] step load 0:1:/tmp/mpc069/t3n256/T3-0-1.mpcpattern:256:15360 1:1:/tmp/mpc069/t3n256/T3-1-1.mpcpattern:256:15360 2:1:/tmp/mpc069/t3n256/T3-2-1.mpcpattern:256:15360 3:1:/tmp/mpc069/t3n256/T3-3-1.mpcpattern:256:15360 4:1:/tmp/mpc069/t3n256/T3-4-1.mpcpattern:256:15360 5:1:/tmp/mpc069/t3n256/T3-5-1.mpcpattern:256:15360 6:1:/tmp/mpc069/t3n256/T3-6-1.mpcpattern:256:15360 0:2:/tmp/mpc069/t3n256/T3-0-2.mpcpattern:256:15360 1:2:/tmp/mpc069/t3n256/T3-1-2.mpcpattern:256:15360 2:2:/tmp/mpc069/t3n256/T3-2-2.mpcpattern:256:15360 3:2:/tmp/mpc069/t3n256/T3-3-2.mpcpattern:256:15360 4:2:/tmp/mpc069/t3n256/T3-4-2.mpcpattern:256:15360 5:2:/tmp/mpc069/t3n256/T3-5-2.mpcpattern:256:15360 6:2:/tmp/mpc069/t3n256/T3-6-2.mpcpattern:256:15360 0:3:/tmp/mpc069/t3n256/T3-0-3.mpcpattern:256:15360 1:3:/tmp/mpc069/t3n256/T3-1-3.mpcpattern:256:15360 2:3:/tmp/mpc069/t3n256/T3-2-3.mpcpattern:256:15360 3:3:/tmp/mpc069/t3n256/T3-3-3.mpcpattern:256:15360 4:3:/tmp/mpc069/t3n256/T3-4-3.mpcpattern:256:15360 5:3:/tmp/mpc069/t3n256/T3-5-3.mpcpattern:256:15360 6:3:/tmp/mpc069/t3n256/T3-6-3.mpcpattern:256:15360 0:4:/tmp/mpc069/t3n256/T3-0-4.mpcpattern:256:15360 1:4:/tmp/mpc069/t3n256/T3-1-4.mpcpattern:256:15360 2:4:/tmp/mpc069/t3n256/T3-2-4.mpcpattern:256:15360 3:4:/tmp/mpc069/t3n256/T3-3-4.mpcpattern:256:15360 4:4:/tmp/mpc069/t3n256/T3-4-4.mpcpattern:256:15360 5:4:/tmp/mpc069/t3n256/T3-5-4.mpcpattern:256:15360 6:4:/tmp/mpc069/t3n256/T3-6-4.mpcpattern:256:15360 0:5:/tmp/mpc069/t3n256/T3-0-5.mpcpattern:256:15360 1:5:/tmp/mpc069/t3n256/T3-1-5.mpcpattern:256:15360 2:5:/tmp/mpc069/t3n256/T3-2-5.mpcpattern:256:15360 3:5:/tmp/mpc069/t3n256/T3-3-5.mpcpattern:256:15360
+Jan 01 21:46:01.144284 mpc-live-iii az01-launch-MPC[488]: [probe] REFUSED: place 0,1
+Jan 01 21:46:01.144284 mpc-live-iii az01-launch-MPC[488]: [probe] done load
+Jan 01 21:46:03.845941 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224603.xpj
+Jan 01 21:46:04.153466 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224603.xpj -> true
+Jan 01 21:46:04.153466 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:05.766954 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s7n256/p.xpj
+Jan 01 21:46:06.051484 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s7n256/p.xpj -> true
+Jan 01 21:46:06.051484 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:08.611026 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224608.xpj
+Jan 01 21:46:08.927946 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224608.xpj -> true
+Jan 01 21:46:08.927946 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:10.583139 mpc-live-iii az01-launch-MPC[488]: [probe] step undo 105
+Jan 01 21:46:10.605955 mpc-live-iii az01-launch-MPC[488]: [probe] UndoToIndex 105 -> nil
+Jan 01 21:46:10.606087 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=105 canredo=false
+Jan 01 21:46:10.606087 mpc-live-iii az01-launch-MPC[488]: [probe] done undo
+Jan 01 21:46:13.205793 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224612.xpj
+Jan 01 21:46:13.606746 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224612.xpj -> true
+Jan 01 21:46:13.606746 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:15.727198 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s8/p.xpj
+Jan 01 21:46:16.104973 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s8/p.xpj -> true
+Jan 01 21:46:16.104973 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:27.974649 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224627.xpj
+Jan 01 21:46:28.356419 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224627.xpj -> true
+Jan 01 21:46:28.356419 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:29.963300 mpc-live-iii az01-launch-MPC[488]: [probe] step undo 9
+Jan 01 21:46:30.000827 mpc-live-iii az01-launch-MPC[488]: [probe] UndoToIndex 9 -> nil
+Jan 01 21:46:30.000827 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=105 canredo=true
+Jan 01 21:46:30.000827 mpc-live-iii az01-launch-MPC[488]: [probe] done undo
+Jan 01 21:46:32.330331 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224631.xpj
+Jan 01 21:46:32.575933 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224631.xpj -> true
+Jan 01 21:46:32.575933 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:34.286911 mpc-live-iii az01-launch-MPC[488]: [probe] step load 0:1:/tmp/mpc069/t3n256/T3-0-1.mpcpattern:256:15360 1:1:/tmp/mpc069/t3n256/T3-1-1.mpcpattern:256:15360 2:1:/tmp/mpc069/t3n256/T3-2-1.mpcpattern:256:15360 3:1:/tmp/mpc069/t3n256/T3-3-1.mpcpattern:256:15360 4:1:/tmp/mpc069/t3n256/T3-4-1.mpcpattern:256:15360 5:1:/tmp/mpc069/t3n256/T3-5-1.mpcpattern:256:15360 6:1:/tmp/mpc069/t3n256/T3-6-1.mpcpattern:256:15360 0:2:/tmp/mpc069/t3n256/T3-0-2.mpcpattern:256:15360 1:2:/tmp/mpc069/t3n256/T3-1-2.mpcpattern:256:15360 2:2:/tmp/mpc069/t3n256/T3-2-2.mpcpattern:256:15360 3:2:/tmp/mpc069/t3n256/T3-3-2.mpcpattern:256:15360 4:2:/tmp/mpc069/t3n256/T3-4-2.mpcpattern:256:15360 5:2:/tmp/mpc069/t3n256/T3-5-2.mpcpattern:256:15360 6:2:/tmp/mpc069/t3n256/T3-6-2.mpcpattern:256:15360 0:3:/tmp/mpc069/t3n256/T3-0-3.mpcpattern:256:15360 1:3:/tmp/mpc069/t3n256/T3-1-3.mpcpattern:256:15360 2:3:/tmp/mpc069/t3n256/T3-2-3.mpcpattern:256:15360 3:3:/tmp/mpc069/t3n256/T3-3-3.mpcpattern:256:15360 4:3:/tmp/mpc069/t3n256/T3-4-3.mpcpattern:256:15360 5:3:/tmp/mpc069/t3n256/T3-5-3.mpcpattern:256:15360 6:3:/tmp/mpc069/t3n256/T3-6-3.mpcpattern:256:15360 0:4:/tmp/mpc069/t3n256/T3-0-4.mpcpattern:256:15360 1:4:/tmp/mpc069/t3n256/T3-1-4.mpcpattern:256:15360 2:4:/tmp/mpc069/t3n256/T3-2-4.mpcpattern:256:15360 3:4:/tmp/mpc069/t3n256/T3-3-4.mpcpattern:256:15360 4:4:/tmp/mpc069/t3n256/T3-4-4.mpcpattern:256:15360 5:4:/tmp/mpc069/t3n256/T3-5-4.mpcpattern:256:15360 6:4:/tmp/mpc069/t3n256/T3-6-4.mpcpattern:256:15360 0:5:/tmp/mpc069/t3n256/T3-0-5.mpcpattern:256:15360 1:5:/tmp/mpc069/t3n256/T3-1-5.mpcpattern:256:15360 2:5:/tmp/mpc069/t3n256/T3-2-5.mpcpattern:256:15360 3:5:/tmp/mpc069/t3n256/T3-3-5.mpcpattern:256:15360
+Jan 01 21:46:34.289922 mpc-live-iii az01-launch-MPC[488]: [probe] load start 32
+Jan 01 21:46:35.148657 mpc-live-iii az01-launch-MPC[488]: [probe] load end good=32/32
+Jan 01 21:46:35.148657 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=105 canredo=false
+Jan 01 21:46:35.148657 mpc-live-iii az01-launch-MPC[488]: [probe] done load
+Jan 01 21:46:36.878417 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224636.xpj
+Jan 01 21:46:37.461000 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224636.xpj -> true
+Jan 01 21:46:37.461000 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:39.284678 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s9/p.xpj
+Jan 01 21:46:39.861030 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s9/p.xpj -> true
+Jan 01 21:46:39.861030 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:42.118508 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224641.xpj
+Jan 01 21:46:42.682335 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224641.xpj -> true
+Jan 01 21:46:42.682335 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:44.095888 mpc-live-iii az01-launch-MPC[488]: [probe] step undo 9
+Jan 01 21:46:44.143834 mpc-live-iii az01-launch-MPC[488]: [probe] UndoToIndex 9 -> nil
+Jan 01 21:46:44.143834 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=105 canredo=true
+Jan 01 21:46:44.143834 mpc-live-iii az01-launch-MPC[488]: [probe] done undo
+Jan 01 21:46:46.707047 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224646.xpj
+Jan 01 21:46:47.002496 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224646.xpj -> true
+Jan 01 21:46:47.002496 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:48.660539 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /tmp/mpc069/s10/p.xpj
+Jan 01 21:46:48.951375 mpc-live-iii az01-launch-MPC[488]: [probe] Save /tmp/mpc069/s10/p.xpj -> true
+Jan 01 21:46:48.951375 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:51.662024 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270101-224651.xpj
+Jan 01 21:46:51.960361 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270101-224651.xpj -> true
+Jan 01 21:46:51.960361 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 01 21:46:53.619278 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 01 21:46:53.619278 mpc-live-iii az01-launch-MPC[488]: [probe] rows=9 selected=1,0 commands=105 canredo=true
+Jan 01 21:46:53.620033 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drum clips=0 name=Drums
+Jan 01 21:46:53.620033 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 Plugin clips=0 name=DrmSynth
+Jan 01 21:46:53.620033 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Plugin clips=0 name=Lead
+Jan 01 21:46:53.620033 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Plugin clips=0 name=Lead 2
+Jan 01 21:46:53.620033 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup clips=0 name=Keygroup 001
+Jan 01 21:46:53.620033 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI clips=0 name=MIDI 001
+Jan 01 21:46:53.620033 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV clips=0 name=CV 001
+Jan 01 21:46:53.620033 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio clips=0 name=Audio 001
+Jan 01 21:46:53.620033 mpc-live-iii az01-launch-MPC[488]: [probe] done info
