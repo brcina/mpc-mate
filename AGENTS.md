@@ -30,7 +30,7 @@ Read only the sections of your task: search the heading, then read up to the nex
    not if your task says the card already carries your name); the
    rules for several agents are in "The board" in [board.md](docs/process/board.md#the-board). Without a board: [ROADMAP.md](ROADMAP.md).
 2. `specs/NNN-title/intent.md` (plain words, for the user) and `specs/NNN-title/requirements.md`: goal, decisions, acceptance criteria. Binding; a chat history is not. The design session and the AI review do not read `intent.md`, only `requirements.md`. A [`small`](docs/process/spec.md#small-changes) spec has `intent.md` only.
-3. `specs/NNN-title/design.md` if it exists: modules, tasks.
+3. `specs/NNN-title/design.md` if it exists: modules, stages.
 4. ADRs in [docs/adr/](docs/adr/README.md) for architecture, [docs/xpj-format.md](docs/xpj-format.md) for the file format.
 
 What to do next is the column the card lies in: [The columns](docs/process/board.md#the-columns). Read the section linked there,

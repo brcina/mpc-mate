@@ -46,7 +46,7 @@ it is moved; `npm run card-links` sets them for all cards.
 | Design       | Write `design.md`                                              | assistant          | the Definition of Ready is met                                                                                   | [Definition of Ready](spec.md#definition-of-ready), [stages](build.md#stages)                      |
 | E2E checks   | Free to build: take the top card, write the checks, run them   | assistant          | every acceptance criterion has a check or a reason why none can exist, and the new checks have failed on the MPC | [From Ready to the pull request](build.md#from-ready-to-the-pull-request)                          |
 | Spec review  | Review by a separate agent, settle the findings                | assistant          | no important finding is open                                                                                     | [Spec review](spec.md#spec-review)                                                                 |
-| Build        | Code and tests, per stage its end-to-end groups                | assistant          | the tasks are ticked off, the tests and the end-to-end groups of the stages pass                                 | [From Ready](build.md#from-ready-to-the-pull-request), [end-to-end test](build.md#end-to-end-test) |
+| Build        | Code and tests, per stage its end-to-end groups                | assistant          | all stages are done, the tests and the end-to-end groups of the stages pass                                      | [From Ready](build.md#from-ready-to-the-pull-request), [end-to-end test](build.md#end-to-end-test) |
 | E2E          | The checks that failed in "E2E checks" run again               | assistant          | they pass                                                                                                        | [End-to-end test](build.md#end-to-end-test)                                                        |
 | AI review    | Review by a separate agent, fix the findings                   | assistant          | the real findings are settled and `npm test` passes                                                              | [Review](build.md#review), [findings](build.md#findings-of-the-ai-review)                          |
 | Code review  | Read the code, if [needed](build.md#is-the-code-review-needed) | user               | the comments are settled, or the reason for leaving it out is written down                                       | [Is it needed?](build.md#is-the-code-review-needed)                                                |
@@ -110,19 +110,21 @@ folder of the board, not part of this repo). The name of a task is `<step>-<numb
 
 ### Who looks at the code
 
-| Step                                                           | Who                                    | Model  | What of the code                                           |
-| -------------------------------------------------------------- | -------------------------------------- | ------ | ---------------------------------------------------------- |
-| Intent                                                         | user and assistant                     | Opus   | nothing                                                    |
-| [Check before the approval](spec.md#check-before-the-approval) | own task, fresh context; not for a bug | Opus   | what it looks up itself                                    |
-| Requirements                                                   | assistant                              | Sonnet | what the research needs                                    |
-| Design                                                         | assistant                              | Sonnet | the modules the spec changes                               |
-| E2E checks                                                     | assistant, does not build              | Sonnet | the end-to-end test; the checks come from the requirements |
-| Spec review                                                    | agent, fresh context                   | Opus   | what it looks up itself                                    |
-| Build                                                          | assistant, a session a stage           | Sonnet | writes it                                                  |
-| E2E                                                            | assistant, fresh conversation          | –      | looks for the cause of a failure and fixes it              |
-| [AI review](build.md#ai-review)                                | agent, fresh context                   | Opus   | the diff                                                   |
-| Fixing its findings                                            | assistant                              | Sonnet | the places of the findings                                 |
-| [Code review](build.md#code-review)                            | user, if needed                        | –      | the diff, in difit                                         |
+| Step                                                           | Who                                    | What of the code                                           |
+| -------------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------- |
+| Intent                                                         | user and assistant                     | nothing                                                    |
+| [Check before the approval](spec.md#check-before-the-approval) | own task, fresh context; not for a bug | what it looks up itself                                    |
+| Requirements                                                   | assistant                              | what the research needs                                    |
+| Design                                                         | assistant                              | the modules the spec changes                               |
+| E2E checks                                                     | assistant, does not build              | the end-to-end test; the checks come from the requirements |
+| Spec review                                                    | agent, fresh context                   | what it looks up itself                                    |
+| Build                                                          | assistant, a session a stage           | writes it                                                  |
+| E2E                                                            | assistant, fresh conversation          | looks for the cause of a failure and fixes it              |
+| [AI review](build.md#ai-review)                                | agent, fresh context                   | the diff                                                   |
+| Fixing its findings                                            | assistant                              | the places of the findings                                 |
+| [Code review](build.md#code-review)                            | user, if needed                        | the diff, in difit                                         |
+
+The model of each step: [Models](#models).
 
 Every step that reads TypeScript or Lua asks the language server for definitions and users
 ([reading only what is needed](../../AGENTS.md#reading-only-what-is-needed)).
@@ -190,12 +192,11 @@ at full price. No Haiku for a conversation, above 100,000 tokens it costs five t
 | Hard bugs                                                                | Opus   |
 | End-to-end checks, in a fresh context that does not build                | Sonnet |
 | Build                                                                    | Sonnet |
-| Code review, fresh context                                               | Opus   |
+| [AI review](build.md#ai-review), fresh context                           | Opus   |
 | Settling and fixing review findings (user, 2026-12-30)                   | Sonnet |
 | Board, status, docs, Git, small fixes                                    | Sonnet |
 | Research on how the MPC behaves, in an agent                             | Sonnet |
 | Other searching and summing up, in an agent                              | Haiku  |
 
-A
-code reviewer that is another and stronger model than the builder finds more (trial, 2026-11-29; numbers in the
+A code reviewer that is another and stronger model than the builder finds more (trial, 2026-11-29; numbers in the
 [process log](../process-log.md#reviews-before-041)).

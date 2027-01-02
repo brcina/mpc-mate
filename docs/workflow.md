@@ -1,14 +1,14 @@
 # The workflow in pictures
 
 From an idea to merged code, for people who want the overview first. The rules behind it are in
-[CONTRIBUTING.md](../CONTRIBUTING.md#workflow); if the two differ, the rules count.
+[docs/process/](process/); if the two differ, the rules count.
 
 Colours in all diagrams: **orange** is the user, **blue** is the AI assistant, **green** is a result,
 **grey** is set aside.
 
 ## 1. Bird's-eye view
 
-The user takes part at the start and at the end. The spec is written on `develop`, the build gets a branch, the release to `main` a pull request.
+The user takes part at the start and at the end, and releases each step in between. The spec is written on `develop`, the build gets a branch, the release to `main` a pull request.
 
 ```mermaid
 
@@ -81,7 +81,7 @@ flowchart TB
 
 ## 2a. Intent: from the idea to the approved page
 
-Every idea is challenged first, with five questions ([spec.md](process/spec.md#challenging-an-idea)). A bug whose
+Every idea is challenged first, with six questions ([spec.md](process/spec.md#challenging-an-idea)). A bug whose
 aim is obvious skips that: four short parts are enough. The intent conversation searches neither code nor specs; except for a bug, a
 [check](process/spec.md#check-before-the-approval) in a context of its own looks at feasibility, effort and conflicts. Then comes a short
 grill about everything the user would notice, and the user approves the page, as everything else is written from it. What is small and
@@ -95,7 +95,7 @@ flowchart TB
   kind -- "bug, aim obvious" --> bug["intent.md short:<br/>now, expected,<br/>how it works, must stay"]
   kind -- "mini feature,<br/>small bug" --> sm["intent.md small:<br/>use or now,<br/>expected, must stay"]
   sm --> chk
-  kind -- "feature, improvement,<br/>research" --> ch["Challenge:<br/>why, gain,<br/>another clean way that costs less,<br/>doing nothing, worth"]
+  kind -- "feature, improvement,<br/>research" --> ch["Challenge:<br/>why, gain,<br/>another clean way that costs less,<br/>doing nothing, worth,<br/>one spec or several"]
   ch --> intent["Write intent.md,<br/>commit, open it"]
   intent --> chk["Check, own context:<br/>possible? how big?<br/>what contradicts?"]
   chk -- "problem" --> intent
@@ -281,5 +281,5 @@ flowchart LR
 | What is this about, in plain words? | `specs/NNN-title/intent.md`                                                                         |
 | What do we build, and why?          | `specs/NNN-title/requirements.md`                                                                   |
 | How is it built?                    | `specs/NNN-title/design.md`                                                                         |
-| What are the exact rules?           | [CONTRIBUTING.md](../CONTRIBUTING.md#workflow)                                                      |
+| What are the exact rules?           | [docs/process/](process/)                                                                           |
 | Why do we work like this?           | [ADR 0007](adr/0007-spec-driven-workflow.md), [ADR 0015](adr/0015-develop-branch-pr-for-release.md) |

@@ -8,8 +8,8 @@ what is built is measured against it. How it is built does not belong here._
 - [ ] Approved by the user
 
 One page for the person, no technical terms. The assistant writes a draft at once and changes it with the user
-[in rounds](../../docs/process/spec.md#the-intent-in-rounds); the user ticks the box above when it fits. This is the only step
-with the user before the merge. Decisions go into [decisions.md](decisions.md), not here. The state is on the board.
+[in rounds](../../docs/process/spec.md#the-intent-in-rounds); the user ticks the box above when it fits. After it the user
+only releases each step. Decisions go into [decisions.md](decisions.md), not here. The state is on the board.
 
 ## Motivation
 

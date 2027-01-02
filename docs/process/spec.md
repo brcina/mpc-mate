@@ -2,8 +2,8 @@
 
 Part of the workflow of `mpc-mate`; the overview is in [CONTRIBUTING.md](../../CONTRIBUTING.md#workflow).
 
-The user takes part in one step, the [intent](#approving-the-intent). After it the assistant works alone up to the pull
-request and decides what is open. It comes back to the user [only as an exception](#when-the-user-is-asked)
+The user takes part in one step, the [intent](#approving-the-intent), and then only
+[releases each step](build.md#from-ready-to-the-pull-request). Within a step the assistant works alone and decides what is open. It comes back to the user [only as an exception](#when-the-user-is-asked)
 (user, 2026-12-30).
 
 ## Challenging an idea

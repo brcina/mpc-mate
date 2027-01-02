@@ -1,6 +1,6 @@
 # NNN Title: AI review
 
-What a second AI found in the code. The kinds are explained in "Findings of the AI review" in `CONTRIBUTING.md`.
+What a second AI found in the code. The kinds are explained in "Findings of the AI review" in `docs/process/build.md`.
 
 | Date | Model | Reviewed | Important | Small | Dropped | Missed |
 | ---- | ----- | -------- | --------- | ----- | ------- | ------ |
