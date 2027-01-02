@@ -28,7 +28,6 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 - [ ] [069 Several clips at once as patterns](specs/069-several-clips-at-once/) · improvement · waits for 056, 066
 - [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 048, 051
 - [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
-- [ ] [066 Take back full history](specs/066-take-back-full-history/) · bug · waits for 048, 056
 - [ ] [050 Write automation](specs/050-write-automation/) · feature · waits for 062
 - [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · feature · waits for 055
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
@@ -36,6 +35,7 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 ### Design
 
 - [ ] [055 Plugin database](specs/055-plugin-database/) · feature · waits for 048
+- [ ] [066 Take back full history](specs/066-take-back-full-history/) · bug · waits for 048, 056
 - [ ] [067 Tempo of the sequence](specs/067-tempo-of-the-sequence/) · improvement
 - [ ] [060 Read the mix](specs/060-read-mix/) · feature · waits for 048
 
@@ -43,7 +43,7 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement · waits for 048
 
-### Build
+### Code review
 
 - [ ] [056 Longer clips with many notes](specs/056-longer-clips/) · improvement · waits for 048
 
