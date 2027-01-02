@@ -54,6 +54,9 @@ export const KEYBOARD = {
 };
 
 export function spot(screen: string, name: string): Spot {
+  // `x,y`, for a tap by hand (`npm run screen`)
+  const xy = /^(\d+),(\d+)$/.exec(name);
+  if (xy && Number(xy[1]) < 1280 && Number(xy[2]) < 800) return point(Number(xy[1]), Number(xy[2]));
   const found = VIEWS[screen]?.[name] ?? EVERYWHERE[name];
   if (!found) throw new Error(`the map has no area "${name}" on ${screen}`);
   return found;

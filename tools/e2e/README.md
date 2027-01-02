@@ -47,6 +47,12 @@ await refused(writeClip(c.readOnly, input), "readOnly", "read-only mode");
 `c.mpc` calls only entries of `calls.json`. A new one is tried on the device first and listed there with where it was
 proven.
 
+## Screen by hand
+
+`npm run screen -- shot` takes a picture of the whole screen into `build/screen/`, without any script. For `show <screen>` and
+`tap <screen> <name or x,y>` first `npm run screen -- on` (the script of the test comes onto the MPC, the installed one reloads),
+afterwards `off`. Both send only with the test project open, `tap` only on the named screen, and save a picture of the result.
+
 ## Screen
 
 Only when the expectation is about what is shown or operated.

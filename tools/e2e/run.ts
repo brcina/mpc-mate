@@ -237,16 +237,7 @@ async function tested(r: Run): Promise<0 | 1 | 2> {
   };
   const held: Run["deps"] = { ...deps, midi: hold(port) };
 
-  const call = async (cmd: string, seconds: number = LOAD_SECONDS, fields = {}): Promise<string | undefined> => {
-    const id = crypto.randomUUID();
-    const reply = await port.request(id, requestText(id, cmd, fields), seconds * 1000, E2E_REQUEST);
-    if (reply.kind !== "answer") return undefined;
-    const prefix = `answer ${id} `;
-    return reply.text
-      .split("\n")
-      .find((l) => l.startsWith(prefix))
-      ?.slice(prefix.length);
-  };
+  const call = (cmd: string, seconds: number = LOAD_SECONDS, fields = {}) => e2eCall(port, cmd, seconds, fields);
 
   /** Opens the test project, after a look that nothing stands against it (D11). */
   const load = async (first: boolean) => {
@@ -463,8 +454,20 @@ async function tested(r: Run): Promise<0 | 1 | 2> {
   return ended !== undefined ? 2 : failed > 0 ? 1 : 0;
 }
 
+/** A command to the script of the test; `undefined` is no answer. */
+export async function e2eCall(port: Port, cmd: string, seconds: number, fields = {}): Promise<string | undefined> {
+  const id = crypto.randomUUID();
+  const reply = await port.request(id, requestText(id, cmd, fields), seconds * 1000, E2E_REQUEST);
+  if (reply.kind !== "answer") return undefined;
+  const prefix = `answer ${id} `;
+  return reply.text
+    .split("\n")
+    .find((l) => l.startsWith(prefix))
+    ?.slice(prefix.length);
+}
+
 /** What `call` of the script of the test answered. */
-function valueOf(path: string, words: string | undefined): Value | undefined {
+export function valueOf(path: string, words: string | undefined): Value | undefined {
   if (words === undefined) throw new Mismatch(`${path}: no answer`);
   const refused = /^refused (.*)$/.exec(words);
   if (refused) throw new CallRefused(path, refused[1]!);
