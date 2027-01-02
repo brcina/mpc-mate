@@ -1,6 +1,6 @@
 # 066 Take back full history
 
-**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md) (same script) and [056](../056-longer-clips/requirements.md) (merged before, 056/D29) · **Design:** [design.md](design.md), **outdated**: made before D24
+**Area:** both · **Version:** v2 · **Depends on:** [048](../048-write-on-every-track-type/requirements.md) (same script) and [056](../056-longer-clips/requirements.md) (merged before, 056/D29) · **Design:** [design.md](design.md)
 
 ## Goal
 
@@ -42,8 +42,9 @@ None: Q1 to Q5 are decided (D26 to D30).
 | **G2** | Does `DeleteClip` remove only the clip, also when it is selected?                                                                       | the way (D9, D24)                                                                                 | Yes, only the clip, also when selected (D32)                                  |
 | **G3** | Does one Undo bring the deleted clip back as a whole, also at 512?                                                                      | the answer and the limit that promise it                                                          | Yes, also at 512 (D32)                                                        |
 | **G5** | Does a plain save by hand or by script write `CurrentProject`? (By script: no, [007](../007-message-channel-to-script/requirements.md)) | the way of D14: if a save writes it, saving after a change makes the clip stay instead of warning | By hand: no, so D14 stays (D33)                                               |
+| **G6** | Does an AutoSave write `CurrentProject`? (AutoSave every 5 minutes, [002](../002-clarify-autosave/requirements.md))                     | D14: if it does, every taking back after it would be refused                                      | Open, checked before the build ([design](design.md#open-on-the-mpc))          |
 
-G4 (where a clip is after an inserted scene) is not needed, as the clip is not looked for (D28). G1, G2, G3 and G5 were checked on 2027-01-02, before the design ([D32](decisions.md#d32-what-the-mpc-does-with-a-deleted-clip-and-a-written-one-g1-to-g3), [D33](decisions.md#d33-a-plain-save-does-not-write-currentproject-g5)). What files on this computer had said about G1 before is in [device/output.txt](device/output.txt) and in the history of this file (2026-12-30): velocity stored as the 32-bit number sent, values tried 90 to 127.
+G4 (where a clip is after an inserted scene) is not needed, as the clip is not looked for (D28). G1, G2, G3 and G5 were checked on 2027-01-02, before the design; G6 came up with the design ([D32](decisions.md#d32-what-the-mpc-does-with-a-deleted-clip-and-a-written-one-g1-to-g3), [D33](decisions.md#d33-a-plain-save-does-not-write-currentproject-g5)). What files on this computer had said about G1 before is in [device/output.txt](device/output.txt) and in the history of this file (2026-12-30): velocity stored as the 32-bit number sent, values tried 90 to 127.
 
 ## Device checks
 

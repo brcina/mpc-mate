@@ -5,8 +5,8 @@ decided, what else was possible, why this one. Newest at the bottom. By the assi
 MPC ([requirements.md](requirements.md#device-checks)), except D9: by the user.
 
 **In force:** D4 (as changed by D9 and D29), D8 (as changed by D25), D9 (as changed by D24), D12, D13, D14 (as completed by D20 to D22 and changed by D24),
-D18 (as changed by D24, D26 and D29), D19 (as changed by D24), D20 to D23 (D23 as changed by D25), D24 to D31
-(order and number of D25 as changed by 056/D29), D32, D33. D1 to D3 and D5 to D7 belong to the way with Undo and are
+D18 (as changed by D24, D26 and D29), D19 (as changed by D24), D20 to D23 (D23 as changed by D25), D24 to D31 and D34 to D36
+(order and number of D25 as changed by 056/D29), D32, D33; D34 replaces the clock of D22. D1 to D3 and D5 to D7 belong to the way with Undo and are
 replaced; D10, D11 and D15 to D17 are replaced by D24.
 
 ## D1 Taking back undoes the steps of the write, counted by the script
@@ -330,3 +330,30 @@ Trial with the user, 2027-01-02: MPC Live III, firmware 3.11.0.12, test project 
   from before the deletion, only selection, record arm and screen differ.
 - **Decided:** as designed, D14 stays. Saving after a write does not stop the taking back.
 - **Also seen:** Undo on the MPC itself brings the clip back, not only `Undo()` of the script (left open in D32).
+
+## D34 The age of a write is counted by the script, the write has an id of its own
+
+In the design, by the assistant, 2027-01-02. Replaces the clock of D22; completes D18 for 056.
+
+- **Decided:** `dev.timer.Now()` is no time of day: it is cut to 32 bits (`-984860255` on the MPC, [065](../065-e2e-screenshot/output-api.txt)) and wraps every 49.7 days. The script counts the milliseconds since it was
+  loaded, adding differences on each call and on an hourly timer tick. It says how old a write is; the tool asks the MPC for its clock when taking back and counts back.
+  The write is named by a field `write` of the request, not by the id of the request: a write that is sent again after damage gets a new request id (056/D37).
+- **Instead of:** comparing `Now()` with the time of `CurrentProject` (not possible); asking the clock over SSH at each write (a write uses no SSH); the difference of two readings without a tick (wrong after 49.7 days).
+- **Because:** both times are then of the clock of the MPC, as D22 wanted, and the computer only measures the seconds between two messages.
+
+## D35 The saved file is the newer of the project and its AutoSave
+
+In the design, by the assistant, 2027-01-02.
+
+- **Decided:** for the notes (D24) the tool takes what it takes everywhere as the saved state (002/D1): the newer of the project file and its AutoSave on the MPC.
+- **Instead of:** the project file only; our own last copy of the project, which also holds what is not saved.
+- **Because:** an AutoSave newer than the write holds what the user had then, so it only ever adds a warning. A copy of ours would warn or not depending on whether a question about the song came in between.
+- **Checked (G6, 2027-01-02):** an AutoSave does not write `CurrentProject`, D14 stays.
+
+## D36 The yes and the keeping name the write
+
+In the design, by the assistant, 2027-01-02. Completes D31.
+
+- **Decided:** `take_back_clip` has `removeAnyway` and `keep`, the command `--remove-anyway` and `--keep`. The value is the name of the write that the answer before printed (8 characters of its id).
+- **Instead of:** a switch `force` or `true`.
+- **Because:** a request sent again then cannot hit the write before (D31).
