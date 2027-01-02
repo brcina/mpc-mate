@@ -43,13 +43,10 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement · waits for 048
 
-### Code review
-
-- [ ] [056 Longer clips with many notes](specs/056-longer-clips/) · improvement · waits for 048
-
 ### Pull request
 
 - [ ] [048 Write on every track type](specs/048-write-on-every-track-type/) · improvement
+- [ ] [056 Longer clips with many notes](specs/056-longer-clips/) · improvement · waits for 048
 
 <!-- /board -->
 
