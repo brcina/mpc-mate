@@ -13,7 +13,7 @@ npm run board -- <folder>                           # make a board of your own f
 npm run backlog -- browser                          # open it, then /board
 npm run backlog -- task list --plain                # the same as text, without the names
 npm run backlog -- task view 62 --plain             # one card, with the name of who holds it
-npm run backlog -- task edit 62 -a @name            # take a card
+npm run backlog -- task edit 62 -a @build-062       # take a card, as @<step>-<number>
 npm run backlog -- task edit 62 -s "AI review"      # move a card
 npm run backlog -- task edit 62 --add-dep 40        # 062 waits for 040; --remove-dep takes it away
 npm run backlog -- task edit 62 --clear-assignees   # give it back: refused at first, it prints a code
@@ -25,12 +25,12 @@ npm run roadmap                                     # write the open specs into 
 A card lies in the column of the step that comes next; the top card of a column has priority.
 
 **The card being worked on** stands at the top of its column and carries the name of who works on it. The assistant does
-both as soon as it starts: `task edit 63 -a @name --ordinal <smaller than the top card's>`. After moving the card to another column the
+both as soon as it starts: `task edit 63 -a @build-063 --ordinal <smaller than the top card's>`. After moving the card to another column the
 name is still there, so only `task edit 63 --ordinal <…>`: with `-a` Backlog.md refuses even your own card. `task view 47 --plain` shows the
 ordinal of a card; it cannot be negative.
 
 **What is next?** Read the board from right to left, and each column from top to bottom: what is almost finished comes first.
-Skip a card that waits for another open spec. The columns do not show this; the page `/flow` does, and
+Skip a card that waits for a spec that is not on `develop` yet. The columns do not show this; the page `/flow` does, and
 `task view 47 --plain` under "Depends on".
 
 A card links to `intent.md`, `decisions.md` and the results of its finished steps (`requirements.md`, `design.md`, `manual-test.md`, after the AI review `review.md`). The links follow shortly after
@@ -45,7 +45,7 @@ it is moved; `npm run card-links` sets them for all cards.
 | Design       | Write `design.md`                                              | assistant          | the Definition of Ready is met                                                                                   | [Definition of Ready](spec.md#definition-of-ready), [stages](build.md#stages)                      |
 | E2E checks   | Free to build: take the top card, write the checks, run them   | assistant          | every acceptance criterion has a check or a reason why none can exist, and the new checks have failed on the MPC | [From Ready to the pull request](build.md#from-ready-to-the-pull-request)                          |
 | Spec review  | Review by a separate agent, settle the findings                | assistant          | no important finding is open                                                                                     | [Spec review](spec.md#spec-review)                                                                 |
-| Build        | Code and tests, per stage its end-to-end groups                | assistant          | the tasks are ticked off, the tests and the end-to-end test pass                                                 | [From Ready](build.md#from-ready-to-the-pull-request), [end-to-end test](build.md#end-to-end-test) |
+| Build        | Code and tests, per stage its end-to-end groups                | assistant          | the tasks are ticked off, the tests and the end-to-end groups of the stages pass                                 | [From Ready](build.md#from-ready-to-the-pull-request), [end-to-end test](build.md#end-to-end-test) |
 | E2E          | The checks that failed in "E2E checks" run again               | assistant          | they pass                                                                                                        | [End-to-end test](build.md#end-to-end-test)                                                        |
 | AI review    | Review by a separate agent, fix the findings                   | assistant          | the real findings are settled and `npm test` passes                                                              | [Review](build.md#review), [findings](build.md#findings-of-the-ai-review)                          |
 | Code review  | Read the code, if [needed](build.md#is-the-code-review-needed) | user               | the comments are settled, or the reason for leaving it out is written down                                       | [Is it needed?](build.md#is-the-code-review-needed)                                                |
@@ -67,7 +67,7 @@ A small spec may skip the design, and a research that is already answered takes 
 - Take the card before starting an agent for the spec: the agent counts for the card held at that moment and the column
   it lies in. So move the card first and start the agent afterwards, not in the same step.
 - Look at your card before each new step. If somebody has moved it, stop and ask.
-- Moving a card approves nothing: the tick in `intent.md` and the merge are up to the user, also a [write to a song](spec.md#working-on-the-mpc-without-asking). To hold a spec back, the
+- Moving a card approves nothing: the tick in `intent.md` and the merge are up to the user, also [deleting in a song](spec.md#working-on-the-mpc-without-asking). To hold a spec back, the
   user drags it out of E2E checks.
 - Change cards only with `npm run backlog` or in the browser, never a copy of the files.
 - There is only one MPC: one agent at a time uses it.

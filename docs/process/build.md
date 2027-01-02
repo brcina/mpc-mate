@@ -5,7 +5,7 @@ Part of the workflow of `mpc-mate`; the overview is in [CONTRIBUTING.md](../../C
 ## From Ready to the pull request
 
 The assistant works on its own: branch, end-to-end checks, spec review, build, end-to-end test, AI review, fixing findings,
-code review, merge into `develop`. No word of the user starts the build, and it asks only in the [exceptions](spec.md#when-the-user-is-asked).
+code review, merge into `develop`. The user says once that work goes on; no word per spec ([046/D16](../../specs/046-backlog-board/decisions.md)). It asks only in the [exceptions](spec.md#when-the-user-is-asked).
 Each step is its own commit (checks, build, review fixes), so the history shows what changed.
 
 **Which spec.** An agent takes the top card in E2E checks that nobody holds and that waits for nothing, checks that the
@@ -25,7 +25,7 @@ pass: if it thinks one is wrong, it says why in `decisions.md`. A test that neve
 **Spec documents change on `develop` only**, in commits of their own, never together with code. When the spec review, the
 build, a review or the test shows that requirements or design are wrong or incomplete, change them on `develop`, rebase the
 branch and go on. A change the user would notice against the approved intent changes the intent first, which needs a new
-approval.
+approval ([approving](spec.md#approving-the-intent), also when none is needed).
 
 **A hack is not built silently.** If the clean way of the design turns out not to work, or only a workaround would, the build of that spec
 stops and the assistant asks the user, with what the workaround would cost later. If the user accepts it, it goes into `decisions.md` with the reason.
@@ -115,7 +115,8 @@ Everything up to the user's review happens on the branch. One branch per spec, c
    entry in the [process log](#process-log).
 7. Right after the user's code review, or after the AI review if the code review was left out, the assistant merges with
    `--ff-only` and pushes `develop`, without asking. Only when `npm test` and the checks of step 1 pass, the end-to-end
-   groups of the changed parts have passed and every acceptance criterion is ticked, or named as not verified with the reason.
+   groups of the changed parts have passed, the assistant has [looked at their pictures](#end-to-end-test) and every
+   acceptance criterion is ticked, or named as not verified with the reason.
    The card moves to "Pull request" and waits there for the release.
 
 ### Release
@@ -175,7 +176,10 @@ finding: the assistant then runs its test without and with the fix. The file is 
   - **Before a release:** everything, all unit tests (`npm test`) and the whole end-to-end test (`npm run e2e`).
 - **When:** first in "E2E checks", on the branch that holds the new checks and no code of the spec: every
   new check fails, and for the reason the spec gives, not because of the setup. A check that passes there proves nothing and
-  is rewritten, unless its criterion asks that something stays as it is; that reason goes into `decisions.md`. Then in the
+  is rewritten, unless its criterion asks that something stays as it is; that reason goes into `decisions.md`.
+  Every single new check also runs in this step: one failure must not keep the checks behind it from running (collect the
+  failures and report all). What can only be measured once the code exists is listed in `decisions.md`, not counted as
+  failed (user, 2027-01-01). Then in the
   stages, then in the column "E2E" after the build the checks that failed before, which now pass, and before the release
   everything.
 - **Who:** the assistant, without asking (user, 2026-12-30). The user can start it by hand at any time.
@@ -192,8 +196,9 @@ finding: the assistant then runs its test without and with the fix. The file is 
 - **The screen:** what is shown on the MPC is checked with a picture, which the assistant reads itself, without comparing
   pixels. A group (`tools/e2e/groups.ts`) opens the screen with `operate.show`, taps and drags only areas named in the map
   (`tools/e2e/views.ts`; a new screen or menu gets its entry there, with what closes it) and asks
-  `ask(screen, area, question)`. The report names the pictures with their questions. Before a release the assistant
-  looks at every one and answers its question in "Outcome" (yes or no, date). A "no" counts like a failed check.
+  `ask(screen, area, question)`. The report names the pictures with their questions. The assistant looks at every one and
+  answers its question in "Outcome" (yes or no, date): before the merge into `develop` those of the groups of the changed
+  parts, before a release those of the whole run. A "no" counts like a failed check.
 - **Sound:** `operate.record` records while the check launches a clip; level, starts, end and gaps come back as numbers
   (`tools/e2e/sound.ts`), and the check compares them. Notes closer than 0.3 s count as one, and the time from the launch to
   the start is only good to 0.5 s.

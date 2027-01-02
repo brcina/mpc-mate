@@ -25,8 +25,10 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 
 ### Requirements
 
-- [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
+- [ ] [069 Several clips at once as patterns](specs/069-several-clips-at-once/) · improvement · waits for 056, 066
 - [ ] [049 Change notes in clips](specs/049-change-notes-in-clips/) · feature · waits for 048, 051
+- [ ] [045 Tidy clips and scenes](specs/045-tidy-clips-and-scenes/) · feature · waits for 062
+- [ ] [066 Take back full history](specs/066-take-back-full-history/) · bug · waits for 048, 056
 - [ ] [050 Write automation](specs/050-write-automation/) · feature · waits for 062
 - [ ] [053 Learn preset sounds](specs/053-learn-preset-sounds/) · feature · waits for 055
 - [ ] [061 Change settings](specs/061-change-settings/) · feature · waits for 060, 062
@@ -34,14 +36,13 @@ one in a list has priority. What the steps mean: [board.md](docs/process/board.m
 ### Design
 
 - [ ] [055 Plugin database](specs/055-plugin-database/) · feature · waits for 048
-- [ ] [066 Take back full history](specs/066-take-back-full-history/) · bug · waits for 048, 056
 - [ ] [067 Tempo of the sequence](specs/067-tempo-of-the-sequence/) · improvement
 - [ ] [060 Read the mix](specs/060-read-mix/) · feature · waits for 048
 
 ### E2E checks
 
+- [ ] [056 Longer clips with many notes](specs/056-longer-clips/) · improvement · waits for 048
 - [ ] [051 Clips by name](specs/051-clips-by-name/) · improvement · waits for 048
-- [ ] [056 Longer clips](specs/056-longer-clips/) · improvement · waits for 048
 
 ### Pull request
 
@@ -183,7 +184,6 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 - [ ] [script install with source and target](BACKLOG.md#script-install-with-source-and-target)
 - [ ] [A copy takes away the warning about unsaved changes](BACKLOG.md#a-copy-takes-away-the-warning-about-unsaved-changes)
 - [ ] [Presets with a space at the end of the name](BACKLOG.md#presets-with-a-space-at-the-end-of-the-name)
-- [ ] [Device questions before "Ready"](BACKLOG.md#device-questions-before-ready)
 - [ ] [The first tap on the menu button sometimes has no effect](BACKLOG.md#the-first-tap-on-the-menu-button-sometimes-has-no-effect)
 
 ## Under observation

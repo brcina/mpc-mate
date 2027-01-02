@@ -117,6 +117,8 @@ The project file points to tracks by name: clips, the state of playback and the 
 - _Trial:_ `DeleteClip` and `DeleteRow` with notes, on a scene in the middle, on the last one, on the selected one, and with only the 8 scenes of a new project.
 - _Good, if_ all other clips, scenes, names, colours and the Arrange are equal and only the scenes below have moved up. Note how many scenes there are afterwards.
 - _If a scene cannot be deleted at 8:_ it is emptied, and the answer says so.
+- _Part answered by [069/T2](../069-several-clips-at-once/decisions.md#device-test-t1-to-t4) (2027-01-01):_ added empty scenes at the end go without a trace, apart from the selection.
+  Still open: notes, a scene in the middle, fewer than 8 scenes.
 
 ### T7 Does each step count as one? (E7)
 

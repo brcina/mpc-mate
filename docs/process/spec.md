@@ -19,6 +19,9 @@ The answers go in short into `decisions.md` ("Challenge"), what the user wants a
    cheaper, the assistant says so and names what it would cost later.
 4. **What if we do nothing?** What does it cost, and how soon?
 5. **Is it worth it, and does it fit?** Effort against gain, and conflicts with other specs.
+6. **One spec or several?** [New spec or stage](#new-spec-or-stage), asked for every expectation. The answer stands in
+   `intent.md`, "One spec or several", so the user approves it with the page. Parts are split here: later it costs new
+   intents and moved decisions (user, 2027-01-02).
 
 The result is a verdict by the user:
 
@@ -30,9 +33,16 @@ The result is a verdict by the user:
 
 **Grill.** The grill runs with `grill-with-docs` (Matt Pocock's skills): the assistant starts its two parts, `grilling` and
 `domain-modeling`, so that fixed terms go into [GLOSSARY.md](../../GLOSSARY.md) and lasting decisions into an
-[ADR](../adr/README.md) while asking. In the same conversation the assistant asks until it knows what should happen in every case the user would
+[ADR](../adr/README.md) while asking. The assistant asks until it knows what should happen in every case the user would
 notice ("what if the MPC is off?"). It asks only what the user can decide, in plain words, not how it is built. This is the
 last time the user is asked, so what is left open here the assistant decides.
+
+**Grill in blocks** (user, 2027-01-01), to save tokens: everything said is read again at every further question. When a topic or a group of decisions is
+settled and the grill goes on, the assistant saves it without being asked: the decisions, with what was rejected and why, in `decisions.md`, what is open
+on the card ([handover](board.md#handover-and-log)). Before that it looks through the conversation for what is in no file yet: concerns, examples,
+unanswered questions, its own proposals the user has not expressly agreed to. Then the conversation is cleared, at the latest at 100k context: by the session
+that supervises the work, if there is one (the grill session reports to it that the block is saved), otherwise the assistant asks the user to `/clear`. The
+grill goes on from the files and states the open points first.
 
 **Kinds.** Every spec has a kind in `intent.md`: _feature_ and _improvement_ are challenged as above; _research_ names
 its question and when it is answered ([Research](#research)). A **bug whose aim is obvious** is not challenged: its
@@ -52,7 +62,22 @@ Each file goes one level of abstraction down and follows from the one above (use
 | `design.md`       | How is it built?                        | Who builds it                     | Modules, commands to the script, file names                                               |
 
 The intent is where user and assistant agree on what is wanted. If a lower level shows that an expectation cannot be met or
-has to change, the intent is changed first and approved again.
+has to change, the intent is changed first and [approved again](#approving-the-intent).
+
+## New spec or stage
+
+When work on a spec shows that more is needed, one question decides (user, 2027-01-01):
+
+- **A new spec** is a functional requirement of its own, **parallel** to the one being worked on: the old intent can be met without it, it brings the
+  user something by itself **and can be verified by itself**, both also if the other one is never finished. Being testable alone is not enough, a stage is that too. The old spec keeps its
+  scope. A dependency on the card, for example because both change the same code, does not make it a part. Its intent is written from what was already
+  said and is approved like any other.
+- **A stage** (a subtask, [stages](build.md#stages)) is **a part** of the spec being worked on: an expectation of its intent cannot be met without it. It has
+  no intent of its own. If the intent does not cover it yet, the intent is changed first and [approved again](#approving-the-intent).
+
+**No half function** (user, 2027-01-01). A limit the user can run into is the MPC's, not ours. The grill and the spec review list every limit on the way of the
+function (tool, script, transfer), and each one is removed in this spec or the user agrees to it expressly. That two things are built independently is no reason
+to split them: long clips and many notes are one spec ([056/D9](../../specs/056-longer-clips/decisions.md)).
 
 ## When the user is asked
 
@@ -122,7 +147,8 @@ reports it as a short list (met or not), with the acceptance criteria and the no
 ## Research
 
 The step after the approved intent: can every expectation be met, and can it be checked? The assistant does it alone, on
-the laptop and on the device. Elsewhere this is called a spike.
+the laptop and on the device. Elsewhere this is called a spike. What could overturn the intent itself, whether it can be
+done at all, is clarified before the intent is approved, by a trial if needed (user, 2027-01-01).
 
 For each expectation the answer goes into `requirements.md` with its source. What is already known (an earlier spec, the
 SDK) takes one line. "Not at all" or "only in another way" goes back to the user, who changes, parks or drops the intent.
@@ -136,6 +162,8 @@ A question that thinking and reading cannot settle, also one that comes up later
 4. **Raw output is saved off the device right away.** The journal of the MPC does not survive a restart; the API dump of
    006 was lost that way. What may be public goes into
    the spec folder on `develop`, not only on the branch; the rest stays in a local, ignored folder.
+
+A trial with a script of its own on the MPC starts from the template in [tools/trial/](../../tools/trial/README.md).
 
 **Research is finished when the question is answered, not when code works.** "It does not work" is an answer too. It ends
 without a pull request, with these steps:
@@ -190,7 +218,7 @@ assistant say it does not know. Introduced with 017 (2026-12-06).
 ## Spec review
 
 After the end-to-end checks and before the build, a separate agent reviews the whole spec in a fresh context (Opus). It gets
-only `intent.md`, `requirements.md`, `design.md`, the new end-to-end checks with the result of their first run, and the places
+only `intent.md`, `requirements.md`, `decisions.md`, `design.md`, the new end-to-end checks with the result of their first run, and the places
 in the code and in other specs that it looks up itself. It asks, in this order:
 
 1. **Way:** is the chosen way clean, not a hack, or is there a better one?
@@ -198,7 +226,7 @@ in the code and in other specs that it looks up itself. It asks, in this order:
 3. **Testable:** does every criterion have a check that would prove it, and did that check fail for the right reason?
 4. **No repetition:** every statement stands in one place; `design.md` does not repeat the requirements.
 5. **Short:** the [lengths](#writing-specs); no measured values, no research, nothing the code will say by itself.
-6. **No contradiction:** inside the spec, with other specs, with today's behaviour.
+6. **No contradiction:** inside the spec, with other specs, earlier decisions and ADRs (the latest holds), with today's behaviour.
 
 It changes nothing. The assistant sorts the findings like those of the [AI review](build.md#findings-of-the-ai-review) and
 records the count in the commit message. Important ones are settled and the spec is reviewed again; small ones are corrected

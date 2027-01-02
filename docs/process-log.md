@@ -14,18 +14,21 @@ row of their step. Steps after the entry was written are added on `main` after t
 
 ## Changes to the workflow so far
 
-| Date       | Change                                                                                                                                  | Reason                                                             |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| 2026-11-29 | Spec check and AI review, first as a trial over three pull requests, kept                                                               | found real bugs that the tests had missed                          |
-| 2026-12-05 | Requirements review after the grill phase                                                                                               | 17 real findings in a spec that had just been grilled (015)        |
-| 2026-12-11 | Requirements review with Sonnet instead of Opus                                                                                         | thorough enough, fewer tokens                                      |
-| 2026-12-11 | No second full AI review after the review fixes                                                                                         | fixes that only tidy up need none                                  |
-| 2026-12-12 | Specs on `main`, a pull request only for the build                                                                                      | two rounds per spec were too much for one person                   |
-| 2026-12-20 | A fix is reviewed again only where a mistake is costly                                                                                  | for the rest the tests are enough                                  |
-| 2026-12-20 | Ideas are challenged first, Definition of Ready                                                                                         | settle whether something is worth it before it is specified        |
-| 2026-12-26 | Process log; rules for the repo stand in the repo; branches are squashed before the pull request                                        | decide with facts; many small commits made history hard to read    |
-| 2026-12-29 | State of the specs on a board; a spec in Ready is built without a "build it" of its own; the AI decides whether a code review is needed | two agents could take the same spec; ready specs waited for a word |
-| 2026-12-30 | The user only at intent and merge; end-to-end test instead of the manual test, its checks written first                                 | too much time between idea and merge                               |
+| Date       | Change                                                                                                                                  | Reason                                                                |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| 2026-11-29 | Spec check and AI review, first as a trial over three pull requests, kept                                                               | found real bugs that the tests had missed                             |
+| 2026-12-05 | Requirements review after the grill phase                                                                                               | 17 real findings in a spec that had just been grilled (015)           |
+| 2026-12-11 | Requirements review with Sonnet instead of Opus                                                                                         | thorough enough, fewer tokens                                         |
+| 2026-12-11 | No second full AI review after the review fixes                                                                                         | fixes that only tidy up need none                                     |
+| 2026-12-12 | Specs on `main`, a pull request only for the build                                                                                      | two rounds per spec were too much for one person                      |
+| 2026-12-20 | A fix is reviewed again only where a mistake is costly                                                                                  | for the rest the tests are enough                                     |
+| 2026-12-20 | Ideas are challenged first, Definition of Ready                                                                                         | settle whether something is worth it before it is specified           |
+| 2026-12-26 | Process log; rules for the repo stand in the repo; branches are squashed before the pull request                                        | decide with facts; many small commits made history hard to read       |
+| 2026-12-29 | State of the specs on a board; a spec in Ready is built without a "build it" of its own; the AI decides whether a code review is needed | two agents could take the same spec; ready specs waited for a word    |
+| 2026-12-30 | The user only at intent and merge; end-to-end test instead of the manual test, its checks written first                                 | too much time between idea and merge                                  |
+| 2026-12-31 | One spec review after the end-to-end checks replaces the requirements review and the spec check                                         | one look at the whole spec with its checks instead of two before      |
+| 2027-01-01 | Work goes to `develop`, the pull request is the release to `main` ([ADR 0015](adr/0015-develop-branch-pr-for-release.md))               | a whole run per spec held the MPC long, its pull request added a wait |
+| 2027-01-01 | Grill in blocks: save to the files, then clear the conversation                                                                         | everything said is read again at every further question               |
 
 The first look at the log is due after three specs, counted from 041.
 

@@ -658,6 +658,17 @@
       "TriggerRow": "Launches a row."
     },
     "tests": {
+      "GetRows": [
+        {
+          "result": "The number of scenes plus one: row 0 is the arrangement. 9 with 8 scenes.",
+          "status": "ok",
+          "by": "mpc-mate",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2027-01-01",
+          "spec": "069"
+        }
+      ],
       "SetClipLoopEnd": [
         {
           "result": "The value is the length of the loop: with a loop start of 1 bar, 4 bars put the loop end at bar 5.",
@@ -732,6 +743,15 @@
           "device": "MPC Live III",
           "firmware": "3.11.0.12",
           "date": "2026-12-29"
+        },
+        {
+          "result": "`InsertRows(GetRows(), n)` adds n empty scenes behind the last one, everything else unchanged.",
+          "status": "ok",
+          "by": "mpc-mate",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2027-01-01",
+          "spec": "069"
         }
       ],
       "CopyRow": [
@@ -802,6 +822,15 @@
           "device": "MPC Live III",
           "firmware": "3.11.0.12",
           "date": "2026-12-29"
+        },
+        {
+          "result": "On added empty scenes at the end the saved project is as before, apart from the selection. The selected row keeps the number of a deleted scene.",
+          "status": "ok",
+          "by": "mpc-mate",
+          "device": "MPC Live III",
+          "firmware": "3.11.0.12",
+          "date": "2027-01-01",
+          "spec": "069"
         }
       ],
       "SetClipName": [

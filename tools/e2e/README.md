@@ -9,11 +9,27 @@ A group is an `async function name(c: GroupContext)` in `groups.ts`, listed in `
 starts on the freshly loaded test project with the tracks `Lead`, `Lead 2`, `DrmSynth` and `Drums`. It fails by
 throwing: `fail("what was expected, what was found")`.
 
+Every check runs, whatever the ones before it found: one failure must not keep the checks behind it from running. A group
+with several checks collects the failures and throws them together:
+
+```ts
+const failures: string[] = [];
+const attempt = async (label: string, run: () => void | Promise<void>) => {
+  try {
+    await run();
+  } catch (err) {
+    failures.push(`${label}: ${textOf(err)}`);
+  }
+};
+await attempt("AK1", async () => check(…));
+if (failures.length) fail(failures.join("; "));
+```
+
 A new group also goes into `GROUPS` of `test/e2e.test.ts`. If it needs something the made-up MPC cannot do yet, extend
 `test/e2e-mpc.ts`; `npm test` runs all groups against it.
 
-While building, run only the groups of the changed parts: `npm run e2e -- --only <name in GROUPS>`. Before the pull
-request the whole test runs.
+While building, run only the groups of the changed parts: `npm run e2e -- --only <name in GROUPS>`. Before a release
+the whole test runs.
 
 ## Reading and comparing values
 

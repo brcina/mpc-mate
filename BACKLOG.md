@@ -20,6 +20,17 @@ firmware update.
 
 ## Ideas, not started
 
+### Give repeated bars once in `write_clip`
+
+A field `repeats` beside `notes`: source bars, first bar of each copy, and per entry what differs (`without`, `transpose`). The assistant then spends no tokens on
+bars that repeat. In the tool, so that it works with every MCP client. Worked out in [056](specs/056-longer-clips/decisions.md) (D11, D14) and taken out of it (D30,
+user, 2027-01-02).
+
+### Copy a scene with changes
+
+The assistant copies a whole scene and changes parts of it. Only an idea of the user (2027-01-01), not thought through; not part of
+[056](specs/056-longer-clips/requirements.md), which copies single clips.
+
 ### Compare a changed clip with the original
 
 The new version of a clip next to the original in a free scene, then the user decides which one stays
@@ -123,7 +134,7 @@ Improvements to our own test framework (`npm run e2e`), collected in one place (
 
 ### A way of checking for every criterion
 
-Every acceptance criterion names how it is checked, the requirements review looks at it again, what `npm run e2e` cannot do
+Every acceptance criterion names how it is checked, the spec review looks at it again, what `npm run e2e` cannot do
 yet is built first ([build.md](docs/process/build.md#end-to-end-test)). Today the test covers install, writing, copying, refusing, taking back, screen, sound and the
 script interface; reading, output and network are missing (review of the workflow and user, 2026-12-30).
 
@@ -370,12 +381,9 @@ a candidate with the option `collapse_simple_statement` (from memory, not checke
 ### A fresh session for every approval
 
 Idea of the user (2026-12-29): a file that goes to the user for approval is opened by a fresh session, which also reacts when the
-file is closed. Possible with what is there: `TAB=abnahme tools/opus.sh "<task>"`; the new session starts `tools/review-file.sh`
-itself, so the old one has nothing to react to. On OK it ticks the box and hands the next step to `grillen`.
+file is closed. On OK it ticks the box and hands the next step to the session that hands out the work.
 
 - Write everything decided into the files first, the new session does not know the conversation.
-- A tab of its own: `grillen` cannot clear itself, `opus.sh` stops when the tab is working.
-- Try first: what `opus.sh` does to a tab while its review is still open.
 - Which files: only `intent.md` has to be approved today. Proposal of the assistant: bind the rule to "a file goes to the user
   for approval", not to a file name; not for "show me". Not decided.
 
@@ -391,11 +399,6 @@ Important, probably a bug: to be taken up as a spec of kind `bug`. After `mpc.pr
 ([038](specs/038-e2e-on-device/requirements.md), T9). That probably holds for every copy `mpc-mate` makes. Not tried: whether the MPC still asks
 when a song is opened by hand after a copy, and whether AutoSave still runs. If it does not ask, the user has to be told; the
 end-to-end test, too, says nothing when it stops after its safety copy (AI review of 038, 2026-12-29).
-
-### Device questions before "Ready"
-
-The [Definition of Ready](docs/process/spec.md#definition-of-ready) allows `unknown` only if the answer cannot change the design;
-otherwise it is checked on the MPC first. Reason: 038 settles three unknowns only in the build (user, 2026-12-29).
 
 ### Presets with a space at the end of the name
 

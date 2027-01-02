@@ -540,7 +540,7 @@ Clips by column (track) and row. Row 0 is the sequence (arrangement) of the trac
 | `GetClipColour(column: integer, row: integer) → integer`                             | Colour as ARGB number.                                | seen, program, SDK         |
 | `GetClipName(column: integer, row: integer) → string`                                | Name of a clip.                                       | seen, program, SDK         |
 | `GetColumns() → integer`                                                             | Number of columns.                                    | seen, program, SDK, tested |
-| `GetRows() → integer`                                                                | Number of rows.                                       | seen, program, SDK         |
+| `GetRows() → integer`                                                                | Number of rows.                                       | seen, program, SDK, tested |
 | `GetSelectedClipColumn() → integer`                                                  | Column of the selected clip.                          | seen, program, SDK         |
 | `GetSelectedClipRow() → integer`                                                     | Row of the selected clip.                             | seen, program, SDK         |
 | `GetTrackColour(trackIndex: integer) → integer`                                      | Colour as ARGB number.                                | seen, program, SDK         |
@@ -570,6 +570,7 @@ Clips by column (track) and row. Row 0 is the sequence (arrangement) of the trac
 
 Tested:
 
+- `GetRows`: The number of scenes plus one: row 0 is the arrangement. 9 with 8 scenes. _(mpc-mate 069, MPC Live III, 3.11.0.12, 2027-01-01)_
 - `SetClipLoopEnd`: The value is the length of the loop: with a loop start of 1 bar, 4 bars put the loop end at bar 5. _(mpc-mate 049, MPC Live III, 3.11.0.12, 2026-12-30)_
 - `SetClipLoopStart`: Moves the loop and keeps its length. _(mpc-mate 049, MPC Live III, 3.11.0.12, 2026-12-30)_
 - `SetClipStart`: Leaves the loop as it is. _(mpc-mate 049, MPC Live III, 3.11.0.12, 2026-12-30)_
@@ -578,6 +579,7 @@ Tested:
 - `DeleteClip`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
 - `InsertRows`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
 - `InsertRows`: `InsertRows(2, 1)`: one empty row, named by its number. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `InsertRows`: `InsertRows(GetRows(), n)` adds n empty scenes behind the last one, everything else unchanged. _(mpc-mate 069, MPC Live III, 3.11.0.12, 2027-01-01)_
 - `CopyRow`: In use in a script. _(open-mpc C16, MPC Live II, 3.10.1)_
 - `CopyRow`: Copies the clips and the name of the row, unchanged, so two rows then have the same name. One undo step. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 - ⚠️ **Differs:** `TriggerClip(1, 0)`: Returned `true` and switched the track to its arrangement: row 0 is not a clip. _(open-mpc FINDINGS 40, MPC Live III, 3.10.1.12)_ The SDK says: it triggers a clip and returns nothing.
@@ -585,6 +587,7 @@ Tested:
 - ⚠️ **Differs:** `GetColumns`: Missed an added track once; not a reliable number of tracks. _(open-mpc FINDINGS 38, MPC Live III, 3.10.1.12)_ The SDK says: it gives the number of columns of the clip matrix.
 - `CreateClip(3, 3)`: Clip of four bars in the empty, selected slot. _(mpc-mate 007, MPC Live III, 3.10.1.12, 2026-12-12)_
 - `DeleteRow`: The rows below move up. One undo step. Undo brings row and clip back; if another row has the same name, the name comes back with `-1`. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
+- `DeleteRow`: On added empty scenes at the end the saved project is as before, apart from the selection. The selected row keeps the number of a deleted scene. _(mpc-mate 069, MPC Live III, 3.11.0.12, 2027-01-01)_
 - `SetClipName`: Renames the clip. One undo step, undo brings the old name back. _(mpc-mate 040, MPC Live III, 3.11.0.12, 2026-12-29)_
 
 ### `mpc.clipMatrix.selectedClip.events`

@@ -35,7 +35,7 @@ const LINKED = [
   { from: "Code review", files: ["review.md"] },
 ];
 
-/** The main working folder, the same from every worktree. Specs are written there, on `main`. */
+/** The main working folder, the same from every worktree. Specs are written there, on `develop`. */
 export function mainFolder(root: string): string {
   const git = execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], {
     cwd: root,

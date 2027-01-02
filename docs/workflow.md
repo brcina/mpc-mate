@@ -19,9 +19,9 @@ flowchart TB
   design --> checks["End-to-end checks,<br/>they fail first"]
   checks --> sr["Spec review"]
   sr --> code["Build until<br/>they pass"]
-  code --> air["AI review"]
-  air --> e2e["End-to-end test<br/>on the MPC"]
-  e2e --> dev["Merge into develop"]
+  code --> e2e["End-to-end test<br/>on the MPC"]
+  e2e --> air["AI review"]
+  air --> dev["Merge into develop"]
   dev --> merge{{"Release: user<br/>merges into main"}}
   merge --> done(["Done"])
   res -. "not possible<br/>as wanted" .-> intent
@@ -30,7 +30,7 @@ flowchart TB
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   class intent,merge user
-  class res,req,design,checks,code,air,e2e,dev ai
+  class res,req,design,checks,sr,code,air,e2e,dev ai
   class done result
 ```
 
@@ -148,12 +148,12 @@ flowchart TB
   go["Take the top card<br/>in E2E checks"] --> e2ec["A separate agent writes<br/>the end-to-end checks,<br/>they fail on the MPC"]
   e2ec --> sr["Spec review by a second AI:<br/>intent, requirements,<br/>design, checks"]
   sr -- "important findings:<br/>fix spec or checks" --> sr
-  sr --> code["Code and tests,<br/>part by part"]
-  code --> air["Review by a second AI,<br/>per part if large,<br/>none if tiny and harmless"]
-  air --> e2e["npm run e2e on the MPC"]
+  sr --> code["Code and tests,<br/>stage by stage"]
+  code --> e2e["npm run e2e on the MPC,<br/>the checks that failed before"]
   e2e -- "something is wrong" --> fix["Fix on the branch"]
   fix --> e2e
-  e2e -- "all passed" --> need["AI decides:<br/>code review needed?"]
+  e2e -- "all passed" --> air["Review by a second AI,<br/>per stage if large,<br/>none if tiny and harmless"]
+  air --> need["AI decides:<br/>code review needed?"]
   need -- "yes" --> difit{{"Code review in difit"}}
   need -- "no, reason<br/>written down" --> log
   difit -- "comments" --> fix2["Work in the comments"]
@@ -175,7 +175,7 @@ flowchart TB
 ```
 
 The [end-to-end test](process/build.md#end-to-end-test) runs without asking: before the code (the new checks fail), in the stages with the groups of the changed parts, in the
-column "E2E" after the build with the checks that failed before, and as a whole before the pull request.
+column "E2E" after the build with the checks that failed before, and as a whole before a release.
 
 After every three specs the [process log](process-log.md) is read together: at most one change to the workflow, with its reason.
 
@@ -221,7 +221,7 @@ flowchart LR
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   class i,v,p user
-  class r,d,y,sr,c,a ai
+  class r,d,y,sr,c,e,a ai
   class x result
 ```
 

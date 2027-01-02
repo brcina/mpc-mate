@@ -26,7 +26,7 @@ Read only the sections of your task: search the heading, then read up to the nex
 
 ## Starting a task
 
-1. The board: `npm run backlog -- task list --plain`. Which spec, which step. Take its card first (`npm run backlog -- task edit <number> -a @name`, yours only with exit code 0); the
+1. The board: `npm run backlog -- task list --plain`. Which spec, which step. Take its card first (`npm run backlog -- task edit <number> -a @<step>-<number>`, such as `@build-066`, yours only with exit code 0); the
    rules for several agents are in "The board" in [board.md](docs/process/board.md#the-board). Without a board: [ROADMAP.md](ROADMAP.md).
 2. `specs/NNN-title/intent.md` (plain words, for the user) and `specs/NNN-title/requirements.md`: goal, decisions, acceptance criteria. Binding; a chat history is not.
 3. `specs/NNN-title/design.md` if it exists: modules, tasks.

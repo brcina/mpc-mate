@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { addCard, cardNumbers, findBoard, mainFolder } from "./specs/board.ts";
 import { createSpec, heading, nextNumber, specNames } from "./specs/new-spec.ts";
 
-// also from a worktree: a spec is written in the main folder, on `main`
+// also from a worktree: a spec is written in the main folder, on `develop`
 const root = mainFolder(fileURLToPath(new URL("..", import.meta.url)));
 const [title, kind, ...rest] = process.argv.slice(2);
 

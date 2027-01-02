@@ -24,6 +24,12 @@ the end-to-end test cannot check is marked "(not verified)".
 
 What the user might expect but does not get. Two or three short points.
 
+## One spec or several
+
+Every intent answers it, with the question of [New spec or stage](../../docs/process/spec.md#new-spec-or-stage): can one of
+the expectations above be released by itself and help the user, also if the others are never built? "No, because …" or
+"Yes: E… becomes its own spec". A limit the user can run into does not count as a part (No half function).
+
 ## Effort
 
 small | medium | large, and half a sentence why. An estimate of the assistant; the user decides with it whether it is worth it.
