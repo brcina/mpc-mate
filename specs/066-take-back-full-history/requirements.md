@@ -26,7 +26,7 @@ Read in `src/mpc/mpcmate.lua`, seen on the MPC in [056, T2](../056-longer-clips/
 ## Research
 
 - **E1** Yes. `DeleteClip` removes a clip whatever the history holds: done several times at 512 steps ([raw output](device/output.txt)), one undo step (008). The script can keep a list of its writes.
-- **E2** Yes, within the limits below. The script can count the events of a clip; pitch, place, length and velocity of the notes stand in a saved project file. Whether the MPC rounds them when writing is open (G1).
+- **E2** Yes, within the limits below. The script can count the events of a clip; pitch, place, length and velocity of the notes stand in a saved project file. The MPC stores them as sent, without rounding (G1).
 
 ## Open questions
 
@@ -36,14 +36,14 @@ None: Q1 to Q5 are decided (D26 to D30).
 
 ### For the MPC
 
-| No.    | Question                                                                                                                                | What depends on it                                                                                |
-| ------ | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **G1** | Does the MPC round length or velocity (or move the place) of a written note? All track types that hold notes                            | what "other notes" means; else an unchanged clip looks changed                                    |
-| **G2** | Does `DeleteClip` remove only the clip, also when it is selected?                                                                       | the way (D9, D24)                                                                                 |
-| **G3** | Does one Undo bring the deleted clip back as a whole, also at 512?                                                                      | the answer and the limit that promise it                                                          |
-| **G5** | Does a plain save by hand or by script write `CurrentProject`? (By script: no, [007](../007-message-channel-to-script/requirements.md)) | the way of D14: if a save writes it, saving after a change makes the clip stay instead of warning |
+| No.    | Question                                                                                                                                | What depends on it                                                                                | Answer                                                                        |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **G1** | Does the MPC round length or velocity (or move the place) of a written note? All track types that hold notes                            | what "other notes" means; else an unchanged clip looks changed                                    | No: stored as sent on Drum, drum machine, Plugin, Keygroup, MIDI and CV (D32) |
+| **G2** | Does `DeleteClip` remove only the clip, also when it is selected?                                                                       | the way (D9, D24)                                                                                 | Yes, only the clip, also when selected (D32)                                  |
+| **G3** | Does one Undo bring the deleted clip back as a whole, also at 512?                                                                      | the answer and the limit that promise it                                                          | Yes, also at 512 (D32)                                                        |
+| **G5** | Does a plain save by hand or by script write `CurrentProject`? (By script: no, [007](../007-message-channel-to-script/requirements.md)) | the way of D14: if a save writes it, saving after a change makes the clip stay instead of warning | By hand: no, so D14 stays (D33)                                               |
 
-G4 (where a clip is after an inserted scene) is not needed, as the clip is not looked for (D28). G2 and G5 are checked before the design. What files on this computer already say about G1 is in [device/output.txt](device/output.txt) and in the history of this file (2026-12-30): velocity stored as the 32-bit number sent, values tried 90 to 127.
+G4 (where a clip is after an inserted scene) is not needed, as the clip is not looked for (D28). G1, G2, G3 and G5 were checked on 2027-01-02, before the design ([D32](decisions.md#d32-what-the-mpc-does-with-a-deleted-clip-and-a-written-one-g1-to-g3), [D33](decisions.md#d33-a-plain-save-does-not-write-currentproject-g5)). What files on this computer had said about G1 before is in [device/output.txt](device/output.txt) and in the history of this file (2026-12-30): velocity stored as the 32-bit number sent, values tried 90 to 127.
 
 ## Device checks
 
@@ -101,7 +101,7 @@ Decisions, with reasons: [decisions.md](decisions.md), those under "In force". C
 
 | Case                          | Content                                                                                                                                                                                                                                                                         |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| taken back                    | track and scene of the removed clip; Undo on the MPC brings it back (only if G3 is good)                                                                                                                                                                                        |
+| taken back                    | track and scene of the removed clip; Undo on the MPC brings it back                                                                                                                                                                                                             |
 | seen change                   | nothing removed; track and scene; what is seen (number of events, or notes in the saved project) or why the notes cannot be compared; it can be removed anyway, or kept for good, going on with the write before; a new try can help, if the saved file could not be read (D30) |
 | other name, no clip           | nothing removed; track and scene; the reason; delete by hand if it is not needed; the next request takes the write before                                                                                                                                                       |
 | project loaded                | nothing removed; since the write a project was opened or this one saved under a new name                                                                                                                                                                                        |
