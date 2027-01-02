@@ -25,14 +25,14 @@ On the laptop, 2026-12-30 (length) and 2027-01-01 (many notes): code, API refere
 
 - **E1** Yes, as far as known. The limit was only ours (64 beats); the MPC holds longer clips and a script sets such a length (T1).
 - **E2** Yes. No limit of the length up to 40 000 beats (T1); up to 65 536 notes arrived in one clip (T5). The API cannot read the length of a clip.
-- **E3** Yes, in parts. A request holds at most 16 384 bytes, our own limit (D27); collected from parts and written in one call, all notes arrived (T5, with a trial
+- **E3** Yes, in parts. A message holds at most about 3.9 KB, our own limit (D38); collected from parts and written in one call, all notes arrived (T5, with a trial
   script; the parts of the real script are not built).
 - **E4** Yes. The MPC is blocked during a long write, and the 5 s the tool waits today are too short above a few hundred notes (D28).
 - **Undo** ([device/t6.md](device/t6.md)): every note a script creates is a step of its own, and the history holds 512 (T5).
 
 ## Open questions
 
-None for the user. The client waits long enough (D33). **For the device, not blocking** ([design](design.md#testing)): the time of the check sum, and whether today's writes arrive changed. **Not checked:** whether Claude Code shows progress messages of a call
+None for the user. The client waits long enough (D33). **For the device, not blocking** ([design](design.md#testing)): the time of the check sum, and whether parts sent back to back arrive (AK33). **Not checked:** whether Claude Code shows progress messages of a call
 it has moved to the background; other MCP clients. Neither blocks the design.
 
 ## Device checks
@@ -92,9 +92,10 @@ Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D11 (bars and
 
 **Requests in parts** (E3; D27)
 
-- A request of at most 16 384 bytes goes in one message, as today. A larger one goes in parts of at most that size.
+- A request whose message, frame included, is at most 3900 bytes goes in one message, as today. A larger one goes in parts of at most that size (D38).
+- Each message of a write goes out on a newly opened port; the port stays taken for other programs the whole time (D39).
 - The script writes only after it has all parts of one request, and then as for a request in one message: the same checks, clip, answer and taking back.
-- As many parts as 65 536 notes need, about 200.
+- As many parts as 65 536 notes need, about 800.
 - A part missing before the last, out of place or of another request: nothing is written from it, and the script says so. If the last part does not arrive, nothing is written
   either, but the script cannot know that it is missing: the tool gets no answer in time and says so as today (D34). What was collected does not reach into a later request.
 
@@ -119,7 +120,7 @@ Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D11 (bars and
 **A second command during a write** (E4; D32). "Long" is a write whose waiting time (above) is longer than a command waits for the port (`saveSeconds` plus 10):
 with the defaults more than 2600 notes.
 
-- No second command sends anything to the MPC while a write runs, and none ends it or changes its answer. All parts of a request are sent without giving up the port.
+- No second command sends anything to the MPC while a write runs, and none ends it or changes its answer. All parts of a request are sent without giving up the lock on the port (D39).
 - In the same server a write counts as running from the moment it waits for the port until its answer, not only once it is sent (D34).
 - In the same MCP server:
   - `take_back_clip` during any write, and every command that needs the MPC during a long one, is refused at once. The answer says that a write of that many notes is
@@ -192,6 +193,8 @@ Number of notes:
       part, sent straight to the script: refused, no clip · e2e.
 - [ ] **AK20** With `maxNotes` above their number, notes whose request is larger than one message: all are in the copy, the answer is not "late" (E3, E4; D27, D28) ·
       e2e, the time is in the report.
+- [ ] **AK33** Many long writes arrive unchanged: 20 writes of 1024 notes in a row, each into a slot of its own, with notes that differ in start, length and velocity:
+      every note is in the copy as sent (E3; D38) · e2e, the report names for each write the time until its answer and the number of attempts.
 - [ ] **AK25** `maxNotes`: as many notes as the setting are sent, one more is refused with nothing sent; with `copyOf` only the added notes count; 0, 1.5, 65 537 and a
       text are reported as a wrong configuration; the script refuses more than 65 536, the same number as in the tool (E2; D26) · `npm test`.
 - [ ] **AK26** The time the tool waits is that of D28: an answer that comes within it is taken, also later than 5 s (E4) · `npm test` with a simulated MPC.

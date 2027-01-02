@@ -296,3 +296,23 @@ Limits: one computer, cable and MPC, one evening, no load on the computer. One m
 sent back to back and a port kept open were not tried (there the ring does not start empty at `p` = 0). The brake is an ioctl, which Node does not have; the
 way over `/proc/asound/.../midi<m>` (`Avail`) was not tried, nor `amidi`. The kernel source of Ubuntu was not compared. The received bytes are those the
 script logs after decoding.
+
+## Small messages (user, 2027-01-02, after T10 and T11)
+
+- **D38 No message is larger than about 3.9 KB, frame included, and each goes out on a newly opened port** (user). It stays below the ring of 4096 bytes in which
+  T11 found the changed bytes; 3.9 KB is what T10 sent 20 000 times without an error. It replaces the 16 384 bytes of D27 and "port kept". The check sum (D36)
+  and sending again (D37) stay. **No new trials**: the end-to-end run checks it.
+  - _Instead of_ `DRAIN` after each 4096 bytes (T11): an ioctl, Node has none without native code. _Instead of_ only finding the errors (D36, D37): with 16 KB a
+    write of many parts fails too often.
+  - About four times as many parts: about 800 instead of 200 for 65 536 notes (from the text sizes of T9, not measured). A write of 256 notes goes in 3 parts.
+- **D39 Only the sending side is opened anew** (assistant, 2027-01-02, the user has not seen it; read in the code, not tried). The tool holds the input of the
+  port open and opens the output before each message and closes it after. _Because_ the port is the lock between programs (D32): with the whole port closed
+  between two parts, another program could take it in the gap and send in the middle of a write. The held input keeps the lock, as the owner check asks for both
+  sides, and no answer is lost.
+  - Closing the output empties the computer's buffer first: `close_substream` → `snd_rawmidi_drain_output` waits until the ALSA buffer is empty (up to 10 s), then
+    `snd_usbmidi_output_drain` waits up to 50 ms for the USB transfers. Read in `sound/core/rawmidi.c` and `sound/usb/midi.c` of the upstream kernel 7.0, not in
+    Ubuntu's. Each new open has an empty buffer of its own.
+  - **Assumed:** ALSA gives an input and an output opened one by one both the first port, as the sources say (`assign_substream` picks each side by itself).
+  - **Assumed:** parts sent back to back arrive. Closing the port empties only the computer's side; the MPC does not say it has taken a part. T11 and T10 sent with
+    a wait for the answer, and in the control without one messages of 16 KB were lost. If the end-to-end run shows damaged or lost parts: a pause between parts,
+    or an answer to each part (rejected in D31).

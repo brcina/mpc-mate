@@ -16,9 +16,9 @@ flowchart TD
   run -- yes --> busy["Refused at once:<br/>wait for its answer"]
   run -- no --> ping{"ping answered,<br/>protocol 5?"}
   ping -- no --> refused
-  ping -- yes --> fit{"Request at most<br/>16 384 bytes?"}
+  ping -- yes --> fit{"Message at most<br/>3900 bytes?"}
   fit -- yes --> one["One message, as before"]
-  fit -- no --> parts["Parts 1 to n,<br/>same id, port kept"]
+  fit -- no --> parts["Parts 1 to n, same id,<br/>output opened anew for each"]
   one --> sum{"Script: check sum<br/>of each message right?"}
   parts --> sum
   sum -- "no, or part missing" --> miss["Answer: damaged or parts,<br/>nothing written"]
@@ -44,7 +44,8 @@ flowchart TD
   wrong. The tool reads between the parts and stops at the first answer.
 - The check sum sits on the message, not on the parts: one check for both ways, before anything is read. A refusal for damage means nothing was written, so sending
   again is safe (D36, D37).
-- The port stays the lock between programs. The note in the server only makes the answer quicker and exact; if it were wrong, the port would still protect the write.
+- Small messages on a newly opened output keep each one clear of the ring of 4096 bytes in which bytes were changed (T11; D38).
+- The port stays the lock between programs, held by its input (D39). The note in the server only makes the answer quicker and exact; if it were wrong, the port would still protect the write.
 - The length: the limit was only a number of ours, so it is changed where it is checked. The protocol number and the removal of the clip after a failed call are used as
   they are.
 
@@ -70,7 +71,7 @@ What is to be done on top of the branch.
 | `src/errors.ts`, `messages.ts` | refusal `tooMany`, error `writing`; the added sentence for `portBusy`; `requestTooLarge` drops "Write fewer notes at once"                                                                           |
 | `src/writing.ts` (new)         | which write runs in this process, and the refusals that follow from it                                                                                                                               |
 | `src/channel.ts`               | `withPort` refuses during a long write; `writeSeconds`; cuts a large request into parts; adds the check sum; up to 3 attempts                                                                        |
-| `src/midi.ts`                  | `Port.request` takes one text or several, stops at the first answer, says after each what was sent                                                                                                   |
+| `src/midi.ts`                  | `Port.request` takes one text or several, stops at the first answer, says after each what was sent; input held, output opened anew per message; 3900 bytes                                           |
 | `src/state.ts`                 | `stateForOverview`: during a long write the state is "a write is running" instead of an error                                                                                                        |
 | `src/mcp.ts`                   | `write_clip` passes progress notifications on; its description: `maxNotes` and 256, takes seconds or longer, blocks the MPC, taking back not promised for several hundred notes                      |
 | `src/cli.ts`                   | `script remove --restart` takes the port first and keeps it; help of `write` names `maxNotes`                                                                                                        |
@@ -114,14 +115,26 @@ less exposed.`
 
 `return { id = "<id of the request>", cmd = "part", protocol = 5, k = 3, n = 12, data = "<piece of the request text>" }`
 
-- Cut only if the encoded message, with the line of the sum, is longer than `MAX_REQUEST_BYTES`. The cutter counts what each character costs after `luaValue` and `encodeRequest` (a `"` or `\` of
+- Cut only if the whole message (frame, encoded text, line of the sum) is longer than `MAX_REQUEST_BYTES`, which goes from 16 384 for the text
+  to 3900 for the whole message and holds for every request (D38). The cutter counts what each character costs after `luaValue` and `encodeRequest` (a `"` or `\` of
   a name costs more than one byte), so that every part fits with its sum.
 - The script keeps `{ id, n, pieces }`. `k = 1` starts anew; another id, `n` or a `k` that is not the next one drops everything and answers `refused parts`. Any other
   command and `OnUnload` drop it too. Before the last part there is no answer. With the last, the text is read by `parse_request`'s loader, must be a `write` with the
   same id, and goes to `handle`.
-- The tool sends the parts in one `withPort`. Each part has 5 s to go out; between two parts it reads the port and gives up the event loop once. The waiting time
+- The tool sends the parts in one `withPort`, each on a newly opened output (below). Each part has 5 s to go out; between two parts it reads the port and gives up the event loop once. The waiting time
   starts after the last part. A part that does not go out counts as `late`, as for one message today.
 - A write that is sent again, for another track type (048) or after damage (D37), is cut again.
+
+### A new output for each message (D38, D39)
+
+- `openPort` opens the input and the output of the device one by one; the owner check stays as it is, for both.
+- `send`: close the output, which returns when the computer has sent what it held, open it anew, write the message. One way for every message, also the ping and
+  the reading commands, so that no output ever carries more than one. The input stays open from `openPort` to `close`: it holds the lock and takes the answers.
+- After the open, the owner of output 0 must be this process. Else (another program holds it for a moment while it tries for the port) the output is closed and
+  opened again every few ms, until the deadline of the send; then it counts as `late`.
+- `closeSync` blocks the event loop while the buffer empties, a few ms for a message of 3900 bytes (not measured).
+- **Assumed, not tried** (D39): both sides opened one by one are the first port; parts back to back arrive although nothing waits for the MPC. The end-to-end run
+  (AK33) shows it.
 
 ### Waiting and progress (D28, D31)
 
@@ -159,6 +172,7 @@ less exposed.`
 | AK25      | `config.test.ts`, `write.test.ts` (nothing sent; `copyOf`), `mpcmate_test.lua` 65 537; `mpcmate.test.ts`: same number in tool and script                                                                                                                                                                   |
 | AK26      | the port gets `writeSeconds` as the time to wait; one case with a real port and timers of `node:test`: an answer after more than 5 s is taken                                                                                                                                                              |
 | AK27      | `mcp.test.ts` over the in-memory transport, timers of `node:test`: order and values, with and without `progressToken`                                                                                                                                                                                      |
+| AK29, D39 | `midi.test.ts`: a made-up device: a new output before each message, the input never closed before `close`; an output that is not the first is opened again                                                                                                                                                 |
 | AK28      | `mcp.test.ts`: a made-up MPC that holds the answer back; every tool of the server, long and short write, while it still waits for the port                                                                                                                                                                 |
 | AK29      | `midi.test.ts` / `write.test.ts`: the port held, the text; with the real `openPort` and a made-up device, as for AK28                                                                                                                                                                                      |
 | AK30      | `cli.test.ts`: port busy, no cable, port unreadable                                                                                                                                                                                                                                                        |
@@ -169,25 +183,26 @@ port as `takeTurn` does: today each one gets it at once, and AK28 needs the orde
 
 **End-to-end**, group "Long clips". The group uses a configuration of its own (a copy of the user's without `maxNotes`), so that AK6 does not depend on the user.
 
-| Slot            | Clip                                                                                       | Criterion |
-| --------------- | ------------------------------------------------------------------------------------------ | --------- |
-| Lead, 1 to 4    | as built: 128 and 40 000 beats, over the function and over `write_clip`                    | AK1 to 3  |
-| Lead 2, scene 1 | 256 notes, at most 5 s                                                                     | AK5       |
-| Lead 2, scene 2 | 257 notes with the default: refused, names `maxNotes`, 256 and the file; project unchanged | AK6       |
-| Lead 2, scene 3 | `maxNotes` 1024: 600 notes with velocity 100 (more than one message); time in the report   | AK20      |
-| Lead 2, scene 4 | straight to the script: a write with a wrong sum; parts 1 and 3 of 3. No clip              | AK32      |
+| Slot            | Clip                                                                                                                             | Criterion |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Lead, 1 to 4    | as built: 128 and 40 000 beats, over the function and over `write_clip`                                                          | AK1 to 3  |
+| Lead 2, scene 1 | 256 notes, at most 5 s                                                                                                           | AK5       |
+| Lead 2, scene 2 | 257 notes with the default: refused, names `maxNotes`, 256 and the file; project unchanged                                       | AK6       |
+| Lead 2, scene 3 | `maxNotes` 1024: 600 notes with velocity 100 (more than one message); time in the report                                         | AK20      |
+| Lead 2, scene 4 | straight to the script: a write with a wrong sum; parts 1 and 3 of 3. No clip                                                    | AK32      |
+| 20 free slots   | `maxNotes` 1024: 20 writes of 1024 notes in a row, one save at the end, every note compared; per write the time and the attempts | AK33      |
 
 No check with 65 536 notes (user, 2027-01-02): T5 ([device/t5.md](device/t5.md)) showed on the MPC that they arrive, and `npm test` covers the parts of the
 real script (AK19).
 
 **To be measured on the MPC** (neither changes the way):
 
-- Stage 1: the time of the check sum in the script, for one message of 16 384 bytes and for about 200 parts, and whether computing it between the parts changes how
-  often messages are damaged (the trial of T9 computed it too).
-- Stage 2: the end-to-end report names the number of attempts of AK5 and AK20, which also shows whether a write in one message arrives changed.
+- Stage 1: the time of the check sum in the script, for one message of 3900 bytes and for about 800 parts.
+- Stage 2: the end-to-end report names the number of attempts of AK5, AK20 and AK33 and the time of each write of AK33, which shows whether small messages on a new output
+  arrive unchanged. An attempt beyond the first is no failure of the check, but is reported.
 
 **Not verified:** 65 536 notes written by the real script on the MPC (T5 did it with a trial script); a message lost or changed on the way (it cannot be provoked,
-the end-to-end checks send it so); the way back from the MPC: T9 measured only towards it, and a damaged `written …` reads as "script is outdated … Nothing on the
+the end-to-end checks send it so); what D39 assumes; the way back from the MPC: T9 measured only towards it, and a damaged `written …` reads as "script is outdated … Nothing on the
 MPC was changed" although the clip is written (as today; read in the code); what Claude Code shows of the progress (D33); whether the SSH calls of a reading tool are
 slower while the MPC writes.
 
@@ -227,11 +242,11 @@ node src/cli.ts script install <develop>/build/mpcmate.lua        # in the workt
 The length is built (AK1 to AK5, AK7). The checks of AK6, AK20 and AK32 are on the branch already, so their tests in `test/e2e.test.ts` (12) and
 `test/e2e-interface.test.ts` (4) stay red until stage 2; everything else is green after each stage.
 
-| Stage | What                                                                 | Criteria                    | Proven by                      |
-| ----- | -------------------------------------------------------------------- | --------------------------- | ------------------------------ |
-| 1     | Parts, sum and waiting time (ping, `midi`, `channel`, script)        | AK9, AK19, AK26, AK31, AK32 | `npm test`                     |
-| 2     | `maxNotes`, texts and docs, end-to-end group                         | AK6, AK8, AK20, AK25, AK32  | `npm test`, group "Long clips" |
-| 3     | Progress                                                             | AK27                        | `npm test`                     |
-| 4     | Second command (`writing.ts`, `portBusy`, `script remove --restart`) | AK28, AK29, AK30            | `npm test`                     |
+| Stage | What                                                                   | Criteria                         | Proven by                      |
+| ----- | ---------------------------------------------------------------------- | -------------------------------- | ------------------------------ |
+| 1     | Parts, new output, sum, waiting time (ping, `midi`, `channel`, script) | AK9, AK19, AK26, AK31, AK32      | `npm test`                     |
+| 2     | `maxNotes`, texts and docs, end-to-end group                           | AK6, AK8, AK20, AK25, AK32, AK33 | `npm test`, group "Long clips" |
+| 3     | Progress                                                               | AK27                             | `npm test`                     |
+| 4     | Second command (`writing.ts`, `portBusy`, `script remove --restart`)   | AK28, AK29, AK30                 | `npm test`                     |
 
 Until stage 2 the limit stays at 256, so no stage leaves a write that does not fit.
