@@ -8,9 +8,9 @@ request and decides what is open. It comes back to the user [only as an exceptio
 
 ## Challenging an idea
 
-The Intent phase is not a form to fill in. The assistant first reads the code and the SDK, so that it does not ask what it
-can find out itself, and says at once what cannot be done. Then it writes a [draft](#the-intent-in-rounds) and argues with the user about it.
-The answers go in short into `decisions.md` ("Challenge"), what the user wants and expects into `intent.md`:
+The Intent phase is not a form to fill in. The assistant writes a [draft](#the-intent-in-rounds) from what the user says and argues with the
+user about it. It searches neither code, SDK, specs nor ADRs: everything read in this conversation is read again in every round (user,
+2027-01-02). What can be done, how big it is and what it conflicts with, the [check](#check-before-the-approval) answers. The answers go in short into `decisions.md` ("Challenge"), what the user wants and expects into `intent.md`:
 
 1. **Why?** What is missing or wanted, in everyday words?
 2. **What do we gain?** What is different afterwards for the user?
@@ -18,28 +18,29 @@ The answers go in short into `decisions.md` ("Challenge"), what the user wants a
    fits the architecture and need not be redone later. A hack is not a cheaper way, its cost only comes later. If only a hack is
    cheaper, the assistant says so and names what it would cost later.
 4. **What if we do nothing?** What does it cost, and how soon?
-5. **Is it worth it, and does it fit?** Effort against gain, and conflicts with other specs.
+5. **Is it worth it, and does it fit?** Effort against gain, and conflicts with other specs, both from the [check](#check-before-the-approval).
 6. **One spec or several?** [New spec or stage](#new-spec-or-stage), asked for every expectation. The answer stands in
    `intent.md`, "One spec or several", so the user approves it with the page. Parts are split here: later it costs new
    intents and moved decisions (user, 2027-01-02).
 
 The result is a verdict by the user:
 
-| Verdict  | Meaning                                                                                                      |
-| -------- | ------------------------------------------------------------------------------------------------------------ |
-| approved | `intent.md` read and approved by the user; the card moves to Requirements                                    |
-| parked   | Good, but not now; the reason is in `intent.md`, the card is taken off the board                             |
-| dropped  | Not worth it; the folder stays as a record, with the reason, so it is not asked again; the card is taken off |
+| Verdict  | Meaning                                                                                                           |
+| -------- | ----------------------------------------------------------------------------------------------------------------- |
+| approved | `intent.md` read and approved by the user; the card moves to Requirements ([`small`](#small-changes): E2E checks) |
+| parked   | Good, but not now; the reason is in `intent.md`, the card is taken off the board                                  |
+| dropped  | Not worth it; the folder stays as a record, with the reason, so it is not asked again; the card is taken off      |
 
 ### The intent in rounds
 
 The user need not think everything through beforehand, but reacts to something concrete (user, 2027-01-02). This holds for every kind of spec, also a bug:
 
-1. The user says roughly what is wanted.
+1. The user says roughly what is wanted, best as a use of it ("I say X, then Y happens"). Not a must: nothing has to be thought through first.
 2. The assistant writes `intent.md` at once, with "How it works" and with what is still open under "Open questions".
 3. The user reacts, the assistant changes the page, as often as the user likes. What is technically unsure is [tried on the MPC](#research) in between.
-4. When the way fits, the assistant asks about the cases the page does not answer yet (the grill, below), and only those.
-5. No question is open: "Open questions" goes, the user [approves](#approving-the-intent). Only now come requirements and design, which are expensive to change.
+4. When the way fits, the page gets the [check](#check-before-the-approval) (every kind but a bug).
+5. Then the assistant asks about the cases the page does not answer yet (the grill, below), and only those. It gets the lines of the check.
+6. No question is open: "Open questions" goes, and the user [approves](#approving-the-intent). Only now come requirements and design, which are expensive to change.
 
 **"How it works"** is a small picture of the course of events, what the user notices when using it ("saves first") and what does not work ("only the
 last write"). Technical details that the user does not notice stay in the design. If the design changes something that stands here, the intent is approved again.
@@ -48,11 +49,29 @@ What the user notices only when using the result becomes a small spec of its own
 
 Introduced because the way of 066 was planned three times: the user saw it only in the finished design.
 
+### Check before the approval
+
+After the rounds and before the grill, a task of its own with its own context (`check-<number>`, Opus) checks the page: can every expectation be met, how big is it, and
+what does it contradict (code, SDK, specs, ADRs)? It belongs to the step and needs no extra yes. Only a few lines come back: whether it
+works, how big, what contradicts. The intent session writes the size into "Effort" and the conflicts into `decisions.md` ("Challenge").
+If something cannot be met or contradicts, the rounds go on; if the expectations or the way change after that, it is checked again.
+The session that supervises the work starts the task, if there is one, otherwise the assistant starts an agent with fresh context.
+
+The check is the same for a feature and an improvement. A research gets no check of feasibility, which is its own question: only whether it
+was answered before, and what it conflicts with. A [`small`](#small-changes) spec also has its criterion rated. **A bug gets neither search nor check:** the user says what happens
+and what should happen (_Now_, _Expected_), and the assistant proposes "How it works" and "Must stay" from that.
+
+Trials on the MPC between the rounds stay, as a task of their own.
+
+Rejected: searching in the intent session; checking only in the requirements, because the tick on the intent is the only step of the user
+before the merge.
+
 **Grill.** The grill runs with `grill-with-docs` (Matt Pocock's skills): the assistant starts its two parts, `grilling` and
 `domain-modeling`, so that fixed terms go into [GLOSSARY.md](../../GLOSSARY.md) and lasting decisions into an
 [ADR](../adr/README.md) while asking. It comes at the end of the rounds and is short: the assistant asks until it knows what should happen in every case the user would
 notice ("what if the MPC is off?"). It asks only what the user can decide, in plain words, not how it is built. This is the
-last time the user is asked, so what is left open here the assistant decides.
+last time the user is asked, so what is left open here the assistant decides. It too searches no code, SDK, specs or ADRs, also where
+`grill-with-docs` would: it works with the lines of the [check](#check-before-the-approval), and what else has to be looked up goes back to a check.
 
 **Grill in blocks** (user, 2027-01-01), to save tokens: everything said is read again at every further question. When a topic or a group of decisions is
 settled and the grill goes on, the assistant saves it without being asked: the decisions, with what was rejected and why, in `decisions.md`, what is open
@@ -62,11 +81,35 @@ that supervises the work, if there is one (the grill session reports to it that 
 grill goes on from the files and states the open points first.
 
 **Kinds.** Every spec has a kind in `intent.md`: _feature_ and _improvement_ are challenged as above; _research_ names
-its question and when it is answered ([Research](#research)). A **bug whose aim is obvious** is not challenged, but also gets its [rounds](#the-intent-in-rounds): its
+its question and when it is answered ([Research](#research)); _small_ has [rules of its own](#small-changes). A **bug whose aim is obvious** is not challenged, but also gets its [rounds](#the-intent-in-rounds): its
 `intent.md` has four short parts (_Now_, _Expected_, _How it works_, _Must stay_, from the template `intent-bug.md`) and, once
 the user has approved it, goes to requirements. A bug that is small and not urgent is not a spec but a line in [BACKLOG.md](../../BACKLOG.md), like
 anything else parked on the side; several of them may later be collected in one spec, as in
 [020](../../specs/020-cleanup-v1.1/).
+
+## Small changes
+
+A mini feature or a small bug is a spec of the kind `small` (user, 2027-01-02):
+
+Intent with the user's tick → E2E checks (a session of its own) → Build → AI review. No requirements, no design, no spec review.
+
+**All of this is true**, otherwise it is a normal spec:
+
+1. One behaviour, with no open question.
+2. It fits into one build session.
+3. Nothing is technically unclear.
+4. No new way of writing to the MPC (a rename over the existing way is allowed).
+5. It can be checked by extending an existing end-to-end check. A new group or a new test setup makes it a normal spec.
+
+The [check before the approval](#check-before-the-approval) rates the five points, also for a bug, and the user confirms with the tick.
+**Way back:** if a later step breaks one of them, it becomes a normal spec: the card goes back to Intent, the page is rewritten as that
+of a normal spec and approved again.
+
+- **Page:** template `intent-small.md`: a feature describes the use and _Expected_, a bug _Now_ and _Expected_, both add _Must stay_.
+- **Acceptance criteria:** the lines of _Expected_ and _Must stay_ that can be answered with yes or no. They are binding in place of `requirements.md`.
+- **Build:** [a small change](build.md#small-changes).
+
+Rejected: no E2E step of its own (check and code would come from the same session); "writes nothing" as the only criterion (too coarse).
 
 ## Three levels
 
@@ -119,7 +162,7 @@ A yes in the conversation to single points is not the approval; the user has to 
 
 **The box.** Every `intent.md` has the line `- [ ] Approved by the user` below its kind. The user ticks it in the editor and saves; that is the
 approval. The assistant ticks it only when the user clearly approves the page in the conversation; closing the file is no
-approval (user, 2026-12-30). It then adds the date and commits, and the card moves to Requirements ([handed out work](board.md#handed-out-work)). Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
+approval (user, 2026-12-30). It then adds the date and commits, and the card moves to Requirements, that of a [`small`](#small-changes) spec to E2E checks ([handed out work](board.md#handed-out-work)). Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
 If the intent changes later in something the user would notice, the assistant removes the tick, says what has changed, and the user
 approves it again. Not when the change comes out of a discussion with the user: what the user decided there is approved, the
 box stays ticked, and the assistant adds the date of the change (user, 2026-12-30). What the assistant added on its own, without
@@ -147,13 +190,16 @@ ask for any file at any time, and then it goes back and forth:
 ## Definition of Ready
 
 A spec is ready when all of this is true. Nobody looks at it before the build, so the assistant checks it strictly and
-reports it as a short list (met or not), with the acceptance criteria and the non-goals, before the card moves to E2E checks:
+reports it as a short list (met or not), with the acceptance criteria and the non-goals, before the card moves to E2E checks.
+A [`small`](#small-changes) spec needs only its tick and the five points of its criterion.
+The design session does not read `intent.md`: for point 1 it searches for the ticked box only, point 4 it leaves to the
+requirements and the [spec review](#spec-review).
 
 1. `intent.md` is approved by the user (box ticked).
 2. The [research](#research) says for every expectation that it can be met.
 3. Every open question is decided. "We do not need this" is a decision: it goes into the spec as a non-goal or a follow-up
    and does not hold the spec back.
-4. Every expectation (E1, E2, …) has at least one acceptance criterion, every criterion traces to a decision and says how
+4. Every expectation (E1, E2, …), every point of _How it works_ and every _Must stay_ line of the intent has at least one acceptance criterion, every criterion traces to a decision and says how
    the [end-to-end test](build.md#end-to-end-test) checks it, or why it cannot.
 5. `design.md` covers every criterion. Under "Chosen way" it says why this way is clean, not a hack, and what else was
    considered. With more than one stage, each has its [card](build.md#stages).
@@ -165,7 +211,8 @@ reports it as a short list (met or not), with the acceptance criteria and the no
 
 The step after the approved intent: can every expectation be met, and can it be checked? The assistant does it alone, on
 the laptop and on the device. Elsewhere this is called a spike. What could overturn the intent itself, whether it can be
-done at all, is clarified before the intent is approved, by a trial if needed (user, 2027-01-01).
+done at all, is clarified before the intent is approved, by the [check](#check-before-the-approval) and a trial if needed (user,
+2027-01-01). A bug has no check ([`small`](#small-changes) ones have).
 
 For each expectation the answer goes into `requirements.md` with its source. What is already known (an earlier spec, the
 SDK) takes one line. "Not at all" or "only in another way" goes back to the user, who changes, parks or drops the intent.
@@ -199,6 +246,20 @@ without a pull request, with these steps:
 
 Then the spec goes on where it stopped. If several specs wait for the same answer, the research gets
 a spec of its own, without design and build (example: [006](../../specs/006-probe-exporter-save/requirements.md)).
+
+## Decisions are an archive
+
+Once the requirements are written, nobody reads `decisions.md` whole (user, 2027-01-02): it was the largest file of a spec (056: 34 KB). It is kept for
+the why, and single entries are looked up by number or by searching. What holds stands in `requirements.md` and `design.md`.
+
+So that nothing gets lost, the session that writes the requirements ends with a reconciliation: a section "Reconciliation" at the end of `decisions.md`,
+one line for every decision, number by number:
+
+- `D1: requirements, AC 3` (where it stands there)
+- `D2: design` (still to be taken up by the design)
+- `D3: dropped`
+
+The design session reads this section and, of the decisions, only those marked `design`, each by its number.
 
 ## Design and trials in a loop
 
@@ -244,26 +305,28 @@ What a spec does not resolve is marked in the output (`length unknown`, `trigger
 guessed, and gets a [follow-up](../../BACKLOG.md). A missing field reads as "nothing there"; a marked one lets the
 assistant say it does not know. Introduced with 017 (2026-12-06).
 
-## Rewrite before the spec review
+## Tidy up before the spec review
 
-A spec grows with every answer and every finding, as each is added where it fits (056: requirements from 94 to 218 lines, design from 130 to 237). Therefore,
-before the [spec review](#spec-review), `requirements.md` and `design.md` are **written anew**, not only added to (user, 2027-01-02):
+A spec grows with every answer and every finding, as each is added where it fits (056: requirements from 94 to 218 lines, design from 130 to 237). Specs are
+**not written anew** (user, 2027-01-02). Instead, after the end-to-end checks and before the [spec review](#spec-review), a task of its own in a fresh
+context (Sonnet) reads `requirements.md` and `design.md` and tidies them up:
 
-- What is outdated or said twice goes; a reason belongs in `decisions.md`, which stays as it is (replaced decisions are [already short](#writing-specs)).
-- No expectation, criterion, format or message is dropped, and the numbers of criteria and decisions stay.
-- It is a task of its own in a fresh context (Sonnet), committed on its own, so that `git diff` shows what changed. The commit message names the lines before and after.
-- The spec review also gets this diff and reports anything lost.
+- It only removes or shortens, place by place with `Edit`, never a whole file at once: what is outdated, said twice, or a reason that already stands in `decisions.md`.
+- A sentence that still holds is not reworded.
+- The numbers of criteria and decisions, expectations, formats and messages stay.
+- It is committed on its own; the commit message names the lines before and after.
+- The spec review checks this diff for anything lost.
 
 To be tried with the next spec: how much it shortens, and what it costs.
 
 ## Spec review
 
 After the end-to-end checks and before the build, a separate agent reviews the whole spec in a fresh context (Opus). It gets
-only `intent.md`, `requirements.md`, `decisions.md`, `design.md`, the new end-to-end checks with the result of their first run, and the places
-in the code and in other specs that it looks up itself, plus the diff of the [rewrite](#rewrite-before-the-spec-review). It asks, in this order:
+only `intent.md`, `requirements.md`, `design.md`, the new end-to-end checks with the result of their first run, and the places
+in the code and in other specs that it looks up itself (single [decisions](#decisions-are-an-archive) by number included), plus the diff of the [tidy-up](#tidy-up-before-the-spec-review). It asks, in this order:
 
 1. **Way:** is the chosen way clean, not a hack, or is there a better one?
-2. **Complete:** is every expectation of the intent covered, nothing made up, and nothing lost in the rewrite?
+2. **Complete:** is every expectation, every point of _How it works_ and every _Must stay_ line of the intent covered, nothing made up, and nothing lost in the tidy-up?
 3. **Testable:** does every criterion have a check that would prove it, and did that check fail for the right reason?
 4. **No repetition:** every statement stands in one place; `design.md` does not repeat the requirements.
 5. **Short:** the [lengths](#writing-specs); no measured values, no research, nothing the code will say by itself.
@@ -287,6 +350,8 @@ overturn the way or found large gaps in the requirements; if so, design or the r
   they mixed up the reasons (user, 2027-01-02).
 - Concrete rather than prose: syntax, output examples, messages, acceptance criteria. Tests refer to the decision or
   criterion they check.
+- Wherever something waits for an answer or an input, the spec says what happens if nothing comes, it comes too late, or the
+  wrong thing comes.
 - **Short:** `intent.md` stays one page, about 40 lines; `requirements.md` about 150 lines at most, `design.md` about 80;
   a first guess, not measured. A longer file usually means that the spec is too big and is split. No expectation or
   criterion is dropped to stay below.

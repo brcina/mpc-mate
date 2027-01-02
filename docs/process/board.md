@@ -41,7 +41,7 @@ it is moved; `npm run card-links` sets them for all cards.
 
 | Column       | What has to be done                                            | Who                | The card moves on when                                                                                           | Details                                                                                            |
 | ------------ | -------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Intent       | Grill, write `intent.md`, read it                              | user and assistant | the user has approved it                                                                                         | [Challenging an idea](spec.md#challenging-an-idea), [approving](spec.md#approving-the-intent)      |
+| Intent       | Write `intent.md`, rounds, check, short grill, read it         | user and assistant | the user has approved it                                                                                         | [Challenging an idea](spec.md#challenging-an-idea), [approving](spec.md#approving-the-intent)      |
 | Requirements | Research, write the requirements                               | assistant          | every expectation can be met and has its criteria                                                                | [Research](spec.md#research), [writing specs](spec.md#writing-specs)                               |
 | Design       | Write `design.md`                                              | assistant          | the Definition of Ready is met                                                                                   | [Definition of Ready](spec.md#definition-of-ready), [stages](build.md#stages)                      |
 | E2E checks   | Free to build: take the top card, write the checks, run them   | assistant          | every acceptance criterion has a check or a reason why none can exist, and the new checks have failed on the MPC | [From Ready to the pull request](build.md#from-ready-to-the-pull-request)                          |
@@ -53,7 +53,10 @@ it is moved; `npm run card-links` sets them for all cards.
 | Pull request | Merged into `develop`, waits for the release to `main`         | user               | the release pull request is merged                                                                               | [Review](build.md#review), steps 6 to 9; [process log](build.md#process-log)                       |
 | Done         | `npm run roadmap`, then take the card off                      | assistant          | –                                                                                                                | –                                                                                                  |
 
-A small spec may skip the design, and a research that is already answered takes one line.
+A spec with little to design may skip the design, and a research that is already answered takes one line.
+
+A [`small`](spec.md#small-changes) spec skips columns: Intent → E2E checks → Build → AI review. `tools/dispatch.sh` and `tools/report.sh`
+do not know the kind yet and move it like any other.
 
 **Rules when several agents work at the same time:**
 
@@ -96,7 +99,7 @@ folder of the board, not part of this repo). The name of a task is `<step>-<numb
 - `dispatch.sh` puts the name on the card and refuses if another one is there; `report.sh` takes it off. A session that goes on after its report
   takes the card again and ends with `report.sh` again.
 - **Stages:** the task counts for the card of the spec. `build` reports after each stage; the card moves when all stage cards are "Done".
-- **Rewrite and spec review:** the card lies in "Spec review" for both; `rewrite-<number>` moves nothing.
+- **Tidy-up and spec review:** the card lies in "Spec review" for both; `rewrite-<number>` moves nothing.
 - **Design loop:** `design` reports `offen` while a load-bearing assumption is open, and `ok` when none is.
 - **Review with findings:** the review reports `offen`; the task that settles them is also `review-<number>`. It reports `ok` when the column is
   done; after important findings of a spec review it reports `offen`, and the new review reports `ok`.
@@ -107,18 +110,19 @@ folder of the board, not part of this repo). The name of a task is `<step>-<numb
 
 ### Who looks at the code
 
-| Step                                | Who                           | Model  | What of the code                                           |
-| ----------------------------------- | ----------------------------- | ------ | ---------------------------------------------------------- |
-| Intent                              | user and assistant            | Opus   | code and SDK, so that nothing is asked that stands there   |
-| Requirements                        | assistant                     | Sonnet | what the research needs                                    |
-| Design                              | assistant                     | Sonnet | the modules the spec changes                               |
-| E2E checks                          | assistant, does not build     | Sonnet | the end-to-end test; the checks come from the requirements |
-| Spec review                         | agent, fresh context          | Opus   | what it looks up itself                                    |
-| Build                               | assistant, a session a stage  | Sonnet | writes it                                                  |
-| E2E                                 | assistant, fresh conversation | –      | looks for the cause of a failure and fixes it              |
-| [AI review](build.md#ai-review)     | agent, fresh context          | Opus   | the diff                                                   |
-| Fixing its findings                 | assistant                     | Sonnet | the places of the findings                                 |
-| [Code review](build.md#code-review) | user, if needed               | –      | the diff, in difit                                         |
+| Step                                                           | Who                                    | Model  | What of the code                                           |
+| -------------------------------------------------------------- | -------------------------------------- | ------ | ---------------------------------------------------------- |
+| Intent                                                         | user and assistant                     | Opus   | nothing                                                    |
+| [Check before the approval](spec.md#check-before-the-approval) | own task, fresh context; not for a bug | Opus   | what it looks up itself                                    |
+| Requirements                                                   | assistant                              | Sonnet | what the research needs                                    |
+| Design                                                         | assistant                              | Sonnet | the modules the spec changes                               |
+| E2E checks                                                     | assistant, does not build              | Sonnet | the end-to-end test; the checks come from the requirements |
+| Spec review                                                    | agent, fresh context                   | Opus   | what it looks up itself                                    |
+| Build                                                          | assistant, a session a stage           | Sonnet | writes it                                                  |
+| E2E                                                            | assistant, fresh conversation          | –      | looks for the cause of a failure and fixes it              |
+| [AI review](build.md#ai-review)                                | agent, fresh context                   | Opus   | the diff                                                   |
+| Fixing its findings                                            | assistant                              | Sonnet | the places of the findings                                 |
+| [Code review](build.md#code-review)                            | user, if needed                        | –      | the diff, in difit                                         |
 
 Every step that reads TypeScript or Lua asks the language server for definitions and users
 ([reading only what is needed](../../AGENTS.md#reading-only-what-is-needed)).
@@ -162,8 +166,9 @@ between the marks is never edited by hand, and changes there do not reach the bo
 
 What is spent while a conversation holds a card counts for that spec, in the column where the card lies
 ([063](../../specs/063-cost-of-ai-work/)). `npm run backlog` notes who takes and gives back a card in `holds.jsonl`, next to the board,
-and counts the step when a card is moved. It says something only after an alert (a step cost more than twice its usual amount),
-together with what to do then.
+and counts the step when a card is moved. It says something only after an alert (a step cost more than twice its usual amount,
+weighted by price), and it only informs: nothing is asked and nothing stops. It counts tokens, new ones and those read from the cache
+apart, and names the 5h and week limit, or says that a limit is unknown.
 
 The script that counts, the saved numbers and the measurements are **not part of this repo**: they read the local logs of one computer.
 Who has no `tools/cost.py` in the folder of the board has no count.
@@ -177,8 +182,9 @@ at full price. No Haiku for a conversation, above 100,000 tokens it costs five t
 | Task                                                                     | Model  |
 | ------------------------------------------------------------------------ | ------ |
 | Challenging an idea, grill                                               | Opus   |
+| [Check before the approval](spec.md#check-before-the-approval)           | Opus   |
 | Writing requirements (user, 2026-12-30)                                  | Sonnet |
-| [Rewrite before the spec review](spec.md#rewrite-before-the-spec-review) | Sonnet |
+| [Tidy up before the spec review](spec.md#tidy-up-before-the-spec-review) | Sonnet |
 | [Spec review](spec.md#spec-review), fresh context                        | Opus   |
 | Design (user, 2026-12-31)                                                | Sonnet |
 | Hard bugs                                                                | Opus   |

@@ -1,10 +1,14 @@
 # NNN Title: intent
 
+_The intent of a bug says what the user did, what happened and what they expected, and what must keep working. It is the
+one page the user approves, and the fix is measured against it. Cause and fix do not belong here._
+
 **Kind:** bug
 
 - [ ] Approved by the user
 
-For a bug whose aim is obvious: no challenge, four short parts, [in rounds](../../docs/process/spec.md#the-intent-in-rounds). Reading order for the user, no technical terms where
+For a bug whose aim is obvious (a [small one](../../docs/process/spec.md#small-changes) is the kind small): no challenge, no search and no check, four short parts, [in rounds](../../docs/process/spec.md#the-intent-in-rounds).
+The user says _Now_ and _Expected_, the assistant proposes _How it works_ and _Must stay_. Reading order for the user, no technical terms where
 avoidable. Cause and fix go into [requirements.md](requirements.md) and [design.md](design.md).
 
 ## Now

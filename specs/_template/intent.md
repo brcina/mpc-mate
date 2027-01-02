@@ -1,13 +1,15 @@
 # NNN Title: intent
 
+_The intent says what the user wants and why, as they notice it when using it. It is the one page the user approves, and
+what is built is measured against it. How it is built does not belong here._
+
 **Kind:** feature | improvement | research
 
 - [ ] Approved by the user
 
 One page for the person, no technical terms. The assistant writes a draft at once and changes it with the user
 [in rounds](../../docs/process/spec.md#the-intent-in-rounds); the user ticks the box above when it fits. This is the only step
-with the user before the merge. What is decided and how it is built goes into [requirements.md](requirements.md), not here.
-The state is on the board.
+with the user before the merge. Decisions go into [decisions.md](decisions.md), not here. The state is on the board.
 
 ## Motivation
 
@@ -27,6 +29,10 @@ A small picture of the course of events (Mermaid, a few boxes), and in short poi
 - **You notice:** … (for example "saves first")
 - **Does not work:** … (for example "only the last write")
 
+## Must stay
+
+What works today and must keep working. The assistant proposes these lines.
+
 ## Not included
 
 What the user might expect but does not get. Two or three short points.
@@ -39,7 +45,8 @@ the expectations above be released by itself and help the user, also if the othe
 
 ## Effort
 
-small | medium | large, and half a sentence why. An estimate of the assistant; the user decides with it whether it is worth it.
+small | medium | large, and half a sentence why. Left open until the [check before the approval](../../docs/process/spec.md#check-before-the-approval)
+fills it in; the user decides with it whether it is worth it.
 
 ## Open questions
 

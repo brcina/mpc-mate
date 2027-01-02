@@ -17,7 +17,7 @@ flowchart TB
   res --> req["Requirements"]
   req --> design["Design"]
   design --> checks["End-to-end checks,<br/>they fail first"]
-  checks --> rw["Requirements and design<br/>written anew"]
+  checks --> rw["Requirements and design<br/>tidied up"]
   rw --> sr["Spec review"]
   sr --> code["Build until<br/>they pass"]
   code --> e2e["End-to-end test<br/>on the MPC"]
@@ -82,30 +82,39 @@ flowchart TB
 ## 2a. Intent: from the idea to the approved page
 
 Every idea is challenged first, with five questions ([spec.md](process/spec.md#challenging-an-idea)). A bug whose
-aim is obvious skips that: three short parts are enough. In both cases the user approves the page, as everything else is written
-from it. The challenge goes on as a grill about everything the user would notice. What is small and not urgent is parked.
+aim is obvious skips that: four short parts are enough. The intent conversation searches neither code nor specs; except for a bug, a
+[check](process/spec.md#check-before-the-approval) in a context of its own looks at feasibility, effort and conflicts. Then comes a short
+grill about everything the user would notice, and the user approves the page, as everything else is written from it. What is small and
+not urgent is parked. A [small change](process/spec.md#small-changes) goes from the approved page straight to the end-to-end checks,
+then build and AI review.
 
 ```mermaid
 flowchart TB
   find["Finding or idea"] --> kind{"What is it?"}
   kind -- "small, not urgent" --> park["Line in BACKLOG.md,<br/>title in the roadmap"]
-  kind -- "bug, aim obvious" --> bug["intent.md short:<br/>now, expected, must stay"]
+  kind -- "bug, aim obvious" --> bug["intent.md short:<br/>now, expected,<br/>how it works, must stay"]
+  kind -- "mini feature,<br/>small bug" --> sm["intent.md small:<br/>use or now,<br/>expected, must stay"]
+  sm --> chk
   kind -- "feature, improvement,<br/>research" --> ch["Challenge:<br/>why, gain,<br/>another clean way that costs less,<br/>doing nothing, worth"]
   ch --> intent["Write intent.md,<br/>commit, open it"]
-  intent --> ok{"User reads intent.md:<br/>approve, change,<br/>park or drop?"}
+  intent --> chk["Check, own context:<br/>possible? how big?<br/>what contradicts?"]
+  chk -- "problem" --> intent
+  chk -- "fits" --> grill["Short grill:<br/>open cases"]
+  grill --> ok{"User reads intent.md:<br/>approve, change,<br/>park or drop?"}
   ok -- "change" --> intent
   ok -- "ticks the box" --> req(["Research,<br/>requirements"])
+  ok -- "ticks, small" --> e2ec(["End-to-end checks"])
   ok -- "park" --> parked(["parked<br/>reason in intent.md"])
   ok -- "drop" --> dropped(["dropped<br/>reason stays"])
-  bug --> intent
+  bug --> ok
 
   classDef user fill:#f59e0b,stroke:#92400e,color:#000
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   classDef side fill:#9ca3af,stroke:#374151,color:#000
   class kind,ok user
-  class find,ch,intent,bug ai
-  class req result
+  class find,ch,intent,bug,sm,chk,grill ai
+  class req,e2ec result
   class park,parked,dropped side
 ```
 
@@ -147,7 +156,7 @@ Review happens on the branch, then it is merged into `develop`. The pull request
 
 flowchart TB
   go["Take the top card<br/>in E2E checks"] --> e2ec["A separate agent writes<br/>the end-to-end checks,<br/>they fail on the MPC"]
-  e2ec --> rw["Fresh agent writes requirements<br/>and design anew"]
+  e2ec --> rw["Fresh agent tidies up<br/>requirements and design:<br/>only removes or shortens"]
   rw --> sr["Spec review by a second AI:<br/>intent, requirements,<br/>design, checks"]
   sr -- "important findings:<br/>fix spec or checks" --> sr
   sr --> code["Code and tests,<br/>stage by stage"]
@@ -236,15 +245,14 @@ flowchart LR
     take["Conversation<br/>takes the card"] --> work["Works, starts agents"]
     work --> count["Counts the step"]
     count --> dear{"More than twice<br/>the usual?"}
-    dear -- "yes" --> ask["User: was it worth it?"]
+    dear -- "yes" --> tell["Tells, without a question:<br/>new tokens and cache reads,<br/>5h and week limit"]
     dear -- "no" --> move["Report 'ok'<br/>moves the card"]
-    ask --> move
+    tell --> move
     move --> back["Gives the card back,<br/>at the latest by the hook"]
 
     classDef user fill:#f59e0b,stroke:#92400e,color:#000
     classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
-    class ask user
-    class take,work,count,move,back ai
+    class take,work,count,tell,move,back ai
 ```
 
 ```mermaid

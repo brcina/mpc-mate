@@ -6,7 +6,7 @@ decided, what else was possible, why this one. Newest at the bottom. A replaced 
 
 ## Challenge
 
-The talk before the intent was approved, in short; left out for a bug whose aim is obvious.
+The talk before the intent was approved and the conflicts the check found, in short; left out for a bug whose aim is obvious.
 
 - **Another clean way that costs less?** …
 - **If we do nothing?** …

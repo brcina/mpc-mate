@@ -1,5 +1,8 @@
 # NNN Title
 
+_The requirements say what exactly it does, in every case, for whoever builds and tests it, and what is built is checked against
+their acceptance criteria. How it is built does not belong here._
+
 **Area:** code | device | both · **Version:** v1 | v2 | … · **Depends on:** – · **Design:** –
 
 ## Goal
@@ -30,9 +33,12 @@ User-visible behaviour: commands, output examples, messages, configuration.
 
 ## Acceptance criteria
 
-Each with its expectation and how the end-to-end test checks it: start, action, expected result; or why it cannot.
+At least one for every expectation, every point of _How it works_ and every _Must stay_ line of [intent.md](intent.md). Each
+names what it covers, its decision, and how the end-to-end test checks it: start, action, expected result; or why it cannot.
 
-- [ ] **AK1** … (E1) · e2e: …
+- [ ] **AK1** … (E1, D1) · e2e: …
+- [ ] **AK2** … (How it works: "saves first", D2) · e2e: …
+- [ ] **AK3** … (Must stay: "…", D3) · e2e: …
 
 ## Outcome
 

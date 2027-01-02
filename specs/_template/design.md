@@ -1,6 +1,9 @@
 # NNN Design
 
-How [requirements.md](requirements.md) is built. **Status:** draft | ready YYYY-MM-DD
+_The design says how [requirements.md](requirements.md) is built, for whoever builds it, and is measured against its acceptance
+criteria. What the tool does, and what the new code will say by itself, does not belong here._
+
+**Status:** draft | ready YYYY-MM-DD
 
 ## Chosen way
 
@@ -15,7 +18,7 @@ is added.
 ## Interfaces and data
 
 Only what another part, the user or the MPC relies on, or what is costly to get wrong. Nothing the new code will say by itself: no
-types, signatures or steps of an algorithm. Measured values go into `research.md`. One `###` heading per stage.
+types, signatures or steps of an algorithm. Measured values go under "Research" in `requirements.md`. One `###` heading per stage.
 
 ## Errors
 

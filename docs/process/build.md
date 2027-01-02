@@ -43,6 +43,19 @@ test is needed.
 
 Only the record of the build is written on the branch: ticked criteria and "Outcome".
 
+## Small changes
+
+A [`small`](spec.md#small-changes) spec goes E2E checks → Build → AI review. What is said here about `requirements.md` and `design.md`
+means `intent.md`; everything else of this page holds.
+
+- **E2E checks:** written from `intent.md` alone by a session of its own; the new checks fail first.
+- **Build:** one session, no stages. It runs the new checks until they pass, there is no column "E2E" for it. It ticks the lines and writes
+  "Outcome" at the end of `intent.md`.
+- **AI review:** always, whatever the size of the diff. It gets `intent.md` and the diff, and reads the new checks against _Expected_:
+  no spec review has done that.
+- **Code review:** [needed or not](#is-the-code-review-needed) as for every spec.
+- A point of the criterion no longer holds: [way back](spec.md#small-changes).
+
 ## Stages
 
 The design cuts a spec into stages that can be tested on their own (table "Stages" in `design.md`, user, 2026-12-30). A stage is
@@ -76,15 +89,16 @@ Everything up to the user's review happens on the branch. One branch per spec, c
 ### AI review
 
 2. AI review by a separate agent in a fresh context: it knows nothing of the conversation that wrote the code and
-   gets only the diff, `intent.md`, `requirements.md`, "Chosen way" and "Stages" of the design, and a short list of the
-   standards that apply to this diff. It looks up ADRs, glossary and other places only where it needs them, and does not
+   gets only the diff, `requirements.md`, "Chosen way" and "Stages" of the design, and a short list of the
+   standards that apply to this diff. It does not read `intent.md`,
+   except for a [`small`](#small-changes) spec, which has nothing else. It looks up ADRs, glossary and other places only where it needs them, and does not
    run the tests again (step 1). One review for the whole spec; if the diff has more than about 400 changed lines without
    tests (a first guess), one review per [stage](#stages), each in a fresh context with only its commits and criteria.
    **No AI review** for a diff under about 50 changed lines without tests that writes nothing on the MPC, cannot delete
    data and touches no security, lock or open port; the reason goes into the process log and onto the card. It
    checks four things: does the code do what the spec asks, nothing missing, nothing extra; does it follow the
    standards; is it built the clean way the design chose, or did a hack slip in during the build. The last one is only the safety net, the way itself is settled in the
-   design. The fourth: has every expectation an end-to-end check, and would it fail if the expectation were not met. A finding that claims a bug comes with proof: a failing test or the steps that show it. Without proof it is a guess,
+   design. The fourth: has every acceptance criterion an end-to-end check, or the reason why there can be none, and would the check fail if the criterion were not met. A finding that claims a bug comes with proof: a failing test or the steps that show it. Without proof it is a guess,
    which is checked first and not fixed on suspicion. Findings are fixed on the branch or answered, and each is
    written down in `review.md` ([below](#findings-of-the-ai-review)); deferred ones go into [BACKLOG.md](../../BACKLOG.md), with a title line under "Follow-ups" in `ROADMAP.md`.
 3. No [end-to-end run](#end-to-end-test) for the fixes alone: `npm test` proves them until the full run before the release.
@@ -225,7 +239,7 @@ holds one entry per spec: what each step brought and cost, and who found what, i
 found earlier.
 
 - **Writing:** the assistant, once per spec, right before the merge into `develop`, briefly. It takes the findings from
-  `review.md`, the commit messages, the outcome and `decisions.md` and examines nothing again. What comes up after the merge is added on `develop`.
+  `review.md`, the commit messages, the outcome and single entries of `decisions.md`, searched ([archive](spec.md#decisions-are-an-archive)), and examines nothing again. What comes up after the merge is added on `develop`.
 - **AI review:** the numbers from `review.md` go into the table [What the AI review finds](../process-log.md#what-the-ai-review-finds). Important
   findings and few missed ones speak for the review, not many findings.
 - **Reading:** after every three specs the assistant goes through the log with the user and proposes at most one change to
