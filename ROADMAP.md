@@ -188,6 +188,7 @@ Research done 2026-12-11. Settled in [021](specs/021-tune-and-chop-length/), in 
 - [ ] [A copy takes away the warning about unsaved changes](BACKLOG.md#a-copy-takes-away-the-warning-about-unsaved-changes)
 - [ ] [Presets with a space at the end of the name](BACKLOG.md#presets-with-a-space-at-the-end-of-the-name)
 - [ ] [The first tap on the menu button sometimes has no effect](BACKLOG.md#the-first-tap-on-the-menu-button-sometimes-has-no-effect)
+- [ ] [The Screen group relies on what the MPC remembers of its screen](BACKLOG.md#the-screen-group-relies-on-what-the-mpc-remembers-of-its-screen)
 
 ## Under observation
 

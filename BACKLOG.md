@@ -147,6 +147,14 @@ could hide a real failure.
 
 Occasion: a whole run of the end-to-end test fails without anything being wrong in what it checks.
 
+### The Screen group relies on what the MPC remembers of its screen
+
+The MPC keeps which tab of Main Mode is selected and how far Track Settings is scrolled, also over loading the test project. With the tab "Arrangement"
+the pencil opens another menu, and scrolled down there is no name field: the group Screen of `npm run e2e` fails ([056](specs/056-longer-clips/requirements.md),
+Outcome, 2027-01-02). The group should select the track tab and scroll up before it taps.
+
+Occasion: the next spec that touches the end-to-end test, or the next release run.
+
 ## Ideas with a spec folder
 
 From the time before ideas had to be approved first. When one is taken up: `npm run new-card -- <number>`, write `intent.md`, and take

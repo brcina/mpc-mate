@@ -316,3 +316,17 @@ script logs after decoding.
   - **Assumed:** parts sent back to back arrive. Closing the port empties only the computer's side; the MPC does not say it has taken a part. T11 and T10 sent with
     a wait for the answer, and in the control without one messages of 16 KB were lost. If the end-to-end run shows damaged or lost parts: a pause between parts,
     or an answer to each part (rejected in D31).
+
+## Build (2027-01-02)
+
+- **The end-to-end check of AK33 was changed by the builder** (assistant). It counts the attempts by the texts handed to the port and saw only single texts, but
+  a write in parts hands over a list: a written clip would have failed with "no attempt seen". It now looks into lists too; what it expects is unchanged. The
+  report also names the attempts of AK5 and AK20, as the design asks.
+- **The test script forgets the undo history before it loads the test project again** (assistant). After "Long clips" the MPC asked about unsaved changes
+  although the test project had just been saved, and the run ended there: no group had run after it before. With `mpc.commandManager.Reset()` before the save it
+  goes on (one run without, one with). _Assumed:_ with more than the 512 steps of the history the MPC keeps the project marked as unsaved. Seen with the
+  script's `Save` to another file only; whether the user's own save on the MPC clears the mark after a large write is not checked.
+- **A pause of 20 ms between the messages of a request** (assistant, build). Sent back to back, messages are lost on the MPC: of 800 parts (about 65 536 notes)
+  never all arrived; the script refused them and wrote nothing. With 5 ms 2 of 3 sendings arrived whole, with 20 ms 15 of 15. _Because_ a lost part is found and
+  nothing is written, a pause is enough and needs no answer to each part; it costs 16 s at 800 parts, in a write of about 15 minutes. Not measured: where the
+  messages are lost, and whether the pause is enough on another computer. Nothing between 5 and 20 ms was tried.
