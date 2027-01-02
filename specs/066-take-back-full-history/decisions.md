@@ -6,7 +6,7 @@ MPC ([requirements.md](requirements.md#device-checks)), except D9: by the user.
 
 **In force:** D4 (as changed by D9 and D29), D8 (as changed by D25), D9 (as changed by D24), D12, D13, D14 (as completed by D20 to D22 and changed by D24),
 D18 (as changed by D24, D26 and D29), D19 (as changed by D24), D20 to D23 (D23 as changed by D25), D24 to D31
-(order and number of D25 as changed by 056/D29), D32. D1 to D3 and D5 to D7 belong to the way with Undo and are
+(order and number of D25 as changed by 056/D29), D32, D33. D1 to D3 and D5 to D7 belong to the way with Undo and are
 replaced; D10, D11 and D15 to D17 are replaced by D24.
 
 ## D1 Taking back undoes the steps of the write, counted by the script
@@ -321,3 +321,12 @@ Trials by the assistant, 2027-01-02: MPC Live III, firmware 3.11.0.12, test proj
   after any change. Decided: the answer says that Undo on the MPC brings the clip back.
 - **Not tried:** another time signature than 4/4, a coloured clip; Undo by the button of the MPC instead of `Undo()` of the script.
 - **G5 is open:** it needs a save by hand. `Save(path)` of the script left `CurrentProject` alone again ([007](../007-message-channel-to-script/requirements.md)).
+
+## D33 A plain save does not write `CurrentProject` (G5)
+
+Trial with the user, 2027-01-02: MPC Live III, firmware 3.11.0.12, test project `mpc-mate-test`, once Undo and once Save on the MPC, by hand.
+
+- **Seen:** the project file is written (00:30:32 UTC), `CurrentProject` is not (still 00:04:25 UTC, one minute after the save). The saved file holds the deleted clip again (`c1 Drums`, Drums, scene 7). Compared with the copy
+  from before the deletion, only selection, record arm and screen differ.
+- **Decided:** as designed, D14 stays. Saving after a write does not stop the taking back.
+- **Also seen:** Undo on the MPC itself brings the clip back, not only `Undo()` of the script (left open in D32).
