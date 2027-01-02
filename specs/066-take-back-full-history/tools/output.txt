@@ -1,0 +1,324 @@
+Jan 02 00:25:33.758436 mpc-live-iii az01-launch-MPC[488]: [probe] ready
+Jan 02 00:25:37.111284 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270102-012536.xpj
+Jan 02 00:25:37.389516 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270102-012536.xpj -> true
+Jan 02 00:25:37.389516 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:25:39.145354 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:25:39.146009 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=285 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:25:39.146009 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=
+Jan 02 00:25:39.146009 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=
+Jan 02 00:25:39.146009 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4
+Jan 02 00:25:39.146009 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:25:39.146009 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=
+Jan 02 00:25:39.146543 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=
+Jan 02 00:25:39.146543 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=
+Jan 02 00:25:39.146543 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:25:39.146543 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:25:54.192448 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270102-012553.xpj
+Jan 02 00:25:54.490364 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270102-012553.xpj -> true
+Jan 02 00:25:54.490364 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:25:56.143611 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/A0.xpj
+Jan 02 00:25:56.426932 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/A0.xpj -> true
+Jan 02 00:25:56.426932 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:25:57.829734 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/A1.xpj
+Jan 02 00:25:58.114209 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/A1.xpj -> true
+Jan 02 00:25:58.114209 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:25:59.513857 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:25:59.514503 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=370 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:25:59.514503 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=
+Jan 02 00:25:59.514503 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:25:59.514503 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,8
+Jan 02 00:25:59.514503 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:25:59.514503 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=8
+Jan 02 00:25:59.514959 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:25:59.514959 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:25:59.514959 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:25:59.514959 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:26:07.877299 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270102-012607.xpj
+Jan 02 00:26:08.160754 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270102-012607.xpj -> true
+Jan 02 00:26:08.160754 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:26:09.917214 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/A2.xpj
+Jan 02 00:26:10.195151 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/A2.xpj -> true
+Jan 02 00:26:10.195151 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:26:11.552636 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:26:11.553300 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=370 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:26:11.553300 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=
+Jan 02 00:26:11.553300 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:26:11.553300 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,8
+Jan 02 00:26:11.553300 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:26:11.553300 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=8
+Jan 02 00:26:11.553300 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:26:11.553844 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:26:11.553844 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:26:11.553844 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:26:21.306403 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270102-012620.xpj
+Jan 02 00:26:21.588465 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270102-012620.xpj -> true
+Jan 02 00:26:21.588465 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:26:23.341119 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/A2.xpj
+Jan 02 00:26:23.639463 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/A2.xpj -> true
+Jan 02 00:26:23.639463 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:26:24.992567 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:26:24.993252 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=387 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:26:24.993252 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=8
+Jan 02 00:26:24.993252 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:26:24.993252 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,8
+Jan 02 00:26:24.993252 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:26:24.993252 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=8
+Jan 02 00:26:24.993252 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:26:24.993874 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:26:24.993874 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:26:24.993874 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:26:52.337559 mpc-live-iii az01-launch-MPC[488]: [probe] ready
+Jan 02 00:26:55.989317 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270102-012655.xpj
+Jan 02 00:26:56.271767 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270102-012655.xpj -> true
+Jan 02 00:26:56.271767 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:26:57.977644 mpc-live-iii az01-launch-MPC[488]: [probe] step size 0 7
+Jan 02 00:26:58.025358 mpc-live-iii az01-launch-MPC[488]: [probe] GetSize 0,7 -> 56
+Jan 02 00:26:58.025358 mpc-live-iii az01-launch-MPC[488]: [probe] done size
+Jan 02 00:26:59.678533 mpc-live-iii az01-launch-MPC[488]: [probe] step size 0 6
+Jan 02 00:26:59.687578 mpc-live-iii az01-launch-MPC[488]: [probe] GetSize 0,6 ERR function: 0xffffe7166cd0
+Jan 02 00:26:59.687578 mpc-live-iii az01-launch-MPC[488]: [probe] done size
+Jan 02 00:27:01.830407 mpc-live-iii az01-launch-MPC[488]: [probe] step size 2 7
+Jan 02 00:27:01.870332 mpc-live-iii az01-launch-MPC[488]: [probe] GetSize 2,7 -> 14
+Jan 02 00:27:01.870332 mpc-live-iii az01-launch-MPC[488]: [probe] done size
+Jan 02 00:27:03.501615 mpc-live-iii az01-launch-MPC[488]: [probe] step size 2 6
+Jan 02 00:27:03.510503 mpc-live-iii az01-launch-MPC[488]: [probe] GetSize 2,6 ERR function: 0xffffe7166cd0
+Jan 02 00:27:03.510503 mpc-live-iii az01-launch-MPC[488]: [probe] done size
+Jan 02 00:27:05.153815 mpc-live-iii az01-launch-MPC[488]: [probe] step sel 1 0
+Jan 02 00:27:05.187248 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 02 00:27:05.187248 mpc-live-iii az01-launch-MPC[488]: [probe] after sel: n=393 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:27:05.187546 mpc-live-iii az01-launch-MPC[488]: [probe] done sel
+Jan 02 00:27:06.818713 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/B0.xpj
+Jan 02 00:27:07.107172 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/B0.xpj -> true
+Jan 02 00:27:07.107172 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:27:08.458302 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:27:08.458302 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=393 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:27:08.459042 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=7,8
+Jan 02 00:27:08.459042 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:27:08.459042 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,7,8
+Jan 02 00:27:08.459042 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:27:08.459042 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=8
+Jan 02 00:27:08.459042 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:27:08.459042 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:27:08.459563 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:27:08.459563 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:27:18.967724 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270102-012718.xpj
+Jan 02 00:27:19.256377 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270102-012718.xpj -> true
+Jan 02 00:27:19.256377 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:27:21.008721 mpc-live-iii az01-launch-MPC[488]: [probe] step size 0 8
+Jan 02 00:27:21.058746 mpc-live-iii az01-launch-MPC[488]: [probe] GetSize 0,8 -> 51
+Jan 02 00:27:21.058746 mpc-live-iii az01-launch-MPC[488]: [probe] done size
+Jan 02 00:27:22.660745 mpc-live-iii az01-launch-MPC[488]: [probe] step size 2 8
+Jan 02 00:27:22.695598 mpc-live-iii az01-launch-MPC[488]: [probe] GetSize 2,8 -> 13
+Jan 02 00:27:22.695598 mpc-live-iii az01-launch-MPC[488]: [probe] done size
+Jan 02 00:27:24.427878 mpc-live-iii az01-launch-MPC[488]: [probe] step sel 1 0
+Jan 02 00:27:24.443548 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 02 00:27:24.443664 mpc-live-iii az01-launch-MPC[488]: [probe] after sel: n=393 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:27:24.443664 mpc-live-iii az01-launch-MPC[488]: [probe] done sel
+Jan 02 00:27:26.082186 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:27:26.082879 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=393 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:27:26.082879 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=7,8
+Jan 02 00:27:26.082879 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:27:26.082879 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,7,8
+Jan 02 00:27:26.082879 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:27:26.082879 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=8
+Jan 02 00:27:26.082879 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:27:26.083422 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:27:26.083422 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:27:26.083422 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:27:38.637900 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270102-012738.xpj
+Jan 02 00:27:38.951523 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270102-012738.xpj -> true
+Jan 02 00:27:38.951523 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:27:40.555894 mpc-live-iii az01-launch-MPC[488]: [probe] step delete 0 8
+Jan 02 00:27:40.556643 mpc-live-iii az01-launch-MPC[488]: [probe] before delete has=true: n=393 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:27:40.557036 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteClip -> nil
+Jan 02 00:27:40.557130 mpc-live-iii az01-launch-MPC[488]: [probe] after delete has=false: n=394 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:27:40.557130 mpc-live-iii az01-launch-MPC[488]: [probe] done delete
+Jan 02 00:27:42.256638 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:27:42.257294 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=394 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:27:42.257294 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=7
+Jan 02 00:27:42.257294 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:27:42.257294 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,7,8
+Jan 02 00:27:42.257294 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:27:42.257294 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=8
+Jan 02 00:27:42.257294 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:27:42.257852 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:27:42.257852 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:27:42.257852 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:27:43.907633 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/B1.xpj
+Jan 02 00:27:44.195868 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/B1.xpj -> true
+Jan 02 00:27:44.195868 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:27:46.169582 mpc-live-iii az01-launch-MPC[488]: [probe] step sel 2 7
+Jan 02 00:27:46.216886 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 02 00:27:46.216886 mpc-live-iii az01-launch-MPC[488]: [probe] after sel: n=394 u=true r=false sel=2,7 mode=Main Mode track=Lead
+Jan 02 00:27:46.216886 mpc-live-iii az01-launch-MPC[488]: [probe] done sel
+Jan 02 00:27:47.791143 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/B2.xpj
+Jan 02 00:27:48.049740 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/B2.xpj -> true
+Jan 02 00:27:48.049740 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:27:49.450959 mpc-live-iii az01-launch-MPC[488]: [probe] step delete 2 7
+Jan 02 00:27:49.453918 mpc-live-iii az01-launch-MPC[488]: [probe] before delete has=true: n=394 u=true r=false sel=2,7 mode=Main Mode track=Lead
+Jan 02 00:27:49.461223 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteClip -> nil
+Jan 02 00:27:49.461356 mpc-live-iii az01-launch-MPC[488]: [probe] after delete has=false: n=395 u=true r=false sel=2,7 mode=Main Mode track=Lead
+Jan 02 00:27:49.461356 mpc-live-iii az01-launch-MPC[488]: [probe] done delete
+Jan 02 00:27:51.150949 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:27:51.151602 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=395 u=true r=false sel=2,7 mode=Main Mode track=Lead
+Jan 02 00:27:51.151602 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=7
+Jan 02 00:27:51.151602 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:27:51.151602 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,8
+Jan 02 00:27:51.151602 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:27:51.151602 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=8
+Jan 02 00:27:51.151602 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:27:51.152125 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:27:51.152125 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:27:51.152125 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:27:52.853117 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/B3.xpj
+Jan 02 00:27:53.128718 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/B3.xpj -> true
+Jan 02 00:27:53.128718 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:27:54.530224 mpc-live-iii az01-launch-MPC[488]: [probe] step sel 4 8
+Jan 02 00:27:54.563504 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 02 00:27:54.563713 mpc-live-iii az01-launch-MPC[488]: [probe] after sel: n=395 u=true r=false sel=4,8 mode=Main Mode track=Keygroup 001
+Jan 02 00:27:54.563713 mpc-live-iii az01-launch-MPC[488]: [probe] done sel
+Jan 02 00:27:56.192626 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/B4.xpj
+Jan 02 00:27:56.474670 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/B4.xpj -> true
+Jan 02 00:27:56.474670 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:27:58.140881 mpc-live-iii az01-launch-MPC[488]: [probe] step delete 4 8
+Jan 02 00:27:58.144200 mpc-live-iii az01-launch-MPC[488]: [probe] before delete has=true: n=395 u=true r=false sel=4,8 mode=Main Mode track=Keygroup 001
+Jan 02 00:27:58.151435 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteClip -> nil
+Jan 02 00:27:58.151559 mpc-live-iii az01-launch-MPC[488]: [probe] after delete has=false: n=396 u=true r=false sel=4,8 mode=Main Mode track=Keygroup 001
+Jan 02 00:27:58.151559 mpc-live-iii az01-launch-MPC[488]: [probe] done delete
+Jan 02 00:27:59.794903 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:27:59.795323 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=396 u=true r=false sel=4,8 mode=Main Mode track=Keygroup 001
+Jan 02 00:27:59.795323 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=7
+Jan 02 00:27:59.795323 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:27:59.795323 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,8
+Jan 02 00:27:59.795415 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:27:59.795477 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=
+Jan 02 00:27:59.795579 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:27:59.795683 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:27:59.795781 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:27:59.795812 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:28:01.444461 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/B5.xpj
+Jan 02 00:28:01.729165 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/B5.xpj -> true
+Jan 02 00:28:01.729165 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:28:21.716160 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270102-012821.xpj
+Jan 02 00:28:22.001553 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270102-012821.xpj -> true
+Jan 02 00:28:22.001553 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:28:23.752271 mpc-live-iii az01-launch-MPC[488]: [probe] step sel 1 0
+Jan 02 00:28:23.767849 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 02 00:28:23.767961 mpc-live-iii az01-launch-MPC[488]: [probe] after sel: n=396 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:23.767961 mpc-live-iii az01-launch-MPC[488]: [probe] done sel
+Jan 02 00:28:25.402581 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/B6.xpj
+Jan 02 00:28:25.687847 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/B6.xpj -> true
+Jan 02 00:28:25.687847 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:28:27.089900 mpc-live-iii az01-launch-MPC[488]: [probe] step delete 6 8
+Jan 02 00:28:27.091678 mpc-live-iii az01-launch-MPC[488]: [probe] before delete has=true: n=396 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:27.092020 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteClip -> nil
+Jan 02 00:28:27.092113 mpc-live-iii az01-launch-MPC[488]: [probe] after delete has=false: n=397 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:27.092113 mpc-live-iii az01-launch-MPC[488]: [probe] done delete
+Jan 02 00:28:28.790482 mpc-live-iii az01-launch-MPC[488]: [probe] step undo 6 8
+Jan 02 00:28:28.791713 mpc-live-iii az01-launch-MPC[488]: [probe] before undo has=false: n=397 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:28.793193 mpc-live-iii az01-launch-MPC[488]: [probe] Undo -> 0
+Jan 02 00:28:28.793302 mpc-live-iii az01-launch-MPC[488]: [probe] after undo has=true: n=397 u=true r=true sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:28.793302 mpc-live-iii az01-launch-MPC[488]: [probe] done undo
+Jan 02 00:28:30.766262 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:28:30.766937 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=397 u=true r=true sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:30.766937 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=7
+Jan 02 00:28:30.766937 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:28:30.766937 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,8
+Jan 02 00:28:30.766937 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:28:30.766937 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=
+Jan 02 00:28:30.766937 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:28:30.767460 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:28:30.767460 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:28:30.767460 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:28:32.460280 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/C1.xpj
+Jan 02 00:28:32.723332 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/C1.xpj -> true
+Jan 02 00:28:32.723332 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:28:34.141004 mpc-live-iii az01-launch-MPC[488]: [probe] step fill 5 8 150
+Jan 02 00:28:34.184367 mpc-live-iii az01-launch-MPC[488]: [probe] before fill size=13: n=397 u=true r=true sel=5,8 mode=Main Mode track=MIDI 001
+Jan 02 00:28:34.340091 mpc-live-iii az01-launch-MPC[488]: [probe] after fill size=163: n=512 u=true r=false sel=5,8 mode=Main Mode track=MIDI 001
+Jan 02 00:28:34.340091 mpc-live-iii az01-launch-MPC[488]: [probe] done fill
+Jan 02 00:28:35.793075 mpc-live-iii az01-launch-MPC[488]: [probe] step sel 1 0
+Jan 02 00:28:35.840940 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 02 00:28:35.841153 mpc-live-iii az01-launch-MPC[488]: [probe] after sel: n=512 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:35.841153 mpc-live-iii az01-launch-MPC[488]: [probe] done sel
+Jan 02 00:28:37.449555 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/C2.xpj
+Jan 02 00:28:37.746538 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/C2.xpj -> true
+Jan 02 00:28:37.746538 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:28:39.149784 mpc-live-iii az01-launch-MPC[488]: [probe] step delete 0 7
+Jan 02 00:28:39.152049 mpc-live-iii az01-launch-MPC[488]: [probe] before delete has=true: n=512 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:39.152440 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteClip -> nil
+Jan 02 00:28:39.152535 mpc-live-iii az01-launch-MPC[488]: [probe] after delete has=false: n=512 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:39.152535 mpc-live-iii az01-launch-MPC[488]: [probe] done delete
+Jan 02 00:28:40.850675 mpc-live-iii az01-launch-MPC[488]: [probe] step undo 0 7
+Jan 02 00:28:40.852061 mpc-live-iii az01-launch-MPC[488]: [probe] before undo has=false: n=512 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:40.853703 mpc-live-iii az01-launch-MPC[488]: [probe] Undo -> 0
+Jan 02 00:28:40.853868 mpc-live-iii az01-launch-MPC[488]: [probe] after undo has=true: n=512 u=true r=true sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:40.853868 mpc-live-iii az01-launch-MPC[488]: [probe] done undo
+Jan 02 00:28:43.212201 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:28:43.212201 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=512 u=true r=true sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:28:43.212968 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=7
+Jan 02 00:28:43.212968 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:28:43.212968 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,8
+Jan 02 00:28:43.212968 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:28:43.212968 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=
+Jan 02 00:28:43.212968 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:28:43.212968 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:28:43.212968 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:28:43.212968 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:28:44.865184 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/C3.xpj
+Jan 02 00:28:45.165115 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/C3.xpj -> true
+Jan 02 00:28:45.165115 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:28:46.472244 mpc-live-iii az01-launch-MPC[488]: [probe] step sel 2 8
+Jan 02 00:28:46.520967 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 02 00:28:46.521184 mpc-live-iii az01-launch-MPC[488]: [probe] after sel: n=512 u=true r=true sel=2,8 mode=Main Mode track=Lead
+Jan 02 00:28:46.521184 mpc-live-iii az01-launch-MPC[488]: [probe] done sel
+Jan 02 00:28:48.136305 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/C4.xpj
+Jan 02 00:28:48.434942 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/C4.xpj -> true
+Jan 02 00:28:48.435044 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:28:49.792461 mpc-live-iii az01-launch-MPC[488]: [probe] step delete 2 8
+Jan 02 00:28:49.795110 mpc-live-iii az01-launch-MPC[488]: [probe] before delete has=true: n=512 u=true r=true sel=2,8 mode=Main Mode track=Lead
+Jan 02 00:28:49.802367 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteClip -> nil
+Jan 02 00:28:49.802444 mpc-live-iii az01-launch-MPC[488]: [probe] after delete has=false: n=512 u=true r=false sel=2,8 mode=Main Mode track=Lead
+Jan 02 00:28:49.802444 mpc-live-iii az01-launch-MPC[488]: [probe] done delete
+Jan 02 00:28:51.451074 mpc-live-iii az01-launch-MPC[488]: [probe] step undo 2 8
+Jan 02 00:28:51.452286 mpc-live-iii az01-launch-MPC[488]: [probe] before undo has=false: n=512 u=true r=false sel=2,8 mode=Main Mode track=Lead
+Jan 02 00:28:51.465554 mpc-live-iii az01-launch-MPC[488]: [probe] Undo -> 0
+Jan 02 00:28:51.465713 mpc-live-iii az01-launch-MPC[488]: [probe] after undo has=true: n=512 u=true r=true sel=2,8 mode=Main Mode track=Lead
+Jan 02 00:28:51.465713 mpc-live-iii az01-launch-MPC[488]: [probe] done undo
+Jan 02 00:28:53.551594 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:28:53.551594 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=512 u=true r=true sel=2,8 mode=Main Mode track=Lead
+Jan 02 00:28:53.551969 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=7
+Jan 02 00:28:53.551969 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:28:53.551969 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,8
+Jan 02 00:28:53.551969 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:28:53.551969 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=
+Jan 02 00:28:53.551969 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:28:53.551969 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:28:53.551969 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:28:53.551969 mpc-live-iii az01-launch-MPC[488]: [probe] done info
+Jan 02 00:28:55.156886 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-066/C5.xpj
+Jan 02 00:28:55.435833 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-066/C5.xpj -> true
+Jan 02 00:28:55.435833 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:29:17.502834 mpc-live-iii az01-launch-MPC[488]: [probe] step copy /nvme/mpc-mate-safety/trial-20270102-012917.xpj
+Jan 02 00:29:17.786366 mpc-live-iii az01-launch-MPC[488]: [probe] Save /nvme/mpc-mate-safety/trial-20270102-012917.xpj -> true
+Jan 02 00:29:17.786366 mpc-live-iii az01-launch-MPC[488]: [probe] done copy
+Jan 02 00:29:19.554446 mpc-live-iii az01-launch-MPC[488]: [probe] step sel 1 0
+Jan 02 00:29:19.569384 mpc-live-iii az01-launch-MPC[488]: [probe] SelectClip -> nil
+Jan 02 00:29:19.569499 mpc-live-iii az01-launch-MPC[488]: [probe] after sel: n=512 u=true r=true sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:29:19.569499 mpc-live-iii az01-launch-MPC[488]: [probe] done sel
+Jan 02 00:29:21.157643 mpc-live-iii az01-launch-MPC[488]: [probe] step delete 0 7
+Jan 02 00:29:21.160797 mpc-live-iii az01-launch-MPC[488]: [probe] before delete has=true: n=512 u=true r=true sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:29:21.161169 mpc-live-iii az01-launch-MPC[488]: [probe] DeleteClip -> nil
+Jan 02 00:29:21.161261 mpc-live-iii az01-launch-MPC[488]: [probe] after delete has=false: n=512 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:29:21.161261 mpc-live-iii az01-launch-MPC[488]: [probe] done delete
+Jan 02 00:29:22.861669 mpc-live-iii az01-launch-MPC[488]: [probe] step info
+Jan 02 00:29:22.862338 mpc-live-iii az01-launch-MPC[488]: [probe] info: n=512 u=true r=false sel=1,0 mode=Main Mode track=DrmSynth
+Jan 02 00:29:22.862338 mpc-live-iii az01-launch-MPC[488]: [probe] track 0 Drums rows=
+Jan 02 00:29:22.862338 mpc-live-iii az01-launch-MPC[488]: [probe] track 1 DrmSynth rows=8
+Jan 02 00:29:22.862338 mpc-live-iii az01-launch-MPC[488]: [probe] track 2 Lead rows=1,2,3,4,8
+Jan 02 00:29:22.862338 mpc-live-iii az01-launch-MPC[488]: [probe] track 3 Lead 2 rows=1
+Jan 02 00:29:22.862338 mpc-live-iii az01-launch-MPC[488]: [probe] track 4 Keygroup 001 rows=
+Jan 02 00:29:22.862338 mpc-live-iii az01-launch-MPC[488]: [probe] track 5 MIDI 001 rows=8
+Jan 02 00:29:22.862883 mpc-live-iii az01-launch-MPC[488]: [probe] track 6 CV 001 rows=8
+Jan 02 00:29:22.862883 mpc-live-iii az01-launch-MPC[488]: [probe] track 7 Audio 001 rows=
+Jan 02 00:29:22.862883 mpc-live-iii az01-launch-MPC[488]: [probe] done info

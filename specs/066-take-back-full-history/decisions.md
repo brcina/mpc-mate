@@ -6,7 +6,7 @@ MPC ([requirements.md](requirements.md#device-checks)), except D9: by the user.
 
 **In force:** D4 (as changed by D9 and D29), D8 (as changed by D25), D9 (as changed by D24), D12, D13, D14 (as completed by D20 to D22 and changed by D24),
 D18 (as changed by D24, D26 and D29), D19 (as changed by D24), D20 to D23 (D23 as changed by D25), D24 to D31
-(order and number of D25 as changed by 056/D29). D1 to D3 and D5 to D7 belong to the way with Undo and are
+(order and number of D25 as changed by 056/D29), D32. D1 to D3 and D5 to D7 belong to the way with Undo and are
 replaced; D10, D11 and D15 to D17 are replaced by D24.
 
 ## D1 Taking back undoes the steps of the write, counted by the script
@@ -305,3 +305,19 @@ From the requirements review, by the assistant, 2027-01-02. Completes D24 and D3
   both at once are refused. How the request names the write: design.
 - **Instead of:** applying it to whatever is the newest.
 - **Because:** the answer of the MPC can come too late. The same request sent again would then remove the clip before, which may be changed too, without a warning (against E2), or drop its write for good.
+
+## D32 What the MPC does with a deleted clip and a written one (G1 to G3)
+
+Trials by the assistant, 2027-01-02: MPC Live III, firmware 3.11.0.12, test project `mpc-mate-test`, script of `develop` (version 4) and the
+[trial script](tools/mpcprobe.lua), raw output in [tools/output.txt](tools/output.txt). The saved project files before and after were compared as a whole.
+
+- **G1, no rounding:** 13 notes each on Drum, drum machine (a plugin track), Plugin, Keygroup, MIDI and CV. Place, length and velocity (as a 32-bit number) are stored as sent, also 1 tick long, velocity 1,
+  overlapping and double notes of one pitch and a note at the last tick. Clip and note fields are the same on all types. Only the Drum track type has
+  companions (132 and 133, 0.5: at each note, and marked `invented` at place 0), not the drum machine. At one place with two equal notes there were none. A copy holds the original's events unchanged plus the
+  added ones. `GetSize()` counts what the file holds (13 and 51). Decided: as designed, one template for all types.
+- **G2, `DeleteClip` removes only the clip:** the file differs by that one entry, also for the selected clip and the only clip of a track. The selection stays on the empty slot. Selecting a clip changes the
+  current track and its record arm; selecting the old slot again restores both. Decided: as designed.
+- **G3, one Undo brings it back:** the whole project file is the same as before the deletion, below 512 steps and at 512, with a drum clip and with the selected clip. A pending Redo is gone after the deletion, as
+  after any change. Decided: the answer says that Undo on the MPC brings the clip back.
+- **Not tried:** another time signature than 4/4, a coloured clip; Undo by the button of the MPC instead of `Undo()` of the script.
+- **G5 is open:** it needs a save by hand. `Save(path)` of the script left `CurrentProject` alone again ([007](../007-message-channel-to-script/requirements.md)).
