@@ -160,10 +160,22 @@ Left to the assistant (user, 2026-12-30): keep it small, all notes of a part bel
   summary and not word for word: 30 min, 28 h, the move to the background after 2 min; that progress starts the time again is there only implied. Open: whether
   progress of a call in the background is seen. Not checked: other MCP clients.
 - **D34 What the requirements review closed** (assistant, 2027-01-02, the user has not seen it; read in the code, not tried):
-  - **An older script must recognise a part as a command it does not know.** _Because_ it drops a message of an unknown kind in silence: the tool would then wait the
+  - **An older script must recognise a part as a command it does not know.** (The ping of D35 now finds an older script first.) _Because_ it drops a message of an unknown kind in silence: the tool would then wait the
     long time of D28 and say that the clip may have been written, instead of "outdated" (D5). How a part looks is left to the design.
   - **A missing last part shows only as no answer.** _Because_ the script acts only when a message arrives. _Instead of_ a timer in the script that gives up: more
     code on the MPC for a case in which nothing is written anyway.
   - **A write counts as running while it waits for the port.** _Because_ a `take_back_clip` called in that time would queue behind it and run right after it, which D32
     rules out, and every other command would wait 70 s behind a long write.
   - **A write whose tool has ended is not protected.** The port is free then and the MPC may still write. Named as a limit; a marker file is rejected in D32.
+- **D35 A ping before every write** (assistant, 2027-01-02, finding W1 of the spec review; the user has not seen it). _Because_ D28 also makes the tool wait long if
+  nobody answers (script not loaded, MPC app not running, older than version 4): 20 s for 600 notes, 27 min for 65 536, with progress "waiting for the MPC", every
+  other command refused as "it has not failed", and at the end "may have been written" although nothing arrived. The ping is the command `takeCopy` already sends
+  before a save; it costs one short exchange (not measured), and it also finds a script of protocol 4 before any part goes out.
+  - Every write, not only a large one: one way, no second threshold, and a small write to a silent script also says "nothing was changed" instead of "may have been
+    written". _Instead of_ only in parts or above 256 notes (the review).
+  - It waits `answerSeconds`, at least 5 s, as a write does today: a shorter wait could stop a write that succeeds today.
+  - A script that stops answering between the ping and the last part still runs into the long wait. Accepted: nothing short of an answer to the write itself could
+    tell, and that is the next line.
+  - _Rejected:_ the script answers the first part: covers only requests in parts, not 256 to about 500 notes in one message, and is one more kind of answer.
+    _Rejected:_ the script confirms every write before it carries it out: whether the MPC sends that message before the write blocks it is not known and would need a
+    device trial. _Rejected:_ a shorter wait: it is the reason for D28.

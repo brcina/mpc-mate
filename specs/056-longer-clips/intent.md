@@ -4,7 +4,7 @@
 
 - [x] Approved by the user (2027-01-02)
 
-_E2 to E5 changed on 2027-01-02 ([D24](decisions.md))._
+_E2 to E4 changed and E5 dropped on 2027-01-02 ([D24, D30](decisions.md))._
 
 ## Motivation
 
