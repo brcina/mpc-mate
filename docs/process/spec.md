@@ -9,7 +9,7 @@ request and decides what is open. It comes back to the user [only as an exceptio
 ## Challenging an idea
 
 The Intent phase is not a form to fill in. The assistant first reads the code and the SDK, so that it does not ask what it
-can find out itself, and says at once what cannot be done. Then it argues with the user before anything is written down.
+can find out itself, and says at once what cannot be done. Then it writes a [draft](#the-intent-in-rounds) and argues with the user about it.
 The answers go in short into `decisions.md` ("Challenge"), what the user wants and expects into `intent.md`:
 
 1. **Why?** What is missing or wanted, in everyday words?
@@ -31,9 +31,26 @@ The result is a verdict by the user:
 | parked   | Good, but not now; the reason is in `intent.md`, the card is taken off the board                             |
 | dropped  | Not worth it; the folder stays as a record, with the reason, so it is not asked again; the card is taken off |
 
+### The intent in rounds
+
+The user need not think everything through beforehand, but reacts to something concrete (user, 2027-01-02). This holds for every kind of spec, also a bug:
+
+1. The user says roughly what is wanted.
+2. The assistant writes `intent.md` at once, with "How it works" and with what is still open under "Open questions".
+3. The user reacts, the assistant changes the page, as often as the user likes. What is technically unsure is [tried on the MPC](#research) in between.
+4. When the way fits, the assistant asks about the cases the page does not answer yet (the grill, below), and only those.
+5. No question is open: "Open questions" goes, the user [approves](#approving-the-intent). Only now come requirements and design, which are expensive to change.
+
+**"How it works"** is a small picture of the course of events, what the user notices when using it ("saves first") and what does not work ("only the
+last write"). Technical details that the user does not notice stay in the design. If the design changes something that stands here, the intent is approved again.
+
+What the user notices only when using the result becomes a small spec of its own; the finished one is not opened again.
+
+Introduced because the way of 066 was planned three times: the user saw it only in the finished design.
+
 **Grill.** The grill runs with `grill-with-docs` (Matt Pocock's skills): the assistant starts its two parts, `grilling` and
 `domain-modeling`, so that fixed terms go into [GLOSSARY.md](../../GLOSSARY.md) and lasting decisions into an
-[ADR](../adr/README.md) while asking. The assistant asks until it knows what should happen in every case the user would
+[ADR](../adr/README.md) while asking. It comes at the end of the rounds and is short: the assistant asks until it knows what should happen in every case the user would
 notice ("what if the MPC is off?"). It asks only what the user can decide, in plain words, not how it is built. This is the
 last time the user is asked, so what is left open here the assistant decides.
 
@@ -45,8 +62,8 @@ that supervises the work, if there is one (the grill session reports to it that 
 grill goes on from the files and states the open points first.
 
 **Kinds.** Every spec has a kind in `intent.md`: _feature_ and _improvement_ are challenged as above; _research_ names
-its question and when it is answered ([Research](#research)). A **bug whose aim is obvious** is not challenged: its
-`intent.md` has three short parts (_Now_, _Expected_, _Must stay_, from the template `intent-bug.md`) and, once
+its question and when it is answered ([Research](#research)). A **bug whose aim is obvious** is not challenged, but also gets its [rounds](#the-intent-in-rounds): its
+`intent.md` has four short parts (_Now_, _Expected_, _How it works_, _Must stay_, from the template `intent-bug.md`) and, once
 the user has approved it, goes to requirements. A bug that is small and not urgent is not a spec but a line in [BACKLOG.md](../../BACKLOG.md), like
 anything else parked on the side; several of them may later be collected in one spec, as in
 [020](../../specs/020-cleanup-v1.1/).
@@ -95,14 +112,14 @@ decisions the user would notice in a short list, without waiting for an answer.
 
 The user reads and approves every `intent.md`, also the short one of a bug, before anything else is written from it: requirements,
 design, test and code all follow from this page. The assistant commits the file, opens it for the user and waits.
-The page says in everyday words what we want (motivation), what we expect (numbered expectations E1, E2, …) and what is not
+The page says in everyday words what we want (motivation), what we expect (numbered expectations E1, E2, …), how it works for the user and what is not
 included. It stays one page: technical choices go into `decisions.md`. An expectation that nobody but the user could check
 (a sound, the feel of a control) is marked there as not verified by the test.
 A yes in the conversation to single points is not the approval; the user has to have seen the finished page.
 
 **The box.** Every `intent.md` has the line `- [ ] Approved by the user` below its kind. The user ticks it in the editor and saves; that is the
 approval. The assistant ticks it only when the user clearly approves the page in the conversation; closing the file is no
-approval (user, 2026-12-30). It then adds the date, commits, and moves the card to Requirements. Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
+approval (user, 2026-12-30). It then adds the date and commits, and the card moves to Requirements ([handed out work](board.md#handed-out-work)). Before it asks for an approval, it looks at the boxes in the files (`git diff` shows a new tick).
 If the intent changes later in something the user would notice, the assistant removes the tick, says what has changed, and the user
 approves it again. Not when the change comes out of a discussion with the user: what the user decided there is approved, the
 box stays ticked, and the assistant adds the date of the change (user, 2026-12-30). What the assistant added on its own, without
@@ -130,7 +147,7 @@ ask for any file at any time, and then it goes back and forth:
 ## Definition of Ready
 
 A spec is ready when all of this is true. Nobody looks at it before the build, so the assistant checks it strictly and
-reports it as a short list (met or not), with the acceptance criteria and the non-goals, when it moves the card to E2E checks:
+reports it as a short list (met or not), with the acceptance criteria and the non-goals, before the card moves to E2E checks:
 
 1. `intent.md` is approved by the user (box ticked).
 2. The [research](#research) says for every expectation that it can be met.
@@ -232,7 +249,7 @@ assistant say it does not know. Introduced with 017 (2026-12-06).
 A spec grows with every answer and every finding, as each is added where it fits (056: requirements from 94 to 218 lines, design from 130 to 237). Therefore,
 before the [spec review](#spec-review), `requirements.md` and `design.md` are **written anew**, not only added to (user, 2027-01-02):
 
-- What is outdated or said twice goes; a reason belongs in `decisions.md`, which stays as it is.
+- What is outdated or said twice goes; a reason belongs in `decisions.md`, which stays as it is (replaced decisions are [already short](#writing-specs)).
 - No expectation, criterion, format or message is dropped, and the numbers of criteria and decisions stay.
 - It is a task of its own in a fresh context (Sonnet), committed on its own, so that `git diff` shows what changed. The commit message names the lines before and after.
 - The spec review also gets this diff and reports anything lost.
@@ -265,6 +282,9 @@ overturn the way or found large gaps in the requirements; if so, design or the r
   comments.
 - Every decision says _why_. Decisions that outlive the spec become an ADR; the spec links it (`→ ADR 0004`).
   New terms go into the glossary.
+- **A decision that is replaced** is cut at once, by the conversation that replaces it, to its title and one line: what was rejected, why, and by what it is replaced
+  (`_Replaced by D24: …_`). The number stays, the full text is in Git. Nobody else does it later, and no other model: in a trial with 066
+  they mixed up the reasons (user, 2027-01-02).
 - Concrete rather than prose: syntax, output examples, messages, acceptance criteria. Tests refer to the decision or
   criterion they check.
 - **Short:** `intent.md` stays one page, about 40 lines; `requirements.md` about 150 lines at most, `design.md` about 80;

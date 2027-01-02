@@ -237,7 +237,7 @@ flowchart LR
     work --> count["Counts the step"]
     count --> dear{"More than twice<br/>the usual?"}
     dear -- "yes" --> ask["User: was it worth it?"]
-    dear -- "no" --> move["Moves the card"]
+    dear -- "no" --> move["Report 'ok'<br/>moves the card"]
     ask --> move
     move --> back["Gives the card back,<br/>at the latest by the hook"]
 
@@ -250,7 +250,10 @@ flowchart LR
 ```mermaid
 flowchart LR
   user(["You"]) -- "move cards<br/>in the browser" --> board[("Board<br/>one card per spec")]
-  agents["Agents, each in<br/>its own worktree"] -- "npm run backlog:<br/>take and move a card" --> board
+  agents["Agents, each in<br/>its own worktree"] -- "report ok:<br/>moves the card" --> board
+  hand["dispatch.sh"] -- "checks the column,<br/>puts the name on" --> board
+  hand -- "task" --> agents
+  dog["Watchdog<br/>without AI"] -. "reads, reports<br/>what is left lying" .-> board
   board -- "npm run roadmap" --> road["ROADMAP.md<br/>public"]
   road -- "npm run board,<br/>once" --> other[("Board of<br/>somebody else")]
 
@@ -258,7 +261,7 @@ flowchart LR
   classDef ai fill:#3b82f6,stroke:#1e3a8a,color:#fff
   classDef result fill:#22c55e,stroke:#14532d,color:#000
   class user user
-  class agents ai
+  class agents,hand,dog ai
   class board,road,other result
 ```
 

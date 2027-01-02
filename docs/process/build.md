@@ -4,13 +4,13 @@ Part of the workflow of `mpc-mate`; the overview is in [CONTRIBUTING.md](../../C
 
 ## From Ready to the pull request
 
-The assistant works on its own: branch, end-to-end checks, spec review, build, end-to-end test, AI review, fixing findings,
-code review, merge into `develop`. The user says once that work goes on; no word per spec ([046/D16](../../specs/046-backlog-board/decisions.md)). It asks only in the [exceptions](spec.md#when-the-user-is-asked).
+The steps are: branch, end-to-end checks, spec review, build, end-to-end test, AI review, fixing findings,
+code review, merge into `develop`. The user releases each step on its own (user, 2027-01-02): `control` names the next step and starts it on the
+user's word. Within a step the assistant asks only in the [exceptions](spec.md#when-the-user-is-asked).
 Each step is its own commit (checks, build, review fixes), so the history shows what changed.
 
-**Which spec.** An agent takes the top card in E2E checks that nobody holds and that waits for nothing, checks that the
-[Definition of Ready](spec.md#definition-of-ready) is met, and builds it up to the merge into `develop`. Then it gives the card back
-and takes the next one, until E2E checks is empty or two specs are in the build (from the end-to-end checks to the code review). A spec in "Pull request" is on `develop`: whoever waits for it waits no longer.
+**Which spec.** Next is the top card in E2E checks that nobody holds and that waits for nothing, once the
+[Definition of Ready](spec.md#definition-of-ready) is checked and met. At most two specs are in the build (from the end-to-end checks to the code review). A spec in "Pull request" is on `develop`: whoever waits for it waits no longer.
 If the definition is not met, the card goes back to the column where something is missing. A question for the user stops the
 build of that spec. The build branch is called `spec/NNN-short-title`, starts at `develop`, each build has a git worktree of its own
 (`npm install` there first).
@@ -56,8 +56,12 @@ not a spec of its own: no files or pull request of its own.
   `npm run backlog -- task create -p SPEC-051 "Hearing" --ac "AK14 sound from start to stop"`. It holds only what is needed to build
   the stage: one line per criterion with its number, the files, the check and the places to read (`-d`). The text of the spec
   is not copied: it is binding, and a copy goes stale.
-- The builder is given the card of the stage and reads the card of the spec for the whole picture. The builder takes the card of
-  the spec, never that of a stage. A stage is done when its commit is made: tick its criteria and move its card to "Done".
+- Each stage is built by a session of its own with a fresh context (user, 2027-01-02). It is given the card of the stage and
+  reads the card of the spec for the whole picture. It takes the card of the spec, never that of a stage.
+- A stage is done when its commit is made: tick its criteria, write the [handover](board.md#handover-and-log) on the card of the spec, move
+  the card of the stage to "Done" and give the card of the spec back. Then the session reports to the one that hands out
+  the work (`control`), which starts the next stage. It does not go on with the next stage itself.
+- After the last stage the builder reports and stops; the report moves the card of the spec to "E2E" ([handed out work](board.md#handed-out-work)): the [end-to-end test](#end-to-end-test) is run by a fresh conversation.
 
 ## Review
 
@@ -182,7 +186,8 @@ finding: the assistant then runs its test without and with the fix. The file is 
   failed (user, 2027-01-01). Then in the
   stages, then in the column "E2E" after the build the checks that failed before, which now pass, and before the release
   everything.
-- **Who:** the assistant, without asking (user, 2026-12-30). The user can start it by hand at any time.
+- **Who:** the assistant, without asking (user, 2026-12-30). In the column "E2E" a conversation of its own (`e2e-056`), not the one that built (user, 2027-01-02): it starts from
+  the [handover](board.md#handover-and-log), looks for the cause of a failure, fixes it and finishes the step. In 056 the run after the build took 43 % of all tokens read. The user can start it by hand at any time.
 - **Once per computer:** the password of the MPC's screen, in `MPC_SCREEN_PASSWORD` or as `MPC_SCREEN_PASSWORD=…` in `.env` of the
   repo (a worktree also takes the one of the main folder). `node tools/e2e/whole.ts` checks from outside what one run cannot: a
   wrong password, the password in the output, the pictures and a clean `git status`.

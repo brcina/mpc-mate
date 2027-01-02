@@ -76,7 +76,7 @@ function project(t: TestContext) {
 }
 
 test("D7, D4: a board made from the roadmap gives the same roadmap; a moved card shows up in it", (t) => {
-  const { board, ok, roadmap } = project(t);
+  const { root, board, ok, roadmap } = project(t);
   assert.match(ok("board", board), /board with 3 cards/);
   assert.match(ok("backlog", "doctor"), /No duplicate IDs/);
   assert.match(ok("roadmap"), /up to date/);
@@ -86,6 +86,7 @@ test("D7, D4: a board made from the roadmap gives the same roadmap; a moved card
   assert.match(ok("roadmap"), /updated/);
   assert.match(roadmap(), /### AI review\n\n- \[ \] \[001 First\]/);
 
+  writeFileSync(join(root, "specs/003-new/intent.md"), "- [x] Approved by the user\n");
   ok("backlog", "task", "edit", "3", "-s", "Done");
   assert.match(ok("roadmap"), /003 is finished; .*task archive 003/);
   assert.match(
@@ -325,4 +326,109 @@ test("a moved card links to the results of its finished steps", async (t) => {
   writeFileSync(join(root, "specs/002-second/intent.md"), "x");
   ok("card-links");
   assert.equal(links("2").length, 1, "without a number all cards are updated");
+});
+
+const TICKED = "# 003\n\n- [x] Approved by the user (2027-01-02)\n";
+
+/** Moves a card and returns what the check says about it. */
+function moving(t: TestContext) {
+  const made = project(t);
+  made.ok("board", made.board);
+  const write = (name: string, text: string) => writeFileSync(join(made.root, "specs", name), text);
+  const move = (id: string, to: string, ...more: string[]) =>
+    made.run("backlog", "task", "edit", id, "-s", to, ...more);
+  const column = (id: string) =>
+    (JSON.parse(made.ok("backlog", "task", "view", id, "--json")) as { task: { status: string } }).task.status;
+  return { ...made, write, move, column };
+}
+
+test("a card leaves Intent only with the tick and without an open question", (t) => {
+  const { write, move, column } = moving(t);
+  for (const [text, reason] of [
+    ["# 003\n\n- [ ] Approved by the user\n", /not approved/],
+    ["# 003\n", /not approved/],
+    [`${TICKED}\n## Open questions\n\n- What if it is off?\n`, /open question/],
+    [`${TICKED}\n> ? really\n`, /open question/],
+  ] as const) {
+    write("003-new/intent.md", text);
+    const { status, stderr } = move("3", "Requirements");
+    assert.equal(status, 1, text);
+    assert.match(stderr, reason);
+    assert.equal(column("3"), "Intent");
+  }
+  write("003-new/intent.md", `${TICKED}\n## Open questions\n\n## Effort\n\nsmall\n`);
+  assert.equal(move("3", "Requirements").status, 0);
+  assert.equal(column("3"), "Requirements");
+});
+
+test("an intent whose tick was taken away holds the card in a later column too; going back is free", (t) => {
+  const { write, move, column } = moving(t);
+  write("001-first/intent.md", "- [ ] Approved by the user\n");
+  assert.equal(move("1", "Design").status, 1);
+  assert.equal(column("1"), "Requirements");
+  const back = move("1", "Intent");
+  assert.equal(back.status, 0);
+  assert.equal(back.stderr, "");
+});
+
+test("a file that is too long is reported when its step ends, and the card moves", (t) => {
+  const { write, move, column } = moving(t);
+  write("001-first/requirements.md", "x\n".repeat(151));
+  write("001-first/design.md", "x\n".repeat(81));
+  const first = move("1", "Design", "--notes", "State: x");
+  assert.equal(first.status, 0);
+  assert.match(first.stderr, /requirements\.md has 151 lines/);
+  assert.doesNotMatch(first.stderr, /design\.md|handover/);
+  assert.equal(column("1"), "Design");
+  write("001-first/requirements.md", "x\n".repeat(150));
+  const second = move("1", "E2E checks", "--notes", "State: y");
+  assert.match(second.stderr, /design\.md has 81 lines/);
+  assert.doesNotMatch(second.stderr, /requirements\.md/);
+});
+
+test("a number that is gone and a replaced decision that was not shortened are reported", (t) => {
+  const { root, write, move, git } = moving(t);
+  const old = "## D1 A\n\n_Replaced by D2: old._\n\n- **Decided:** a\n- **Because:** b\n";
+  write("001-first/decisions.md", `${old}\n## D2 B\n\n- **Decided:** b\n\n## D3 C\n\n- **Decided:** c\n`);
+  write("001-first/requirements.md", "- **E3** Yes\n- [ ] **AK1** one\n- [ ] **AK2** two\n");
+  git("add", "specs");
+  // as if committed before the card came into its column
+  execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--no-gpg-sign", "-m", "y"], {
+    cwd: root,
+    env: { ...process.env, GIT_COMMITTER_DATE: "2020-01-01T00:00:00Z" },
+  });
+  assert.equal(move("1", "Design", "--notes", "State: x").stderr, "", "nothing changed since");
+
+  write("001-first/requirements.md", "- [ ] **AK1** one, see AK2\n");
+  const long = "## D2 B\n\n_Replaced by D4: too slow._\n\n- **Decided:** b\n- **Because:** c\n";
+  write("001-first/decisions.md", `${old}\n${long}\n## D4 D\n\n- **Decided:** not as in D3, replaced by D4\n`);
+  const { status, stderr } = move("1", "E2E checks", "--notes", "State: y");
+  assert.equal(status, 0);
+  assert.match(stderr, /requirements\.md: AK2 no longer there/, "E3 belongs to the intent");
+  assert.match(stderr, /decisions\.md: D3 no longer there/);
+  assert.match(stderr, /decisions\.md: D2 replaced, but longer/, "D1 was replaced in an earlier step");
+
+  write("001-first/requirements.md", "- [ ] **AK1** one\n- [ ] **AK2** two\n");
+  const short = "## D2 B\n\n_Replaced by D4: too slow._\n";
+  write("001-first/decisions.md", `${old}\n${short}\n## D3 C\n\n- **Decided:** c\n\n## D4 D\n`);
+  assert.equal(move("1", "Spec review", "--notes", "State: z").stderr, "");
+});
+
+test("a missing or old handover is reported, for a stage that of its spec", async (t) => {
+  const { move, ok } = moving(t);
+  assert.match(move("1", "Design").stderr, /handover/, "no notes at all");
+  await sleep(1100);
+  ok("backlog", "task", "edit", "1", "--notes", "State: x");
+  await sleep(1100);
+  assert.equal(move("1", "E2E checks").stderr, "");
+  await sleep(1100);
+  assert.match(move("1", "Spec review").stderr, /handover/, "the notes are from the step before");
+
+  for (const title of ["One", "Two"]) ok("backlog", "task", "create", "-p", "SPEC-001", title);
+  await sleep(1100);
+  ok("backlog", "task", "edit", "1", "--notes", "State: one");
+  await sleep(1100);
+  assert.equal(move("1.1", "Done").stderr, "");
+  await sleep(1100);
+  assert.match(move("1.2", "Done").stderr, /handover on card SPEC-001/);
 });

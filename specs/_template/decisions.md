@@ -1,7 +1,7 @@
 # NNN Title: decisions
 
 One entry per decision, numbered D1, D2, … and never renumbered: other files refer to them (`NNN/D1`). Short: what was
-decided, what else was possible, why this one. Newest at the bottom. Older specs keep their decisions in
+decided, what else was possible, why this one. Newest at the bottom. A replaced one is cut at once to its title and `_Replaced by D…: why._` Older specs keep their decisions in
 [requirements.md](requirements.md).
 
 ## Challenge

@@ -211,6 +211,23 @@ export function updateLinks(root: string, board: string, id?: string): void {
   }
 }
 
+/** One card as Backlog.md describes it, also that of a stage. */
+export function readTask(board: string, id: string) {
+  const { task } = JSON.parse(backlog(board, "task", "view", id, "--json")) as {
+    task: {
+      id: string;
+      status: string;
+      path: string;
+      createdAt: string;
+      parentTaskId: string | null;
+      subtasks: { id: string }[];
+      implementationNotes: string | null;
+      workflowHistory: { at: string }[];
+    };
+  };
+  return task;
+}
+
 /** The name on a card, or undefined if nobody holds it. */
 export function cardHolder(board: string, id: string): string | undefined {
   const { task } = JSON.parse(backlog(board, "task", "view", id, "--json")) as { task: { assignees: string[] } };

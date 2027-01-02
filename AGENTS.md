@@ -26,7 +26,8 @@ Read only the sections of your task: search the heading, then read up to the nex
 
 ## Starting a task
 
-1. The board: `npm run backlog -- task list --plain`. Which spec, which step. Take its card first (`npm run backlog -- task edit <number> -a @<step>-<number>`, such as `@build-066`, yours only with exit code 0); the
+1. The board: `npm run backlog -- task list --plain`. Which spec, which step. Take its card first (`npm run backlog -- task edit <number> -a @<step>-<number>`, such as `@build-066`, yours only with exit code 0;
+   not if your task says the card already carries your name); the
    rules for several agents are in "The board" in [board.md](docs/process/board.md#the-board). Without a board: [ROADMAP.md](ROADMAP.md).
 2. `specs/NNN-title/intent.md` (plain words, for the user) and `specs/NNN-title/requirements.md`: goal, decisions, acceptance criteria. Binding; a chat history is not.
 3. `specs/NNN-title/design.md` if it exists: modules, tasks.
@@ -38,8 +39,9 @@ not the whole process.
 - **New spec:** `npm run new-spec -- short-title` (add `bug`, `improvement` or `research` if it is not a feature), never look for the next number by hand
   or from the board or another overview. It also puts the card on the board. An idea without a spec has no number and no card, it is a line in `BACKLOG.md`.
 - **After the approved intent work and decide alone** ([when the user is asked](docs/process/spec.md#when-the-user-is-asked)).
-- **Each step ends on the board:** move the card to the column of the next step. Before each new step look whether the user has moved it.
-  Before a hold or a `/clear`, write the [handover](docs/process/board.md#handover-and-log).
+- **Each step ends on the board:** a task that was handed out ends with the `tools/report.sh` call written in it, which moves the card; do not
+  move it yourself ([rules](docs/process/board.md#the-board)). Without such a task, move the card to the column of the next step. Before each new
+  step look whether the user has moved it. Before a hold or a `/clear`, write the [handover](docs/process/board.md#handover-and-log).
 
 ## Reading only what is needed
 

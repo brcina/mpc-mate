@@ -4,8 +4,8 @@
 
 - [ ] Approved by the user
 
-One page for the person, no technical terms. The assistant writes it after it has challenged the idea and grilled the user
-(questions in [spec.md](../../docs/process/spec.md#challenging-an-idea)); the user ticks the box above. This is the only step
+One page for the person, no technical terms. The assistant writes a draft at once and changes it with the user
+[in rounds](../../docs/process/spec.md#the-intent-in-rounds); the user ticks the box above when it fits. This is the only step
 with the user before the merge. What is decided and how it is built goes into [requirements.md](requirements.md), not here.
 The state is on the board.
 
@@ -20,6 +20,13 @@ the end-to-end test cannot check is marked "(not verified)".
 
 - **E1** …
 
+## How it works
+
+A small picture of the course of events (Mermaid, a few boxes), and in short points:
+
+- **You notice:** … (for example "saves first")
+- **Does not work:** … (for example "only the last write")
+
 ## Not included
 
 What the user might expect but does not get. Two or three short points.
@@ -33,3 +40,7 @@ the expectations above be released by itself and help the user, also if the othe
 ## Effort
 
 small | medium | large, and half a sentence why. An estimate of the assistant; the user decides with it whether it is worth it.
+
+## Open questions
+
+Only while the page is being worked on: what the user still has to answer. The heading goes with the last question, before the approval.
