@@ -2,7 +2,7 @@
 
 **Kind:** feature
 
-- [ ] Approved by the user (approved 2026-12-30; E2 changed 2026-12-31)
+- [x] Approved by the user (approved 2026-12-30; E2 changed 2026-12-31)
 
 ## Motivation
 

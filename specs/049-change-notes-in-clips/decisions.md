@@ -65,3 +65,8 @@ MPC Live III, firmware 3.11.0.12, 2026-12-30, trial script at tag `archive/049-c
 - **CV of type Drum** (2026-12-31): a changed clip arrives unchanged in the copy.
 - **Recorded events** (2026-12-31): a drum clip of Berlin-28 (11 468 events, 11 116 automation not marked `invented`) and a clip of Berlin-32 with program automation, loaded from their own events, are identical in the copy.
 - **Not checked:** whether settings are heard, loading while playing, other time signatures, a knob movement recorded during the test (recorded events of samples only).
+
+## Single notes (user, 2027-01-01)
+
+- **D47 Setting or deleting single notes goes over SysEx** (`CreateNoteEvent`, `DeleteEvent`), everything bigger as a pattern over SSH; changes D2. Open: a new note
+  comes with two automation points (parameters 132, 133), and deleting needs the exact values of the note.
