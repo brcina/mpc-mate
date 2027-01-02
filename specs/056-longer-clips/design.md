@@ -99,10 +99,12 @@ number than `PROTOCOL`: "script is outdated".
 ### Check sum (D36, D37)
 
 The text of a `write` or `part` message ends with a line of its own: `--sum <id> <sum>`, the sum `(sum * 31 + byte) % 2147483647`, from 0, over every byte of the
-text before that line (before percent encoding; `luaValue` leaves only ASCII). The text put together from the parts has no such line: its pieces are checked.
+text before that line, its line break included (before percent encoding; `luaValue` leaves only ASCII). The text put together from the parts has no such line: its pieces are checked.
 
 - `parse_request` cuts the line off and compares before `load`. A difference: nothing is loaded, what was collected is dropped, `answer <id> refused damaged` with
-  the id of the line. A `write` or `part` without the line is answered the same. A message that is lost, or damaged so that no id is left, gets no answer, as today.
+  the id of the line. The id at the start of the text is read without `load`; if it is another one, the answer goes out for both, as either may be the damaged one.
+- A `write` or `part` without the line is answered `refused damaged` too, but `refused outdated` if the protocol number in its text is another one (AK9).
+- A message that is lost, or damaged so that no id can be read, gets no answer, as today.
 - `sendCommand`: on `refused damaged` or `refused parts` the whole request goes again with a new id, in the same `withPort`, without a new ping; 3 attempts for each
   send of 048. Parts are counted from 1 again. No answer in time is never sent again.
 - After the third attempt: `Not written: the request arrived changed or incomplete in 3 attempts. Nothing on the MPC was changed. Fewer notes in one write are
@@ -125,7 +127,7 @@ less exposed.`
 
 - `writeSeconds(config, notes) = max(answerSeconds, 5) + 0.025 * notes`, notes being those of the request. A take-back waits as today.
 - `writeClip(deps, input, report?)`; `mcp.ts` passes `report` only if the call has `_meta.progressToken`, and sends `notifications/progress` with a counter as
-  `progress` (rising over both attempts of 048), no `total`, and the text as `message`. A failed notification is ignored.
+  `progress` (rising over all sends, of 048 and after damage), no `total`, and the text as `message`. A failed notification is ignored.
 - Texts: `sent part 3 of 12` (only if there are parts); then every 5 s after the last part or the one message:
   `waiting for the MPC: about 35 s passed, about 61 s expected` (expected: 15 ms per note). The timer is cleared with the answer, the end of the wait or an error.
 
@@ -148,19 +150,19 @@ less exposed.`
 
 `npm test`, failing first, with the made-up MPC:
 
-| Criterion | Test                                                                                                                                                                                                                                                                                     |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AK19      | `mpcmate_test.lua` with the real encoder: parts up to 65 536 notes, written only after the last; part missing, out of place, of another id; without the last nothing is written and the next request works. `midi.test.ts`, `channel.test.ts`: every part fits, `none` without an answer |
-| AK32      | `mpcmate_test.lua`: a changed and a dropped byte in data, `cmd`, sum and id line; `write` and `part` without a line. `write.test.ts`: second attempt written with a new id, a stale answer ignored, after 3 attempts the text, no answer is not sent again                               |
-| AK9       | a script of protocol 4 answers the ping `pong 4`: "script is outdated", no part sent                                                                                                                                                                                                     |
-| AK31      | `write.test.ts`: no answer to the ping; one message and parts                                                                                                                                                                                                                            |
-| AK25      | `config.test.ts`, `write.test.ts` (nothing sent; `copyOf`), `mpcmate_test.lua` 65 537; `mpcmate.test.ts`: same number in tool and script                                                                                                                                                 |
-| AK26      | the port gets `writeSeconds` as the time to wait; one case with a real port and timers of `node:test`: an answer after more than 5 s is taken                                                                                                                                            |
-| AK27      | `mcp.test.ts` over the in-memory transport, timers of `node:test`: order and values, with and without `progressToken`                                                                                                                                                                    |
-| AK28      | `mcp.test.ts`: a made-up MPC that holds the answer back; every tool of the server, long and short write, while it still waits for the port                                                                                                                                               |
-| AK29      | `midi.test.ts` / `write.test.ts`: the port held, the text; with the real `openPort` and a made-up device, as for AK28                                                                                                                                                                    |
-| AK30      | `cli.test.ts`: port busy, no cable, port unreadable                                                                                                                                                                                                                                      |
-| AK8       | `mcp.test.ts`, help of `write`: `maxNotes` and 256 are named                                                                                                                                                                                                                             |
+| Criterion | Test                                                                                                                                                                                                                                                                                                       |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AK19      | `mpcmate_test.lua` with the real encoder: parts up to 65 536 notes, written only after the last; part missing, out of place, of another id; without the last nothing is written and the next request works. `midi.test.ts`, `channel.test.ts`: every part fits, `none` without an answer                   |
+| AK32      | `mpcmate_test.lua`: a changed and a dropped byte in data, `cmd`, sum and either id (answered for both); `write` and `part` without a line, also of another protocol. `write.test.ts`: second attempt written with a new id, a stale answer ignored, after 3 attempts the text, no answer is not sent again |
+| AK9       | a script of protocol 4 answers the ping `pong 4`: "script is outdated", no part sent                                                                                                                                                                                                                       |
+| AK31      | `write.test.ts`: no answer to the ping; one message and parts                                                                                                                                                                                                                                              |
+| AK25      | `config.test.ts`, `write.test.ts` (nothing sent; `copyOf`), `mpcmate_test.lua` 65 537; `mpcmate.test.ts`: same number in tool and script                                                                                                                                                                   |
+| AK26      | the port gets `writeSeconds` as the time to wait; one case with a real port and timers of `node:test`: an answer after more than 5 s is taken                                                                                                                                                              |
+| AK27      | `mcp.test.ts` over the in-memory transport, timers of `node:test`: order and values, with and without `progressToken`                                                                                                                                                                                      |
+| AK28      | `mcp.test.ts`: a made-up MPC that holds the answer back; every tool of the server, long and short write, while it still waits for the port                                                                                                                                                                 |
+| AK29      | `midi.test.ts` / `write.test.ts`: the port held, the text; with the real `openPort` and a made-up device, as for AK28                                                                                                                                                                                      |
+| AK30      | `cli.test.ts`: port busy, no cable, port unreadable                                                                                                                                                                                                                                                        |
+| AK8       | `mcp.test.ts`, help of `write`: `maxNotes` and 256 are named                                                                                                                                                                                                                                               |
 
 `fakeMidi` in `test/helpers.ts` answers `ping`, takes several texts, puts their `data` together, may answer later (a promise) and lets a second caller wait for the
 port as `takeTurn` does: today each one gets it at once, and AK28 needs the order.
@@ -173,19 +175,21 @@ port as `takeTurn` does: today each one gets it at once, and AK28 needs the orde
 | Lead 2, scene 1 | 256 notes, at most 5 s                                                                     | AK5       |
 | Lead 2, scene 2 | 257 notes with the default: refused, names `maxNotes`, 256 and the file; project unchanged | AK6       |
 | Lead 2, scene 3 | `maxNotes` 1024: 600 notes with velocity 100 (more than one message); time in the report   | AK20      |
+| Lead 2, scene 4 | straight to the script: a write with a wrong sum; parts 1 and 3 of 3. No clip              | AK32      |
 
 No check with 65 536 notes (user, 2027-01-02): T5 ([device/t5.md](device/t5.md)) showed on the MPC that they arrive, and `npm test` covers the parts of the
 real script (AK19).
 
-**Open, to be measured on the MPC** (not in this step; neither changes the way):
+**To be measured on the MPC** (neither changes the way):
 
-- The time of the check sum in the script, for one message of 16 384 bytes and for about 200 parts, and whether computing it between the parts changes how often
-  messages are damaged (the trial of T9 computed it too).
-- Whether writes of today, in one message, arrive changed. The released tool has no check; the design protects them either way.
+- Stage 1: the time of the check sum in the script, for one message of 16 384 bytes and for about 200 parts, and whether computing it between the parts changes how
+  often messages are damaged (the trial of T9 computed it too).
+- Stage 2: the end-to-end report names the number of attempts of AK5 and AK20, which also shows whether a write in one message arrives changed.
 
-**Not verified:** 65 536 notes written by the real script on the MPC (T5 did it with a trial script); a lost or changed part with the real script (it cannot be
-provoked, so no end-to-end check); what Claude Code shows of the
-progress (D33); whether the SSH calls of a reading tool are slower while the MPC writes.
+**Not verified:** 65 536 notes written by the real script on the MPC (T5 did it with a trial script); a message lost or changed on the way (it cannot be provoked,
+the end-to-end checks send it so); the way back from the MPC: T9 measured only towards it, and a damaged `written …` reads as "script is outdated … Nothing on the
+MPC was changed" although the clip is written (as today; read in the code); what Claude Code shows of the progress (D33); whether the SSH calls of a reading tool are
+slower while the MPC writes.
 
 ## The protocol goes to 5
 
@@ -213,20 +217,20 @@ node src/cli.ts script install <develop>/build/mpcmate.lua        # in the workt
 ## What depends on other specs
 
 - **[066](../066-take-back-full-history/requirements.md)** comes after (D29) and takes protocol 6. It changes the take-back, which here only gets the refusal during a
-  write; it rebases on `sendCommand` and the script.
-- **[049](../049-change-notes-in-clips/requirements.md)** takes over 40 000 beats, and `maxNotes` with the parts, if it is built after this one.
-- **[069](../069-several-clips-at-once/requirements.md)**: a request of several clips goes in parts the same way, if its design sends it as one request. It still builds on
+  write; it rebases on `sendCommand` and the script. Its design notes an id per request before sending: D37 gives each attempt a new one.
+- **[049](../049-change-notes-in-clips/requirements.md)** takes over 40 000 beats, and `maxNotes` with the parts, the check sum and sending again, if it is built after this one.
+- **[069](../069-several-clips-at-once/requirements.md)**: a request of several clips goes in parts the same way, with the check sum and sending again, if its design sends it as one request. It still builds on
   the file way and the repeated bars of 056, which are gone (D24, D30): settled before its design.
 
 ## Stages
 
-The length is built (AK1 to AK5, AK7). The checks of AK6 and AK20 are on the branch already, so their tests in `test/e2e.test.ts` (12) and
+The length is built (AK1 to AK5, AK7). The checks of AK6, AK20 and AK32 are on the branch already, so their tests in `test/e2e.test.ts` (12) and
 `test/e2e-interface.test.ts` (4) stay red until stage 2; everything else is green after each stage.
 
 | Stage | What                                                                 | Criteria                    | Proven by                      |
 | ----- | -------------------------------------------------------------------- | --------------------------- | ------------------------------ |
 | 1     | Parts, sum and waiting time (ping, `midi`, `channel`, script)        | AK9, AK19, AK26, AK31, AK32 | `npm test`                     |
-| 2     | `maxNotes`, texts and docs, end-to-end group                         | AK6, AK8, AK20, AK25        | `npm test`, group "Long clips" |
+| 2     | `maxNotes`, texts and docs, end-to-end group                         | AK6, AK8, AK20, AK25, AK32  | `npm test`, group "Long clips" |
 | 3     | Progress                                                             | AK27                        | `npm test`                     |
 | 4     | Second command (`writing.ts`, `portBusy`, `script remove --restart`) | AK28, AK29, AK30            | `npm test`                     |
 

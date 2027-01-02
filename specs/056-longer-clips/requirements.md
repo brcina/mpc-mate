@@ -101,7 +101,7 @@ Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D11 (bars and
 **Changed or lost bytes** (E3; D36, D37)
 
 - Every message of a write, each part and a write in one message, carries a check sum. If it does not match, the script writes nothing and says so.
-- After that answer, or after "a part is missing", the tool sends the whole request again by itself, 3 attempts in all. After the third the answer says that the
+- After that answer, or after "a part is missing", the tool sends the whole request again by itself, 3 attempts for each form in which the notes are sent (048). After the third the answer says that the
   request arrived changed or incomplete and that nothing was changed. No answer in time is not sent again: the MPC may have written.
 
 **Waiting** (E4; D28)
@@ -112,7 +112,7 @@ Decisions, with reasons: [decisions.md](decisions.md). Changes 008/D11 (bars and
 - The tool waits for the answer to a write `answerSeconds`, at least 5 s, plus 25 ms for each note.
 - During a write the tool reports what happens as MCP progress notifications, if the client asks for them; without that nothing is sent and the write is as before (D31).
   - While a request goes in parts: which part of how many has been sent, for example "sent part 3 of 12". If the script refuses the type of the track and the tool sends
-    the notes once more in the other form (048), the parts are counted from 1 again; the progress value goes on rising.
+    the notes once more in the other form (048), or sends a damaged request again (D37), the parts are counted from 1 again; the progress value goes on rising.
   - After the last part (or the one message), every 5 s until the answer or the end of the waiting: that it waits for the MPC, the time passed since sending ended and
     the time expected, about 15 ms for each note, both marked as approximate. No share done and no part counted: the MPC reports nothing while it writes.
 
@@ -142,8 +142,8 @@ with the defaults more than 2600 notes.
 **Limits, named in usage**
 
 - The undo history of the MPC holds 512 steps and every note is one: a large write pushes the user's own steps out (D20).
-- Until [066](../066-take-back-full-history/requirements.md) is built, `take_back_clip` may take back only a part of a write that filled the history: the clip stays
-  with some of its notes, the answer says that it is still there, and it is deleted by hand (D24, D29; read in the code, not tried).
+- Until [066](../066-take-back-full-history/requirements.md) is built, `take_back_clip` may take back only a part of a write that filled the history, or nothing: the clip stays
+  with some or all of its notes, the answer says that it is still there, and it is deleted by hand (D24, D29; read in the code, not tried).
 - The MPC is blocked while it writes, about 6 ms per note at least.
 - If the tool is ended during a write, or the answer does not come in time, the port is free although the MPC may still be writing: look at the matrix before the next
   command (D34).
@@ -186,9 +186,10 @@ Number of notes:
 - [ ] **AK19** A request larger than one message arrives in parts and the script writes only after the last, also with 65 536 notes; with a part missing before the last, out
       of place or of another request nothing is written from it and the script says so; without the last part nothing is written and the answer is "no answer in time"; the next
       request is not affected (E3; D27, D34) · `npm test` with a simulated MPC.
-- [ ] **AK32** A write, in one message or in parts, with a byte changed or dropped, or a part missing: the script writes nothing from it; the tool sends again and
-      the notes are written once, as asked; damaged three times: the answer says so and that nothing was changed; no answer in time is not sent again (E3; D36, D37) ·
-      `npm test` with a simulated MPC. On the MPC it cannot be provoked.
+- [ ] **AK32** A write, in one message or in parts, with a byte changed or dropped, or a part missing before the last: the script writes nothing from it; the tool sends
+      again and the notes are written once, as asked; damaged three times: the answer says so and that nothing was changed; no answer in time is not sent again.
+      A message that leaves no readable id gets no answer, like a lost last part (AK19) (E3; D36, D37) · `npm test` with a simulated MPC. A wrong sum and a missing
+      part, sent straight to the script: refused, no clip · e2e.
 - [ ] **AK20** With `maxNotes` above their number, notes whose request is larger than one message: all are in the copy, the answer is not "late" (E3, E4; D27, D28) ·
       e2e, the time is in the report.
 - [ ] **AK25** `maxNotes`: as many notes as the setting are sent, one more is refused with nothing sent; with `copyOf` only the added notes count; 0, 1.5, 65 537 and a

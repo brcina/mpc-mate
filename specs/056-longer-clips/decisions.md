@@ -193,17 +193,17 @@ pieces and put together:
 
 The times are differences of journal stamps. The design stays: the text is cut, not the notes.
 
-**Found on the way, not part of T9, open for the design:** pieces sent back to back do not always arrive as sent. A message can be lost, and single bytes can be
+**Found on the way, not part of T9** (decided in D36 and D37): pieces sent back to back do not always arrive as sent. A message can be lost, and single bytes can be
 changed or dropped, with the length of the text unchanged or one or two bytes short.
 
 - Sent as the tool would send (port held open, 16 000 bytes of text per piece), 12 runs, about 2000 pieces: a message lost in 1 run (no pause, 2 of 159), bytes
   changed in 2 runs (pause 50 ms and 10 ms, one piece each). A pause of 10 or 50 ms did not prevent changed bytes.
 - In 5 earlier runs with one `amidi` call per piece it happened in every run.
 - A changed digit loads without an error and gives a wrong note, start or velocity. A lost piece can load too, with fewer notes (seen once: 65 126).
-- The design of [D27](#made-smaller-2027-01-02) finds a lost piece by its number `k`, but **not changed bytes**. Proposal (assistant, not decided): a check sum per
-  part that the script compares before the load, as the trial script does; then nothing is written. The time for it in the script is not measured.
+- The design of [D27](#made-smaller-2027-01-02) finds a lost piece by its number `k`, but **not changed bytes**; the trial script finds them with a check sum, which
+  it compares before the load. The time for it in the script is not measured.
 - Not known: whether the computer, the cable or the MPC does it, and whether a request in one message (today's writes) is hit too. T5 counted the notes, it did
-  not compare them. Decided for the design in D36 and D37.
+  not compare them.
 
 ## Changed bytes (design, 2027-01-02)
 
@@ -213,13 +213,14 @@ changed or dropped, with the length of the text unchanged or one or two bytes sh
   and a pause between the messages did not protect. One way for both, as with D35.
   - The sum is a Lua comment at the end of the request text, with the id once more: `--sum <id> <sum>`. _Because_ the script must check before `load` (a changed
     byte can stop the load, and then nothing is answered and the tool waits the long time of D28) and needs the id to answer; a script of protocol 4 ignores a comment.
-  - A `write` or `part` without a sum is refused: a damaged last line must not switch the check off.
+  - A `write` or `part` without a sum is refused: a damaged last line must not switch the check off. With another protocol number it is "outdated" (AK9).
+  - If the id of the line and the id in the text differ, the script answers both: otherwise a damaged id line ends in "no answer in time" (AK32).
   - A changed byte in the `cmd` of a part would else read as "outdated" (D34).
   - `(sum * 31 + byte) % 2147483647`, as in the trial of T9, which found the changed pieces with it. It is no protection against intent, none is needed.
   - Only writes: the other commands carry no notes. Whether a changed byte in one of them does harm is not checked.
   - _Rejected:_ only on parts: leaves the most common write unprotected. _Rejected:_ one sum over the whole text after putting the parts together: finds nothing in a
     write of one message and says so only after the last part. _Rejected:_ a CRC: more code on the MPC for errors the simple sum finds too.
-- **D37 The tool sends a damaged or incomplete write again by itself** (assistant, 2027-01-02, the user has not seen it): 3 attempts in all, each with a new id;
+- **D37 The tool sends a damaged or incomplete write again by itself** (assistant, 2027-01-02, the user has not seen it): 3 attempts for each send of 048, each with a new id;
   only after the script has answered that the message was damaged or a part missing. _Because_ then it is known that nothing was written from that attempt. The
   tool still has the request; an error would make the assistant produce all notes again, thousands of tokens for a few hundred notes.
   - From T9, 4 of about 2000 pieces lost or changed (a small sample): a write of 2 parts fails about 1 time in 250, one of 200 parts about 1 time in 3, and 1 in 30
