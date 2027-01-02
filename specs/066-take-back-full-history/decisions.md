@@ -4,7 +4,10 @@ One entry per decision, numbered D1, D2, … and never renumbered: other files r
 decided, what else was possible, why this one. Newest at the bottom. By the assistant, 2026-12-30, after trials on the
 MPC ([requirements.md](requirements.md#device-checks)), except D9: by the user.
 
-**In force:** D4 (as changed by D9), D8 to D10 (D10 as changed by D16 and D17), D12 to D23 (D14 and D16 as completed by D20 to D22). D1 to D3 and D5 to D7 belong to the way with Undo and are replaced; D11 is replaced by D15.
+**In force:** D4 (as changed by D9 and D29), D8 (as changed by D25), D9 (as changed by D24), D12, D13, D14 (as completed by D20 to D22 and changed by D24),
+D18 (as changed by D24, D26 and D29), D19 (as changed by D24), D20 to D23 (D23 as changed by D25), D24 to D31
+(order and number of D25 as changed by 056/D29). D1 to D3 and D5 to D7 belong to the way with Undo and are
+replaced; D10, D11 and D15 to D17 are replaced by D24.
 
 ## D1 Taking back undoes the steps of the write, counted by the script
 
@@ -84,6 +87,8 @@ _Replaced by D12: the write before a failed one can still be taken back._
 - **Because:** the undone steps of the failed write remove the mark of the one before, so it can no longer be told whether the user changed something between the two.
 
 ## D8 Built after 048 and 056
+
+_Changed by D25: 066 is built before 056._
 
 _Changed by D9: 049 does not use the undo history any more (049/D42), so neither waits for the other. Both change `mpcmate.lua`, so they are not built at the same time._
 
@@ -219,7 +224,84 @@ From the design, by the assistant, 2026-12-30, like D20 to D23.
 
 ## D23 The protocol goes up by one
 
+_Changed by D25: the number is 5; 056 comes after and takes the next one. Changed again by [056/D29](../056-longer-clips/decisions.md): 6._
+
 - **Decided:** 6, after the 5 of 056.
 - **Instead of:** keeping the number, as only taking back changes.
 - **Because:** the answer to a write loses the undo steps. An assistant still running with the old tool would write the clip and report "script is outdated"; so it is refused before anything is written.
 - **Price:** the script has to be installed again before anything works, as with 056.
+
+## D24 Several writes, warning instead of refusal, no save for it
+
+Decided by the user, 2027-01-01, with the new E1 and E2. Replaces D10, D11 and D15 to D17, changes D4, D9, D14, D18 and D19. Requirements and design are to be written anew.
+
+- **Decided:**
+  - All writes since the project was loaded can be taken back, newest first. No time limit (proposed by the assistant, agreed by the user, who had named 12 hours only as an example).
+  - A project loaded since the write (D14, D22), or another clip name at the place: the clip stays, without a way around it.
+  - Another number of events than right after the write, or other notes (pitch, place, length, velocity) in a project file saved since the write: the user is told first and may have it deleted anyway.
+  - The script deletes with `DeleteClip`. Taking back does not save and needs no fresh copy of the open project; a file on the MPC that is newer than the write is fetched and compared.
+- **Instead of:** only the last write; comparing every field of a fresh copy; deleting without any look; comparing with the old copy on the computer; a time limit of 12 hours.
+- **Because:** a save for each taking back does not feel right to the user and may strain the MPC (not observed). Whoever discards a clip mostly discards their edits in it too, but should know of them.
+- **Limit:** a note moved or changed after the last save is not seen. The Undo of the MPC brings the deleted clip back.
+- **Open:** whether the MPC rounds length or velocity when writing (else an unchanged clip looks changed); whether a plain save writes `CurrentProject` (G5).
+
+## D25 Built before 056, with protocol 5
+
+_Changed 2027-01-02 by the user ([056/D29](../056-longer-clips/decisions.md)): 056 is merged first with protocol 5, 066 takes 6._
+
+The order by the user, 2027-01-01 ([056/D21](../056-longer-clips/decisions.md)); the number by the assistant. Changes D8 and D23.
+
+- **Decided:** 048, then 066, then 056. 066 raises the protocol from 4 to 5; 056 takes the next number (056/D16).
+- **Instead of:** 056 first (D8). For the number: keeping 6 and leaving out 5, as the branch of 056 already carries 5.
+- **Because:** 056 allows any number of notes, and the history may no longer hold the steps of such a write; so deleting a clip has to be there first (056/D21).
+  The number follows what is on `develop` at the merge, which is 4.
+- **Price:** the branch of 056 has a script that calls itself 5 too. It must not be on the MPC when 066 is tried, and 056 changes its number when it is rebased.
+
+## D26 All notes of a copy are compared
+
+Decided by the user, 2027-01-02, like D27 to D29. Changes D18 and D24.
+
+- **Decided:** a copy with added notes is compared in all its notes. For that the tool keeps, with its note of the write, the notes of the original as its last copy of the project shows them.
+- **Instead of:** comparing only the added notes.
+- **Because:** a change to a note taken over from the original is work of the user too.
+- **Price:** if that copy is older than the original at the write, there is a warning though nobody has changed the clip. Accepted.
+
+## D27 A write that cannot be taken back does not block the ones before
+
+- **Decided:** if the newest write stays because there is another name or no clip at its place, the user is told, the write is dropped and the next request takes the one before.
+- **Instead of:** keeping it as the newest.
+- **Because:** one clip renamed or deleted by hand would end "the one before" (E1).
+
+## D28 A moved clip is not looked for
+
+- **Decided:** a clip that scenes or tracks have moved, or whose track was renamed, is not looked for. It stays. E2 in the intent says so.
+- **Instead of:** looking for it elsewhere (D15, replaced by D24).
+- **Because:** a wrong guess deletes work of the user.
+
+## D29 Without SSH the clip stays; only without comparable notes the user decides
+
+Changes D4 and D18.
+
+- **Decided:** without SSH or without the time of the project the clip stays. If only the notes cannot be compared, the user is warned and may have the clip removed anyway.
+- **Instead of:** keeping the clip in every case of doubt (D4); or a warning that overrules also without SSH.
+- **Because:** without SSH or the time neither a loaded project nor a saved change can be seen. The user does not use mpc-mate without SSH.
+- **Consequence:** taking back needs SSH, which it does not today. A clip written from another computer can be removed after the warning.
+
+## D30 A write that stays can be kept, and the one before is next
+
+Decided by the user, 2027-01-02. Completes D27 and D29.
+
+- **Decided:** if the newest write stays for another reason than in D27 (the user is warned and wants to keep the clip, or it cannot be told, D29), there is one option for all these cases, without removal: keep it and go on with the one
+  before. The write is dropped from the history with its notes. The clip stays on the MPC and is deleted by hand if it is not needed, as in D27 (confirmed by the user).
+- **Instead of:** the older writes staying blocked, as the newest stays the newest. Also: dropping it by itself, as in D27.
+- **Because:** a clip the user wants to keep, or one that cannot be told for good, would otherwise end "the one before" (E1). Unlike in D27 the clip may still be removed (with the yes, or once it can be told), so the user has to ask for it.
+- **Price:** a kept write cannot be taken back any more, also if the cause was only for a time (e.g. no SSH). So the answer says that keeping is final and, for such a cause, that a new try can help (added in the requirements review, 2027-01-02).
+
+## D31 The yes and the keeping count only for the write the user was told about
+
+From the requirements review, by the assistant, 2027-01-02. Completes D24 and D30.
+
+- **Decided:** a request to remove anyway or to keep belongs to the write named in the answer before it. If the newest write is another one by now, nothing is removed or dropped. Keeping is possible only in the cases of D30, looked at anew;
+  both at once are refused. How the request names the write: design.
+- **Instead of:** applying it to whatever is the newest.
+- **Because:** the answer of the MPC can come too late. The same request sent again would then remove the clip before, which may be changed too, without a warning (against E2), or drop its write for good.

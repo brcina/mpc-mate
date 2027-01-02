@@ -1,7 +1,7 @@
 # 066 Design
 
 How [requirements.md](requirements.md) is built. **Status:** written on 2026-12-30 for the way by deleting ([D9](decisions.md#d9-take-back-by-deleting-the-clip-without-undo)), after its requirements review. Not Ready: G1 to G5 are
-[open on the MPC](#open-on-the-mpc). Built on the state of 048 and 056.
+[open on the MPC](#open-on-the-mpc). Built on the state of 048; 056 comes after (D25).
 
 ## Chosen way
 
@@ -56,7 +56,7 @@ the undo history any more, so `NumCommands`, `CanRedo` and `UndoToIndex` leave t
 | `src/as-written.ts`                                 | new. Only calculates: is this raw clip as noted, and which clip of a copy is it. Hides the raw form and what the MPC adds by itself. If a firmware changes that, only this file does   |
 | `src/take-back.ts`                                  | new. The way in the picture with its refusals; `takeBackClip` moves here from `write.ts`                                                                                               |
 | `src/write.ts`                                      | an id per request; the note before sending, dropped or confirmed after the answer                                                                                                      |
-| `src/channel.ts`                                    | `PROTOCOL` 6; the request `last`; `sendCommand` takes the id; the part of `takeCopy` after the ping becomes a function for a port that is already open; the undo steps leave `written` |
+| `src/channel.ts`                                    | `PROTOCOL` 5; the request `last`; `sendCommand` takes the id; the part of `takeCopy` after the ping becomes a function for a port that is already open; the undo steps leave `written` |
 | `src/current.ts`                                    | the raw last copy, next to `lastCopy`                                                                                                                                                  |
 | `src/mpc/mpcmate.lua`                               | see below                                                                                                                                                                              |
 | `src/errors.ts`, `messages.ts`                      | the refusals and texts of the requirements; "or could not read the history" goes from the text for `invalid`                                                                           |
@@ -93,7 +93,7 @@ the original. What cannot be read is nil; then taking back is refused with "cann
 
 - `scenes=<then>,<now>`; `track` and `source` are the present names; names percent-encoded; `?` for what is not known.
 - `takeback` finds the column by the name of the track, so a track moved in the last second does no harm. Another number of scenes than the tool has seen, another id, name or number of events: `changed`, nothing is touched.
-- **The protocol goes to 6** (D23). For the end-to-end run the script of the branch is installed once before it, the way [056](../056-longer-clips/design.md) describes for 5.
+- **The protocol goes to 6** (D23, D25). For the end-to-end run the script of the branch is installed once before it, the way [056](../056-longer-clips/design.md) describes for a new number.
 
 ### The note of a write
 
@@ -224,7 +224,7 @@ G2 and G5 decide about the way, G1 and G4 about one file each, G3 about one sent
 
 ```mermaid
 flowchart LR
-  s048["048<br/>track types<br/>(in the build)"] --> s056["056<br/>longer clips"] --> s066["066<br/>take back"]
+  s048["048<br/>track types<br/>(in the build)"] --> s066["066<br/>take back"] --> s056["056<br/>longer clips"]
   s066 -. "either order" .- s049["049<br/>change notes"]
   s066 -. "either order" .- s051["051<br/>clips by name"]
 
@@ -235,7 +235,7 @@ flowchart LR
 ```
 
 - **[048](../048-write-on-every-track-type/design.md)** brings the last copy, the second request and the test project with eight tracks.
-- **[056](../056-longer-clips/design.md)** raises the protocol to 5 and the number of beats. No conflict in what they do.
+- **[056](../056-longer-clips/design.md)** is built after this one (D25): it raises the protocol once more and the number of beats, and uses the deleting of a clip. No conflict in what they do.
 - **[049](../049-change-notes-in-clips/requirements.md)** plans `clip-state.ts` with the same knowledge of the raw form (what only the screen changes). Whoever is built second uses what is there instead of a second list. To be adjusted there: its sentence that the
   record of a write is void after a `load`. With D9 it stays; if the `load` went into our clip, the comparison refuses.
 - **[051](../051-clips-by-name/design.md)** sets a note "something was changed" before each command that changes the project. If it is there first, `takeback` sets it too.
